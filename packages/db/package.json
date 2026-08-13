@@ -14,7 +14,7 @@
   },
   "devDependencies": {
     "@acme/tsconfig": "workspace:*",
-    "@types/node": "^26.2.0",
+    "@types/node": "^22.0.0",
     "drizzle-kit": "latest",
     "typescript": "latest"
   }
