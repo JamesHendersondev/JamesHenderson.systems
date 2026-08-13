@@ -144,3 +144,5 @@ vite.config.ts.timestamp-*
 
 # Local developer scratchpad
 .local/
+
+.turbo
