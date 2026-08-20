@@ -1,10 +1,23 @@
 {
 	"$schema": "https://turbo.build/schema.json",
 	"ui": "tui",
+	"globalDependencies": [
+		"**/.env.*local",
+		"**/.env"
+	],
+	"globalEnv": [
+		"NODE_ENV",
+		"CI"
+	],
 	"tasks": {
 		"build": {
 			"dependsOn": [
 				"^build"
+			],
+			"inputs": [
+				"$TURBO_DEFAULT$",
+				"!**/*.md",
+				"!**/*.txt"
 			],
 			"outputs": [
 				".next/**",
@@ -15,12 +28,45 @@
 		"lint": {
 			"dependsOn": [
 				"^build"
+			],
+			"inputs": [
+				"**/*.ts",
+				"**/*.tsx",
+				"**/*.js",
+				"**/*.jsx",
+				"biome.json"
 			]
 		},
 		"typecheck": {
 			"dependsOn": [
 				"^typecheck"
+			],
+			"inputs": [
+				"**/*.ts",
+				"**/*.tsx",
+				"tsconfig.*.json"
 			]
+		},
+		"test": {
+			"dependsOn": [
+				"^build"
+			],
+			"inputs": [
+				"src/**/*.ts",
+				"src/**/*.tsx",
+				"tests/**/*.ts",
+				"tests/**/*.tsx"
+			]
+		},
+		"db:generate": {
+			"cache": false
+		},
+		"db:migrate": {
+			"cache": false
+		},
+		"db:studio": {
+			"cache": false,
+			"persistent": true
 		},
 		"dev": {
 			"cache": false,
