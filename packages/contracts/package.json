@@ -13,6 +13,7 @@
     "zod": "catalog:"
   },
   "devDependencies": {
-    "typescript": "^7.0.2"
+    "@acme/tsconfig": "workspace:*",
+    "typescript": "^5.7.0"
   }
 }
