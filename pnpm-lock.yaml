@@ -203,6 +203,12 @@ settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
+catalogs:
+  default:
+    zod:
+      specifier: ^3.24.2
+      version: 3.25.76
+
 importers:
 
   .:
@@ -235,14 +241,11 @@ importers:
   packages/contracts:
     dependencies:
       zod:
-        specifier: latest
-        version: 4.6.5
+        specifier: 'catalog:'
+        version: 3.25.76
     devDependencies:
-      '@acme/tsconfig':
-        specifier: workspace:*
-        version: link:../tsconfig
       typescript:
-        specifier: latest
+        specifier: ^7.0.2
         version: 7.0.2
 
   packages/db:
@@ -1657,8 +1660,8 @@ packages:
     resolution: {integrity: sha512-9OpKOLeaoNFecEp7P6iYbzze/5CqWoH7N3SMs/6y1XF4nMvFMspEGZzJ6uFi9MmQwXhyzqYoSEKO3tvA3Z/o2w==}
     engines: {node: ^20.19.0 || ^22.12.0 || >=23}
 
-  zod@4.6.5:
-    resolution: {integrity: sha512-v5l/aFXZQeai4awLbOpSoHecE9UiMrnfx75tEXLjNonXVARxQ5mOeipTjROUchszUNCqnE+hqAMujRsRHsut2Q==}
+  zod@3.25.76:
+    resolution: {integrity: sha512-gzUt/qt81nXsFGKIFcC3YnfEAx5NkunCfnDlvuBSSFS02bcXu4Lmea0AFIUwbLWxWPx3d9p8S5QoaujKcNQxcQ==}
 
 snapshots:
 
@@ -2677,4 +2680,4 @@ snapshots:
       y18n: 5.0.8
       yargs-parser: 22.0.0
 
-  zod@4.6.5: {}
+  zod@3.25.76: {}
