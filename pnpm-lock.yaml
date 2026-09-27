@@ -262,6 +262,8 @@ importers:
         specifier: latest
         version: 7.0.2
 
+  packages/utils: {}
+
 packages:
 
   '@babel/code-frame@7.29.7':
