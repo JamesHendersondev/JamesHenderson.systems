@@ -1,6 +1,6 @@
 import process from 'node:process';
 import { type ZodObject, type ZodRawShape, z } from 'zod';
-import { logger } from '../logger.js';
+import { logger } from '../logger';
 
 export const dbEnvSchema = z.object({
   DATABASE_URL: z.string().url().default('postgres://postgres:password@localhost:5432/acme_dev'),
