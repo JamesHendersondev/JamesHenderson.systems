@@ -14,6 +14,7 @@ interface ProblemDetails {
 
 export const toProblemDetails = (error: unknown, instanceUrl?: string): ProblemDetails => {
   const isDev = process.env.NODE_ENV !== 'production';
+  const isNodeErr = error instanceof Error;
 
   if (error instanceof AppError) {
     const { statusCode, code, message, details, stack } = error;
@@ -31,26 +32,20 @@ export const toProblemDetails = (error: unknown, instanceUrl?: string): ProblemD
     };
   }
 
-  if (error instanceof Error) {
-    return {
-      type: 'https://api.james.systems/errors/internal-server-error',
-      title: 'Internal Server Error',
-      status: 500,
-      detail: isDev ? error.message : 'An unexpected error occurred. Please try again later.',
-      ...(instanceUrl ? { instance: instanceUrl } : {}),
-      code: 'INTERNAL_SERVER_ERROR',
-      timestamp: new Date().toISOString(),
-      ...(isDev && error.stack ? { stack: error.stack } : {}),
-    };
-  }
-
   return {
     type: 'https://api.james.systems/errors/internal-server-error',
     title: 'Internal Server Error',
     status: 500,
-    detail: isDev ? String(error) : 'An unexpected error occurred. Please try again later.',
+    detail: isNodeErr
+      ? isDev
+        ? error.message
+        : 'An unexpected error occurred. Please try again later.'
+      : isDev
+        ? String(error)
+        : 'An unexpected error occurred. Please try again later.',
     ...(instanceUrl ? { instance: instanceUrl } : {}),
     code: 'INTERNAL_SERVER_ERROR',
     timestamp: new Date().toISOString(),
+    ...(isDev && isNodeErr && error.stack ? { stack: error.stack } : {}),
   };
 };
