@@ -1,0 +1,24 @@
+:root {
+  /* Surface Tokens (60% / 30%) */
+  --bg-base: #050505;
+  --bg-elevated: #0f0f12;
+  --bg-surface-hover: #18181b;
+  --border-default: #27272a;
+  --border-subtle: #1e1e22;
+
+  /* Primary Brand Signal Tokens (10%) */
+  --primary-signal: #2e5bff;
+  --primary-hover: #4d73ff;
+  --primary-dim: #1a2b66;
+  --primary-glow: rgba(46, 91, 255, 0.15);
+
+  /* Typography Colors */
+  --text-high: #ffffff;
+  --text-muted: #888888;
+  --text-dim: #52525b;
+
+  /* Semantic Status Tokens */
+  --status-success: #10b981;
+  --status-error: #ef4444;
+  --status-warning: #f59e0b;
+}
