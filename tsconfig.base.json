@@ -1,0 +1,28 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "lib": ["DOM", "DOM.Iterable", "ES2022"],
+    "strict": true,
+    "noImplicitAny": true,
+    "strictNullChecks": true,
+    "noUncheckedIndexedAccess": true,
+    "exactOptionalPropertyTypes": true,
+    "skipLibCheck": true,
+    "isolatedModules": true,
+    "verbatimModuleSyntax": true,
+    "declaration": true,
+    "declarationMap": true,
+    "paths": {
+      "@acme/contracts": ["./packages/contracts/src/index.ts"],
+      "@acme/contracts/*": ["./packages/contracts/src/*"],
+      "@acme/db": ["./packages/db/src/index.ts"],
+      "@acme/db/*": ["./packages/db/src/*"],
+      "@acme/utils": ["./packages/utils/src/index.ts"],
+      "@acme/utils/*": ["./packages/utils/src/*"],
+      "@acme/ui": ["./packages/ui/src/index.ts"],
+      "@acme/ui/*": ["./packages/ui/src/*"]
+    }
+  }
+}
