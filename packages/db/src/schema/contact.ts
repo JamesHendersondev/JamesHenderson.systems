@@ -12,7 +12,7 @@ export const contactSubmissions = pgTable(
     isVerified: boolean('is_verified').default(true).notNull(),
     createdAt: timestamp('created_at', { withTimezone: true }).defaultNow().notNull(),
   },
-  (table) => [index('idx_contact_created_at').on(table.createdAt)],
+  (table) => [index('idx_contact_created_at').on(table.createdAt.desc())],
 );
 
 export type ContactSubmission = typeof contactSubmissions.$inferSelect;

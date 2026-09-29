@@ -1,11 +1,10 @@
-import process from 'node:process';
+import { getDbEnv } from '@acme/utils';
 import { neon } from '@neondatabase/serverless';
 import { drizzle } from 'drizzle-orm/neon-http';
 import * as schema from './schema/index.js';
 
-const connectionString =
-  process.env.DATABASE_URL || 'postgres://postgres:password@localhost:5432/acme_dev';
-const sql = neon(connectionString);
+const { DATABASE_URL } = getDbEnv();
+const sql = neon(DATABASE_URL);
 
 export const db = drizzle(sql, { schema });
 export type Database = typeof db;

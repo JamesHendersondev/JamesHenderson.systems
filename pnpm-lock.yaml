@@ -218,6 +218,9 @@ importers:
 
   packages/db:
     dependencies:
+      '@acme/tsconfig':
+        specifier: workspace:*
+        version: link:../tsconfig
       '@acme/utils':
         specifier: workspace:*
         version: link:../utils

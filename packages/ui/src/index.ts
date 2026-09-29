@@ -1,1 +1,1 @@
-export * from './utils/cn.js';
+export * from './utils/cn';
