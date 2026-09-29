@@ -218,6 +218,9 @@ importers:
 
   packages/db:
     dependencies:
+      '@acme/utils':
+        specifier: workspace:*
+        version: link:../utils
       '@neondatabase/serverless':
         specifier: 'catalog:'
         version: 0.10.4
