@@ -3,7 +3,8 @@ import { logger } from '../logger.js';
 
 export const envSchema = z.object({
   NODE_ENV: z.enum(['development', 'production', 'test']),
-  DATABASE_URL: z.string(),
+  DATABASE_URL: z.string().url(),
+  PORT: z.coerce.number().default(4000),
 });
 
 export type EnvSchema = z.infer<typeof envSchema>;
