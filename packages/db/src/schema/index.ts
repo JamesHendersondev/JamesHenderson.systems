@@ -1,2 +1,2 @@
-export * from "./contact.js";
-export * from "./logs.js";
+export * from './contact.js';
+export * from './logs.js';

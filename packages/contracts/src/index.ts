@@ -1,1 +1,1 @@
-export * from "./contact.contract.js";
+export * from './contact.contract.js';
