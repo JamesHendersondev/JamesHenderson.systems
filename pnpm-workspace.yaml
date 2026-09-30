@@ -4,6 +4,7 @@ packages:
 allowBuilds:
   esbuild: true
   lefthook: true
+  sharp: true
 
 catalog:
   zod: "^3.24.2"
