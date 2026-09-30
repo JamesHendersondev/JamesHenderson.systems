@@ -137,13 +137,13 @@ export function HoldButton({
       onKeyDown={handleKeyDown}
       onKeyUp={handleKeyUp}
       className={cn(
-        'group relative flex h-14 w-full select-none flex-col items-center justify-center overflow-hidden rounded-md border font-mono transition-all duration-150',
-        'touch-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary-signal,#2E5BFF)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--color-bg-base,#050505)]',
+        'group relative flex h-14 w-full select-none flex-col items-center justify-center overflow-hidden rounded-xl border font-mono transition-all duration-150',
+        'touch-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--color-primary-signal,#2E5BFF) focus-visible:ring-offset-2 focus-visible:ring-offset-[#050505]',
         isCompleted
-          ? 'border-[var(--color-status-success,#10B981)] bg-[var(--color-status-success,#10B981)] text-[var(--color-bg-base,#050505)]'
+          ? 'border-(--color-status-success,#10B981) bg-(--color-status-success,#10B981) text-[#050505]'
           : disabled
-            ? 'cursor-not-allowed border-[var(--color-border-default,#27272A)] bg-[var(--color-bg-elevated,#0F0F12)] opacity-40'
-            : 'cursor-pointer border-[var(--color-primary-signal,#2E5BFF)] bg-[var(--color-bg-elevated,#0F0F12)] hover:border-[var(--color-primary-hover,#4D73FF)] hover:shadow-[0_0_25px_rgba(46,91,255,0.2)]',
+            ? 'cursor-not-allowed border-(--color-border-default,#27272A) bg-[#0A0A0C] opacity-40'
+            : 'cursor-pointer border-(--color-primary-signal,#2E5BFF) bg-[#0A0A0C] hover:border-(--color-primary-hover,#4D73FF) hover:shadow-[0_0_25px_rgba(46,91,255,0.25)]',
         className,
       )}
     >
@@ -153,7 +153,7 @@ export function HoldButton({
         aria-valuemin={0}
         aria-valuemax={100}
         className={cn(
-          'pointer-events-none absolute inset-y-0 start-0 bg-[var(--color-primary-signal,#2E5BFF)] transition-all',
+          'pointer-events-none absolute inset-y-0 inset-s-0 bg-(--color-primary-signal,#2E5BFF) transition-all',
           isHolding ? 'duration-75 ease-linear' : 'duration-150 ease-out',
         )}
         style={{ width: `${progress}%` }}
@@ -162,9 +162,7 @@ export function HoldButton({
         <span
           className={cn(
             'text-sm font-medium tracking-wider',
-            isCompleted
-              ? 'text-[var(--color-bg-base,#050505)] font-bold'
-              : 'text-[var(--color-text-high,#FFFFFF)]',
+            isCompleted ? 'text-[#050505] font-bold' : 'text-(--color-text-high,#FFFFFF)',
           )}
         >
           {calculatedPrimaryLabel}
@@ -174,10 +172,10 @@ export function HoldButton({
           className={cn(
             'text-[11px] tracking-tight',
             isCompleted
-              ? 'text-[var(--color-bg-base,#050505)] font-semibold'
+              ? 'text-[#050505] font-semibold'
               : disabled
-                ? 'text-[var(--color-text-dim,#52525B)]'
-                : 'text-[var(--color-primary-signal,#2E5BFF)]',
+                ? 'text-(--color-text-dim,#52525B)'
+                : 'text-(--color-primary-signal,#2E5BFF)',
           )}
         >
           {calculatedSubLabel}
