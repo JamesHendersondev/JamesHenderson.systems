@@ -19,9 +19,9 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
         {label && (
           <label
             htmlFor={inputId}
-            className="flex items-center gap-1 font-medium tracking-wider text-[var(--color-text-muted,#888888)]"
+            className="flex items-center gap-1 font-medium tracking-wider text-(--color-text-muted,#888888)"
           >
-            <span>{label}</span>
+            <span>&gt; {label}:</span>
           </label>
         )}
 
@@ -33,15 +33,14 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
             aria-invalid={Boolean(error)}
             aria-describedby={error ? errorId : helperText ? helperId : undefined}
             className={cn(
-              'h-11 w-full rounded border bg-[var(--color-bg-elevated,#0F0F12)] px-3 text-sm text-[var(--color-text-high,#FFFFFF)]',
-              'placeholder:text-[var(--color-text-dim,#52525B)] selection:bg-[var(--color-primary-signal,#2E5BFF)] selection:text-white',
+              'h-11 w-full rounded-lg border bg-[#0A0A0C] px-3.5 text-sm text-(--color-text-high,#FFFFFF)',
+              'placeholder:text-(--color-text-dim,#52525B) selection:bg-(--color-primary-signal,#2E5BFF) selection:text-white',
               'transition-all duration-150 ease-out',
               'focus-visible:outline-none focus-visible:ring-1',
               error
-                ? 'border-[var(--color-status-error,#EF4444)] focus-visible:border-[var(--color-status-error,#EF4444)] focus-visible:ring-[var(--color-status-error,#EF4444)]'
-                : 'border-[var(--color-border-default,#27272A)] hover:border-[var(--color-text-dim,#52525B)] focus-visible:border-[var(--color-primary-signal,#2E5BFF)] focus-visible:ring-[var(--color-primary-signal,#2E5BFF)]',
-              disabled &&
-                'cursor-not-allowed border-[var(--color-border-subtle,#1E1E22)] opacity-40',
+                ? 'border-(--color-status-error,#EF4444) focus-visible:border-(--color-status-error,#EF4444) focus-visible:ring-(--color-status-error,#EF4444)'
+                : 'border-(--color-border-default,#27272A) hover:border-(--color-text-dim,#52525B) focus-visible:border-(--color-primary-signal,#2E5BFF) focus-visible:ring-(--color-primary-signal,#2E5BFF)',
+              disabled && 'cursor-not-allowed border-(--color-border-subtle,#1E1E22) opacity-40',
               className,
             )}
             {...props}
@@ -52,15 +51,12 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
           <p
             id={errorId}
             role="alert"
-            className="text-[11px] font-medium tracking-tight text-[var(--color-status-error,#EF4444)]"
+            className="text-[11px] font-medium tracking-tight text-(--color-status-error,#EF4444)"
           >
             [ ERROR: {error.toUpperCase()} ]
           </p>
         ) : helperText ? (
-          <p
-            id={helperId}
-            className="text-[11px] tracking-tight text-[var(--color-text-dim,#52525B)]"
-          >
+          <p id={helperId} className="text-[11px] tracking-tight text-(--color-text-dim,#52525B)">
             {helperText}
           </p>
         ) : null}
