@@ -1,0 +1,17 @@
+{
+  "cSpell.words": [
+    "Wordmark",
+    "Syne",
+    "JetBrains",
+    "Sonderix",
+    "Argon2id",
+    "PASETO",
+    "Drizzle",
+    "turborepo",
+    "lefthook",
+    "depcruise"
+  ],
+  "editor.codeActionsOnSave": {
+    "source.fixAll.biome": "explicit"
+  }
+}
