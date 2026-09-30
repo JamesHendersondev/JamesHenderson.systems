@@ -18,7 +18,8 @@ build/
 
 # TypeScript Build Info
 
-\*.tsbuildinfo
+**/*.tsbuildinfo
+**/next-env.d.ts
 
 # Environment & Secrets (Never commit secrets)
 
