@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import type * as React from 'react';
+import '@/styles/globals.css';
 
 export const metadata: Metadata = {
   title: 'James Armstrong | Systems Architecture & Telemetry',
@@ -8,8 +9,10 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
-      <body>{children}</body>
+    <html lang="en" className="dark">
+      <body className="min-h-screen bg-(--color-bg-base,#050505) text-(--color-text-high,#FFFFFF) antialiased font-sans">
+        {children}
+      </body>
     </html>
   );
 }
