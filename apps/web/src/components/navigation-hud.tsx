@@ -23,7 +23,7 @@ const NAV_ITEMS: readonly NavItem[] = [
 const ISLAND_STYLES =
   'bg-surface-elevated rounded-xl border border-border-default backdrop-blur-md shadow-[inset_0px_1px_4px_0px_rgba(255,255,255,0.10)]';
 
-export function NavigationHud() {
+export const NavigationHud = () => {
   const [open, setOpen] = React.useState<boolean>(false);
 
   return (
@@ -101,4 +101,4 @@ export function NavigationHud() {
       </div>
     </header>
   );
-}
+};

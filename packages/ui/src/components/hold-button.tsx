@@ -10,14 +10,14 @@ export interface HoldButtonProps {
   subLabel?: string;
 }
 
-export function HoldButton({
+export const HoldButton = ({
   onComplete,
   disabled = false,
   holdDurationMs = 1500,
   className,
   primaryLabel = '[ EXECUTE_HANDSHAKE ]',
   subLabel = '// HOLD TO EXECUTE (1.5S)',
-}: HoldButtonProps) {
+}: HoldButtonProps) => {
   const [progress, setProgress] = React.useState<number>(0);
   const [isCompleted, setIsCompleted] = React.useState<boolean>(false);
   const [isHolding, setIsHolding] = React.useState<boolean>(false);
@@ -183,4 +183,4 @@ export function HoldButton({
       </div>
     </button>
   );
-}
+};
