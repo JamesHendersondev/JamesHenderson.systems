@@ -1,7 +1,6 @@
 'use client';
 
 import Link from 'next/link';
-import * as React from 'react';
 
 interface DirectoryNode {
   readonly id: string;
@@ -99,6 +98,49 @@ export const Footer = () => {
                 </div>
               ))}
             </nav>
+          </div>
+        </div>
+        <div className="flex flex-col justify-between gap-8">
+          <div className="flex flex-col gap-4">
+            <h3 className="text-xs md:text-sm font-semibold tracking-wider text-primary-signal uppercase">
+              [ SERVER_ROUTING_NODE ]
+            </h3>
+
+            <div className="flex flex-col gap-2.5 text-xs md:text-sm tracking-wide">
+              <p className="text-text-high">IP_ADDR: 127.0.0.1 (LOCALHOST)</p>
+              <p className="text-text-high">DNS_RESOLUTION: SECURE {'//'} EDGE_HONO</p>
+              <p className="text-text-high">CERTIFICATE: SHA256_VERIFIED</p>
+              <p className="flex items-center gap-2 text-text-high">
+                <span>GATEWAY_STATUS:</span>
+                <span className="font-semibold text-terminal-green">[ ACTIVE ]</span>
+              </p>
+            </div>
+          </div>
+
+          <div className="flex flex-col gap-5 md:col-span-2 lg:col-span-1">
+            <h3 className="text-xs md:text-sm font-semibold tracking-wider text-primary-signal uppercase">
+              [ SYSTEM_ENDPOINTS ]
+            </h3>
+
+            <div className="flex flex-col gap-3">
+              {SYSTEM_ENDPOINTS.map((endpoint) => (
+                <a
+                  key={endpoint.id}
+                  href={endpoint.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group flex items-center justify-between rounded-lg border border-border-subtle bg-surface-elevated px-3.5 py-2.5 text-xs text-text-muted transition-all hover:border-primary-signal hover:text-text-high"
+                  aria-label={`${endpoint.name} link`}
+                >
+                  <span className="tracking-wide">
+                    {endpoint.id} {'//'} {endpoint.name} ... [{endpoint.urlDisplay}]
+                  </span>
+                  <span className="text-primary-signal transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                    ↗
+                  </span>
+                </a>
+              ))}
+            </div>
           </div>
         </div>
       </div>
