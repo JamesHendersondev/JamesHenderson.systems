@@ -50,11 +50,14 @@ const SYSTEM_ENDPOINTS: readonly SystemEndpoint[] = [
   },
 ] as const;
 
-export const Footer = () => {
+export function Footer() {
   return (
     <footer className="w-full border-t border-border-default bg-surface-base font-mono text-text-high">
       <div className="mx-auto max-w-7xl px-6 py-12 md:px-12 md:py-16 flex flex-col gap-12 md:gap-16">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-2 md:gap-x-12 md:gap-y-12 lg:grid-cols-3 lg:gap-16">
+          {/* -------------------------------------------------------------------
+              COLUMN 1: Root Directory Tree
+             ------------------------------------------------------------------- */}
           <div className="flex flex-col gap-5">
             <h3 className="text-xs md:text-sm font-semibold tracking-wider text-primary-signal uppercase">
               [ ROOT_DIRECTORY ]
@@ -99,21 +102,33 @@ export const Footer = () => {
               ))}
             </nav>
           </div>
-        </div>
-        <div className="flex flex-col justify-between gap-8">
-          <div className="flex flex-col gap-4">
-            <h3 className="text-xs md:text-sm font-semibold tracking-wider text-primary-signal uppercase">
-              [ SERVER_ROUTING_NODE ]
-            </h3>
 
-            <div className="flex flex-col gap-2.5 text-xs md:text-sm tracking-wide">
-              <p className="text-text-high">IP_ADDR: 127.0.0.1 (LOCALHOST)</p>
-              <p className="text-text-high">DNS_RESOLUTION: SECURE {'//'} EDGE_HONO</p>
-              <p className="text-text-high">CERTIFICATE: SHA256_VERIFIED</p>
-              <p className="flex items-center gap-2 text-text-high">
-                <span>GATEWAY_STATUS:</span>
-                <span className="font-semibold text-terminal-green">[ ACTIVE ]</span>
-              </p>
+          <div className="flex flex-col justify-between gap-8">
+            <div className="flex flex-col gap-4">
+              <h3 className="text-xs md:text-sm font-semibold tracking-wider text-primary-signal uppercase">
+                [ SERVER_ROUTING_NODE ]
+              </h3>
+
+              <div className="flex flex-col gap-2.5 text-xs md:text-sm tracking-wide">
+                <p className="text-text-high">IP_ADDR: 127.0.0.1 (LOCALHOST)</p>
+                <p className="text-text-high">DNS_RESOLUTION: SECURE {'//'} EDGE_HONO</p>
+                <p className="text-text-high">CERTIFICATE: SHA256_VERIFIED</p>
+                <p className="flex items-center gap-2 text-text-high">
+                  <span>GATEWAY_STATUS:</span>
+                  <span className="font-semibold text-terminal-green">[ ACTIVE ]</span>
+                </p>
+              </div>
+            </div>
+
+            <div className="flex flex-col gap-2 border-t border-border-subtle pt-4">
+              <h4 className="text-[11px] font-semibold tracking-wider text-primary-signal uppercase">
+                [ CORE_POWER_STATE ]
+              </h4>
+              <div className="flex items-center gap-2 text-xs">
+                <span className="h-2 w-2 rounded-full bg-terminal-green shadow-[0_0_8px_rgba(0,255,65,0.6)]" />
+                <span className="text-text-high font-medium">SYSTEM_INTEGRITY:</span>
+                <span className="font-bold text-terminal-green">[ NOMINAL_100% ]</span>
+              </div>
             </div>
           </div>
 
@@ -143,7 +158,23 @@ export const Footer = () => {
             </div>
           </div>
         </div>
+
+        <div className="flex flex-col items-center justify-between gap-4 border-t border-border-default pt-6 md:flex-row">
+          <div className="flex items-center gap-2.5">
+            <div className="relative flex h-2.5 w-2.5 items-center justify-center">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-amber-500 opacity-75" />
+              <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-amber-500" />
+            </div>
+            <span className="text-[11px] text-text-dim tracking-wider uppercase">
+              [ SYSTEM_CORE: OFFLINE_STANDBY ]
+            </span>
+          </div>
+
+          <p className="font-sans text-[11px] tracking-wider text-text-dim uppercase text-center md:text-right">
+            © 2026 JAMES ARMSTRONG {'//'} EST_UTC_LHR. ALL ENGINES SECURED.
+          </p>
+        </div>
       </div>
     </footer>
   );
-};
+}
