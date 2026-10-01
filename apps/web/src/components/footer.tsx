@@ -55,10 +55,7 @@ export function Footer() {
     <footer className="w-full border-t border-border-default bg-surface-base font-mono text-text-high">
       <div className="mx-auto max-w-7xl px-6 py-12 md:px-12 md:py-16 flex flex-col gap-12 md:gap-16">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-2 md:gap-x-12 md:gap-y-12 lg:grid-cols-3 lg:gap-16">
-          {/* -------------------------------------------------------------------
-              COLUMN 1: Root Directory Tree
-             ------------------------------------------------------------------- */}
-          <div className="flex flex-col gap-5">
+          <div className="flex flex-col gap-5 items-center">
             <h3 className="text-xs md:text-sm font-semibold tracking-wider text-primary-signal uppercase">
               [ ROOT_DIRECTORY ]
             </h3>
@@ -103,7 +100,7 @@ export function Footer() {
             </nav>
           </div>
 
-          <div className="flex flex-col justify-between gap-8">
+          <div className="flex flex-col justify-between gap-8  items-center">
             <div className="flex flex-col gap-4">
               <h3 className="text-xs md:text-sm font-semibold tracking-wider text-primary-signal uppercase">
                 [ SERVER_ROUTING_NODE ]
