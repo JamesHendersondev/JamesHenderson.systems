@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { Geist, JetBrains_Mono, Syne } from 'next/font/google';
 import type * as React from 'react';
 import '@/styles/globals.css';
+import { Footer } from '@/components/footer';
 import { NavigationHud } from '@/components/navigation-hud';
 
 // 1. Display & Headings (H1, H2, H3)
@@ -42,8 +43,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         suppressHydrationWarning
         className="min-h-screen bg-surface-base text-text-high antialiased font-sans flex flex-col"
       >
-        <NavigationHud />
-        <div className="flex-1">{children}</div>
+        {/* <NavigationHud /> */}
+        {/* <div className="flex-1">{children}</div> */}
+        <Footer />
       </body>
     </html>
   );
