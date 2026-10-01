@@ -153,7 +153,7 @@ export function HoldButton({
         aria-valuemin={0}
         aria-valuemax={100}
         className={cn(
-          'pointer-events-none absolute inset-y-0 inset-s-0 bg-(--color-primary-signal,#2E5BFF) transition-all',
+          'pointer-events-none absolute inset-y-0 start-0 bg-(--color-primary-signal,#2E5BFF) transition-all',
           isHolding ? 'duration-75 ease-linear' : 'duration-150 ease-out',
         )}
         style={{ width: `${progress}%` }}
