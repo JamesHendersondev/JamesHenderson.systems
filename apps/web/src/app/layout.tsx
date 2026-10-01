@@ -43,8 +43,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         suppressHydrationWarning
         className="min-h-screen bg-surface-base text-text-high antialiased font-sans flex flex-col"
       >
-        {/* <NavigationHud /> */}
-        {/* <div className="flex-1">{children}</div> */}
+        <NavigationHud />
+        <div className="flex-1">{children}</div>
         <Footer />
       </body>
     </html>
