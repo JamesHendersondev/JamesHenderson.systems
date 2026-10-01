@@ -4,6 +4,7 @@ import { cn } from '@acme/ui';
 import { ChevronDown, ChevronUp } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import * as React from 'react';
 
 const LINKEDIN_URL = 'https://linkedin.com';
@@ -25,6 +26,19 @@ const ISLAND_STYLES =
 
 export const NavigationHud = () => {
   const [open, setOpen] = React.useState<boolean>(false);
+  const pathname = usePathname();
+
+  const isLinkActive = (href: string): boolean => {
+    if (href === '#biometric-overview' && pathname === '/') return true;
+    if (href === '/archive' && pathname.startsWith('/archive')) return true;
+    if (
+      href === '#proof-of-build' &&
+      (pathname.startsWith('/axiom-core') || pathname.startsWith('/sonderix-v1'))
+    ) {
+      return true;
+    }
+    return false;
+  };
 
   return (
     <header className="fixed inset-x-0 top-4 z-50 flex justify-center px-4 md:top-6">
@@ -87,16 +101,24 @@ export const NavigationHud = () => {
             open ? 'flex animate-in fade-in slide-in-from-top-1 duration-150' : 'hidden',
           )}
         >
-          {NAV_ITEMS.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              onClick={() => setOpen(false)}
-              className="rounded-lg px-2.5 py-1.5 font-mono text-[11px] font-medium tracking-wider text-text-muted transition-colors hover:text-text-high md:px-3 md:text-xs"
-            >
-              {item.label}
-            </Link>
-          ))}
+          {NAV_ITEMS.map((item) => {
+            const active = isLinkActive(item.href);
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                onClick={() => setOpen(false)}
+                className={cn(
+                  'rounded-lg px-2.5 py-1.5 font-mono text-[11px] tracking-wider transition-colors md:px-3 md:text-xs',
+                  active
+                    ? 'font-semibold text-text-high'
+                    : 'font-medium text-text-muted hover:text-text-high',
+                )}
+              >
+                {item.label}
+              </Link>
+            );
+          })}
         </nav>
       </div>
     </header>
