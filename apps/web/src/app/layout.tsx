@@ -37,11 +37,11 @@ const RootLayout = ({ children }: { children: React.ReactNode }) => {
   return (
     <html
       lang="en"
-      className={`dark ${syne.variable} ${geistSans.variable} ${jetbrainsMono.variable}`}
+      className={`dark scroll-smooth ${syne.variable} ${geistSans.variable} ${jetbrainsMono.variable}`}
     >
       <body
         suppressHydrationWarning
-        className="min-h-screen bg-surface-base text-text-high antialiased font-sans flex flex-col"
+        className="flex min-h-screen flex-col bg-surface-base font-sans text-text-high antialiased selection:bg-primary-signal selection:text-white"
       >
         <NavigationHud />
         <div className="flex-1">{children}</div>
