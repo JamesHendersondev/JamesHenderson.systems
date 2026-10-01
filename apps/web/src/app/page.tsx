@@ -1,7 +1,9 @@
 'use client';
 
-export default function HomePage() {
+const HomePage = () => {
   return <main></main>;
-}
+};
 
 // NOTHING YET
+
+export default HomePage;

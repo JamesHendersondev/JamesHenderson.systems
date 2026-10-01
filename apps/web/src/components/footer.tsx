@@ -50,7 +50,7 @@ const SYSTEM_ENDPOINTS: readonly SystemEndpoint[] = [
   },
 ] as const;
 
-export function Footer() {
+export const Footer = () => {
   return (
     <footer className="w-full border-t border-border-default bg-surface-base font-mono text-text-high">
       <div className="mx-auto max-w-7xl px-6 py-12 md:px-12 md:py-16 flex flex-col gap-12 md:gap-16">
@@ -174,4 +174,4 @@ export function Footer() {
       </div>
     </footer>
   );
-}
+};

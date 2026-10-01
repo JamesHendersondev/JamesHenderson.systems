@@ -33,7 +33,7 @@ export const metadata: Metadata = {
   description: 'Edge-native systems engineering portfolio and live telemetry dashboard.',
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+const RootLayout = ({ children }: { children: React.ReactNode }) => {
   return (
     <html
       lang="en"
@@ -49,4 +49,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </body>
     </html>
   );
-}
+};
+
+export default RootLayout;
