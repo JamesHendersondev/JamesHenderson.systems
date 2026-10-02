@@ -12,7 +12,7 @@ const NotFound = () => {
           <span>[ STATUS: 404_NODE_NOT_FOUND ]</span>
         </div>
 
-        <h1 className="font-syne text-4xl font-extrabold tracking-tight text-text-high md:text-5xl">
+        <h1 className="w-full font-syne text-[clamp(1rem,4.8vw,2.75rem)] font-extrabold tracking-tight text-text-high text-balance leading-tight">
           NODE_UNREACHABLE
         </h1>
 
