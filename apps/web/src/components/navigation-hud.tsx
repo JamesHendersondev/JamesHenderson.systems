@@ -75,7 +75,13 @@ export const NavigationHud = () => {
             )}
           >
             <div className="relative h-full w-full md:h-5 md:w-5">
-              <Image src="/icon/Linkedin.svg" fill alt="LinkedIn icon" className="object-contain" />
+              <Image
+                src="/icon/Linkedin.svg"
+                fill
+                alt="LinkedIn icon"
+                className="object-contain md:p-3"
+                priority
+              />
             </div>
           </a>
 
