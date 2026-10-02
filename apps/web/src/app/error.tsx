@@ -11,6 +11,7 @@ interface ErrorProps {
 
 const ErrorBoundary = ({ error, reset }: ErrorProps) => {
   React.useEffect(() => {
+    // biome-ignore lint/suspicious/noConsole: Client-side exception logging
     console.error('[RUNTIME_EXCEPTION_CAPTURED]:', error);
   }, [error]);
 
