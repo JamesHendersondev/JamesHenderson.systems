@@ -9,7 +9,8 @@
     "check": "biome check .",
     "fix": "biome check --write .",
     "typecheck": "turbo run typecheck",
-    "verify": "turbo run typecheck && biome check ."
+    "verify": "turbo run typecheck && biome check .",
+    "lint:oxlint": "oxlint --config .oxlintrc.json ."
   },
   "devEngines": {
     "packageManager": {
@@ -23,7 +24,6 @@
     "@commitlint/cli": "^21.2.3",
     "@commitlint/config-conventional": "^21.2.3",
     "@types/node": "^22.20.4",
-    "dependency-cruiser": "^18.4.0",
     "lefthook": "^2.1.14",
     "oxlint": "^1.86.0",
     "turbo": "^2.11.3",
