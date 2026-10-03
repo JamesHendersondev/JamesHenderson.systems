@@ -19,7 +19,12 @@
     },
     "test": {
       "dependsOn": ["^build"],
-      "inputs": ["src/**/*.ts", "src/**/*.tsx", "tests/**/*.ts", "tests/**/*.tsx"]
+      "inputs": [
+        "src/**/*.ts",
+        "src/**/*.tsx",
+        "tests/**/*.ts",
+        "tests/**/*.tsx"
+      ]
     },
     "db:generate": {
       "cache": false
@@ -34,6 +39,9 @@
     "dev": {
       "cache": false,
       "persistent": true
+    },
+    "lint:publint": {
+      "outputs": []
     }
   }
 }

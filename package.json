@@ -32,6 +32,6 @@
     "publint": "^0.3.25",
     "sherif": "^1.13.0",
     "turbo": "^2.11.3",
-    "typescript": "^7.0.2"
+    "typescript": "^5.8.2"
   }
 }
