@@ -1,0 +1,19 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+
+  "ignoreDependencies": [
+    "@acme/tsconfig",
+    "@secretlint/secretlint-rule-preset-recommend",
+    "@acme/contracts",
+    "@acme/utils",
+    "clsx",
+    "tailwind-merge",
+    "lucide-react"
+  ],
+  "workspaces": {
+    "apps/web": {
+      "entry": ["src/app/**/{page,layout,loading,error,not-found}.tsx", "src/types/**/*.d.ts"]
+    },
+    "packages/*": {}
+  }
+}

@@ -9,23 +9,34 @@
     "check": "biome check .",
     "fix": "biome check --write .",
     "typecheck": "turbo run typecheck",
-    "verify": "turbo run typecheck && biome check ."
+    "verify": "turbo run typecheck && biome check . && oxlint --config .oxlintrc.json . && sherif && knip && secretlint \"**/*\"",
+    "lint:oxlint": "oxlint --config .oxlintrc.json .",
+    "lint:sherif": "sherif",
+    "lint:packages": "turbo run lint:publint",
+    "lint:publint": "publint",
+    "lint:knip": "knip",
+    "lint:secrets": "secretlint \"**/*\""
   },
   "devEngines": {
     "packageManager": {
       "name": "pnpm",
-      "version": "^12.6.0",
+      "version": "^12.8.1",
       "onFail": "download"
     }
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.5.14",
+    "@biomejs/biome": "^2.5.15",
     "@commitlint/cli": "^21.2.3",
     "@commitlint/config-conventional": "^21.2.3",
-    "@types/node": "^22.20.4",
-    "dependency-cruiser": "^18.4.0",
-    "lefthook": "^2.1.14",
-    "turbo": "^2.11.3",
-    "typescript": "^7.0.2"
+    "@secretlint/secretlint-rule-preset-recommend": "^13.0.7",
+    "@types/node": "catalog:",
+    "knip": "^6.39.0",
+    "lefthook": "^2.1.16",
+    "oxlint": "^1.86.0",
+    "publint": "^0.3.25",
+    "secretlint": "^13.0.7",
+    "sherif": "^1.13.0",
+    "turbo": "^2.11.7",
+    "typescript": "catalog:"
   }
 }

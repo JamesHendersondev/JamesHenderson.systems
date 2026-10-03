@@ -1,3 +1,4 @@
+/** biome-ignore-all lint/suspicious/noConsole: Required for Vitest log capture */
 import pino, { type LoggerOptions } from 'pino';
 
 const isNode = typeof process !== 'undefined' && !!process.versions?.node;
@@ -9,7 +10,7 @@ const isDev = isNode && process.env.NODE_ENV === 'development';
 
 const testStream = {
   write: (msg: string) => {
-    // biome-ignore lint/suspicious/noConsole: Required for Vitest log capture
+    // oxlint-disable-next-line eslint/no-console
     console.log(msg.trim());
   },
 };

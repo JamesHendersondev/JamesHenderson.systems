@@ -1,14 +1,30 @@
+min_version: 1.10.0
+
+colors: true
+output:
+  - meta
+  - summary
+  - skips
+
 pre-commit:
-  parallel: true
+  parallel: false
   commands:
     biome-check:
-      glob: "*.{js,ts,cjs,mjs,d.cts,d.mts,json,jsonc}"
+      glob: "*.{js,ts,cjs,mjs,d.cts,d.mts,jsx,tsx,json,jsonc}"
       run: pnpm exec biome check --write --no-errors-on-unmatched --files-ignore-unknown=true {staged_files}
       stage_fixed: true
+
+    oxlint:
+      run: pnpm exec oxlint --config .oxlintrc.json .
+
+    sherif:
+      run: pnpm exec sherif
+
+    secrets:
+      run: pnpm exec secretlint {staged_files}
+
     typecheck:
       run: pnpm turbo run typecheck
-    dep-cruise:
-      run: pnpm exec depcruise --config .dependency-cruiser.js packages
 
 commit-msg:
   commands:
