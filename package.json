@@ -9,8 +9,11 @@
     "check": "biome check .",
     "fix": "biome check --write .",
     "typecheck": "turbo run typecheck",
-    "verify": "turbo run typecheck && biome check .",
-    "lint:oxlint": "oxlint --config .oxlintrc.json ."
+    "verify": "turbo run typecheck && biome check . && oxlint --config .oxlintrc.json . && sherif",
+    "lint:oxlint": "oxlint --config .oxlintrc.json .",
+    "lint:sherif": "sherif",
+    "lint:packages": "turbo run lint:publint",
+    "lint:publint": "publint"
   },
   "devEngines": {
     "packageManager": {
@@ -26,6 +29,8 @@
     "@types/node": "^22.20.4",
     "lefthook": "^2.1.14",
     "oxlint": "^1.86.0",
+    "publint": "^0.3.25",
+    "sherif": "^1.13.0",
     "turbo": "^2.11.3",
     "typescript": "^7.0.2"
   }
