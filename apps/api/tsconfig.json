@@ -1,6 +1,7 @@
 {
-  "extends": "@acme/tsconfig/base.json",
+  "extends": "../../tsconfig.base.json",
   "compilerOptions": {
+    "rootDir": "./src",
     "noEmit": true
   },
   "include": ["src/**/*"]
