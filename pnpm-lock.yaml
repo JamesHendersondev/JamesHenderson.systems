@@ -232,6 +232,9 @@ importers:
 
   apps/api:
     devDependencies:
+      '@acme/tsconfig':
+        specifier: workspace:*
+        version: link:../../packages/tsconfig
       typescript:
         specifier: ^5.8.2
         version: 5.9.3

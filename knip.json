@@ -1,9 +1,9 @@
 {
   "$schema": "https://unpkg.com/knip@6/schema.json",
+
   "ignoreDependencies": [
     "@acme/tsconfig",
     "@secretlint/secretlint-rule-preset-recommend",
-    "tailwindcss",
     "@acme/contracts",
     "@acme/utils",
     "clsx",
