@@ -7,10 +7,32 @@ allowBuilds:
   sharp: true
 
 catalog:
-  zod: "^3.24.2"
-  drizzle-orm: "^0.38.4"
-  "@neondatabase/serverless": "^0.10.4"
+  zod: "^4.6.5"
+  drizzle-orm: "^0.45.3"
+  "@neondatabase/serverless": "^1.2.0"
   clsx: "^2.1.1"
-  "tailwind-merge": "^2.6.0"
+  "tailwind-merge": "^3.7.0"
   "class-variance-authority": "^0.7.1"
-  "lucide-react": "^0.475.0"
+  "lucide-react": "^1.51.0"
+minimumReleaseAgeExclude:
+  - "@secretlint/config-creator@13.0.7"
+  - "@secretlint/config-loader@13.0.7"
+  - "@secretlint/core@13.0.7"
+  - "@secretlint/formatter@13.0.7"
+  - "@secretlint/node@13.0.7"
+  - "@secretlint/profiler@13.0.7"
+  - "@secretlint/resolver@13.0.7"
+  - "@secretlint/secretlint-rule-preset-recommend@13.0.7"
+  - "@secretlint/source-creator@13.0.7"
+  - "@secretlint/types@13.0.7"
+  - "@secretlint/walker@13.0.7"
+  - "@turbo/darwin-64@2.11.7"
+  - "@turbo/darwin-arm64@2.11.7"
+  - "@turbo/linux-64@2.11.7"
+  - "@turbo/linux-arm64@2.11.7"
+  - "@turbo/windows-64@2.11.7"
+  - "@turbo/windows-arm64@2.11.7"
+  - lucide-react@1.51.0
+  - pino@10.4.0
+  - secretlint@13.0.7
+  - turbo@2.11.7
