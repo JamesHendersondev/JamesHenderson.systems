@@ -9,11 +9,13 @@
     "check": "biome check .",
     "fix": "biome check --write .",
     "typecheck": "turbo run typecheck",
-    "verify": "turbo run typecheck && biome check . && oxlint --config .oxlintrc.json . && sherif",
+    "verify": "turbo run typecheck && biome check . && oxlint --config .oxlintrc.json . && sherif && knip && secretlint \"**/*\"",
     "lint:oxlint": "oxlint --config .oxlintrc.json .",
     "lint:sherif": "sherif",
     "lint:packages": "turbo run lint:publint",
-    "lint:publint": "publint"
+    "lint:publint": "publint",
+    "lint:knip": "knip",
+    "lint:secrets": "secretlint \"**/*\""
   },
   "devEngines": {
     "packageManager": {
