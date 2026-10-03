@@ -1,12 +1,14 @@
 packages:
   - "apps/*"
   - "packages/*"
+
 allowBuilds:
   esbuild: true
-  lefthook: true
   sharp: true
 
 catalog:
+  typescript: "^7.0.2"
+  "@types/node": "catalog:"
   zod: "^4.6.5"
   drizzle-orm: "^0.45.3"
   "@neondatabase/serverless": "^1.2.0"
@@ -14,6 +16,7 @@ catalog:
   "tailwind-merge": "^3.7.0"
   "class-variance-authority": "^0.7.1"
   "lucide-react": "^1.51.0"
+
 minimumReleaseAgeExclude:
   - "@secretlint/config-creator@13.0.7"
   - "@secretlint/config-loader@13.0.7"
@@ -22,7 +25,7 @@ minimumReleaseAgeExclude:
   - "@secretlint/node@13.0.7"
   - "@secretlint/profiler@13.0.7"
   - "@secretlint/resolver@13.0.7"
-  - "@secretlint/secretlint-rule-preset-recommend@13.0.7"
+  - "@secretlint/secretlpackage.jsonint-rule-preset-recommend@13.0.7"
   - "@secretlint/source-creator@13.0.7"
   - "@secretlint/types@13.0.7"
   - "@secretlint/walker@13.0.7"
