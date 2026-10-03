@@ -11,7 +11,8 @@
     "./env": "./src/config/env.ts"
   },
   "scripts": {
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "lint:publint": "publint"
   },
   "dependencies": {
     "pino": "^10.3.1",
