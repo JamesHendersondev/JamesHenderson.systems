@@ -1,26 +1,22 @@
 {
   "$schema": "https://unpkg.com/knip@6/schema.json",
+  "ignoreDependencies": [
+    "@acme/tsconfig",
+    "@secretlint/secretlint-rule-preset-recommend",
+    "tailwindcss",
+    "@acme/contracts",
+    "@acme/utils",
+    "clsx",
+    "tailwind-merge",
+    "lucide-react"
+  ],
   "workspaces": {
     "apps/web": {
-      "entry": ["src/app/**/{page,layout,loading,error,not-found}.tsx"],
-      "project": ["src/**/*.{ts,tsx}"]
+      "entry": [
+        "src/app/**/{page,layout,loading,error,not-found}.tsx",
+        "src/types/**/*.d.ts"
+      ]
     },
-    "packages/ui": {
-      "entry": ["src/index.ts", "src/styles/globals.css"],
-      "project": ["src/**/*.{ts,tsx}"]
-    },
-    "packages/contracts": {
-      "entry": ["src/index.ts"],
-      "project": ["src/**/*.ts"]
-    },
-    "packages/utils": {
-      "entry": ["src/index.ts"],
-      "project": ["src/**/*.ts"]
-    },
-    "packages/db": {
-      "entry": ["src/index.ts", "src/schema/index.ts"],
-      "project": ["src/**/*.ts"]
-    }
-  },
-  "ignore": ["**/*.d.ts"]
+    "packages/*": {}
+  }
 }

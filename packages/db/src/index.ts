@@ -1,8 +1,9 @@
-import { neon } from '@neondatabase/serverless';
-import { drizzle } from 'drizzle-orm/neon-http';
-import * as schema from './schema';
+import { neon } from "@neondatabase/serverless";
+import { drizzle } from "drizzle-orm/neon-http";
+import * as schema from "./schema";
 
-export * from './schema';
+export * from "./client";
+export * from "./schema";
 
 export const createDbClient = (connectionString: string) => {
   const sql = neon(connectionString);
