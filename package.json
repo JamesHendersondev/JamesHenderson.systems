@@ -4,12 +4,12 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "turbo run build",
     "dev": "turbo run dev",
-    "lint": "turbo run lint",
+    "build": "turbo run build",
+    "check": "biome check .",
+    "fix": "biome check --write .",
     "typecheck": "turbo run typecheck",
-    "format": "biome format --write .",
-    "check": "biome check --write ."
+    "verify": "turbo run typecheck && biome check ."
   },
   "devEngines": {
     "packageManager": {

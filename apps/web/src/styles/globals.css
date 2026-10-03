@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+@theme {
+  /* ==========================================================================
+     SURFACE TOKENS
+     ========================================================================== */
+  --color-surface-base: #050505;          /* Void Black: Canvas background */
+  --color-surface-elevated: #0f0f12;      /* Elevated Slate: Bento cards & panels */
+  --color-surface-card: #0a0a0c;          /* Deep Surface: Tactical card fills */
+  --color-surface-hover: #18181b;         /* Hover state surface */
+
+  /* ==========================================================================
+     PRIMARY BRAND TOKENS (Electric Blue)
+     ========================================================================== */
+  --color-primary-signal: #2e5bff;        /* Brand Signal: Wordmark, CTAs, Highlights */
+  --color-primary-hover: #4d73ff;         /* Signal Hover: Interactive highlight */
+  --color-primary-dim: #1a2b66;           /* Signal Dim: Container active fills */
+  --color-primary-glow: rgba(46, 91, 255, 0.15);
+
+  /* ==========================================================================
+     TEXT TOKENS
+     ========================================================================== */
+  --color-text-high: #ffffff;             /* High Contrast White: Titles & main prose */
+  --color-text-muted: #888888;            /* Muted Gray: Captions, meta, sub-labels */
+  --color-text-dim: #52525b;              /* Dim Gray: Disabled text, subtle brackets */
+  --color-text-code: #2e5bff;             /* Code Text: Terminal highlights */
+
+  /* ==========================================================================
+     STATUS & SIGNAL TOKENS
+     ========================================================================== */
+  --color-terminal-green: #00ff41;        /* Matrix/Terminal Green: Active system state */
+  --color-status-success: #00ff41;        /* Success badge & online node status */
+  --color-status-error: #ef4444;          /* Crimson Red: Offline & validation error */
+  --color-status-warning: #f59e0b;        /* Amber Yellow: Warning alerts */
+
+  /* ==========================================================================
+     BORDER TOKENS
+     ========================================================================== */
+  --color-border-default: #27272a;        /* Zinc Border: 1px structural gridlines */
+  --color-border-subtle: #1e1e22;         /* Inner card dividers */
+
+  /* ==========================================================================
+     TYPOGRAPHY TOKENS
+     ========================================================================== */
+  --font-syne: var(--font-syne), sans-serif;
+  --font-sans: var(--font-geist-sans), sans-serif;
+  --font-mono: var(--font-jetbrains-mono), monospace;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border-default);
+  }
+  html {
+    background-color: var(--color-surface-base);
+    color: var(--color-text-high);
+  }
+}

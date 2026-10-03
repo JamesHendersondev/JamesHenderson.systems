@@ -18,7 +18,8 @@ build/
 
 # TypeScript Build Info
 
-\*.tsbuildinfo
+**/*.tsbuildinfo
+**/next-env.d.ts
 
 # Environment & Secrets (Never commit secrets)
 
@@ -62,3 +63,10 @@ _.sln
 # Local Developer Scratchpad
 
 .local/
+
+# Local Media & Personal Assets (Deferred until Production Gate)
+
+apps/web/public/*
+!apps/web/public/.gitkeep
+apps/web/src/app/favicon.ico
+apps/web/src/app/icon.png
