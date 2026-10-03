@@ -26,10 +26,13 @@
     "@biomejs/biome": "^2.5.14",
     "@commitlint/cli": "^21.2.3",
     "@commitlint/config-conventional": "^21.2.3",
+    "@secretlint/secretlint-rule-preset-recommend": "^13.0.6",
     "@types/node": "^22.20.4",
+    "knip": "^6.39.0",
     "lefthook": "^2.1.14",
     "oxlint": "^1.86.0",
     "publint": "^0.3.25",
+    "secretlint": "^13.0.6",
     "sherif": "^1.13.0",
     "turbo": "^2.11.3",
     "typescript": "^5.8.2"
