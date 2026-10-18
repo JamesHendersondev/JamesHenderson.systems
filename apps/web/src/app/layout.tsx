@@ -1,30 +1,28 @@
 import type { Metadata } from 'next';
-import { Geist, JetBrains_Mono, Syne } from 'next/font/google';
+import localFont from 'next/font/local';
 import type * as React from 'react';
 import '@/styles/globals.css';
 import { Footer } from '@/components/footer';
 import { NavigationHud } from '@/components/navigation-hud';
 
 // 1. Display & Headings (H1, H2, H3)
-const syne = Syne({
-  subsets: ['latin'],
+const syne = localFont({
+  src: '../../public/fonts/Syne-VariableFont_wght.ttf',
   variable: '--font-syne',
-  weight: ['700', '800'],
   display: 'swap',
 });
 
 // 2. Body & Prose (Main, Large)
-const geistSans = Geist({
-  subsets: ['latin'],
+const geistSans = localFont({
+  src: '../../public/fonts/Geist-VariableFont_wght.ttf',
   variable: '--font-geist-sans',
   display: 'swap',
 });
 
 // 3. Monospace & Labels (Code, Labels, HUD Navigation)
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ['latin'],
+const jetbrainsMono = localFont({
+  src: '../../public/fonts/JetBrainsMono-VariableFont_wght.ttf',
   variable: '--font-jetbrains-mono',
-  weight: ['400', '500'],
   display: 'swap',
 });
 
