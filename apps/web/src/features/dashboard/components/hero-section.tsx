@@ -69,6 +69,39 @@ const HeroRuler = () => {
   );
 };
 
+const HeroLeftGutter = () => {
+  return (
+    <aside
+      className="absolute bottom-0 left-6 top-0 hidden w-96 select-none lg:flex"
+      aria-hidden="true"
+    >
+      <div className="absolute left-0 top-1/2 -translate-y-1/2">
+        <div className="text-[8px] tracking-widest text-zinc-600 uppercase [writing-mode:vertical-rl] rotate-180 font-mono">
+          INITIALIZING_SYSTEM_CORE {'//'} STATUS: STABLE {'//'} LOC: 51.5074° N
+        </div>
+      </div>
+
+      <div className="absolute left-12 top-4/12 -translate-y-1/2">
+        <div className="flex items-center gap-0">
+          <span className="font-clash text-3xl font-bold uppercase tracking-wider text-white [writing-mode:vertical-rl] rotate-180">
+            JAMES ARMSTRONG
+          </span>
+          <span className="text-sm font-mono font-medium tracking-widest text-text-muted uppercase [writing-mode:vertical-rl] rotate-180">
+            FULL STACK SYSTEMS ENGINEER
+          </span>
+        </div>
+      </div>
+
+      <div className="absolute bottom-8 left-12 flex flex-col gap-1 text-[10px] text-text-muted uppercase tracking-wider font-mono [writing-mode:vertical-rl] rotate-180">
+        <span>INITIALIZING_SYSTEM_CORE...</span>
+        <span>ARCHITECTURE: DISTRIBUTED_EDGE</span>
+        <span>STATUS: HIGH_VELOCITY_EXECUTION</span>
+        <span>MISSION: BUILDING_BULLETPROOF_BACKENDS</span>
+      </div>
+    </aside>
+  );
+};
+
 const HeroMobileMeta = () => {
   return (
     <div className="flex flex-col gap-1.5 border-b border-zinc-800/80 pb-3 font-mono text-[10px] text-zinc-500 lg:hidden">
@@ -119,7 +152,7 @@ export const HeroSection = () => {
     >
       <HeroBackground />
       <HeroCornerTelemetry />
-      {/* <HeroLeftGutter /> */}
+      <HeroLeftGutter />
       <HeroRuler />
       <div className="relative z-10 flex flex-col gap-4 pt-8 sm:gap-6 sm:pt-10 lg:absolute lg:left-64 lg:top-44 lg:pt-0">
         <HeroMobileMeta />
