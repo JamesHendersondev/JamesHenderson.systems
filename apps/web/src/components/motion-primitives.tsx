@@ -54,6 +54,8 @@ const ITEM_VARIANTS = {
   },
 } satisfies Record<string, Variants>;
 
+export type StaggerVariant = keyof typeof ITEM_VARIANTS;
+
 export interface MotionProviderProps {
   readonly children: React.ReactNode;
 }
