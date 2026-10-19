@@ -4,7 +4,7 @@ import { domAnimation, LazyMotion, MotionConfig, type Variants } from 'motion/re
 import * as m from 'motion/react-m';
 import type * as React from 'react';
 
-export const MOTION_EASE = [0.22, 1, 0.36, 1] as const;
+export const MOTION_EASE = [0.16, 1, 0.3, 1] as const;
 
 const VIEWPORT_CONFIG = {
   once: true,
@@ -15,8 +15,8 @@ const STAGGER_VARIANTS: Variants = {
   hidden: {},
   visible: {
     transition: {
-      staggerChildren: 0.08,
-      delayChildren: 0.04,
+      staggerChildren: 0.12,
+      delayChildren: 0.08,
     },
   },
 };
@@ -26,30 +26,30 @@ const ITEM_VARIANTS = {
     hidden: { opacity: 0 },
     visible: {
       opacity: 1,
-      transition: { duration: 0.4, ease: MOTION_EASE },
+      transition: { duration: 0.75, ease: MOTION_EASE },
     },
   },
   rise: {
-    hidden: { opacity: 0, y: 16 },
+    hidden: { opacity: 0, y: 28 },
     visible: {
       opacity: 1,
       y: 0,
-      transition: { duration: 0.45, ease: MOTION_EASE },
+      transition: { duration: 0.85, ease: MOTION_EASE },
     },
   },
   slide: {
-    hidden: { opacity: 0, y: 12 },
+    hidden: { opacity: 0, y: 20 },
     visible: {
       opacity: 1,
       y: 0,
-      transition: { duration: 0.4, ease: MOTION_EASE },
+      transition: { duration: 0.8, ease: MOTION_EASE },
     },
   },
   grow: {
     hidden: { scaleX: 0 },
     visible: {
       scaleX: 1,
-      transition: { duration: 0.5, ease: MOTION_EASE, delay: 0.15 },
+      transition: { duration: 0.9, ease: MOTION_EASE, delay: 0.2 },
     },
   },
 } satisfies Record<string, Variants>;
@@ -78,7 +78,7 @@ export interface RevealProps {
   readonly decorative?: boolean;
 }
 
-export const Reveal = ({ children, className, delay = 0, y = 16, decorative }: RevealProps) => {
+export const Reveal = ({ children, className, delay = 0, y = 24, decorative }: RevealProps) => {
   return (
     <m.div
       className={className}
@@ -86,7 +86,7 @@ export const Reveal = ({ children, className, delay = 0, y = 16, decorative }: R
       initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={VIEWPORT_CONFIG}
-      transition={{ duration: 0.45, ease: MOTION_EASE, delay }}
+      transition={{ duration: 0.85, ease: MOTION_EASE, delay }}
     >
       {children}
     </m.div>
