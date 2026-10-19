@@ -1,6 +1,6 @@
 'use client';
 
-import { ChevronDown, ChevronUp, Github } from 'lucide-react';
+import { ChevronDown, ChevronUp } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -8,7 +8,7 @@ import * as React from 'react';
 import { siteConfig } from '@/config/site';
 
 const DOCK_PILL_STYLES =
-  'bg-[#0A0A0C]/90 rounded-xl border border-border-default backdrop-blur-md shadow-[inset_0px_1px_4px_0px_rgba(255,255,255,0.10)]';
+  'bg-black rounded-2xl border border-zinc-900 backdrop-blur-md shadow-[inset_0px_1px_4px_0px_rgba(255,255,255,0.08)]';
 
 export const NavigationHud = () => {
   const [open, setOpen] = React.useState<boolean>(false);
@@ -27,20 +27,20 @@ export const NavigationHud = () => {
 
   return (
     <header className="fixed inset-x-0 top-4 z-50 flex justify-center px-4 md:top-6">
-      <div className="flex w-full max-w-xs flex-col items-center gap-1.5 md:w-auto md:max-w-none md:flex-row md:gap-2 lg:gap-3">
+      <div className="flex w-full max-w-xs flex-col items-center gap-2 md:w-auto md:max-w-none md:flex-row md:gap-4 lg:gap-6">
         <div
-          className={`${DOCK_PILL_STYLES} flex h-11 items-center justify-between gap-4 px-3 md:contents`}
+          className={`${DOCK_PILL_STYLES} flex h-12 items-center justify-between gap-4 px-3 md:contents`}
         >
           <Link
             href="/"
             aria-label="James Armstrong Home"
-            className={`${DOCK_PILL_STYLES} flex h-9 w-24 items-center justify-center px-3 transition-colors md:order-1 md:h-11 md:w-28 md:hover:border-primary-signal`}
+            className={`${DOCK_PILL_STYLES} flex h-10 w-24 items-center justify-center px-4 transition-colors md:order-1 md:h-14 md:w-32 md:hover:border-primary-signal`}
           >
-            <Image src="/logo.svg" width={72} height={20} alt="James logo" priority />
+            <Image src="/logo.svg" width={80} height={24} alt="James logo" priority />
           </Link>
 
           <div
-            className={`${DOCK_PILL_STYLES} flex h-9 items-center gap-3 px-3 md:order-3 md:h-11 md:gap-4 md:px-4`}
+            className={`${DOCK_PILL_STYLES} flex h-10 items-center gap-3 px-3 md:order-3 md:h-14 md:gap-4 md:px-5`}
           >
             <a
               href={siteConfig.links.linkedin}
@@ -56,9 +56,9 @@ export const NavigationHud = () => {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="GitHub Profile"
-              className="flex items-center text-text-muted transition-colors hover:text-text-high"
+              className="flex items-center text-zinc-400 transition-colors hover:text-white"
             >
-              <Github className="size-4" />
+              <Image src="/icon/Github.svg" width={18} height={18} alt="GitHub icon" priority />
             </a>
           </div>
 
@@ -77,7 +77,7 @@ export const NavigationHud = () => {
         <nav
           id="primary-nav"
           aria-label="Primary Navigation"
-          className={`${DOCK_PILL_STYLES} w-full items-center justify-center gap-1 px-2 py-1.5 transition-all md:order-2 md:flex md:h-11 md:w-auto md:px-3 ${
+          className={`${DOCK_PILL_STYLES} w-full items-center justify-center gap-2 px-3 py-2 transition-all md:order-2 md:flex md:h-14 md:w-auto md:gap-8 md:px-8 ${
             open ? 'flex animate-in fade-in slide-in-from-top-1 duration-150' : 'hidden'
           }`}
         >
@@ -86,10 +86,8 @@ export const NavigationHud = () => {
               key={item.href}
               href={item.href}
               onClick={() => setOpen(false)}
-              className={`rounded-lg px-2.5 py-1.5 font-mono text-[11px] tracking-wider transition-colors md:px-3 md:text-xs ${
-                isLinkActive(item.href)
-                  ? 'font-semibold text-text-high'
-                  : 'font-medium text-text-muted hover:text-text-high'
+              className={`rounded-lg px-2.5 py-1.5 font-mono text-xs font-extrabold uppercase tracking-tight transition-colors md:px-3 md:text-sm ${
+                isLinkActive(item.href) ? 'text-white' : 'text-zinc-500 hover:text-white'
               }`}
             >
               {item.label}
