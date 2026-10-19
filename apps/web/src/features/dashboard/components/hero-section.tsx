@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import { siteConfig } from '@/config/site';
 
 const HeroBackground = () => {
   return (
@@ -25,15 +26,16 @@ const HeroCornerTelemetry = () => {
   return (
     <>
       <div className="absolute left-4 top-4 font-mono text-[8px] text-text-dim sm:left-6 sm:top-6 sm:text-[9px]">
-        [SYS_REF: 1360_800_V1]
+        [SYS_REF: {siteConfig.systemMetadata.sysRef}]
       </div>
       <div className="absolute right-4 top-4 flex flex-col items-end gap-0.5 font-mono text-[8px] text-primary-signal sm:right-6 sm:top-6 sm:gap-1 sm:text-[9px]">
-        <span>[SYS_LOAD: 0.004%]</span>
-        <span>[BUFFER: STABLE]</span>
-        <span>[ENCRYPTION: PASETO_V4]</span>
+        <span>[SYS_LOAD: {siteConfig.systemMetadata.sysLoad}]</span>
+        <span>[BUFFER: {siteConfig.systemMetadata.buffer}]</span>
+        <span>[ENCRYPTION: {siteConfig.systemMetadata.encryption}]</span>
       </div>
       <div className="absolute bottom-4 right-4 hidden font-mono text-[9px] text-text-dim sm:right-6 lg:block">
-        [LATENCY: 0.004MS {'//'} SCALE: 1.0]
+        [LATENCY: {siteConfig.systemMetadata.latency} {'//'} SCALE:{' '}
+        {siteConfig.systemMetadata.scale}]
       </div>
     </>
   );
@@ -71,16 +73,16 @@ const HeroLeftGutter = () => {
     >
       <div className="absolute left-0 top-1/2 -translate-y-1/2">
         <div className="font-mono text-[8px] tracking-widest text-text-dim uppercase [writing-mode:vertical-rl] rotate-180">
-          INITIALIZING_SYSTEM_CORE {'//'} STATUS: STABLE {'//'} LOC: 51.5074° N
+          INITIALIZING_SYSTEM_CORE {'//'} STATUS: STABLE {'//'} LOC: {siteConfig.coordinates}
         </div>
       </div>
       <div className="absolute left-12 top-4/12 -translate-y-1/2">
         <div className="flex items-center gap-0">
           <span className="font-clash text-3xl font-bold uppercase tracking-wider text-text-high [writing-mode:vertical-rl] rotate-180">
-            JAMES ARMSTRONG
+            {siteConfig.name}
           </span>
           <span className="font-mono text-sm font-medium tracking-widest text-text-muted uppercase [writing-mode:vertical-rl] rotate-180">
-            FULL STACK SYSTEMS ENGINEER
+            {siteConfig.role}
           </span>
         </div>
       </div>
@@ -99,13 +101,13 @@ const HeroMobileMeta = () => {
     <div className="flex flex-col gap-2 border-b border-border-subtle pb-4 font-mono text-[10px] lg:hidden">
       <div className="flex items-center justify-between">
         <span className="font-clash text-sm font-bold tracking-wider text-text-high">
-          JAMES ARMSTRONG
+          {siteConfig.name}
         </span>
-        <span className="text-primary-signal">[STABLE]</span>
+        <span className="text-primary-signal">[{siteConfig.systemMetadata.buffer}]</span>
       </div>
       <div className="flex items-center justify-between text-[9px] text-text-dim">
         <span>ARCH: DISTRIBUTED_EDGE</span>
-        <span>LOC: 51.5074° N</span>
+        <span>LOC: {siteConfig.coordinates}</span>
       </div>
     </div>
   );

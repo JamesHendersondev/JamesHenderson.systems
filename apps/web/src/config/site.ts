@@ -1,4 +1,3 @@
-// filepath: apps/web/src/config/site.ts
 export const siteConfig = {
   name: "James Armstrong",
   role: "Full Stack Systems Engineer",
