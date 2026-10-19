@@ -18,7 +18,10 @@ const MENU_VARIANTS: Variants = {
     opacity: 0,
     y: -8,
     scale: 0.96,
-    transition: { duration: 0.15, ease: MOTION_EASE },
+    transition: {
+      duration: 0.15,
+      ease: MOTION_EASE,
+    },
   },
   open: {
     opacity: 1,
@@ -34,8 +37,18 @@ const MENU_VARIANTS: Variants = {
 };
 
 const MENU_LINK_VARIANTS: Variants = {
-  closed: { opacity: 0, y: -4 },
-  open: { opacity: 1, y: 0, transition: { duration: 0.18, ease: MOTION_EASE } },
+  closed: {
+    opacity: 0,
+    y: -4,
+  },
+  open: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.18,
+      ease: MOTION_EASE,
+    },
+  },
 };
 
 interface NavLinkItemProps {
@@ -45,38 +58,70 @@ interface NavLinkItemProps {
   readonly onNavigate: () => void;
 }
 
-const NavLinkItem = ({ href, label, active, onNavigate }: NavLinkItemProps) => {
-  return (
-    <Link
-      href={href}
-      aria-current={active ? 'page' : undefined}
-      onClick={onNavigate}
-      className={`relative block rounded-xl px-3.5 py-2 font-mono text-[11px] font-extrabold uppercase tracking-tight transition-colors duration-200 md:px-4 md:text-sm ${
-        active ? 'bg-white/6 text-white' : 'text-zinc-500 hover:bg-white/3 hover:text-white'
-      }`}
-    >
-      {label}
-      {active && (
-        <span
-          aria-hidden="true"
-          className="absolute inset-x-0 -bottom-px mx-auto h-px w-4 rounded-full bg-primary-signal shadow-[0_0_8px_var(--color-primary-signal,#2e5bff)]"
-        />
-      )}
-    </Link>
-  );
+const isOverviewLink = (href: string): boolean =>
+  href === '#biometric-overview' || href === '/#biometric-overview';
+
+const isArchiveLink = (href: string): boolean => href === '/archive' || href === '/archive/';
+
+const isProofOfBuildLink = (href: string): boolean =>
+  href === '#proof-of-build' || href === '/#proof-of-build';
+
+const isHashLink = (href: string): boolean => href.startsWith('#') || href.startsWith('/#');
+
+const isArchivePath = (pathname: string): boolean =>
+  pathname === '/archive' || pathname.startsWith('/archive/');
+
+const isProjectPath = (pathname: string): boolean =>
+  pathname.startsWith('/axiom-core') || pathname.startsWith('/sonderix-v1');
+
+const matchesRoute = (href: string, pathname: string): boolean => {
+  const normalizedHref = href.length > 1 ? href.replace(/\/+$/, '') : href;
+
+  return pathname === normalizedHref || pathname.startsWith(`${normalizedHref}/`);
 };
+
+const isNavLinkActive = (href: string, pathname: string): boolean => {
+  if (isOverviewLink(href)) return pathname === '/';
+  if (isArchiveLink(href)) return isArchivePath(pathname);
+  if (isProofOfBuildLink(href)) return isProjectPath(pathname);
+  if (href === '/') return pathname === '/';
+  if (isHashLink(href)) return false;
+
+  return matchesRoute(href, pathname);
+};
+
+const NavLinkItem = ({ href, label, active, onNavigate }: NavLinkItemProps) => (
+  <Link
+    href={href}
+    aria-current={active ? 'page' : undefined}
+    onClick={onNavigate}
+    className={`relative block rounded-xl px-3.5 py-2 font-mono text-[11px] font-extrabold uppercase tracking-tight transition-colors duration-200 md:px-4 md:text-sm ${
+      active ? 'bg-white/6 text-white' : 'text-zinc-500 hover:bg-white/3 hover:text-white'
+    }`}
+  >
+    {label}
+    {active && (
+      <span
+        aria-hidden="true"
+        className="absolute inset-x-0 -bottom-px mx-auto h-px w-4 rounded-full bg-primary-signal shadow-[0_0_8px_var(--color-primary-signal,#2e5bff)]"
+      />
+    )}
+  </Link>
+);
 
 export const NavigationHud = () => {
   const [open, setOpen] = React.useState<boolean>(false);
   const headerRef = React.useRef<HTMLElement>(null);
   const pathname = usePathname();
 
-  const closeMenu = React.useCallback(() => setOpen(false), []);
+  const closeMenu = React.useCallback(() => {
+    setOpen(false);
+  }, []);
 
   React.useEffect(() => {
     if (!open) return;
 
-    const handlePointerDown = (event: MouseEvent | TouchEvent) => {
+    const handlePointerDown = (event: PointerEvent) => {
       if (headerRef.current && !headerRef.current.contains(event.target as Node)) {
         closeMenu();
       }
@@ -88,27 +133,19 @@ export const NavigationHud = () => {
       }
     };
 
-    document.addEventListener('mousedown', handlePointerDown);
-    document.addEventListener('touchstart', handlePointerDown);
+    document.addEventListener('pointerdown', handlePointerDown);
     document.addEventListener('keydown', handleKeyDown);
 
     return () => {
-      document.removeEventListener('mousedown', handlePointerDown);
-      document.removeEventListener('touchstart', handlePointerDown);
+      document.removeEventListener('pointerdown', handlePointerDown);
       document.removeEventListener('keydown', handleKeyDown);
     };
   }, [open, closeMenu]);
 
-  const isLinkActive = (href: string) => {
-    if (href === '/') return pathname === '/';
-    if (href.startsWith('/#')) return false;
-    return pathname.startsWith(href);
-  };
-
   const navLinks = siteConfig.navItems.map((item) => ({
     href: item.href,
     label: item.label,
-    active: isLinkActive(item.href),
+    active: isNavLinkActive(item.href, pathname),
   }));
 
   return (
@@ -138,6 +175,7 @@ export const NavigationHud = () => {
             >
               <Image src="/icon/Linkedin.svg" width={18} height={18} alt="LinkedIn icon" priority />
             </a>
+
             <a
               href={siteConfig.links.github}
               target="_blank"
@@ -160,6 +198,7 @@ export const NavigationHud = () => {
             }`}
           >
             <ChevronDown
+              aria-hidden="true"
               className={`size-4 transition-transform duration-200 ${open ? 'rotate-180' : ''}`}
             />
           </button>
@@ -167,7 +206,7 @@ export const NavigationHud = () => {
 
         <nav
           aria-label="Primary Navigation"
-          className={`${PILL} hidden items-center md:order-2 md:flex md:h-14 md:gap-2 md:px-3`}
+          className={`${PILL} hidden items-center gap-1 p-1.5 md:order-2 md:flex md:h-14 md:gap-2 md:px-3 md:py-0`}
         >
           {navLinks.map((link) => (
             <NavLinkItem
