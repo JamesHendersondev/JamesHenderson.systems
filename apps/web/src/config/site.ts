@@ -64,5 +64,3 @@ export const siteConfig = {
     systemIntegrity: 'NOMINAL_100%',
   },
 } as const;
-
-export type SiteConfig = typeof siteConfig;
