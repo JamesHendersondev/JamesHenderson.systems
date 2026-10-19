@@ -2,27 +2,31 @@ import type { Metadata } from 'next';
 import localFont from 'next/font/local';
 import type * as React from 'react';
 import '@/styles/globals.css';
-import { Footer } from '@/components/footer';
-import { NavigationHud } from '@/components/navigation-hud';
 
-// 1. Display & Headings (H1, H2, H3)
+// import { Footer } from '@/components/footer';
+// import { NavigationHud } from '@/components/navigation-hud';
+
 const syne = localFont({
   src: '../../public/fonts/Syne-VariableFont_wght.ttf',
   variable: '--font-syne',
   display: 'swap',
 });
 
-// 2. Body & Prose (Main, Large)
 const geistSans = localFont({
   src: '../../public/fonts/Geist-VariableFont_wght.ttf',
   variable: '--font-geist-sans',
   display: 'swap',
 });
 
-// 3. Monospace & Labels (Code, Labels, HUD Navigation)
 const jetbrainsMono = localFont({
   src: '../../public/fonts/JetBrainsMono-VariableFont_wght.ttf',
   variable: '--font-jetbrains-mono',
+  display: 'swap',
+});
+
+const clashGrotesk = localFont({
+  src: '../../public/fonts/ClashGrotesk-Variable.ttf',
+  variable: '--font-clash-grotesk',
   display: 'swap',
 });
 
@@ -35,7 +39,7 @@ const RootLayout = ({ children }: { children: React.ReactNode }) => {
   return (
     <html
       lang="en"
-      className={`dark scroll-smooth ${syne.variable} ${geistSans.variable} ${jetbrainsMono.variable}`}
+      className={`dark scroll-smooth ${syne.variable} ${geistSans.variable} ${jetbrainsMono.variable} ${clashGrotesk.variable}`}
     >
       <body
         suppressHydrationWarning
