@@ -11,14 +11,16 @@ const HeroBackground = () => {
         alt="Hardware substrate"
         fill
         priority
-        className="object-cover object-center opacity-50 contrast-125 brightness-90"
+        className="object-cover object-center opacity-40 contrast-125 brightness-75"
       />
 
-      <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.06)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.06)_1px,transparent_1px)] bg-size-[60px_60px] sm:bg-size-[80px_80px]" />
+      <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.04)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.04)_1px,transparent_1px)] bg-size-[60px_60px] sm:bg-size-[80px_80px]" />
 
-      <div className="absolute left-95 top-85 h-48 w-125 -translate-x-1/2 -translate-y-1/2 rounded-full bg-blue-600/10 blur-[50px]" />
+      <div className="absolute left-95 top-85 h-48 w-125 -translate-x-1/2 -translate-y-1/2 rounded-full bg-blue-600/5 blur-[60px]" />
 
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_30%,rgba(0,0,0,0.9)_80%,#000000_100%)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_25%,rgba(0,0,0,0.95)_75%,#000000_100%)]" />
+
+      <div className="absolute inset-0 bg-linear-to-b from-black/20 via-transparent to-black/40" />
     </div>
   );
 };
@@ -104,12 +106,12 @@ const HeroLeftGutter = () => {
 
 const HeroMobileMeta = () => {
   return (
-    <div className="flex flex-col gap-1.5 border-b border-zinc-800/80 pb-3 font-mono text-[10px] text-zinc-500 lg:hidden">
+    <div className="flex flex-col gap-2 border-b border-zinc-800/80 pb-4 font-mono text-[10px] lg:hidden">
       <div className="flex items-center justify-between">
-        <span className="text-white font-bold tracking-wider">JAMES ARMSTRONG</span>
-        <span className="text-blue-500">[STATUS: STABLE]</span>
+        <span className="text-white font-bold tracking-wider text-sm">JAMES ARMSTRONG</span>
+        <span className="text-blue-400">[STABLE]</span>
       </div>
-      <div className="flex items-center justify-between text-[9px] text-zinc-600">
+      <div className="flex items-center justify-between text-[9px] text-zinc-500">
         <span>ARCH: DISTRIBUTED_EDGE</span>
         <span>LOC: 51.5074° N</span>
       </div>
