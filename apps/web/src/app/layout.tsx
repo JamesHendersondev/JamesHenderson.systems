@@ -1,10 +1,11 @@
-import type { Metadata } from 'next';
-import localFont from 'next/font/local';
-import type * as React from 'react';
 import '@/styles/globals.css';
 
+import type { Metadata, Viewport } from 'next';
+import localFont from 'next/font/local';
 import { Footer } from '@/components/footer';
+import { MotionProvider } from '@/components/motion-primitives';
 import { NavigationHud } from '@/components/navigation-hud';
+import { SmoothScroll } from '@/components/smooth-scroll';
 import { siteConfig } from '@/config/site';
 
 const syne = localFont({
@@ -21,34 +22,47 @@ const geistSans = localFont({
 
 const jetbrainsMono = localFont({
   src: '../../public/fonts/JetBrainsMono-VariableFont_wght.ttf',
-  variable: '--font-jetbrains-mono',
+  variable: '--font-mono',
   display: 'swap',
 });
 
 const clashGrotesk = localFont({
   src: '../../public/fonts/ClashGrotesk-Variable.ttf',
-  variable: '--font-clash-grotesk',
+  variable: '--font-clash',
   display: 'swap',
 });
 
 export const metadata: Metadata = {
-  title: `${siteConfig.name} | Systems Architecture & Telemetry`,
+  title: {
+    default: `${siteConfig.name} | Systems Architect & Full-Stack Engineer`,
+    template: `%s | ${siteConfig.name}`,
+  },
   description: siteConfig.description,
   metadataBase: new URL(siteConfig.url),
 };
+
+export const viewport: Viewport = {
+  themeColor: '#000000',
+  colorScheme: 'dark',
+};
+
 const RootLayout = ({ children }: { children: React.ReactNode }) => {
   return (
     <html
       lang="en"
-      className={`dark scroll-smooth ${syne.variable} ${geistSans.variable} ${jetbrainsMono.variable} ${clashGrotesk.variable}`}
+      className={`dark ${syne.variable} ${geistSans.variable} ${jetbrainsMono.variable} ${clashGrotesk.variable}`}
     >
       <body
         suppressHydrationWarning
-        className="flex min-h-screen flex-col font-sans text-text-high antialiased selection:bg-primary-signal selection:text-white"
+        className="flex min-h-screen flex-col bg-black font-sans text-text-high antialiased selection:bg-primary-signal selection:text-white"
       >
-        <NavigationHud />
-        <div className="flex-1">{children}</div>
-        <Footer />
+        <SmoothScroll>
+          <MotionProvider>
+            <NavigationHud />
+            <div className="flex-1">{children}</div>
+            <Footer />
+          </MotionProvider>
+        </SmoothScroll>
       </body>
     </html>
   );
