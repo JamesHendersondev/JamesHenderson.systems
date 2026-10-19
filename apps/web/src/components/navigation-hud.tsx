@@ -160,7 +160,14 @@ export const NavigationHud = () => {
             aria-label={`${siteConfig.name} Home`}
             className={`${PILL} flex h-11 w-24 items-center justify-center px-4 hover:border-primary-signal/40 md:order-1 md:h-14 md:w-32`}
           >
-            <Image src="/logo.svg" width={80} height={24} alt="James logo" priority />
+            <Image
+              src="/logo.svg"
+              width={80}
+              height={24}
+              alt="James logo"
+              priority
+              style={{ width: 'auto', height: 'auto' }}
+            />
           </Link>
 
           <div

@@ -1,5 +1,5 @@
 import Image from 'next/image';
-import { MOTION_EASE, Reveal, Stagger, StaggerItem } from '@/components/motion-primitives';
+import { Reveal, Stagger, StaggerItem } from '@/components/motion-primitives';
 import { siteConfig } from '@/config/site';
 
 const HeroBackground = () => {
@@ -145,7 +145,7 @@ const HeroHeadline = () => {
       <StaggerItem variant="slide" className="whitespace-nowrap font-extrabold text-text-high">
         SYSTEMS THAT SCALE
       </StaggerItem>
-      <StaggerItem variant="slide" className="whitespace-nowrap font-[200] text-text-high">
+      <StaggerItem variant="slide" className="whitespace-nowrap font-extralight text-text-high">
         INTERFACES THAT FEEL
       </StaggerItem>
       <div className="relative">
