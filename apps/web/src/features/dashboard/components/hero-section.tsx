@@ -1,5 +1,46 @@
 import Image from 'next/image';
 
+const HeroBackground = () => {
+  return (
+    <div
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-0 overflow-hidden rounded-2xl bg-black"
+    >
+      <Image
+        src="/hero-circuit-bg.webp"
+        alt="Hardware substrate"
+        fill
+        priority
+        className="object-cover object-center opacity-50 contrast-125 brightness-90"
+      />
+
+      <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.06)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.06)_1px,transparent_1px)] bg-size-[60px_60px] sm:bg-size-[80px_80px]" />
+
+      <div className="absolute left-95 top-85 h-48 w-125 -translate-x-1/2 -translate-y-1/2 rounded-full bg-blue-600/10 blur-[50px]" />
+
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_30%,rgba(0,0,0,0.9)_80%,#000000_100%)]" />
+    </div>
+  );
+};
+
+const HeroCornerTelemetry = () => {
+  return (
+    <>
+      <div className="absolute left-4 top-4 font-mono text-[8px] text-zinc-500 sm:left-6 sm:top-6 sm:text-[9px]">
+        [SYS_REF: 1360_800_V1]
+      </div>
+      <div className="absolute right-4 top-4 flex flex-col items-end gap-0.5 font-mono text-[8px] text-blue-500 sm:right-6 sm:top-6 sm:gap-1 sm:text-[9px]">
+        <span>[SYS_LOAD: 0.004%]</span>
+        <span>[BUFFER: STABLE]</span>
+        <span>[ENCRYPTION: PASETO_V4]</span>
+      </div>
+      <div className="absolute bottom-4 right-4 hidden font-mono text-[9px] text-zinc-600 sm:right-6 lg:block">
+        [LATENCY: 0.004MS {'//'} SCALE: 1.0]
+      </div>
+    </>
+  );
+};
+
 const HeroRuler = () => {
   const ticks = ['000', '080', '160', '240', '320', '400', '480', '560', '640', '720', '800'];
   return (
@@ -61,7 +102,7 @@ const HeroHeadline = () => {
 
 const HeroDescription = () => {
   return (
-    <p className="max-w-md font-sans text-xs text-text-muted leading-relaxed sm:text-sm md:max-w-lg md:text-base">
+    <p className="max-w-md font-sans text-sm text-text-muted leading-relaxed sm:text-sm md:max-w-lg">
       Engineering high-performance systems through high-velocity backends and high-fidelity
       interfaces. Building the technical substrate of the 2026 web. Focused on execution,
       performance, and bulletproof reliability.
@@ -76,14 +117,16 @@ export const HeroSection = () => {
       aria-label="Biometric Overview and Engineering Thesis"
       className="relative mx-auto flex w-full max-w-340 flex-col justify-center overflow-hidden rounded-2xl border border-zinc-900 bg-black p-5 shadow-[0_8px_32px_rgba(0,0,0,0.8)] sm:p-8 lg:h-160 lg:p-0"
     >
-      {/* <HeroBackground /> */}
-      {/* <HeroCornerTelemetry /> */}
+      <HeroBackground />
+      <HeroCornerTelemetry />
       {/* <HeroLeftGutter /> */}
       <HeroRuler />
       <div className="relative z-10 flex flex-col gap-4 pt-8 sm:gap-6 sm:pt-10 lg:absolute lg:left-64 lg:top-44 lg:pt-0">
         <HeroMobileMeta />
-        <HeroHeadline />
-        <HeroDescription />
+        <div className="flex flex-col items-start gap-5 md:gap-6 lg:gap-15">
+          <HeroHeadline />
+          <HeroDescription />
+        </div>
       </div>
     </section>
   );
