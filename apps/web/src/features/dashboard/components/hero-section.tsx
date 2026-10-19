@@ -1,5 +1,5 @@
 import Image from 'next/image';
-import { Reveal, Stagger, StaggerItem } from '@/components/motion-primitives';
+import { MOTION_EASE, Reveal, Stagger, StaggerItem } from '@/components/motion-primitives';
 import { siteConfig } from '@/config/site';
 
 const HeroBackground = () => {
@@ -17,10 +17,8 @@ const HeroBackground = () => {
         className="object-cover object-center opacity-40 contrast-125 brightness-75"
       />
       <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.04)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.04)_1px,transparent_1px)] bg-size-[60px_60px] sm:bg-size-[80px_80px]" />
-      <div className="absolute left-95 top-85 h-48 w-125 -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary-signal/5 blur-[60px]" />
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_25%,rgba(0,0,0,0.95)_75%,#000000_100%)]" />
       <div className="absolute inset-0 bg-linear-to-b from-black/20 via-transparent to-black/40" />
-      <div className="absolute inset-0 bg-linear-to-t from-black/40 via-transparent to-transparent" />
     </div>
   );
 };
@@ -31,7 +29,7 @@ const HeroCornerTelemetry = () => {
       <Reveal
         decorative
         y={0}
-        delay={0.15}
+        delay={0.35}
         className="absolute left-4 top-4 font-mono text-[8px] text-text-dim sm:left-6 sm:top-6 sm:text-[9px]"
       >
         [SYS_REF: {siteConfig.systemMetadata.sysRef}]
@@ -39,7 +37,7 @@ const HeroCornerTelemetry = () => {
       <Reveal
         decorative
         y={0}
-        delay={0.2}
+        delay={0.45}
         className="absolute right-4 top-4 flex flex-col items-end gap-0.5 font-mono text-[8px] text-primary-signal sm:right-6 sm:top-6 sm:gap-1 sm:text-[9px]"
       >
         <span>[SYS_LOAD: {siteConfig.systemMetadata.sysLoad}]</span>
@@ -49,7 +47,7 @@ const HeroCornerTelemetry = () => {
       <Reveal
         decorative
         y={0}
-        delay={0.25}
+        delay={0.55}
         className="absolute bottom-4 right-4 hidden font-mono text-[9px] text-text-dim sm:right-6 lg:block"
       >
         [LATENCY: {siteConfig.systemMetadata.latency} {'//'} SCALE:{' '}
@@ -66,7 +64,7 @@ const HeroRuler = () => {
     <Reveal
       decorative
       y={0}
-      delay={0.2}
+      delay={0.4}
       className="absolute bottom-0 left-52 top-0 hidden w-8 flex-col justify-between border-l border-border-subtle lg:flex"
     >
       <div className="absolute -left-1 top-40 flex items-center gap-1.5 font-mono text-[8px] text-text-muted">
@@ -93,7 +91,7 @@ const HeroLeftGutter = () => {
     <Reveal
       decorative
       y={0}
-      delay={0.15}
+      delay={0.35}
       className="absolute bottom-0 left-6 top-0 hidden w-96 select-none lg:flex"
     >
       <div className="absolute left-0 top-1/2 -translate-y-1/2">
@@ -147,7 +145,7 @@ const HeroHeadline = () => {
       <StaggerItem variant="slide" className="whitespace-nowrap font-extrabold text-text-high">
         SYSTEMS THAT SCALE
       </StaggerItem>
-      <StaggerItem variant="slide" className="whitespace-nowrap font-extralight text-text-high">
+      <StaggerItem variant="slide" className="whitespace-nowrap font-[200] text-text-high">
         INTERFACES THAT FEEL
       </StaggerItem>
       <div className="relative">
@@ -190,10 +188,16 @@ export const HeroSection = () => {
         trigger="mount"
         className="relative z-10 flex flex-col gap-4 pt-8 sm:gap-6 sm:pt-10 lg:absolute lg:left-64 lg:top-44 lg:pt-0"
       >
-        <HeroMobileMeta />
-        <div className="flex flex-col items-start gap-5 md:gap-6 lg:gap-14">
-          <HeroHeadline />
-          <HeroDescription />
+        <div
+          style={{
+            transitionDelay: '250ms',
+          }}
+        >
+          <HeroMobileMeta />
+          <div className="flex flex-col items-start gap-5 md:gap-6 lg:gap-14">
+            <HeroHeadline />
+            <HeroDescription />
+          </div>
         </div>
       </Stagger>
     </section>
