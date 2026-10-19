@@ -44,7 +44,7 @@ const RootLayout = ({ children }: { children: React.ReactNode }) => {
     >
       <body
         suppressHydrationWarning
-        className="flex min-h-screen flex-col bg-surface-base font-sans text-text-high antialiased selection:bg-primary-signal selection:text-white"
+        className="flex min-h-screen flex-col font-sans text-text-high antialiased selection:bg-primary-signal selection:text-white"
       >
         <NavigationHud />
         <div className="flex-1">{children}</div>

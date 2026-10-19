@@ -53,7 +53,7 @@
     border-color: var(--color-border-default);
   }
   html {
-    background-color: var(--color-surface-base);
+    background-color: #000000;
     color: var(--color-text-high);
   }
 }
