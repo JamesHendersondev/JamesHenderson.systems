@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import { siteConfig } from '@/config/site';
 
 interface DirectoryNode {
   readonly id: string;
@@ -9,48 +10,9 @@ interface DirectoryNode {
   readonly isLast?: boolean;
 }
 
-const DIRECTORY_NODES: readonly DirectoryNode[] = [
-  { id: '01', label: '01_COMMAND_CENTER', href: '#biometric-overview' },
-  { id: '02', label: '02_THE_ARSENAL', href: '#arsenal-matrix' },
-  { id: '03', label: '03_PROOF_OF_BUILD', href: '#proof-of-build' },
-  { id: '04', label: '04_THE_ENGINEER', href: '#the-spark' },
-  {
-    id: '05',
-    label: '05_DEPLOYMENT_INIT',
-    href: '#deployment-initiation',
-    isLast: true,
-  },
-] as const;
-
-interface SystemEndpoint {
-  readonly id: string;
-  readonly name: string;
-  readonly urlDisplay: string;
-  readonly href: string;
-}
-
-const SYSTEM_ENDPOINTS: readonly SystemEndpoint[] = [
-  {
-    id: '01',
-    name: 'GITHUB_NODE',
-    urlDisplay: 'github.com/james',
-    href: 'https://github.com',
-  },
-  {
-    id: '02',
-    name: 'LINKEDIN_NODE',
-    urlDisplay: 'linkedin.com/in/james',
-    href: 'https://linkedin.com',
-  },
-  {
-    id: '03',
-    name: 'REPO_SOURCE',
-    urlDisplay: 'github.com/james/v1',
-    href: 'https://github.com',
-  },
-] as const;
-
 export const Footer = () => {
+  const footerNodes = siteConfig.footerNodes as readonly DirectoryNode[];
+
   return (
     <footer className="w-full border-t border-border-default bg-surface-base font-mono text-text-high">
       <div className="mx-auto max-w-7xl px-6 py-12 md:px-12 md:py-16 flex flex-col gap-12 md:gap-16">
@@ -61,7 +23,7 @@ export const Footer = () => {
             </h3>
 
             <nav aria-label="Footer Directory" className="flex flex-col">
-              {DIRECTORY_NODES.map((node) => (
+              {footerNodes.map((node) => (
                 <div key={node.id} className="group flex items-center gap-2.5 py-1">
                   <div className="relative flex h-5 w-5 shrink-0 items-center justify-center text-border-default group-hover:text-primary-signal transition-colors">
                     {node.isLast ? (
@@ -107,12 +69,14 @@ export const Footer = () => {
               </h3>
 
               <div className="flex flex-col gap-2.5 text-xs md:text-sm tracking-wide">
-                <p className="text-text-high">IP_ADDR: 127.0.0.1 (LOCALHOST)</p>
+                <p className="text-text-high">IP_ADDR: {siteConfig.systemMetadata.ipAddress}</p>
                 <p className="text-text-high">DNS_RESOLUTION: SECURE {'//'} EDGE_HONO</p>
                 <p className="text-text-high">CERTIFICATE: SHA256_VERIFIED</p>
                 <p className="flex items-center gap-2 text-text-high">
                   <span>GATEWAY_STATUS:</span>
-                  <span className="font-semibold text-terminal-green">[ ACTIVE ]</span>
+                  <span className="font-semibold text-terminal-green">
+                    [ {siteConfig.systemMetadata.gatewayStatus} ]
+                  </span>
                 </p>
               </div>
             </div>
@@ -124,7 +88,9 @@ export const Footer = () => {
               <div className="flex items-center gap-2 text-xs">
                 <span className="h-2 w-2 rounded-full bg-terminal-green shadow-[0_0_8px_rgba(0,255,65,0.6)]" />
                 <span className="text-text-high font-medium">SYSTEM_INTEGRITY:</span>
-                <span className="font-bold text-terminal-green">[ NOMINAL_100% ]</span>
+                <span className="font-bold text-terminal-green">
+                  [ {siteConfig.systemMetadata.systemIntegrity} ]
+                </span>
               </div>
             </div>
           </div>
@@ -135,7 +101,7 @@ export const Footer = () => {
             </h3>
 
             <div className="flex flex-col gap-3">
-              {SYSTEM_ENDPOINTS.map((endpoint) => (
+              {siteConfig.systemEndpoints.map((endpoint) => (
                 <a
                   key={endpoint.id}
                   href={endpoint.href}
@@ -168,7 +134,7 @@ export const Footer = () => {
           </div>
 
           <p className="font-sans text-[11px] tracking-wider text-text-dim uppercase text-center md:text-right">
-            © 2026 JAMES ARMSTRONG {'//'} EST_UTC_LHR. ALL ENGINES SECURED.
+            © 2026 {siteConfig.name.toUpperCase()} {'//'} EST_UTC_LHR. ALL ENGINES SECURED.
           </p>
         </div>
       </div>

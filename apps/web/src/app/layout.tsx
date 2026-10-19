@@ -5,6 +5,7 @@ import '@/styles/globals.css';
 
 import { Footer } from '@/components/footer';
 import { NavigationHud } from '@/components/navigation-hud';
+import { siteConfig } from '@/config/site';
 
 const syne = localFont({
   src: '../../public/fonts/Syne-VariableFont_wght.ttf',
@@ -31,10 +32,10 @@ const clashGrotesk = localFont({
 });
 
 export const metadata: Metadata = {
-  title: 'James Armstrong | Systems Architecture & Telemetry',
-  description: 'Edge-native systems engineering portfolio and live telemetry dashboard.',
+  title: `${siteConfig.name} | Systems Architecture & Telemetry`,
+  description: siteConfig.description,
+  metadataBase: new URL(siteConfig.url),
 };
-
 const RootLayout = ({ children }: { children: React.ReactNode }) => {
   return (
     <html
