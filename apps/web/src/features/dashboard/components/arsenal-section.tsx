@@ -29,12 +29,51 @@ const ArsenalBackground = () => {
     </div>
   );
 };
+
+const ArsenalHeader = () => (
+  <div className="flex flex-col justify-between gap-4 border-b border-border-subtle pb-6 sm:flex-row sm:items-end z-10">
+    <div className="flex flex-col gap-1">
+      <h2 className="font-clash text-3xl font-extrabold tracking-wider text-text-high uppercase sm:text-5xl">
+        <span className="relative inline-grid">
+          <span className="col-start-1 row-start-1">ARSENAL</span>
+          <span
+            aria-hidden="true"
+            className="
+              pointer-events-none
+              col-start-1 row-start-1
+              text-transparent
+              opacity-[0.2]
+              bg-[url('/NoiseAndTexture.svg')]
+              bg-repeat
+              bg-clip-text
+              [-webkit-background-clip:text]
+            "
+          >
+            ARSENAL
+          </span>
+        </span>
+      </h2>
+
+      <span className="font-mono text-xs font-semibold tracking-widest text-primary-signal uppercase">
+        [STATUS: FULLY_OPERATIONAL]
+      </span>
+    </div>
+
+    <div className="flex flex-wrap items-center gap-3 font-mono text-[10px] text-primary-signal sm:text-xs">
+      <span>[ LOAD_BALANCER: ACTIVE ]</span>
+      <span>[ NODE_COUNT: 12 ]</span>
+      <span>[ UPTIME: 99.998% ]</span>
+    </div>
+  </div>
+);
+
 export const ArsenalSection = () => (
   <section
     id="arsenal-matrix"
     aria-label="Technical Arsenal and Systems Telemetry"
     className="relative flex w-full flex-col gap-8 h-200"
   >
+    <ArsenalHeader />
     <ArsenalBackground />
   </section>
 );
