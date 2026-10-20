@@ -247,6 +247,81 @@ const InfraPipeline = () => (
   </div>
 );
 
+const infraTags = ['DOCKER', 'CLOUDFLARE', 'CLICKHOUSE', 'REDIS'] as const;
+
+const InfraCard = () => (
+  <BentoCard>
+    <div className="flex flex-col gap-6">
+      <span className="font-mono text-[9px] text-text-dim uppercase">
+        [ SYS_REF: INFRA_OPS_V1.0 ]
+      </span>
+      <InfraPipeline />
+      <div className="flex flex-col gap-2">
+        <h3 className="font-clash text-2xl font-bold tracking-wide text-text-high uppercase sm:text-3xl">
+          EDGE INFRA
+        </h3>
+        <p className="font-sans text-xs leading-relaxed text-text-muted">
+          Resilient deployment pipelines and high-velocity data ingestion layers.
+        </p>
+      </div>
+    </div>
+    <div className="flex flex-wrap gap-2 pt-2">
+      {infraTags.map((tag) => (
+        <TechBadge key={tag} label={tag} />
+      ))}
+    </div>
+  </BentoCard>
+);
+
+const InterfaceBlueprint = () => (
+  <div className="flex w-full flex-col gap-2 rounded-xl border border-primary-signal/40 bg-black p-3.5 font-mono text-[9px] sm:w-64">
+    <div className="flex items-center justify-between text-text-dim">
+      <span>TRIAD DOCK BLUEPRINT V1.2</span>
+      <span>•••</span>
+    </div>
+    <div className="relative flex h-14 w-full items-center justify-center rounded border border-border-subtle bg-bg-elevated/30">
+      <div className="absolute inset-x-2 inset-y-1.5 border border-dashed border-primary-signal/30" />
+      <span className="font-mono text-[8px] text-text-dim">X: 728 / Y: 48</span>
+    </div>
+    <div className="grid grid-cols-3 gap-1.5">
+      <div className="h-5 rounded border border-border-subtle bg-bg-elevated/20" />
+      <div className="h-5 rounded border border-border-subtle bg-bg-elevated/20" />
+      <div className="h-5 rounded border border-border-subtle bg-bg-elevated/20" />
+    </div>
+    <div className="flex justify-between text-[8px] text-text-dim">
+      <span>X: 40 Y: 100</span>
+      <span>X: 1398 Y: 100</span>
+    </div>
+  </div>
+);
+
+const interfaceTags = ['NEXT.JS 15', 'REACT', 'TAILWIND CSS 4', 'FRAMER MOTION', 'GSAP'] as const;
+
+const InterfaceCard = () => (
+  <BentoCard>
+    <div className="flex flex-col justify-between gap-6 md:flex-row md:items-start">
+      <div className="flex flex-col gap-3">
+        <span className="font-mono text-[9px] text-text-dim uppercase">
+          [ SYS_REF: UI_SUBSYSTEM_V1.0 ]
+        </span>
+        <h3 className="font-clash text-2xl font-bold tracking-wide text-text-high uppercase sm:text-3xl">
+          PIXEL-PERFECT INTERFACES
+        </h3>
+        <p className="max-w-md font-sans text-xs leading-relaxed text-text-muted">
+          Translating complex data into intuitive, Tier-1 SaaS dashboards using modern rendering
+          patterns.
+        </p>
+      </div>
+      <InterfaceBlueprint />
+    </div>
+    <div className="flex flex-wrap gap-2 pt-2">
+      {interfaceTags.map((tag) => (
+        <TechBadge key={tag} label={tag} />
+      ))}
+    </div>
+  </BentoCard>
+);
+
 export const ArsenalSection = () => (
   <section
     id="arsenal-matrix"
@@ -257,6 +332,8 @@ export const ArsenalSection = () => (
     <div className="grid grid-cols-1 gap-4 lg:grid-cols-2 lg:gap-6 z-10">
       <BackendCard />
       <SecurityCard />
+      <InfraCard />
+      <InterfaceCard />
     </div>
     <ArsenalBackground />
   </section>
