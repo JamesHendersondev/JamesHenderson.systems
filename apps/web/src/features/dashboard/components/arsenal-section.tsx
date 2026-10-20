@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import * as React from 'react';
 
 const ArsenalBackground = () => {
   return (
@@ -67,6 +68,185 @@ const ArsenalHeader = () => (
   </div>
 );
 
+const TechBadge = ({ label }: { readonly label: string }) => (
+  <span className="inline-flex items-center rounded-md border border-border-subtle bg-bg-elevated px-2.5 py-1 font-mono text-[10px] font-semibold tracking-wider text-primary-signal uppercase transition-colors hover:border-primary-signal hover:text-text-high">
+    {label}
+  </span>
+);
+
+const Sparkline = ({ points }: { readonly points: string }) => (
+  <svg
+    aria-hidden="true"
+    viewBox="0 0 40 12"
+    className="h-3 w-10 stroke-primary-signal fill-none stroke-2"
+  >
+    <path d={points} />
+  </svg>
+);
+
+const BentoCard = ({
+  children,
+  isHighlighted = false,
+}: {
+  readonly children: React.ReactNode;
+  readonly isHighlighted?: boolean;
+}) => (
+  <div
+    className={`relative flex flex-col justify-between gap-6 overflow-hidden rounded-2xl border bg-black p-5 sm:p-6 ${
+      isHighlighted
+        ? 'border-primary-signal shadow-[0_0_30px_rgba(46,91,255,0.2)]'
+        : 'border-border-default'
+    }`}
+  >
+    {children}
+  </div>
+);
+
+const LiveMetricsPanel = () => (
+  <div className="flex w-full flex-col gap-2 rounded-xl border border-border-subtle/50 bg-bg-elevated/40 p-3 font-mono sm:w-52">
+    <span className="text-[10px] font-semibold text-primary-signal uppercase">
+      [ LIVE METRICS ]
+    </span>
+    <div className="flex items-center justify-between text-[10px]">
+      <span className="text-text-dim">
+        REQ / SEC: <strong className="text-text-high">2,842</strong>
+      </span>
+      <Sparkline points="M0 9 L8 4 L16 9 L24 2 L32 7 L40 3" />
+    </div>
+    <div className="flex items-center justify-between text-[10px]">
+      <span className="text-text-dim">
+        DB POOL: <strong className="text-text-high">16 / 20</strong>
+      </span>
+      <div className="flex h-3 items-end gap-0.5">
+        <span className="h-1.5 w-1 bg-primary-signal" />
+        <span className="h-2.5 w-1 bg-primary-signal" />
+        <span className="h-3 w-1 bg-primary-signal" />
+      </div>
+    </div>
+    <div className="flex items-center justify-between text-[10px]">
+      <span className="text-text-dim">
+        P95: <strong className="text-text-high">28 MS</strong>
+      </span>
+      <Sparkline points="M0 8 L10 5 L20 10 L30 3 L40 6" />
+    </div>
+    <div className="flex items-center justify-between text-[10px]">
+      <span className="text-text-dim">
+        ERR: <strong className="text-text-high">0.02%</strong>
+      </span>
+      <Sparkline points="M0 10 L25 10 L30 4 L35 10 L40 10" />
+    </div>
+  </div>
+);
+
+const backendTags = ['NODE JS', 'TYPESCRIPT', 'HONO (EDGE)', 'DRIZZLE ORM', 'POSTGRESQL'] as const;
+
+const BackendCard = () => (
+  <BentoCard isHighlighted>
+    <div className="flex flex-col justify-between gap-6 md:flex-row md:items-start">
+      <div className="flex flex-col gap-3">
+        <span className="font-mono text-[9px] text-text-dim uppercase">
+          [ SYS_REF: BACKEND_CORE_V1.0 ]
+        </span>
+        <h3 className="font-clash text-2xl font-bold tracking-wide text-text-high uppercase sm:text-3xl">
+          DISTRIBUTED BACKENDS
+        </h3>
+        <p className="max-w-md font-sans text-xs leading-relaxed text-text-muted">
+          Engineering high-velocity, modular monoliths and edge-native APIs with strict type-safety
+          and hexagonal architecture.
+        </p>
+      </div>
+      <LiveMetricsPanel />
+    </div>
+    <div className="flex flex-wrap gap-2 pt-2">
+      {backendTags.map((tag) => (
+        <TechBadge key={tag} label={tag} />
+      ))}
+    </div>
+  </BentoCard>
+);
+
+const securityLogs = [
+  { line: '1024', tag: '[AUTH]', text: 'OAuth 2.1 Server initialized' },
+  { line: '1025', tag: '[AUTH]', text: 'PKCE verification: S256 required' },
+  { line: '1030', tag: '[TOKEN]', text: 'PASETO v4.local issued (Ed25519)' },
+  { line: '1036', tag: '[HASH]', text: 'Argon2id (m=64MiB, t=3, p=1) OK' },
+  { line: '1043', tag: '[AUDIT]', text: 'Rate limiting: ACTIVE (Redis Lua)' },
+  { line: '1045', tag: '[AUDIT]', text: 'System Secure: All protocols OK' },
+] as const;
+
+const SecurityTerminal = () => (
+  <div className="flex w-full flex-col gap-1.5 rounded-xl border border-border-subtle/50 bg-[#060608] p-3 font-mono text-[10px] sm:w-64">
+    <div className="border-b border-border-subtle/40 pb-1 text-[9px] text-text-dim uppercase">
+      SECURITY_AUDIT_STREAM
+    </div>
+    <div className="flex flex-col gap-1 leading-tight">
+      {securityLogs.map((log) => (
+        <div key={log.line} className="flex items-center gap-1.5">
+          <span className="text-text-dim">{log.line}</span>
+          <span className="font-semibold text-primary-signal">{log.tag}</span>
+          <span className="truncate text-text-muted">{log.text}</span>
+        </div>
+      ))}
+    </div>
+  </div>
+);
+
+const securityTags = ['OIDC', 'TOTP', 'KMS', 'PASETO', 'ARGON2ID'] as const;
+
+const SecurityCard = () => (
+  <BentoCard>
+    <div className="flex flex-col justify-between gap-6 md:flex-row md:items-start">
+      <div className="flex flex-col gap-3">
+        <span className="font-mono text-[9px] text-text-dim uppercase">
+          [ SYS_REF: SECURITY_LAYER_V1.0 ]
+        </span>
+        <h3 className="font-clash text-2xl font-bold tracking-wide text-text-high uppercase sm:text-3xl">
+          SECURITY PROTOCOL
+        </h3>
+        <p className="max-w-md font-sans text-xs leading-relaxed text-text-muted">
+          Implementing modern authentication standards and cryptographic practices to ensure data
+          integrity and user trust.
+        </p>
+      </div>
+      <SecurityTerminal />
+    </div>
+    <div className="flex flex-wrap gap-2 pt-2">
+      {securityTags.map((tag) => (
+        <TechBadge key={tag} label={tag} />
+      ))}
+    </div>
+  </BentoCard>
+);
+
+const pipelineSteps = ['BUILD', 'TEST', 'SCAN', 'DEPLOY'] as const;
+
+const InfraPipeline = () => (
+  <div className="flex flex-col items-center justify-center gap-4 rounded-xl border border-border-subtle/50 bg-bg-elevated/40 p-4 font-mono">
+    <div className="flex items-center justify-center gap-4 text-xs font-semibold">
+      <div className="flex items-center gap-1.5 rounded-lg border border-border-subtle bg-black px-3 py-1.5 text-text-high">
+        <span>DOCKER</span>
+      </div>
+      <span className="text-primary-signal">→</span>
+      <div className="flex items-center gap-1.5 rounded-lg border border-border-subtle bg-black px-3 py-1.5 text-text-high">
+        <span>CLOUDFLARE</span>
+      </div>
+    </div>
+    <div className="flex items-center justify-center gap-3 text-[10px]">
+      {pipelineSteps.map((step, idx) => (
+        <React.Fragment key={step}>
+          <div className="flex items-center gap-1 text-primary-signal">
+            <span className="flex h-3.5 w-3.5 items-center justify-center rounded-full bg-primary-signal/20 text-[9px]">
+              ✓
+            </span>
+            <span className="font-semibold">{step}</span>
+          </div>
+          {idx < pipelineSteps.length - 1 && <span className="text-text-dim">→</span>}
+        </React.Fragment>
+      ))}
+    </div>
+  </div>
+);
+
 export const ArsenalSection = () => (
   <section
     id="arsenal-matrix"
@@ -74,6 +254,10 @@ export const ArsenalSection = () => (
     className="relative flex w-full flex-col gap-8 h-200"
   >
     <ArsenalHeader />
+    <div className="grid grid-cols-1 gap-4 lg:grid-cols-2 lg:gap-6 z-10">
+      <BackendCard />
+      <SecurityCard />
+    </div>
     <ArsenalBackground />
   </section>
 );
