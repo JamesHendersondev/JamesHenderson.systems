@@ -11,7 +11,7 @@ const lenisOptions = {
   anchors: {
     offset: 80,
   },
-  syncTouch: true,
+  syncTouch: false,
   stopInertiaOnNavigate: true,
   respectReducedMotion: true,
 } as const;
