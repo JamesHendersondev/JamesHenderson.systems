@@ -30,11 +30,11 @@ export const Footer = () => {
                 <Link
                   key={node.id}
                   href={node.href}
-                  className="group relative flex min-h-11 w-full items-center pl-8 text-xs uppercase tracking-wider text-text-muted transition-colors hover:text-text-high focus-visible:text-text-high focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary-signal md:min-h-9 md:text-sm"
+                  className="group relative flex min-h-11 w-full items-center pl-8 text-xs uppercase tracking-wider text-text-muted transition-colors hover:text-text-high focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary-signal md:min-h-9 md:text-sm"
                 >
                   <span
                     aria-hidden="true"
-                    className="pointer-events-none absolute inset-y-0 left-0 w-8 text-border-default transition-colors group-hover:text-primary-signal group-focus-visible:text-primary-signal"
+                    className="pointer-events-none absolute inset-y-0 left-0 w-8 text-border-default transition-colors group-hover:text-primary-signal"
                   >
                     <span
                       className={`absolute left-2 top-0 w-px bg-current ${
@@ -101,7 +101,7 @@ export const Footer = () => {
                   href={endpoint.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group flex min-h-14 items-center justify-between gap-3 rounded-lg border border-border-subtle bg-bg-elevated px-4 py-3 text-xs text-text-muted transition-colors hover:border-primary-signal hover:text-text-high focus-visible:border-primary-signal focus-visible:text-text-high focus-visible:outline-none active:border-primary-signal"
+                  className="group flex min-h-14 items-center justify-between gap-3 rounded-lg border border-border-subtle bg-black px-4 py-3 text-xs transition-colors hover:border-primary-signal hover:text-text-high focus-visible:text-text-high focus-visible:outline-none"
                   aria-label={`${endpoint.name} link`}
                 >
                   <span className="flex min-w-0 flex-col gap-1">
