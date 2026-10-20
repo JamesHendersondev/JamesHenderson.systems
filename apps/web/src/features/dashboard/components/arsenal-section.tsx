@@ -1,69 +1,54 @@
+import * as m from 'motion/react-m';
 import Image from 'next/image';
 import * as React from 'react';
+import { MOTION_EASE, Stagger, StaggerItem } from '@/components/motion-primitives';
 
-const dotRows = Array.from({ length: 16 }, (_, row) => `row-${row}`);
-const dotCols = Array.from({ length: 24 }, (_, col) => `col-${col}`);
-
-const cardClass =
-  'border-border-subtle/60 hover:border-primary-signal hover:shadow-[0_0_30px_rgba(46,91,255,0.25)] focus-within:border-primary-signal focus-within:shadow-[0_0_30px_rgba(46,91,255,0.25)]';
+const ArsenalHeader = () => (
+  <div className="z-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
+    <div className="flex flex-col gap-1">
+      <StaggerItem variant="slide">
+        <h2 className="font-clash text-[clamp(2.25rem,6vw,4.5rem)] font-extrabold tracking-wider text-text-high uppercase">
+          ARSENAL
+        </h2>
+      </StaggerItem>
+      <StaggerItem variant="fade">
+        <span className="font-mono text-xs font-semibold tracking-widest text-primary-signal uppercase sm:text-sm">
+          [STATUS: FULLY_OPERATIONAL]
+        </span>
+      </StaggerItem>
+    </div>
+    <StaggerItem
+      variant="fade"
+      className="flex flex-col gap-0.5 font-mono text-[10px] text-primary-signal sm:items-end sm:text-xs"
+    >
+      <span>[ LOAD_BALANCER: ACTIVE ]</span>
+      <span>[ NODE_COUNT: 12 ]</span>
+      <span>[ UPTIME: 99.998% ]</span>
+    </StaggerItem>
+  </div>
+);
 
 const ArsenalBackground = () => (
   <div
     aria-hidden="true"
     className="pointer-events-none absolute inset-0 z-0 select-none overflow-hidden"
   >
-    <div className="opacity-50">
+    <div className="opacity-40">
       <Image
         src="/NoiseAndTexture.svg"
         alt=""
         fill
-        priority
         sizes="(min-width: 1360px) 1360px, 100vw"
         className="object-cover object-center opacity-15"
       />
-      <div className="flex w-full flex-col justify-between gap-8 opacity-15">
-        {dotRows.map((row) => (
-          <div key={row} className="flex w-full flex-row justify-between">
-            {dotCols.map((col) => (
-              <div key={`${row}-${col}`} className="h-1.5 w-1.5 rounded-full bg-[#D9D9D9]" />
-            ))}
-          </div>
-        ))}
-      </div>
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(0,0,0,0.35)_0%,rgba(0,0,0,0.35)_25%,rgba(0,0,0,0.7)_50%,#000000_75%,#000000_100%)]" />
-    </div>
-  </div>
-);
-
-const ArsenalHeader = () => (
-  <div className="z-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
-    <div className="flex flex-col gap-1">
-      <h2 className="font-clash text-text-high text-4xl font-extrabold tracking-wider uppercase sm:text-6xl xl:text-7xl">
-        <span className="relative inline-grid">
-          <span className="col-start-1 row-start-1">ARSENAL</span>
-          <span
-            aria-hidden="true"
-            className="pointer-events-none col-start-1 row-start-1 bg-[url('/NoiseAndTexture.svg')] bg-repeat bg-clip-text text-transparent opacity-[0.2] [-webkit-background-clip:text]"
-          >
-            ARSENAL
-          </span>
-        </span>
-      </h2>
-      <span className="text-primary-signal font-mono text-xs font-semibold tracking-widest uppercase sm:text-sm">
-        [STATUS: FULLY_OPERATIONAL]
-      </span>
-    </div>
-
-    <div className="text-primary-signal flex flex-col gap-0.5 font-mono text-[10px] sm:items-end sm:text-xs">
-      <span>[ LOAD_BALANCER: ACTIVE ]</span>
-      <span>[ NODE_COUNT: 12 ]</span>
-      <span>[ UPTIME: 99.998% ]</span>
+      <div className="absolute inset-0 bg-[radial-gradient(#D9D9D9_1px,transparent_1px)] bg-size-[28px_28px] opacity-15" />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(0,0,0,0.2)_0%,rgba(0,0,0,0.6)_50%,#000000_80%)]" />
     </div>
   </div>
 );
 
 const TechBadge = ({ label }: { readonly label: string }) => (
-  <span className="border-primary-signal/40 bg-primary-signal/5 text-primary-signal hover:border-primary-signal hover:text-text-high inline-flex items-center rounded-sm border px-2.5 py-1 font-mono text-[10px] font-semibold tracking-wider uppercase transition-colors">
+  <span className="inline-flex items-center rounded-sm border border-primary-signal/40 bg-primary-signal/5 px-2.5 py-1 font-mono text-[10px] font-semibold tracking-wider text-primary-signal uppercase transition-colors hover:border-primary-signal hover:text-text-high">
     {label}
   </span>
 );
@@ -81,24 +66,32 @@ const TrendLine = ({ points }: { readonly points: string }) => (
     aria-hidden="true"
     viewBox="0 0 40 12"
     preserveAspectRatio="none"
-    className="stroke-primary-signal h-4 w-24 flex-none fill-none stroke-1"
+    className="h-4 w-24 flex-none fill-none stroke-primary-signal stroke-1"
   >
     <path d={points} />
   </svg>
 );
 
-const ArsenalCard = ({
-  className = '',
-  children,
-}: {
+interface ArsenalCardProps {
   readonly className?: string;
+  readonly isHighlighted?: boolean;
   readonly children: React.ReactNode;
-}) => (
-  <article
-    className={`relative flex min-w-0 flex-col justify-between gap-8 overflow-hidden rounded-2xl border bg-black/80 p-5 transition-[border-color,box-shadow] duration-300 sm:p-6 xl:p-8 ${cardClass} ${className}`}
-  >
-    {children}
-  </article>
+}
+
+const ArsenalCard = ({ className = '', isHighlighted = false, children }: ArsenalCardProps) => (
+  <StaggerItem variant="rise" className={`flex ${className}`}>
+    <m.article
+      whileHover={{ y: -4 }}
+      transition={{ duration: 0.25, ease: MOTION_EASE }}
+      className={`relative flex min-w-0 w-full flex-col justify-between gap-8 overflow-hidden rounded-2xl border bg-black/80 p-5 transition-colors duration-300 sm:p-6 xl:p-8 ${
+        isHighlighted
+          ? 'border-primary-signal shadow-[0_0_30px_rgba(46,91,255,0.25)]'
+          : 'border-border-subtle/60 hover:border-primary-signal hover:shadow-[0_0_30px_rgba(46,91,255,0.25)]'
+      }`}
+    >
+      {children}
+    </m.article>
+  </StaggerItem>
 );
 
 const CardCopy = ({
@@ -111,12 +104,12 @@ const CardCopy = ({
   readonly description: string;
 }) => (
   <div className="flex min-w-0 flex-col gap-3">
-    <span className="text-text-dim font-mono text-[9px] uppercase">[ SYS_REF: {sysRef} ]</span>
+    <span className="font-mono text-[9px] text-text-dim uppercase">[ SYS_REF: {sysRef} ]</span>
     <div className="flex flex-col gap-2 xl:pt-16">
-      <h3 className="font-clash text-text-high text-2xl font-bold tracking-wide uppercase sm:text-3xl">
+      <h3 className="font-clash text-2xl font-bold tracking-wide text-text-high uppercase sm:text-3xl">
         {title}
       </h3>
-      <p className="text-text-muted max-w-sm font-sans text-xs leading-relaxed">{description}</p>
+      <p className="max-w-sm font-sans text-xs leading-relaxed text-text-muted">{description}</p>
     </div>
   </div>
 );
@@ -142,42 +135,42 @@ const metricRowClass =
 
 const LiveMetricsPanel = () => (
   <div className="flex w-full flex-col gap-4 font-mono md:w-64 md:flex-none lg:w-full xl:w-64">
-    <span className="text-primary-signal text-xs font-semibold tracking-widest uppercase">
+    <span className="text-xs font-semibold tracking-widest text-primary-signal uppercase">
       LIVE METRICS
     </span>
     <div className="flex flex-col gap-4">
       <div className={metricRowClass}>
         <div className="flex flex-col">
-          <span className="text-text-muted text-xs">REQ / SEC</span>
-          <span className="text-text-high text-xs">2,842</span>
+          <span className="text-xs text-text-muted">REQ / SEC</span>
+          <span className="text-xs text-text-high">2,842</span>
         </div>
         <TrendLine points="M0 9 L8 4 L16 9 L24 2 L32 7 L40 3" />
       </div>
       <div className={metricRowClass}>
         <div className="flex flex-col">
-          <span className="text-text-muted text-xs">DB POOL</span>
-          <span className="text-text-high text-xs">16 / 20</span>
+          <span className="text-xs text-text-muted">DB POOL</span>
+          <span className="text-xs text-text-high">16 / 20</span>
         </div>
         <div aria-hidden="true" className="flex h-6 items-end gap-1">
-          <span className="bg-primary-signal h-3 w-1.5" />
-          <span className="bg-primary-signal h-5 w-1.5" />
-          <span className="bg-primary-signal h-4 w-1.5" />
-          <span className="bg-primary-signal h-6 w-1.5" />
-          <span className="bg-primary-signal h-3 w-1.5" />
-          <span className="bg-primary-signal h-5 w-1.5" />
+          <span className="h-3 w-1.5 bg-primary-signal" />
+          <span className="h-5 w-1.5 bg-primary-signal" />
+          <span className="h-4 w-1.5 bg-primary-signal" />
+          <span className="h-6 w-1.5 bg-primary-signal" />
+          <span className="h-3 w-1.5 bg-primary-signal" />
+          <span className="h-5 w-1.5 bg-primary-signal" />
         </div>
       </div>
       <div className={metricRowClass}>
         <div className="flex flex-col">
-          <span className="text-text-muted text-xs">P95 LATENCY</span>
-          <span className="text-text-high text-xs">28 MS</span>
+          <span className="text-xs text-text-muted">P95 LATENCY</span>
+          <span className="text-xs text-text-high">28 MS</span>
         </div>
         <TrendLine points="M0 8 L10 5 L20 10 L30 3 L40 6" />
       </div>
       <div className="flex items-center justify-between gap-3">
         <div className="flex flex-col">
-          <span className="text-text-muted text-xs">ERROR RATE</span>
-          <span className="text-primary-signal text-xs">0.02%</span>
+          <span className="text-xs text-text-muted">ERROR RATE</span>
+          <span className="text-xs text-primary-signal">0.02%</span>
         </div>
         <TrendLine points="M0 10 L25 10 L30 4 L35 10 L40 10" />
       </div>
@@ -188,7 +181,7 @@ const LiveMetricsPanel = () => (
 const backendTags = ['NODE JS', 'TYPESCRIPT', 'HONO (EDGE)', 'DRIZZLE ORM', 'POSTGRESQL'] as const;
 
 const BackendCard = () => (
-  <ArsenalCard className="lg:flex-[1.2]">
+  <ArsenalCard isHighlighted className="lg:flex-[1.2]">
     <CardBody>
       <CardCopy
         sysRef="BACKEND_CORE_V1.0"
@@ -224,8 +217,8 @@ const SecurityTerminal = () => (
   <div className="flex w-full min-w-0 flex-col gap-1 font-mono text-[9px] leading-tight xl:flex-1">
     {securityLogs.map((log) => (
       <div key={log.line} className="flex items-start gap-2">
-        <span className="text-primary-signal flex-none">{log.line}</span>
-        <span className="text-text-muted min-w-0 wrap-break-word">
+        <span className="flex-none text-primary-signal">{log.line}</span>
+        <span className="min-w-0 wrap-break-word text-text-muted">
           {log.tag} {log.text}
         </span>
       </div>
@@ -254,7 +247,7 @@ const SecurityCard = () => (
 const pipelineSteps = ['BUILD', 'TEST', 'SCAN', 'DEPLOY'] as const;
 
 const PipelineNode = ({ label }: { readonly label: string }) => (
-  <div className="border-border-subtle text-text-high flex items-center justify-center rounded-lg border bg-black px-4 py-3 text-center text-[9px] font-semibold tracking-wider">
+  <div className="flex items-center justify-center rounded-lg border border-border-subtle bg-black px-4 py-3 text-center text-[9px] font-semibold tracking-wider text-text-high">
     {label}
   </div>
 );
@@ -266,13 +259,13 @@ const InfraPipeline = () => (
       <span className="text-primary-signal">→</span>
       <PipelineNode label="CLOUDFLARE" />
     </div>
-    <div className="border-primary-signal/40 h-6 w-full max-w-56 border-x border-t border-dashed" />
+    <div className="h-6 w-full max-w-56 border-x border-t border-dashed border-primary-signal/40" />
     <PipelineNode label="GITHUB ACTIONS" />
     <div className="flex items-center justify-center gap-2 text-[9px]">
       {pipelineSteps.map((step, idx) => (
         <React.Fragment key={step}>
           <div className="flex flex-col items-center gap-1">
-            <span className="bg-primary-signal text-text-high flex h-4 w-4 items-center justify-center rounded-full text-[9px]">
+            <span className="flex h-4 w-4 items-center justify-center rounded-full bg-primary-signal text-[9px] text-text-high">
               ✓
             </span>
             <span className="text-text-muted">{step}</span>
@@ -304,15 +297,15 @@ const blockClass = 'border-border-subtle bg-bg-elevated/20 rounded border';
 
 const InterfaceBlueprint = () => (
   <div className="flex w-full flex-col gap-2 font-mono text-[8px] md:w-72 md:flex-none lg:w-full xl:w-72">
-    <span className="text-text-dim text-center">X: 728 / Y: 48</span>
+    <span className="text-center text-text-dim">X: 728 / Y: 48</span>
     <div className="flex items-center gap-2">
-      <span className="text-text-dim hidden w-12 flex-none xl:block">
+      <span className="hidden w-12 flex-none text-text-dim xl:block">
         X: 40
         <br />
         Y: 100
       </span>
-      <div className="border-primary-signal/40 flex w-full min-w-0 flex-col gap-2 rounded border bg-black p-3">
-        <div className="text-primary-signal/80 flex items-center justify-between">
+      <div className="flex w-full min-w-0 flex-col gap-2 rounded border border-primary-signal/40 bg-black p-3">
+        <div className="flex items-center justify-between text-primary-signal/80">
           <span>TRIAD DOCK BLUEPRINT V1.2</span>
           <span aria-hidden="true">•••</span>
         </div>
@@ -334,13 +327,13 @@ const InterfaceBlueprint = () => (
           <div className={`${blockClass} h-8`} />
         </div>
       </div>
-      <span className="text-text-dim hidden w-12 flex-none xl:block">
+      <span className="hidden w-12 flex-none text-text-dim xl:block">
         X: 1398
         <br />
         Y: 100
       </span>
     </div>
-    <span className="text-text-dim text-center">X: 728 / Y: 48</span>
+    <span className="text-center text-text-dim">X: 728 / Y: 48</span>
   </div>
 );
 
@@ -366,17 +359,19 @@ export const ArsenalSection = () => (
     aria-label="Technical Arsenal and Systems Telemetry"
     className="relative flex w-full flex-col gap-8"
   >
-    <ArsenalHeader />
-    <div className="z-10 flex flex-col gap-4 lg:gap-6">
-      <div className="flex flex-col gap-4 lg:flex-row lg:gap-6">
-        <BackendCard />
-        <SecurityCard />
+    <Stagger trigger="view" className="flex flex-col gap-8">
+      <ArsenalHeader />
+      <div className="z-10 flex flex-col gap-4 lg:gap-6">
+        <div className="flex flex-col gap-4 lg:flex-row lg:gap-6">
+          <BackendCard />
+          <SecurityCard />
+        </div>
+        <div className="flex flex-col gap-4 lg:flex-row lg:gap-6">
+          <InfraCard />
+          <InterfaceCard />
+        </div>
       </div>
-      <div className="flex flex-col gap-4 lg:flex-row lg:gap-6">
-        <InfraCard />
-        <InterfaceCard />
-      </div>
-    </div>
+    </Stagger>
     <ArsenalBackground />
   </section>
 );
