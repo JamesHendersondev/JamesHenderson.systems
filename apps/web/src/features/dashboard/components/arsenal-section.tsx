@@ -3,47 +3,44 @@ import Image from 'next/image';
 import * as React from 'react';
 import { MOTION_EASE, Stagger, StaggerItem } from '@/components/motion-primitives';
 
-const ArsenalHeader = () => (
-  <div className="z-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
-    <div className="flex flex-col gap-1">
-      <StaggerItem variant="slide">
-        <h2 className="font-clash text-[clamp(2.25rem,6vw,4.5rem)] font-extrabold tracking-wider text-text-high uppercase">
-          ARSENAL
-        </h2>
-      </StaggerItem>
-      <StaggerItem variant="fade">
-        <span className="font-mono text-xs font-semibold tracking-widest text-primary-signal uppercase sm:text-sm">
-          [STATUS: FULLY_OPERATIONAL]
+const HeaderTitle = () => (
+  <div className="flex flex-col gap-1">
+    <StaggerItem variant="slide">
+      <h2 className="font-clash text-4xl font-extrabold tracking-wider text-text-high uppercase sm:text-6xl xl:text-7xl">
+        <span className="relative inline-grid">
+          <span className="col-start-1 row-start-1">ARSENAL</span>
+          <span
+            aria-hidden="true"
+            className="pointer-events-none col-start-1 row-start-1 bg-[url('/NoiseAndTexture.svg')] bg-repeat bg-clip-text text-transparent opacity-20 [-webkit-background-clip:text]"
+          >
+            ARSENAL
+          </span>
         </span>
-      </StaggerItem>
-    </div>
-    <StaggerItem
-      variant="fade"
-      className="flex flex-col gap-0.5 font-mono text-[10px] text-primary-signal sm:items-end sm:text-xs"
-    >
-      <span>[ LOAD_BALANCER: ACTIVE ]</span>
-      <span>[ NODE_COUNT: 12 ]</span>
-      <span>[ UPTIME: 99.998% ]</span>
+      </h2>
+    </StaggerItem>
+    <StaggerItem variant="fade">
+      <span className="font-mono text-xs font-semibold tracking-widest text-primary-signal uppercase sm:text-sm">
+        [STATUS: FULLY_OPERATIONAL]
+      </span>
     </StaggerItem>
   </div>
 );
 
-const ArsenalBackground = () => (
-  <div
-    aria-hidden="true"
-    className="pointer-events-none absolute inset-0 z-0 select-none overflow-hidden"
+const HeaderTelemetry = () => (
+  <StaggerItem
+    variant="fade"
+    className="flex flex-col gap-0.5 font-mono text-[10px] text-primary-signal sm:items-end sm:text-xs"
   >
-    <div className="opacity-40">
-      <Image
-        src="/NoiseAndTexture.svg"
-        alt=""
-        fill
-        sizes="(min-width: 1360px) 1360px, 100vw"
-        className="object-cover object-center opacity-15"
-      />
-      <div className="absolute inset-0 bg-[radial-gradient(#D9D9D9_1px,transparent_1px)] bg-size-[28px_28px] opacity-15" />
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(0,0,0,0.2)_0%,rgba(0,0,0,0.6)_50%,#000000_80%)]" />
-    </div>
+    <span>[ LOAD_BALANCER: ACTIVE ]</span>
+    <span>[ NODE_COUNT: 12 ]</span>
+    <span>[ UPTIME: 99.998% ]</span>
+  </StaggerItem>
+);
+
+const ArsenalHeader = () => (
+  <div className="z-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
+    <HeaderTitle />
+    <HeaderTelemetry />
   </div>
 );
 
@@ -72,22 +69,21 @@ const TrendLine = ({ points }: { readonly points: string }) => (
   </svg>
 );
 
-interface ArsenalCardProps {
-  readonly className?: string;
-  readonly isHighlighted?: boolean;
-  readonly children: React.ReactNode;
-}
+const cardClass =
+  'border-border-subtle/60 hover:border-primary-signal hover:shadow-[0_0_30px_rgba(46,91,255,0.25)] focus-within:border-primary-signal focus-within:shadow-[0_0_30px_rgba(46,91,255,0.25)]';
 
-const ArsenalCard = ({ className = '', isHighlighted = false, children }: ArsenalCardProps) => (
+const ArsenalCard = ({
+  className = '',
+  children,
+}: {
+  readonly className?: string;
+  readonly children: React.ReactNode;
+}) => (
   <StaggerItem variant="rise" className={`flex ${className}`}>
     <m.article
       whileHover={{ y: -4 }}
       transition={{ duration: 0.25, ease: MOTION_EASE }}
-      className={`relative flex min-w-0 w-full flex-col justify-between gap-8 overflow-hidden rounded-2xl border bg-black/80 p-5 transition-colors duration-300 sm:p-6 xl:p-8 ${
-        isHighlighted
-          ? 'border-primary-signal shadow-[0_0_30px_rgba(46,91,255,0.25)]'
-          : 'border-border-subtle/60 hover:border-primary-signal hover:shadow-[0_0_30px_rgba(46,91,255,0.25)]'
-      }`}
+      className={`relative flex min-w-0 w-full flex-col justify-between gap-8 overflow-hidden rounded-2xl border bg-black/80 p-5 transition-[border-color,box-shadow] duration-300 sm:p-6 xl:p-8 ${cardClass}`}
     >
       {children}
     </m.article>
@@ -181,7 +177,7 @@ const LiveMetricsPanel = () => (
 const backendTags = ['NODE JS', 'TYPESCRIPT', 'HONO (EDGE)', 'DRIZZLE ORM', 'POSTGRESQL'] as const;
 
 const BackendCard = () => (
-  <ArsenalCard isHighlighted className="lg:flex-[1.2]">
+  <ArsenalCard className="lg:flex-[1.2]">
     <CardBody>
       <CardCopy
         sysRef="BACKEND_CORE_V1.0"
@@ -351,6 +347,25 @@ const InterfaceCard = () => (
     </CardBody>
     <TagList tags={interfaceTags} />
   </ArsenalCard>
+);
+
+const ArsenalBackground = () => (
+  <div
+    aria-hidden="true"
+    className="pointer-events-none absolute inset-0 z-0 select-none overflow-hidden"
+  >
+    <div className="opacity-40">
+      <Image
+        src="/NoiseAndTexture.svg"
+        alt=""
+        fill
+        sizes="(min-width: 1360px) 1360px, 100vw"
+        className="object-cover object-center opacity-15"
+      />
+      <div className="absolute inset-0 bg-[radial-gradient(#D9D9D9_1px,transparent_1px)] bg-size-[28px_28px] opacity-15" />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(0,0,0,0.2)_0%,rgba(0,0,0,0.6)_50%,#000000_80%)]" />
+    </div>
+  </div>
 );
 
 export const ArsenalSection = () => (
