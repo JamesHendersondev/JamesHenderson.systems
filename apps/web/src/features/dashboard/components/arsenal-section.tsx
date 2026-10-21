@@ -211,7 +211,7 @@ const SecurityTerminal = () => (
     {securityLogs.map((log) => (
       <div key={log.line} className="flex items-start gap-2">
         <span className="flex-none text-primary-signal">{log.line}</span>
-        <span className="min-w-0 break-words text-text-muted">
+        <span className="min-w-0  text-text-muted">
           {log.tag} {log.text}
         </span>
       </div>
