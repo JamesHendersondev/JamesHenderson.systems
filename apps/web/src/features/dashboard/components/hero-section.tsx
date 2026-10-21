@@ -1,25 +1,43 @@
+'use client';
+
+import { useReducedMotion } from 'motion/react';
+import * as m from 'motion/react-m';
 import Image from 'next/image';
 import { Reveal, Stagger, StaggerItem } from '@/components/providers/motion-primitives';
+import { CharacterMorph, HighlightText, ShinyText } from '@/components/ui/text-effects';
 import { siteConfig } from '@/config/site';
+
+const NAME_MORPH_TEXTS = [siteConfig.name];
 
 const HeroBackground = () => {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none absolute inset-0 select-none overflow-hidden rounded-2xl bg-black"
+      className="pointer-events-none absolute inset-0 z-0 select-none overflow-hidden rounded-2xl bg-black"
     >
       <Image
-        src="/hero-circuit-bg.webp"
+        src="/images/hero-circuit-bg.webp"
         alt=""
         fill
         priority
         sizes="(min-width: 1360px) 1360px, 100vw"
         className="object-cover object-center opacity-40 contrast-125 brightness-75"
       />
-      <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.04)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.04)_1px,transparent_1px)] bg-size-[60px_60px] sm:bg-size-[80px_80px]" />
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_25%,rgba(0,0,0,0.95)_75%,#000000_100%)]" />
       <div className="absolute inset-0 bg-linear-to-b from-black/20 via-transparent to-black/40" />
     </div>
+  );
+};
+
+const StatusDot = () => {
+  const reduceMotion = useReducedMotion();
+  return (
+    <m.span
+      aria-hidden="true"
+      className="inline-block h-1.5 w-1.5 rounded-full bg-primary-signal shadow-[0_0_8px_2px_rgba(46,91,255,0.7)]"
+      animate={reduceMotion ? undefined : { opacity: [1, 0.25, 1], scale: [1, 0.8, 1] }}
+      transition={{ duration: 1.8, repeat: Number.POSITIVE_INFINITY, ease: 'easeInOut' }}
+    />
   );
 };
 
@@ -40,9 +58,14 @@ const HeroCornerTelemetry = () => {
         delay={0.45}
         className="absolute right-4 top-4 flex flex-col items-end gap-0.5 font-mono text-[8px] text-primary-signal sm:right-6 sm:top-6 sm:gap-1 sm:text-[9px]"
       >
-        <span>[SYS_LOAD: {siteConfig.systemMetadata.sysLoad}]</span>
+        <span className="flex items-center gap-1.5">
+          <StatusDot />
+          [SYS_LOAD: {siteConfig.systemMetadata.sysLoad}]
+        </span>
         <span>[BUFFER: {siteConfig.systemMetadata.buffer}]</span>
-        <span>[ENCRYPTION: {siteConfig.systemMetadata.encryption}]</span>
+        <span className="hidden sm:inline">
+          [ENCRYPTION: {siteConfig.systemMetadata.encryption}]
+        </span>
       </Reveal>
       <Reveal
         decorative
@@ -101,9 +124,11 @@ const HeroLeftGutter = () => {
       </div>
       <div className="absolute left-12 top-4/12 -translate-y-1/2">
         <div className="flex items-center gap-0">
-          <span className="rotate-180 font-clash text-3xl font-bold tracking-wider text-text-high uppercase [writing-mode:vertical-rl]">
-            {siteConfig.name}
-          </span>
+          <CharacterMorph
+            texts={NAME_MORPH_TEXTS}
+            glass
+            className="rotate-180 font-clash text-3xl font-bold tracking-wider uppercase [writing-mode:vertical-rl]"
+          />
           <span className="rotate-180 font-mono text-sm font-medium tracking-widest text-text-muted uppercase [writing-mode:vertical-rl]">
             {siteConfig.role}
           </span>
@@ -119,44 +144,41 @@ const HeroLeftGutter = () => {
   );
 };
 
-const HeroMobileMeta = () => {
+const HeroMobileHeader = () => {
   return (
     <StaggerItem
       variant="fade"
-      className="flex flex-col gap-2 border-b border-border-subtle pb-4 font-mono text-[10px] lg:hidden"
+      className="flex flex-col gap-1.5 border-b border-white/10 pb-5 lg:hidden"
     >
-      <div className="flex items-center justify-between">
-        <span className="font-clash text-sm font-bold tracking-wider text-text-high">
-          {siteConfig.name}
-        </span>
-        <span className="text-primary-signal">[{siteConfig.systemMetadata.buffer}]</span>
-      </div>
-      <div className="flex items-center justify-between text-[9px] text-text-dim">
-        <span>ARCH: DISTRIBUTED_EDGE</span>
-        <span>LOC: {siteConfig.coordinates}</span>
-      </div>
+      <CharacterMorph
+        texts={NAME_MORPH_TEXTS}
+        charDuration={0.4}
+        glass
+        className="font-clash text-xl font-semibold tracking-[0.12em] uppercase sm:text-2xl"
+      />
+      <span className="font-mono text-[10px] font-medium tracking-[0.24em] text-text-muted uppercase sm:text-xs">
+        {siteConfig.role}
+      </span>
     </StaggerItem>
   );
 };
 
 const HeroHeadline = () => {
   return (
-    <div className="flex select-none flex-col items-start font-clash text-[clamp(1.15rem,5.2vw,1.65rem)] uppercase sm:text-2xl md:text-3xl lg:text-5xl">
+    <div className="flex select-none flex-col items-start font-clash text-[clamp(1.1rem,5.8vw,1.75rem)] uppercase sm:text-2xl md:text-3xl lg:text-5xl">
       <StaggerItem variant="slide" className="whitespace-nowrap font-extrabold text-text-high">
         SYSTEMS THAT SCALE
       </StaggerItem>
-      <StaggerItem variant="slide" className="whitespace-nowrap font-extralight text-text-high">
-        INTERFACES THAT FEEL
+      <StaggerItem variant="slide" className="whitespace-nowrap font-extralight">
+        <ShinyText color="#9a9aa5" shineColor="#ffffff" speed={3} delay={2.5}>
+          INTERFACES THAT FEEL
+        </ShinyText>
       </StaggerItem>
-      <div className="relative">
-        <StaggerItem variant="slide" className="whitespace-nowrap font-extrabold text-text-high">
+      <StaggerItem variant="slide" className="whitespace-nowrap font-extrabold text-text-high">
+        <HighlightText variant="underline" color={'#2E5BFF'} delay={0.9} duration={0.9}>
           INEVITABLE
-        </StaggerItem>
-        <StaggerItem variant="grow" className="absolute bottom-0 left-0 h-0.5 w-full origin-left">
-          <div className="absolute inset-0 bg-primary-signal shadow-[0_0_8px_2px_rgba(46,91,255,0.7)]" />
-          <div className="absolute inset-0 bg-primary-signal blur-xs" />
-        </StaggerItem>
-      </div>
+        </HighlightText>
+      </StaggerItem>
     </div>
   );
 };
@@ -178,7 +200,7 @@ export const HeroSection = () => {
     <section
       id="biometric-overview"
       aria-label="Biometric Overview and Engineering Thesis"
-      className="relative mx-auto flex min-h-110 w-full max-w-340 flex-col justify-center overflow-hidden rounded-2xl border border-border-default bg-black p-5 shadow-[0_8px_32px_rgba(0,0,0,0.8)] sm:p-8 lg:h-180 lg:p-0"
+      className="relative mx-auto flex min-h-110 w-full max-w-340 flex-col justify-center overflow-hidden rounded-2xl bg-black px-5 pb-8 pt-14 shadow-[0_8px_32px_rgba(0,0,0,0.8)] sm:px-8 sm:pt-14 lg:h-180 lg:p-0"
     >
       <HeroBackground />
       <HeroCornerTelemetry />
@@ -186,15 +208,11 @@ export const HeroSection = () => {
       <HeroRuler />
       <Stagger
         trigger="mount"
-        className="relative z-10 flex flex-col gap-4 pt-8 sm:gap-6 sm:pt-10 lg:absolute lg:left-64 lg:top-44 lg:pt-0"
+        className="relative z-10 flex flex-col gap-4 sm:gap-6 lg:absolute lg:left-64 lg:top-44"
       >
-        <div
-          style={{
-            transitionDelay: '250ms',
-          }}
-        >
-          <HeroMobileMeta />
-          <div className="flex flex-col items-start gap-5 md:gap-6 lg:gap-14">
+        <div style={{ transitionDelay: '250ms' }}>
+          <HeroMobileHeader />
+          <div className="flex flex-col items-start gap-5 pt-6 md:gap-6 lg:gap-14 lg:pt-0">
             <HeroHeadline />
             <HeroDescription />
           </div>
