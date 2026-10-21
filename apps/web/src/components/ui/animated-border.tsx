@@ -1,8 +1,26 @@
 'use client';
 
 import { cn } from '@acme/ui';
-import { type ComponentProps, type Ref, useMemo } from 'react';
-import { useInView } from '@/components/ui/animated-border-utils/use-in-view';
+import { type ComponentProps, type Ref, useEffect, useMemo, useRef, useState } from 'react';
+
+function useInView<T extends Element>(options?: IntersectionObserverInit) {
+  const ref = useRef<T>(null);
+  const [inView, setInView] = useState(false);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry) setInView(entry.isIntersecting);
+    }, options);
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [options]);
+
+  return [ref, inView] as const;
+}
 
 function mergeRefs<T>(...refs: (Ref<T> | undefined)[]) {
   return (node: T | null) => {
@@ -15,14 +33,17 @@ function mergeRefs<T>(...refs: (Ref<T> | undefined)[]) {
 
 export interface AnimatedBorderProps extends ComponentProps<'div'> {
   duration?: number;
+
   color?: string;
+
   width?: number;
+
   contentClassName?: string;
 }
 
 export const AnimatedBorder = ({
   duration = 6,
-  color = 'var(--color-primary-signal)',
+  color = '#ffffff',
   width = 1,
   className,
   contentClassName,
@@ -38,14 +59,17 @@ export const AnimatedBorder = ({
     <div
       ref={mergedRef}
       data-slot="animated-border"
-      className={cn('relative isolate overflow-hidden rounded-2xl', className)}
+      className={cn(
+        'group relative isolate overflow-hidden rounded-2xl bg-border-subtle/40',
+        className,
+      )}
       style={{ padding: width, ...style }}
       {...props}
     >
       <span
         aria-hidden="true"
         data-slot="animated-border-light"
-        className="pointer-events-none absolute top-1/2 left-1/2 mt-[-100%] ml-[-100%] aspect-square w-[200%] animate-[spin_6s_linear_infinite] motion-reduce:animate-none"
+        className="pointer-events-none absolute top-1/2 left-1/2 mt-[-100%] ml-[-100%] aspect-square w-[200%] animate-spin motion-reduce:animate-none opacity-0 transition-opacity duration-500 group-hover:opacity-100"
         style={{
           background: `conic-gradient(from 0deg, transparent 0 62%, ${color} 82%, transparent 96%)`,
           animationDuration: `${duration}s`,
@@ -54,7 +78,10 @@ export const AnimatedBorder = ({
       />
       <div
         data-slot="animated-border-content"
-        className={cn('relative h-full rounded-[inherit]', contentClassName)}
+        className={cn(
+          'relative h-full rounded-[calc(1rem-1px)] bg-black text-text-high',
+          contentClassName,
+        )}
       >
         {children}
       </div>
