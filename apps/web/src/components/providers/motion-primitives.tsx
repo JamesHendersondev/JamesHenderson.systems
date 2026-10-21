@@ -26,7 +26,7 @@ const ITEM_VARIANTS = {
     hidden: { opacity: 0 },
     visible: {
       opacity: 1,
-      transition: { duration: 0.6, ease: MOTION_EASE }, // FIX: Sped up from 1.2s
+      transition: { duration: 0.6, ease: MOTION_EASE },
     },
   },
   rise: {
