@@ -1,9 +1,9 @@
 'use client';
 
-import Image from 'next/image';
+import * as m from 'motion/react-m';
 import * as React from 'react';
-import { Stagger, StaggerItem } from '@/components/providers/motion-primitives';
-import { AnimatedCard } from '@/components/ui/animated-card';
+import { MOTION_EASE, Stagger, StaggerItem } from '@/components/providers/motion-primitives';
+import { AnimatedBorder } from '@/components/ui/animated-border';
 import { CharacterMorph } from '@/components/ui/text-effects';
 
 const HeaderTitle = () => (
@@ -11,8 +11,8 @@ const HeaderTitle = () => (
     <StaggerItem variant="slide">
       <CharacterMorph
         texts={['ARSENAL']}
-        textured
-        className="font-clash text-[clamp(2.25rem,6vw,4.5rem)] font-extrabold tracking-wider text-text-high uppercase"
+        glass
+        className="font-clash text-[clamp(2.25rem,6vw,4.5rem)] font-extrabold tracking-wider uppercase"
       />
     </StaggerItem>
     <StaggerItem variant="fade">
@@ -41,27 +41,8 @@ const ArsenalHeader = () => (
   </div>
 );
 
-const ArsenalBackground = () => (
-  <div
-    aria-hidden="true"
-    className="pointer-events-none absolute inset-0 z-0 select-none overflow-hidden"
-  >
-    <div className="opacity-40">
-      <Image
-        src="/images/NoiseAndTexture.svg"
-        alt=""
-        fill
-        sizes="(min-width: 1360px) 1360px, 100vw"
-        className="object-cover object-center opacity-15"
-      />
-      <div className="absolute inset-0 bg-[radial-gradient(#D9D9D9_1px,transparent_1px)] bg-size-[28px_28px] opacity-15" />
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(0,0,0,0.2)_0%,rgba(0,0,0,0.6)_50%,#000000_80%)]" />
-    </div>
-  </div>
-);
-
 const TechBadge = ({ label }: { readonly label: string }) => (
-  <span className="inline-flex items-center rounded-sm border border-primary-signal/40 bg-primary-signal/5 px-2.5 py-1 font-mono text-[10px] font-semibold tracking-wider text-primary-signal uppercase transition-colors hover:border-primary-signal hover:text-text-high">
+  <span className="inline-flex items-center rounded-sm border border-border-subtle bg-transparent px-2.5 py-1 font-mono text-[10px] font-semibold tracking-wider text-primary-signal uppercase transition-colors hover:border-primary-signal hover:text-text-high">
     {label}
   </span>
 );
@@ -83,6 +64,31 @@ const TrendLine = ({ points }: { readonly points: string }) => (
   >
     <path d={points} />
   </svg>
+);
+
+const ArsenalCard = ({
+  className = '',
+  children,
+}: {
+  readonly className?: string;
+  readonly children: React.ReactNode;
+}) => (
+  <StaggerItem variant="rise" className={`flex ${className}`}>
+    <m.article
+      whileHover={{ y: -4 }}
+      transition={{ duration: 0.25, ease: MOTION_EASE }}
+      className="flex w-full min-w-0"
+    >
+      <AnimatedBorder
+        duration={4}
+        color="#ffffff"
+        className="w-full"
+        contentClassName="flex flex-col justify-between gap-8 p-5 sm:p-6 xl:p-8"
+      >
+        {children}
+      </AnimatedBorder>
+    </m.article>
+  </StaggerItem>
 );
 
 const CardCopy = ({
@@ -122,10 +128,10 @@ const CardBody = ({
 );
 
 const metricRowClass =
-  'border-border-subtle/50 flex items-center justify-between gap-3 border-b pb-3';
+  'flex items-center justify-between gap-3 border-b border-border-subtle/30 pb-3';
 
 const LiveMetricsPanel = () => (
-  <div className="flex w-full flex-col gap-4 font-mono md:w-64 md:flex-none lg:w-full xl:w-64">
+  <div className="flex w-full flex-col gap-4 rounded-xl border border-border-subtle/30 bg-transparent p-4 font-mono md:w-64 md:flex-none lg:w-full xl:w-64">
     <span className="text-xs font-semibold tracking-widest text-primary-signal uppercase">
       LIVE METRICS
     </span>
@@ -172,19 +178,17 @@ const LiveMetricsPanel = () => (
 const backendTags = ['NODE JS', 'TYPESCRIPT', 'HONO (EDGE)', 'DRIZZLE ORM', 'POSTGRESQL'] as const;
 
 const BackendCard = () => (
-  <StaggerItem variant="rise" className="flex lg:flex-[1.2]">
-    <AnimatedCard>
-      <CardBody>
-        <CardCopy
-          sysRef="BACKEND_CORE_V1.0"
-          title="DISTRIBUTED BACKENDS"
-          description="Engineering high-velocity, modular monoliths and edge-native APIs with strict type-safety and hexagonal architecture."
-        />
-        <LiveMetricsPanel />
-      </CardBody>
-      <TagList tags={backendTags} />
-    </AnimatedCard>
-  </StaggerItem>
+  <ArsenalCard className="lg:flex-[1.2]">
+    <CardBody>
+      <CardCopy
+        sysRef="BACKEND_CORE_V1.0"
+        title="DISTRIBUTED BACKENDS"
+        description="Engineering high-velocity, modular monoliths and edge-native APIs with strict type-safety and hexagonal architecture."
+      />
+      <LiveMetricsPanel />
+    </CardBody>
+    <TagList tags={backendTags} />
+  </ArsenalCard>
 );
 
 const securityLogs = [
@@ -207,11 +211,11 @@ const securityLogs = [
 ] as const;
 
 const SecurityTerminal = () => (
-  <div className="flex w-full min-w-0 flex-col gap-1 font-mono text-[9px] leading-tight xl:flex-1">
+  <div className="flex w-full min-w-0 flex-col gap-1 rounded-xl border border-border-subtle/30 bg-transparent p-4 font-mono text-[9px] leading-tight xl:flex-1">
     {securityLogs.map((log) => (
       <div key={log.line} className="flex items-start gap-2">
         <span className="flex-none text-primary-signal">{log.line}</span>
-        <span className="min-w-0  text-text-muted">
+        <span className="min-w-0 wrap-break-word text-text-muted">
           {log.tag} {log.text}
         </span>
       </div>
@@ -222,33 +226,31 @@ const SecurityTerminal = () => (
 const securityTags = ['OIDC', 'TOTP', 'KMS', 'PASETO', 'ARGON2ID'] as const;
 
 const SecurityCard = () => (
-  <StaggerItem variant="rise" className="flex lg:flex-1">
-    <AnimatedCard>
-      <CardBody stackUntilXl>
-        <div className="xl:w-60 xl:flex-none">
-          <CardCopy
-            sysRef="SECURITY_LAYER_V1.0"
-            title="SECURITY PROTOCOL"
-            description="Implementing modern authentication standards and cryptographic practices to ensure data integrity and user trust."
-          />
-        </div>
-        <SecurityTerminal />
-      </CardBody>
-      <TagList tags={securityTags} />
-    </AnimatedCard>
-  </StaggerItem>
+  <ArsenalCard className="lg:flex-1">
+    <CardBody stackUntilXl>
+      <div className="xl:w-60 xl:flex-none">
+        <CardCopy
+          sysRef="SECURITY_LAYER_V1.0"
+          title="SECURITY PROTOCOL"
+          description="Implementing modern authentication standards and cryptographic practices to ensure data integrity and user trust."
+        />
+      </div>
+      <SecurityTerminal />
+    </CardBody>
+    <TagList tags={securityTags} />
+  </ArsenalCard>
 );
 
 const pipelineSteps = ['BUILD', 'TEST', 'SCAN', 'DEPLOY'] as const;
 
 const PipelineNode = ({ label }: { readonly label: string }) => (
-  <div className="flex items-center justify-center rounded-lg border border-border-subtle bg-black px-4 py-3 text-center text-[9px] font-semibold tracking-wider text-text-high">
+  <div className="flex items-center justify-center rounded-lg border border-border-subtle bg-transparent px-4 py-3 text-center text-[9px] font-semibold tracking-wider text-text-high">
     {label}
   </div>
 );
 
 const InfraPipeline = () => (
-  <div className="flex w-full flex-col items-center gap-4 font-mono md:w-64 md:flex-none lg:w-full xl:w-64">
+  <div className="flex w-full flex-col items-center gap-4 rounded-xl border border-border-subtle/30 bg-transparent p-4 font-mono md:w-64 md:flex-none lg:w-full xl:w-64">
     <div className="flex items-center justify-center gap-6">
       <PipelineNode label="DOCKER" />
       <span className="text-primary-signal">→</span>
@@ -275,25 +277,23 @@ const InfraPipeline = () => (
 const infraTags = ['DOCKER', 'CLOUDFLARE', 'CLICKHOUSE', 'REDIS'] as const;
 
 const InfraCard = () => (
-  <StaggerItem variant="rise" className="flex lg:flex-[0.85]">
-    <AnimatedCard>
-      <CardBody>
-        <CardCopy
-          sysRef="INFRA_OPS_V1.0"
-          title="EDGE INFRA"
-          description="Resilient deployment pipelines and high-velocity data ingestion layers."
-        />
-        <InfraPipeline />
-      </CardBody>
-      <TagList tags={infraTags} />
-    </AnimatedCard>
-  </StaggerItem>
+  <ArsenalCard className="lg:flex-[0.85]">
+    <CardBody>
+      <CardCopy
+        sysRef="INFRA_OPS_V1.0"
+        title="EDGE INFRA"
+        description="Resilient deployment pipelines and high-velocity data ingestion layers."
+      />
+      <InfraPipeline />
+    </CardBody>
+    <TagList tags={infraTags} />
+  </ArsenalCard>
 );
 
-const blockClass = 'border-border-subtle bg-bg-elevated/20 rounded border';
+const blockClass = 'border-border-subtle bg-transparent rounded border';
 
 const InterfaceBlueprint = () => (
-  <div className="flex w-full flex-col gap-2 font-mono text-[8px] md:w-72 md:flex-none lg:w-full xl:w-72">
+  <div className="flex w-full flex-col gap-2 rounded-xl border border-border-subtle/30 bg-transparent p-4 font-mono text-[8px] md:w-72 md:flex-none lg:w-full xl:w-72">
     <span className="text-center text-text-dim">X: 728 / Y: 48</span>
     <div className="flex items-center gap-2">
       <span className="hidden w-12 flex-none text-text-dim xl:block">
@@ -301,7 +301,7 @@ const InterfaceBlueprint = () => (
         <br />
         Y: 100
       </span>
-      <div className="flex w-full min-w-0 flex-col gap-2 rounded border border-primary-signal/40 bg-black p-3">
+      <div className="flex w-full min-w-0 flex-col gap-2 rounded border border-primary-signal/40 bg-transparent p-3">
         <div className="flex items-center justify-between text-primary-signal/80">
           <span>TRIAD DOCK BLUEPRINT V1.2</span>
           <span aria-hidden="true">•••</span>
@@ -337,19 +337,17 @@ const InterfaceBlueprint = () => (
 const interfaceTags = ['NEXT.JS 15', 'REACT', 'TAILWIND CSS 4', 'FRAMER MOTION', 'GSAP'] as const;
 
 const InterfaceCard = () => (
-  <StaggerItem variant="rise" className="flex lg:flex-[1.15]">
-    <AnimatedCard>
-      <CardBody>
-        <CardCopy
-          sysRef="UI_SUBSYSTEM_V1.0"
-          title="PIXEL-PERFECT INTERFACES"
-          description="Translating complex data into intuitive, Tier-1 SaaS dashboards using modern rendering patterns."
-        />
-        <InterfaceBlueprint />
-      </CardBody>
-      <TagList tags={interfaceTags} />
-    </AnimatedCard>
-  </StaggerItem>
+  <ArsenalCard className="lg:flex-[1.15]">
+    <CardBody>
+      <CardCopy
+        sysRef="UI_SUBSYSTEM_V1.0"
+        title="PIXEL-PERFECT INTERFACES"
+        description="Translating complex data into intuitive, Tier-1 SaaS dashboards using modern rendering patterns."
+      />
+      <InterfaceBlueprint />
+    </CardBody>
+    <TagList tags={interfaceTags} />
+  </ArsenalCard>
 );
 
 export const ArsenalSection = () => (
@@ -371,6 +369,5 @@ export const ArsenalSection = () => (
         </div>
       </div>
     </Stagger>
-    <ArsenalBackground />
   </section>
 );
