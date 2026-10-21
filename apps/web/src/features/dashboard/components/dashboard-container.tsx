@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { Reveal } from '@/components/motion-primitives';
+import { Reveal } from '@/components/providers/motion-primitives';
 
 export interface DashboardContainerProps {
   readonly children: React.ReactNode;

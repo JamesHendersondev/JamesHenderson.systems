@@ -1,4 +1,4 @@
-import { Stagger, StaggerItem } from '@/components/motion-primitives';
+import { Stagger, StaggerItem } from '@/components/providers/motion-primitives';
 
 const HeaderProbe = () => (
   <StaggerItem

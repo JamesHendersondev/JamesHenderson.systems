@@ -1,7 +1,7 @@
 import * as m from 'motion/react-m';
 import Image from 'next/image';
 import * as React from 'react';
-import { MOTION_EASE, Stagger, StaggerItem } from '@/components/motion-primitives';
+import { MOTION_EASE, Stagger, StaggerItem } from '@/components/providers/motion-primitives';
 
 const HeaderTitle = () => (
   <div className="flex flex-col gap-1">

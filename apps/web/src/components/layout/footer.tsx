@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { Stagger, StaggerItem } from '@/components/motion-primitives';
+import { Stagger, StaggerItem } from '@/components/providers/motion-primitives';
 import { siteConfig } from '@/config/site';
 
 interface DirectoryNode {

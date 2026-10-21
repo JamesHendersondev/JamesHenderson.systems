@@ -1,5 +1,5 @@
 import Image from 'next/image';
-import { Reveal, Stagger, StaggerItem } from '@/components/motion-primitives';
+import { Reveal, Stagger, StaggerItem } from '@/components/providers/motion-primitives';
 import { siteConfig } from '@/config/site';
 
 const HeroBackground = () => {

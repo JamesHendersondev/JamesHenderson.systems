@@ -2,10 +2,10 @@ import '@/styles/globals.css';
 
 import type { Metadata, Viewport } from 'next';
 import localFont from 'next/font/local';
-import { Footer } from '@/components/footer';
-import { MotionProvider } from '@/components/motion-primitives';
-import { NavigationHud } from '@/components/navigation-hud';
-import { SmoothScroll } from '@/components/smooth-scroll';
+import { Footer } from '@/components/layout/footer';
+import { NavigationHud } from '@/components/layout/navigation-hud';
+import { MotionProvider } from '@/components/providers/motion-primitives';
+import { SmoothScroll } from '@/components/providers/smooth-scroll';
 import { siteConfig } from '@/config/site';
 
 const syne = localFont({
