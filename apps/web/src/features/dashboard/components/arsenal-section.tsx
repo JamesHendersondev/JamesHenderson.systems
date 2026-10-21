@@ -4,16 +4,21 @@ import * as m from 'motion/react-m';
 import * as React from 'react';
 import { MOTION_EASE, Stagger, StaggerItem } from '@/components/providers/motion-primitives';
 import { AnimatedBorder } from '@/components/ui/animated-border';
-import { CharacterMorph } from '@/components/ui/text-effects';
 
 const HeaderTitle = () => (
   <div className="flex flex-col gap-1">
     <StaggerItem variant="slide">
-      <CharacterMorph
-        texts={['ARSENAL']}
-        glass
-        className="font-clash text-[clamp(2.25rem,6vw,4.5rem)] font-extrabold tracking-wider uppercase"
-      />
+      <h2 className="font-clash text-4xl font-extrabold tracking-wider text-text-high uppercase sm:text-6xl xl:text-7xl">
+        <span className="relative inline-grid">
+          <span className="col-start-1 row-start-1">ARSENAL</span>
+          <span
+            aria-hidden="true"
+            className="pointer-events-none col-start-1 row-start-1 bg-[url('/images/NoiseAndTexture.svg')] bg-repeat bg-clip-text text-transparent opacity-20 [-webkit-background-clip:text]"
+          >
+            ARSENAL
+          </span>
+        </span>
+      </h2>
     </StaggerItem>
     <StaggerItem variant="fade">
       <span className="font-mono text-xs font-semibold tracking-widest text-primary-signal uppercase sm:text-sm">
