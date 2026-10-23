@@ -1,3 +1,5 @@
+'use client';
+
 import { Stagger, StaggerItem } from '@/components/providers/motion-primitives';
 
 const HeaderProbe = () => (
@@ -21,11 +23,16 @@ const HeaderTitle = () => (
         PROOF_OF_BUILD
       </h2>
     </StaggerItem>
+    <StaggerItem variant="fade">
+      <span className="font-mono text-[11px] font-semibold tracking-wider text-primary-signal uppercase sm:text-xs">
+        [ INTEGRITY: PRODUCTION_READY {'//'} SPEC: 2026_V1 ]
+      </span>
+    </StaggerItem>
   </div>
 );
 
 const ProofOfBuildHeader = () => (
-  <header className="z-10 flex flex-col-reverse justify-between gap-6 border-b border-border-subtle pb-8 md:flex-row md:items-start">
+  <header className="z-10 flex flex-col justify-between gap-6 border-b border-border-subtle pb-8 md:flex-row md:items-start">
     <HeaderProbe />
     <HeaderTitle />
   </header>
@@ -35,9 +42,9 @@ export const ProofOfBuildSection = () => (
   <section
     id="proof-of-build"
     aria-label="Proof of Build Project Showcase"
-    className="relative flex w-full flex-col gap-12"
+    className="relative flex w-full flex-col gap-10"
   >
-    <Stagger trigger="view" className="flex flex-col gap-12">
+    <Stagger trigger="view" className="flex flex-col gap-10">
       <ProofOfBuildHeader />
     </Stagger>
   </section>
