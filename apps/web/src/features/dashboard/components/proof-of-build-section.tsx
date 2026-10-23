@@ -1,6 +1,49 @@
 'use client';
 
-import { Stagger, StaggerItem } from '@/components/providers/motion-primitives';
+import * as m from 'motion/react-m';
+import Image from 'next/image';
+import { MOTION_EASE, Stagger, StaggerItem } from '@/components/providers/motion-primitives';
+import { AnimatedBorder } from '@/components/ui/animated-border';
+
+export interface ProjectLogEntry {
+  readonly tag: string;
+  readonly content: string;
+}
+
+export interface ProjectItem {
+  readonly id: string;
+  readonly sectorId: string;
+  readonly sectorAddr: string;
+  readonly title: string;
+  readonly githubUrl: string;
+  readonly imageSrc: string;
+  readonly imageAlt: string;
+  readonly logs: readonly ProjectLogEntry[];
+  readonly capabilities: readonly string[];
+}
+
+const AXIOM_ITEM: ProjectItem = {
+  id: 'AX-01',
+  sectorId: '01',
+  sectorAddr: '0xAXIOM_CORE',
+  title: 'AXIOM_AUTH',
+  githubUrl: 'https://github.com/james',
+  imageSrc: '/images/proof-of-build/axiom-auth.png',
+  imageAlt: 'Axiom Auth PASETO v4 isolate telemetry chamber',
+  logs: [
+    {
+      tag: '[ LOG_ENTRY: TRUST_DECAY ]',
+      content:
+        'Legacy auth systems leak trust. JWTs are predictable, sessions are fragile, and scaling edge auth is a nightmare.',
+    },
+    {
+      tag: '[ LOG_ENTRY: ISOLATE_RESOLUTION ]',
+      content:
+        'PASETO v4 + Cloudflare Workers + Upstash Redis. Stateless, tamper-proof sessions with cryptographic guarantees and <20ms verification.',
+    },
+  ],
+  capabilities: ['ED25519', 'PASETO_V4', 'HONO', 'DRIZZLE'],
+};
 
 const HeaderProbe = () => (
   <StaggerItem
@@ -38,6 +81,105 @@ const ProofOfBuildHeader = () => (
   </header>
 );
 
+const CapabilityBadge = ({ label }: { readonly label: string }) => (
+  <span className="inline-flex items-center rounded-sm border border-border-subtle bg-transparent px-2.5 py-1 font-mono text-[10px] font-semibold tracking-wider text-primary-signal uppercase transition-colors hover:border-primary-signal hover:text-text-high">
+    [ {label} ]
+  </span>
+);
+
+const LogBlock = ({ entry }: { readonly entry: ProjectLogEntry }) => (
+  <div className="flex flex-col gap-1.5">
+    <span className="font-mono text-xs font-semibold tracking-wider text-primary-signal uppercase">
+      {entry.tag}
+    </span>
+    <p className="font-sans text-xs leading-relaxed text-text-muted sm:text-sm">{entry.content}</p>
+  </div>
+);
+
+const CapabilitiesGroup = ({ capabilities }: { readonly capabilities: readonly string[] }) => (
+  <div className="flex flex-col gap-2 pt-2">
+    <span className="font-mono text-[10px] font-semibold tracking-widest text-text-dim uppercase">
+      CAPABILITIES
+    </span>
+    <div className="flex flex-wrap gap-2">
+      {capabilities.map((cap) => (
+        <CapabilityBadge key={cap} label={cap} />
+      ))}
+    </div>
+  </div>
+);
+
+const CardMeta = ({ id, githubUrl }: { readonly id: string; readonly githubUrl: string }) => (
+  <div className="flex items-center justify-between gap-4">
+    <span className="font-mono text-[10px] text-text-dim uppercase sm:text-xs">
+      [ PROJECT_ID: {id} ]
+    </span>
+    <a
+      href={githubUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="View Project Source Code on GitHub"
+      className="flex size-7 items-center justify-center rounded-lg border border-border-subtle bg-black text-zinc-400 transition-all hover:scale-110 hover:border-primary-signal hover:text-white active:scale-95"
+    >
+      <Image src="/icon/Github.svg" width={16} height={16} alt="GitHub icon" priority />
+    </a>
+  </div>
+);
+
+const CardTitle = ({ title }: { readonly title: string }) => (
+  <h3 className="font-clash text-3xl font-extrabold tracking-wide text-text-high uppercase sm:text-4xl md:text-5xl">
+    {title}
+  </h3>
+);
+
+const CardVisual = ({ src, alt }: { readonly src: string; readonly alt: string }) => (
+  <div className="relative flex aspect-4/3 w-full items-center justify-center overflow-hidden rounded-xl p-2 lg:h-full lg:w-5/12 lg:min-w-80">
+    <div
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(46,91,255,0.12)_0%,transparent_70%)]"
+    />
+    <div className="relative h-full w-full">
+      <Image
+        src={src}
+        alt={alt}
+        fill
+        sizes="(min-width: 1024px) 40vw, 90vw"
+        className="object-contain object-center transition-transform duration-500 group-hover:scale-105"
+        priority
+      />
+    </div>
+  </div>
+);
+
+const ProjectCard = ({ project }: { readonly project: ProjectItem }) => (
+  <StaggerItem variant="rise" className="flex w-full min-w-0">
+    <m.article
+      whileHover={{ y: -4 }}
+      transition={{ duration: 0.25, ease: MOTION_EASE }}
+      className="flex w-full min-w-0"
+    >
+      <AnimatedBorder
+        duration={4}
+        color="#ffffff"
+        className="w-full"
+        contentClassName="flex flex-col justify-between gap-8 p-6 sm:p-8 xl:p-10 lg:flex-row lg:items-center"
+      >
+        <div className="flex w-full flex-col justify-between gap-6 lg:w-7/12">
+          <CardMeta id={project.id} githubUrl={project.githubUrl} />
+          <CardTitle title={project.title} />
+          <div className="flex flex-col gap-5">
+            {project.logs.map((log) => (
+              <LogBlock key={log.tag} entry={log} />
+            ))}
+          </div>
+          <CapabilitiesGroup capabilities={project.capabilities} />
+        </div>
+        <CardVisual src={project.imageSrc} alt={project.imageAlt} />
+      </AnimatedBorder>
+    </m.article>
+  </StaggerItem>
+);
+
 export const ProofOfBuildSection = () => (
   <section
     id="proof-of-build"
@@ -46,6 +188,9 @@ export const ProofOfBuildSection = () => (
   >
     <Stagger trigger="view" className="flex flex-col gap-10">
       <ProofOfBuildHeader />
+      <div className="flex flex-col gap-8">
+        <ProjectCard project={AXIOM_ITEM} />
+      </div>
     </Stagger>
   </section>
 );
