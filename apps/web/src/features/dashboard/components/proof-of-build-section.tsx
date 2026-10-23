@@ -271,35 +271,53 @@ const ProjectCard = ({
 const SectorRailItem = ({
   sectorId,
   sectorAddr,
+  lineWidth,
 }: {
   readonly sectorId: string;
   readonly sectorAddr: string;
+  readonly lineWidth: string;
 }) => (
-  <div className="flex flex-col items-center gap-4">
-    <span className="font-mono text-xs font-bold text-primary-signal">{sectorId}</span>
-    <span className="rotate-180 font-mono text-[9px] tracking-widest text-text-dim uppercase [writing-mode:vertical-rl]">
-      [ SECTOR_{sectorId} {'//'} ADDR: {sectorAddr} ]
-    </span>
-    <div className="relative flex h-8 w-px items-center justify-center bg-primary-signal/40">
-      <span className="absolute -bottom-1 h-1.5 w-1.5 rounded-full bg-primary-signal shadow-[0_0_8px_rgba(46,91,255,0.8)]" />
+  <div className="relative flex items-center">
+    <div className="flex flex-col items-center gap-4">
+      <span className="font-mono text-base font-bold text-primary-signal">{sectorId}</span>
+      <span className="rotate-180 font-mono text-xs font-normal tracking-wider text-text-dim uppercase [writing-mode:vertical-rl]">
+        [ SECTOR_{sectorId} {'//'} ADDR: <span className="text-primary-signal">{sectorAddr}</span> ]
+      </span>
+    </div>
+    <div className={`relative flex items-center ${lineWidth} pl-4`}>
+      <div className="h-px w-full bg-primary-signal/70 shadow-[0_0_8px_rgba(46,91,255,0.4)]" />
+      <div className="flex items-center gap-0.5">
+        <span className="size-2 rounded-full bg-primary-signal shadow-[0_0_8px_rgba(46,91,255,0.8)]" />
+        <span className="size-1 rounded-full bg-blue-950" />
+      </div>
     </div>
   </div>
 );
 
-const SectorRail = () => (
-  <aside
-    aria-hidden="true"
-    className="absolute bottom-6 left-0 top-6 hidden w-16 select-none flex-col justify-around border-r border-border-subtle/50 py-12 lg:flex"
-  >
-    {PROJECTS.map((project) => (
-      <SectorRailItem
-        key={project.id}
-        sectorId={project.sectorId}
-        sectorAddr={project.sectorAddr}
-      />
-    ))}
-  </aside>
-);
+const SectorRail = () => {
+  const getLineWidth = (index: number) => {
+    if (index === 0) return 'w-16 xl:w-20';
+    if (index === 1) return 'w-28 xl:w-40';
+    return 'w-40 xl:w-60';
+  };
+
+  return (
+    <aside
+      aria-hidden="true"
+      className="absolute bottom-10 left-0 top-16 hidden select-none flex-col justify-between py-12 lg:flex"
+    >
+      <div className="absolute bottom-12 left-2.5 top-12 w-px bg-primary-signal/30 shadow-[0_0_8px_rgba(46,91,255,0.3)]" />
+      {PROJECTS.map((project, index) => (
+        <SectorRailItem
+          key={project.id}
+          sectorId={project.sectorId}
+          sectorAddr={project.sectorAddr}
+          lineWidth={getLineWidth(index)}
+        />
+      ))}
+    </aside>
+  );
+};
 
 export const ProofOfBuildSection = () => {
   const getOffset = (index: number) => {
@@ -317,7 +335,7 @@ export const ProofOfBuildSection = () => {
       <BackgroundCodeWatermark />
       <Stagger trigger="view" className="flex flex-col gap-10">
         <ProofOfBuildHeader />
-        <div className="relative flex w-full flex-col gap-6 lg:pl-20">
+        <div className="relative flex w-full flex-col gap-6 lg:pl-32 xl:pl-44">
           <SectorRail />
           <div className="flex flex-col gap-8">
             {PROJECTS.map((project, index) => (
