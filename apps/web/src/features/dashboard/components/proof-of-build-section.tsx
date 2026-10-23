@@ -45,6 +45,53 @@ const AXIOM_ITEM: ProjectItem = {
   capabilities: ['ED25519', 'PASETO_V4', 'HONO', 'DRIZZLE'],
 };
 
+const SONDERIX_ITEM: ProjectItem = {
+  id: 'SX-01',
+  sectorId: '02',
+  sectorAddr: '0xSONDERIX_SUB',
+  title: 'SONDERIX_CORE',
+  githubUrl: 'https://github.com/james',
+  imageSrc: '/images/proof-of-build/sonderix-core.png',
+  imageAlt: 'Sonderix Core hexagonal billing engine model',
+  logs: [
+    {
+      tag: '[ LOG_ENTRY: DOMAIN_ENTROPY ]',
+      content:
+        'Monetization logic scattered across services leads to billing bugs, failed payments, and angry customers.',
+    },
+    {
+      tag: '[ LOG_ENTRY: PIPELINE_LOGIC ]',
+      content:
+        'Centralized billing domain with Stripe subscriptions, usage tracking, and idempotent webhooks. Scalable, observable, and fraud-resistant.',
+    },
+  ],
+  capabilities: ['STRIPE', 'TYPESCRIPT', 'BULLMQ', 'POSTGRES'],
+};
+
+const COMMIT_GEN_ITEM: ProjectItem = {
+  id: 'CG-01',
+  sectorId: '03',
+  sectorAddr: '0xSEMANTIC_REF',
+  title: 'AI_COMMIT_GEN',
+  githubUrl: 'https://github.com/james',
+  imageSrc: '/images/proof-of-build/ai-commit-gen.png',
+  imageAlt: 'AI Commit Gen semantic diff terminal engine',
+  logs: [
+    {
+      tag: '[ LOG_ENTRY: SEMANTIC_NOISE ]',
+      content: 'Bad commit messages kill velocity and make changelogs useless.',
+    },
+    {
+      tag: '[ LOG_ENTRY: LOGIC_SYNTHESIS ]',
+      content:
+        'LLM-powered semantic analysis of diffs to generate consistent, informative, and automation-ready Conventional Commits.',
+    },
+  ],
+  capabilities: ['OLLAMA', 'GEMINI', 'COMMANDER', 'ZOD'],
+};
+
+const PROJECTS: readonly ProjectItem[] = [AXIOM_ITEM, SONDERIX_ITEM, COMMIT_GEN_ITEM];
+
 const HeaderProbe = () => (
   <StaggerItem
     variant="fade"
@@ -189,7 +236,9 @@ export const ProofOfBuildSection = () => (
     <Stagger trigger="view" className="flex flex-col gap-10">
       <ProofOfBuildHeader />
       <div className="flex flex-col gap-8">
-        <ProjectCard project={AXIOM_ITEM} />
+        {PROJECTS.map((project) => (
+          <ProjectCard key={project.id} project={project} />
+        ))}
       </div>
     </Stagger>
   </section>
