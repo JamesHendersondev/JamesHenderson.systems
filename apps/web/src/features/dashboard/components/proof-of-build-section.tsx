@@ -227,6 +227,39 @@ const ProjectCard = ({ project }: { readonly project: ProjectItem }) => (
   </StaggerItem>
 );
 
+const SectorRailItem = ({
+  sectorId,
+  sectorAddr,
+}: {
+  readonly sectorId: string;
+  readonly sectorAddr: string;
+}) => (
+  <div className="flex flex-col items-center gap-4">
+    <span className="font-mono text-xs font-bold text-primary-signal">{sectorId}</span>
+    <span className="rotate-180 font-mono text-[9px] tracking-widest text-text-dim uppercase [writing-mode:vertical-rl]">
+      [ SECTOR_{sectorId} {'//'} ADDR: {sectorAddr} ]
+    </span>
+    <div className="relative flex h-8 w-px items-center justify-center bg-primary-signal/40">
+      <span className="absolute -bottom-1 h-1.5 w-1.5 rounded-full bg-primary-signal shadow-[0_0_8px_rgba(46,91,255,0.8)]" />
+    </div>
+  </div>
+);
+
+const SectorRail = () => (
+  <aside
+    aria-hidden="true"
+    className="absolute bottom-6 left-0 top-6 hidden w-16 select-none flex-col justify-around border-r border-border-subtle/50 py-12 lg:flex"
+  >
+    {PROJECTS.map((project) => (
+      <SectorRailItem
+        key={project.id}
+        sectorId={project.sectorId}
+        sectorAddr={project.sectorAddr}
+      />
+    ))}
+  </aside>
+);
+
 export const ProofOfBuildSection = () => (
   <section
     id="proof-of-build"
@@ -235,10 +268,13 @@ export const ProofOfBuildSection = () => (
   >
     <Stagger trigger="view" className="flex flex-col gap-10">
       <ProofOfBuildHeader />
-      <div className="flex flex-col gap-8">
-        {PROJECTS.map((project) => (
-          <ProjectCard key={project.id} project={project} />
-        ))}
+      <div className="relative flex w-full flex-col gap-6 lg:pl-20">
+        <SectorRail />
+        <div className="flex flex-col gap-8">
+          {PROJECTS.map((project) => (
+            <ProjectCard key={project.id} project={project} />
+          ))}
+        </div>
       </div>
     </Stagger>
   </section>
