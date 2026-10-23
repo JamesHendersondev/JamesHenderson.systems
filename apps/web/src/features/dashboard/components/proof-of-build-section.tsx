@@ -5,12 +5,12 @@ import Image from 'next/image';
 import { MOTION_EASE, Stagger, StaggerItem } from '@/components/providers/motion-primitives';
 import { AnimatedBorder } from '@/components/ui/animated-border';
 
-export interface ProjectLogEntry {
+interface ProjectLogEntry {
   readonly tag: string;
   readonly content: string;
 }
 
-export interface ProjectItem {
+interface ProjectItem {
   readonly id: string;
   readonly sectorId: string;
   readonly sectorAddr: string;
@@ -28,7 +28,7 @@ const AXIOM_ITEM: ProjectItem = {
   sectorAddr: '0xAXIOM_CORE',
   title: 'AXIOM_AUTH',
   githubUrl: 'https://github.com/james',
-  imageSrc: '/images/proof-of-build/axiom-auth.png',
+  imageSrc: '/images/proof-of-build/AxiomAuth.png',
   imageAlt: 'Axiom Auth PASETO v4 isolate telemetry chamber',
   logs: [
     {
@@ -51,7 +51,7 @@ const SONDERIX_ITEM: ProjectItem = {
   sectorAddr: '0xSONDERIX_SUB',
   title: 'SONDERIX_CORE',
   githubUrl: 'https://github.com/james',
-  imageSrc: '/images/proof-of-build/sonderix-core.png',
+  imageSrc: '/images/proof-of-build/SonderixCore.png',
   imageAlt: 'Sonderix Core hexagonal billing engine model',
   logs: [
     {
@@ -74,7 +74,7 @@ const COMMIT_GEN_ITEM: ProjectItem = {
   sectorAddr: '0xSEMANTIC_REF',
   title: 'AI_COMMIT_GEN',
   githubUrl: 'https://github.com/james',
-  imageSrc: '/images/proof-of-build/ai-commit-gen.png',
+  imageSrc: '/images/proof-of-build/AiCommitGen.png',
   imageAlt: 'AI Commit Gen semantic diff terminal engine',
   logs: [
     {
