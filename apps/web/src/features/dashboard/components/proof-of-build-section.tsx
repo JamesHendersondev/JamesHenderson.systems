@@ -129,24 +129,22 @@ const ProofOfBuildHeader = () => (
 );
 
 const CapabilityBadge = ({ label }: { readonly label: string }) => (
-  <span className="inline-flex items-center rounded-sm border border-border-subtle bg-transparent px-2.5 py-1 font-mono text-[10px] font-semibold tracking-wider text-primary-signal uppercase transition-colors hover:border-primary-signal hover:text-text-high">
+  <span className="inline-flex items-center rounded-sm border border-primary-dim bg-transparent px-2.5 py-1 font-mono text-[10px] font-normal tracking-wider text-text-muted uppercase transition-colors hover:border-primary-signal hover:text-text-high">
     [ {label} ]
   </span>
 );
 
 const LogBlock = ({ entry }: { readonly entry: ProjectLogEntry }) => (
-  <div className="flex flex-col gap-1.5">
-    <span className="font-mono text-xs font-semibold tracking-wider text-primary-signal uppercase">
-      {entry.tag}
-    </span>
-    <p className="font-sans text-xs leading-relaxed text-text-muted sm:text-sm">{entry.content}</p>
+  <div className="flex flex-col gap-1">
+    <span className="font-mono text-xs font-normal text-primary-signal">{entry.tag}</span>
+    <p className="font-sans text-sm font-normal leading-relaxed text-text-muted">{entry.content}</p>
   </div>
 );
 
 const CapabilitiesGroup = ({ capabilities }: { readonly capabilities: readonly string[] }) => (
   <div className="flex flex-col gap-2 pt-2">
-    <span className="font-mono text-[10px] font-semibold tracking-widest text-text-dim uppercase">
-      CAPABILITIES
+    <span className="font-mono text-xs font-normal text-primary-signal uppercase">
+      Capabilities
     </span>
     <div className="flex flex-wrap gap-2">
       {capabilities.map((cap) => (
@@ -156,9 +154,19 @@ const CapabilitiesGroup = ({ capabilities }: { readonly capabilities: readonly s
   </div>
 );
 
-const CardMeta = ({ id, githubUrl }: { readonly id: string; readonly githubUrl: string }) => (
-  <div className="flex items-center justify-between gap-4">
-    <span className="font-mono text-[10px] text-text-dim uppercase sm:text-xs">
+const GitHubIcon = () => (
+  <svg
+    viewBox="0 0 24 24"
+    aria-hidden="true"
+    className="size-5 fill-white transition-opacity hover:opacity-100"
+  >
+    <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z" />
+  </svg>
+);
+
+const CardHeaderRow = ({ id, githubUrl }: { readonly id: string; readonly githubUrl: string }) => (
+  <div className="flex items-center justify-between">
+    <span className="font-mono text-[10px] font-bold text-text-high uppercase">
       [ PROJECT_ID: {id} ]
     </span>
     <a
@@ -166,32 +174,26 @@ const CardMeta = ({ id, githubUrl }: { readonly id: string; readonly githubUrl: 
       target="_blank"
       rel="noopener noreferrer"
       aria-label="View Project Source Code on GitHub"
-      className="flex size-7 items-center justify-center rounded-lg border border-border-subtle bg-black text-zinc-400 transition-all hover:scale-110 hover:border-primary-signal hover:text-white active:scale-95"
+      className="flex size-8 items-center justify-center rounded-full bg-transparent opacity-80 transition-opacity hover:opacity-100"
     >
-      <Image src="/icon/Github.svg" width={16} height={16} alt="GitHub icon" priority />
+      <GitHubIcon />
     </a>
   </div>
 );
 
-const CardTitle = ({ title }: { readonly title: string }) => (
-  <h3 className="font-clash text-3xl font-extrabold tracking-wide text-text-high uppercase sm:text-4xl md:text-5xl">
-    {title}
-  </h3>
-);
-
 const CardVisual = ({ src, alt }: { readonly src: string; readonly alt: string }) => (
-  <div className="relative flex aspect-4/3 w-full items-center justify-center overflow-hidden rounded-xl p-2 lg:h-full lg:w-5/12 lg:min-w-80">
+  <div className="relative flex aspect-4/3 w-full items-center justify-center overflow-hidden lg:h-full lg:w-[48%]">
     <div
       aria-hidden="true"
-      className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(46,91,255,0.12)_0%,transparent_70%)]"
+      className="pointer-events-none absolute inset-0 -top-6 left-10 size-[420px] rounded-full bg-blue-600/10 blur-3xl"
     />
-    <div className="relative h-full w-full">
+    <div className="relative h-64 w-full sm:h-72">
       <Image
         src={src}
         alt={alt}
         fill
-        sizes="(min-width: 1024px) 40vw, 90vw"
-        className="object-contain object-center transition-transform duration-500 group-hover:scale-105"
+        sizes="(min-width: 1024px) 45vw, 90vw"
+        className="object-contain object-center drop-shadow-[0_10px_20px_rgba(0,0,0,0.8)]"
         priority
       />
     </div>
@@ -209,12 +211,14 @@ const ProjectCard = ({ project }: { readonly project: ProjectItem }) => (
         duration={4}
         color="#ffffff"
         className="w-full"
-        contentClassName="flex flex-col justify-between gap-8 p-6 sm:p-8 xl:p-10 lg:flex-row lg:items-center"
+        contentClassName="relative flex flex-col justify-between gap-6 overflow-hidden rounded-2xl bg-zinc-950 p-6 sm:p-10 lg:flex-row lg:items-center"
       >
-        <div className="flex w-full flex-col justify-between gap-6 lg:w-7/12">
-          <CardMeta id={project.id} githubUrl={project.githubUrl} />
-          <CardTitle title={project.title} />
-          <div className="flex flex-col gap-5">
+        <div className="flex w-full flex-col justify-between gap-5 lg:w-[52%]">
+          <CardHeaderRow id={project.id} githubUrl={project.githubUrl} />
+          <h3 className="font-clash text-4xl font-bold tracking-wide text-text-high uppercase sm:text-5xl">
+            {project.title}
+          </h3>
+          <div className="flex flex-col gap-4">
             {project.logs.map((log) => (
               <LogBlock key={log.tag} entry={log} />
             ))}
