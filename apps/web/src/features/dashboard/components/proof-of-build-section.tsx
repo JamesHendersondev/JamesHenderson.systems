@@ -92,6 +92,37 @@ const COMMIT_GEN_ITEM: ProjectItem = {
 
 const PROJECTS: readonly ProjectItem[] = [AXIOM_ITEM, SONDERIX_ITEM, COMMIT_GEN_ITEM];
 
+const BackgroundCodeWatermark = () => (
+  <div
+    aria-hidden="true"
+    className="pointer-events-none absolute left-36 top-16 hidden select-none font-mono text-[10px] leading-4 text-white/5 blur-[0.5px] lg:block"
+  >
+    <pre className="font-mono">
+      {`// [01] SYSTEM_CORE: DATA_MODELING (SCHEMA)
+model User {
+  id                String     @id @default(cuid())
+  email             String     @unique
+  sessions          Session[]
+  subscription      Subscription?
+}
+
+// [02] ASYNC_PIPELINE: TRANSACTIONAL_OUTBOX
+export async function processOutbox() {
+  const batch = await db.outbox.findMany({ where: { status: 'PENDING' } });
+  for (const event of batch) {
+    await producer.publish(redisConstants.stream.authEvents, event.payload);
+  }
+}
+
+// [03] EDGE_SECURITY: V8_ISOLATE_MIDDLEWARE
+app.use('*', secureHeaders({
+  strictTransportSecurity: 'max-age=63072000; includeSubDomains',
+  contentSecurityPolicy: { defaultSrc: ["'none'"] }
+}));`}
+    </pre>
+  </div>
+);
+
 const HeaderProbe = () => (
   <StaggerItem
     variant="fade"
@@ -200,8 +231,14 @@ const CardVisual = ({ src, alt }: { readonly src: string; readonly alt: string }
   </div>
 );
 
-const ProjectCard = ({ project }: { readonly project: ProjectItem }) => (
-  <StaggerItem variant="rise" className="flex w-full min-w-0">
+const ProjectCard = ({
+  project,
+  offsetClass,
+}: {
+  readonly project: ProjectItem;
+  readonly offsetClass: string;
+}) => (
+  <StaggerItem variant="rise" className={`flex w-full min-w-0 transition-transform ${offsetClass}`}>
     <m.article
       whileHover={{ y: -4 }}
       transition={{ duration: 0.25, ease: MOTION_EASE }}
@@ -264,22 +301,31 @@ const SectorRail = () => (
   </aside>
 );
 
-export const ProofOfBuildSection = () => (
-  <section
-    id="proof-of-build"
-    aria-label="Proof of Build Project Showcase"
-    className="relative flex w-full flex-col gap-10"
-  >
-    <Stagger trigger="view" className="flex flex-col gap-10">
-      <ProofOfBuildHeader />
-      <div className="relative flex w-full flex-col gap-6 lg:pl-20">
-        <SectorRail />
-        <div className="flex flex-col gap-8">
-          {PROJECTS.map((project) => (
-            <ProjectCard key={project.id} project={project} />
-          ))}
+export const ProofOfBuildSection = () => {
+  const getOffset = (index: number) => {
+    if (index === 1) return 'lg:ml-12 xl:ml-20';
+    if (index === 2) return 'lg:ml-24 xl:ml-40';
+    return 'lg:ml-0';
+  };
+
+  return (
+    <section
+      id="proof-of-build"
+      aria-label="Proof of Build Project Showcase"
+      className="relative flex w-full flex-col gap-10"
+    >
+      <BackgroundCodeWatermark />
+      <Stagger trigger="view" className="flex flex-col gap-10">
+        <ProofOfBuildHeader />
+        <div className="relative flex w-full flex-col gap-6 lg:pl-20">
+          <SectorRail />
+          <div className="flex flex-col gap-8">
+            {PROJECTS.map((project, index) => (
+              <ProjectCard key={project.id} project={project} offsetClass={getOffset(index)} />
+            ))}
+          </div>
         </div>
-      </div>
-    </Stagger>
-  </section>
-);
+      </Stagger>
+    </section>
+  );
+};
