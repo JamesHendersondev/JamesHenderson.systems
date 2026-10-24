@@ -92,22 +92,34 @@ const COMMIT_GEN_ITEM: ProjectItem = {
 
 const PROJECTS: readonly ProjectItem[] = [AXIOM_ITEM, SONDERIX_ITEM, COMMIT_GEN_ITEM];
 
-const getLineWidth = (index: number): string => {
-  if (index === 0) return 'w-16 xl:w-20';
-  if (index === 1) return 'w-24 xl:w-36';
-  return 'w-32 xl:w-48';
-};
-
-const getOffset = (index: number): string => {
-  if (index === 1) return 'lg:ml-8 xl:ml-16';
-  if (index === 2) return 'lg:ml-16 xl:ml-32';
-  return 'lg:ml-0';
+const getStaggerClasses = (
+  index: number,
+): { readonly cardWidth: string; readonly offset: string; readonly lineWidth: string } => {
+  if (index === 0) {
+    return {
+      cardWidth: 'lg:w-[92%] xl:w-[86%]',
+      offset: 'lg:ml-0',
+      lineWidth: 'w-16 xl:w-20',
+    };
+  }
+  if (index === 1) {
+    return {
+      cardWidth: 'lg:w-[92%] xl:w-[86%]',
+      offset: 'lg:ml-[4%] xl:ml-[7%]',
+      lineWidth: 'w-24 xl:w-36',
+    };
+  }
+  return {
+    cardWidth: 'lg:w-[92%] xl:w-[86%]',
+    offset: 'lg:ml-[8%] xl:ml-[14%]',
+    lineWidth: 'w-32 xl:w-52',
+  };
 };
 
 const BackgroundCodeWatermark = () => (
   <div
     aria-hidden="true"
-    className="pointer-events-none absolute left-6 top-24 z-0 hidden select-none font-mono text-xs leading-5 text-white opacity-10 blur-[0.5px] lg:left-32 lg:block"
+    className="pointer-events-none absolute left-6 top-24 z-0 hidden select-none font-mono text-xs leading-5 text-white opacity-10 blur-[0.5px] lg:left-28 lg:block"
   >
     <pre className="font-mono">
       {`// [01] SYSTEM_CORE: DATA_MODELING (PRISMA)
@@ -204,7 +216,7 @@ const CapabilityBadge = ({ label }: { readonly label: string }) => (
 const LogBlock = ({ entry }: { readonly entry: ProjectLogEntry }) => (
   <div className="flex flex-col gap-1">
     <span className="font-mono text-xs font-normal text-primary-signal">{entry.tag}</span>
-    <p className="font-sans text-xs leading-relaxed text-text-muted sm:text-sm">{entry.content}</p>
+    <p className="font-sans text-sm font-normal leading-relaxed text-text-muted">{entry.content}</p>
   </div>
 );
 
@@ -259,12 +271,17 @@ const CardVisual = ({ src, alt }: { readonly src: string; readonly alt: string }
 
 const ProjectCard = ({
   project,
+  cardWidth,
   offsetClass,
 }: {
   readonly project: ProjectItem;
+  readonly cardWidth: string;
   readonly offsetClass: string;
 }) => (
-  <StaggerItem variant="rise" className={`flex w-full min-w-0 transition-transform ${offsetClass}`}>
+  <StaggerItem
+    variant="rise"
+    className={`flex w-full min-w-0 transition-transform ${cardWidth} ${offsetClass}`}
+  >
     <m.article
       whileHover={{ y: -4 }}
       transition={{ duration: 0.25, ease: MOTION_EASE }}
@@ -326,14 +343,17 @@ const SectorRail = () => (
     className="absolute bottom-10 left-0 top-16 hidden select-none flex-col justify-between py-12 lg:flex"
   >
     <div className="absolute bottom-12 left-2.5 top-12 w-px bg-primary-signal/30 shadow-[0_0_8px_rgba(46,91,255,0.3)]" />
-    {PROJECTS.map((project, index) => (
-      <SectorRailItem
-        key={project.id}
-        sectorId={project.sectorId}
-        sectorAddr={project.sectorAddr}
-        lineWidth={getLineWidth(index)}
-      />
-    ))}
+    {PROJECTS.map((project, index) => {
+      const { lineWidth } = getStaggerClasses(index);
+      return (
+        <SectorRailItem
+          key={project.id}
+          sectorId={project.sectorId}
+          sectorAddr={project.sectorAddr}
+          lineWidth={lineWidth}
+        />
+      );
+    })}
   </aside>
 );
 
@@ -349,9 +369,17 @@ export const ProofOfBuildSection = () => (
       <div className="relative flex w-full flex-col gap-6 lg:pl-28 xl:pl-36">
         <SectorRail />
         <div className="flex flex-col gap-8">
-          {PROJECTS.map((project, index) => (
-            <ProjectCard key={project.id} project={project} offsetClass={getOffset(index)} />
-          ))}
+          {PROJECTS.map((project, index) => {
+            const { cardWidth, offset } = getStaggerClasses(index);
+            return (
+              <ProjectCard
+                key={project.id}
+                project={project}
+                cardWidth={cardWidth}
+                offsetClass={offset}
+              />
+            );
+          })}
         </div>
       </div>
     </Stagger>
