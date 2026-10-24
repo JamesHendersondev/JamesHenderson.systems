@@ -94,15 +94,70 @@ const PROJECTS: readonly ProjectItem[] = [AXIOM_ITEM, SONDERIX_ITEM, COMMIT_GEN_
 
 const getLineWidth = (index: number): string => {
   if (index === 0) return 'w-16 xl:w-20';
-  if (index === 1) return 'w-28 xl:w-40';
-  return 'w-40 xl:w-60';
+  if (index === 1) return 'w-24 xl:w-36';
+  return 'w-32 xl:w-48';
 };
 
 const getOffset = (index: number): string => {
-  if (index === 1) return 'lg:ml-12 xl:ml-20';
-  if (index === 2) return 'lg:ml-24 xl:ml-40';
+  if (index === 1) return 'lg:ml-8 xl:ml-16';
+  if (index === 2) return 'lg:ml-16 xl:ml-32';
   return 'lg:ml-0';
 };
+
+const BackgroundCodeWatermark = () => (
+  <div
+    aria-hidden="true"
+    className="pointer-events-none absolute left-6 top-24 z-0 hidden select-none font-mono text-xs leading-5 text-white opacity-10 blur-[0.5px] lg:left-32 lg:block"
+  >
+    <pre className="font-mono">
+      {`// [01] SYSTEM_CORE: DATA_MODELING (PRISMA)
+// Location: packages/database/prisma/schema.prisma
+
+model User {
+  id                String     @id @default(cuid())
+  email             String     @unique
+  name              String?
+  role              Role       @default(MEMBER)
+  status            UserStatus @default(ACTIVE)
+  emailVerified     DateTime?
+  sessions          Session[]
+  subscription      Subscription?
+}
+
+model Session {
+  id                String    @id @default(cuid())
+  userId            String
+  tokenHash         String    @unique @map("token_hash")
+  expires           DateTime
+  ipAddress         String
+  user              User      @relation(fields: [userId], references: [id])
+}
+
+// [02] ASYNC_PIPELINE: TRANSACTIONAL_OUTBOX
+// Location: apps/webhook-worker/src/index.ts
+
+export async function processOutbox() {
+  const batch = await db.outbox.findMany({
+    where: { status: 'PENDING' },
+    take: 100,
+    orderBy: { createdAt: 'asc' }
+  });
+  for (const event of batch) {
+    await producer.publish(redisConstants.stream.authEvents, event.eventName, event.payload);
+    await repo.markProcessed(event.id);
+  }
+}
+
+// [03] EDGE_SECURITY: V8_ISOLATE_MIDDLEWARE
+// Location: apps/auth-edge/src/index.ts
+
+app.use('*', secureHeaders({
+  strictTransportSecurity: 'max-age=63072000; includeSubDomains; preload',
+  contentSecurityPolicy: { defaultSrc: ["'none'"] }
+}));`}
+    </pre>
+  </div>
+);
 
 const HeaderProbe = () => (
   <StaggerItem
@@ -149,7 +204,7 @@ const CapabilityBadge = ({ label }: { readonly label: string }) => (
 const LogBlock = ({ entry }: { readonly entry: ProjectLogEntry }) => (
   <div className="flex flex-col gap-1">
     <span className="font-mono text-xs font-normal text-primary-signal">{entry.tag}</span>
-    <p className="font-sans text-sm font-normal leading-relaxed text-text-muted">{entry.content}</p>
+    <p className="font-sans text-xs leading-relaxed text-text-muted sm:text-sm">{entry.content}</p>
   </div>
 );
 
@@ -168,7 +223,7 @@ const CapabilitiesGroup = ({ capabilities }: { readonly capabilities: readonly s
 
 const CardHeaderRow = ({ id, githubUrl }: { readonly id: string; readonly githubUrl: string }) => (
   <div className="flex items-center justify-between">
-    <span className="font-mono text-[10px] font-bold text-text-high uppercase">
+    <span className="font-mono text-[10px] font-bold text-text-high uppercase sm:text-xs">
       [ PROJECT_ID: {id} ]
     </span>
     <a
@@ -184,12 +239,12 @@ const CardHeaderRow = ({ id, githubUrl }: { readonly id: string; readonly github
 );
 
 const CardVisual = ({ src, alt }: { readonly src: string; readonly alt: string }) => (
-  <div className="relative flex aspect-4/3 w-full items-center justify-center overflow-hidden lg:h-full lg:w-[48%]">
+  <div className="relative flex w-full items-center justify-center overflow-hidden py-4 lg:w-[48%] lg:py-0">
     <div
       aria-hidden="true"
-      className="pointer-events-none absolute inset-0 -top-6 left-10 size-[420px] rounded-full bg-blue-600/10 blur-3xl"
+      className="pointer-events-none absolute inset-0 -top-6 left-10 size-95 rounded-full bg-blue-600/10 blur-3xl sm:size-105"
     />
-    <div className="relative h-64 w-full sm:h-72">
+    <div className="relative aspect-4/3 w-full max-w-85 sm:max-w-105">
       <Image
         src={src}
         alt={alt}
@@ -219,11 +274,11 @@ const ProjectCard = ({
         duration={4}
         color="#ffffff"
         className="w-full"
-        contentClassName="relative flex flex-col justify-between gap-6 overflow-hidden rounded-2xl border border-white/10 bg-black p-6 sm:p-10 lg:flex-row lg:items-center shadow-[inset_0px_1px_0px_0px_rgba(255,255,255,0.1)]"
+        contentClassName="relative flex flex-col justify-between gap-6 overflow-hidden rounded-2xl border border-white/10 bg-black p-5 sm:p-8 xl:p-10 lg:flex-row lg:items-center shadow-[inset_0px_1px_0px_0px_rgba(255,255,255,0.1)]"
       >
         <div className="flex w-full flex-col justify-between gap-5 lg:w-[52%]">
           <CardHeaderRow id={project.id} githubUrl={project.githubUrl} />
-          <h3 className="font-clash text-4xl font-bold tracking-wide text-text-high uppercase sm:text-5xl">
+          <h3 className="font-clash text-3xl font-bold tracking-wide text-text-high uppercase sm:text-4xl md:text-5xl">
             {project.title}
           </h3>
           <div className="flex flex-col gap-4">
@@ -288,9 +343,10 @@ export const ProofOfBuildSection = () => (
     aria-label="Proof of Build Project Showcase"
     className="relative flex w-full flex-col gap-10"
   >
+    <BackgroundCodeWatermark />
     <Stagger trigger="view" className="flex flex-col gap-10">
       <ProofOfBuildHeader />
-      <div className="relative flex w-full flex-col gap-6 lg:pl-32 xl:pl-44">
+      <div className="relative flex w-full flex-col gap-6 lg:pl-28 xl:pl-36">
         <SectorRail />
         <div className="flex flex-col gap-8">
           {PROJECTS.map((project, index) => (
