@@ -99,20 +99,20 @@ const getStaggerClasses = (
     return {
       cardWidth: 'lg:w-[92%] xl:w-[86%]',
       offset: 'lg:ml-0',
-      lineWidth: 'w-16 xl:w-20',
+      lineWidth: 'w-24 xl:w-28',
     };
   }
   if (index === 1) {
     return {
       cardWidth: 'lg:w-[92%] xl:w-[86%]',
       offset: 'lg:ml-[4%] xl:ml-[7%]',
-      lineWidth: 'w-24 xl:w-36',
+      lineWidth: 'w-36 xl:w-48',
     };
   }
   return {
     cardWidth: 'lg:w-[92%] xl:w-[86%]',
     offset: 'lg:ml-[8%] xl:ml-[14%]',
-    lineWidth: 'w-32 xl:w-52',
+    lineWidth: 'w-48 xl:w-64',
   };
 };
 
@@ -252,17 +252,13 @@ const CardHeaderRow = ({ id, githubUrl }: { readonly id: string; readonly github
 
 const CardVisual = ({ src, alt }: { readonly src: string; readonly alt: string }) => (
   <div className="relative flex w-full items-center justify-center overflow-hidden py-4 lg:w-[48%] lg:py-0">
-    <div
-      aria-hidden="true"
-      className="pointer-events-none absolute inset-0 -top-6 left-10 size-95 rounded-full bg-blue-600/10 blur-3xl sm:size-105"
-    />
     <div className="relative aspect-4/3 w-full max-w-85 sm:max-w-105">
       <Image
         src={src}
         alt={alt}
         fill
         sizes="(min-width: 1024px) 45vw, 90vw"
-        className="object-contain object-center drop-shadow-[0_10px_20px_rgba(0,0,0,0.8)]"
+        className="object-contain object-center"
         priority
       />
     </div>
