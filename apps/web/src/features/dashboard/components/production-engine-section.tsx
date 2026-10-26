@@ -32,6 +32,23 @@ const ProductionEngineHeader = () => (
   </header>
 );
 
+interface StepHeaderProps {
+  readonly step: string;
+  readonly label: string;
+}
+
+const StepHeader = ({ step, label }: StepHeaderProps) => (
+  <div className="flex w-full items-center justify-between gap-2">
+    <span className="font-mono text-[11px] font-bold tracking-wider text-text-dim uppercase sm:text-xs">
+      [ {step} {'//'} {label} ]
+    </span>
+    <div aria-hidden="true" className="relative flex size-3 items-center justify-center">
+      <span className="absolute size-3 rounded-full bg-primary-signal/50 blur-[2px]" />
+      <span className="relative size-1.5 rounded-full bg-white shadow-[0_0_6px_#ffffff]" />
+    </div>
+  </div>
+);
+
 export const ProductionEngineSection = () => (
   <section
     id="production-engine"
