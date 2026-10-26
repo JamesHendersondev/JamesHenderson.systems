@@ -1,3 +1,4 @@
+import * as React from 'react';
 import { Stagger, StaggerItem } from '@/components/providers/motion-primitives';
 import { AnimatedBorder } from '@/components/ui/animated-border';
 
@@ -77,7 +78,7 @@ const Step01Terminal = () => (
 );
 
 const Step01Card = () => (
-  <StaggerItem variant="rise" className="w-full">
+  <StaggerItem variant="rise" className="w-full lg:w-[52%]">
     <AnimatedBorder
       duration={4}
       color="#ffffff"
@@ -132,6 +133,13 @@ const BuildFlowchart = () => (
   </div>
 );
 
+const Step01Stage = () => (
+  <div className="flex flex-col items-stretch justify-between gap-6 lg:flex-row">
+    <Step01Card />
+    <BuildFlowchart />
+  </div>
+);
+
 export const ProductionEngineSection = () => (
   <section
     id="production-engine"
@@ -140,6 +148,7 @@ export const ProductionEngineSection = () => (
   >
     <Stagger trigger="view" className="flex flex-col gap-10">
       <ProductionEngineHeader />
+      <Step01Stage />
     </Stagger>
   </section>
 );
