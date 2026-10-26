@@ -93,6 +93,45 @@ const Step01Card = () => (
   </StaggerItem>
 );
 
+const FlowNode = ({
+  label,
+  active = false,
+}: {
+  readonly label: string;
+  readonly active?: boolean;
+}) => (
+  <div
+    className={`flex items-center justify-center rounded-lg border px-3 py-2 font-mono text-[11px] font-semibold uppercase tracking-wider transition-colors ${
+      active
+        ? 'border-primary-signal/70 bg-primary-signal/10 text-primary-signal shadow-[0_0_12px_rgba(46,91,255,0.25)]'
+        : 'border-border-subtle/70 bg-black/60 text-text-dim hover:border-primary-signal/40 hover:text-text-muted'
+    }`}
+  >
+    [ {label} ]
+  </div>
+);
+
+const BuildFlowchart = () => (
+  <div className="flex w-full flex-col items-center justify-center gap-4 rounded-2xl border border-border-subtle/40 bg-black/60 p-5 lg:w-[48%]">
+    <FlowNode label="fig-token-resolver" active />
+    <div className="flex h-5 w-px bg-primary-signal/50" />
+    <div className="grid w-full grid-cols-2 gap-3">
+      <div className="flex flex-col items-center gap-2">
+        <FlowNode label="parse-variables" />
+        <div className="h-4 w-px bg-border-subtle" />
+        <FlowNode label="app-router-ssr" />
+      </div>
+      <div className="flex flex-col items-center gap-2">
+        <FlowNode label="build-css-vars" />
+        <div className="h-4 w-px bg-border-subtle" />
+        <FlowNode label="tailwind-v4-jit" active />
+      </div>
+    </div>
+    <div className="flex h-5 w-px bg-primary-signal/50" />
+    <FlowNode label="compile-edge-runtime" active />
+  </div>
+);
+
 export const ProductionEngineSection = () => (
   <section
     id="production-engine"
