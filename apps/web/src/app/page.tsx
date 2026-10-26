@@ -1,16 +1,20 @@
+// will enable these after next section completion.
+
 import {
-  ArsenalSection,
+  // ArsenalSection,
   DashboardContainer,
-  HeroSection,
-  ProofOfBuildSection,
+  ProductionEngineSection,
+  // HeroSection,
+  // ProofOfBuildSection,
 } from '@/features/dashboard';
 
 const HomePage = () => {
   return (
     <DashboardContainer>
-      <HeroSection />
-      <ArsenalSection />
-      <ProofOfBuildSection />
+      {/* <HeroSection /> */}
+      {/* <ArsenalSection /> */}
+      {/* <ProofOfBuildSection /> */}
+      <ProductionEngineSection />
     </DashboardContainer>
   );
 };

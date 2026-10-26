@@ -45,7 +45,7 @@ export const viewport: Viewport = {
   themeColor: '#000000',
   colorScheme: 'dark',
 };
-
+// will enable these after next section completion.
 const RootLayout = ({ children }: { children: React.ReactNode }) => {
   return (
     <html
@@ -58,9 +58,9 @@ const RootLayout = ({ children }: { children: React.ReactNode }) => {
       >
         <SmoothScroll>
           <MotionProvider>
-            <NavigationHud />
+            {/* <NavigationHud /> */}
             <div className="flex-1">{children}</div>
-            <Footer />
+            {/* <Footer /> */}
           </MotionProvider>
         </SmoothScroll>
       </body>
