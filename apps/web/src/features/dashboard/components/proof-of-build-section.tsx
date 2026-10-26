@@ -1,9 +1,11 @@
 'use client';
 
+import { StatusBeacon } from '@acme/ui';
 import * as m from 'motion/react-m';
 import Image from 'next/image';
 import { MOTION_EASE, Stagger, StaggerItem } from '@/components/providers/motion-primitives';
 import { AnimatedBorder } from '@/components/ui/animated-border';
+import { SectionHeader } from '@/components/ui/section-header';
 
 interface ProjectLogEntry {
   readonly tag: string;
@@ -185,28 +187,6 @@ const HeaderProbe = () => (
   </StaggerItem>
 );
 
-const HeaderTitle = () => (
-  <div className="flex flex-col gap-1 md:items-end">
-    <StaggerItem variant="slide">
-      <h2 className="font-clash text-4xl font-extrabold tracking-wider text-text-high uppercase sm:text-6xl xl:text-7xl">
-        PROOF_OF_BUILD
-      </h2>
-    </StaggerItem>
-    <StaggerItem variant="fade">
-      <span className="font-mono text-[11px] font-semibold tracking-wider text-primary-signal uppercase sm:text-xs">
-        [ INTEGRITY: PRODUCTION_READY {'//'} SPEC: 2026_V1 ]
-      </span>
-    </StaggerItem>
-  </div>
-);
-
-const ProofOfBuildHeader = () => (
-  <header className="z-10 flex flex-col justify-between gap-6 border-b border-border-subtle pb-8 md:flex-row md:items-start">
-    <HeaderProbe />
-    <HeaderTitle />
-  </header>
-);
-
 const CapabilityBadge = ({ label }: { readonly label: string }) => (
   <span className="inline-flex items-center rounded-sm border border-primary-dim bg-transparent px-2.5 py-1 font-mono text-[10px] font-normal tracking-wider text-text-muted uppercase transition-colors hover:border-primary-signal hover:text-text-high">
     [ {label} ]
@@ -326,8 +306,7 @@ const SectorRailItem = ({
     <div className={`relative flex items-center ${lineWidth} pl-4`}>
       <div className="h-px w-full bg-primary-signal/70 shadow-[0_0_8px_rgba(46,91,255,0.4)]" />
       <div className="flex items-center gap-0.5">
-        <span className="size-2 rounded-full bg-primary-signal shadow-[0_0_8px_rgba(46,91,255,0.8)]" />
-        <span className="size-1 rounded-full bg-blue-950" />
+        <StatusBeacon variant="primary" size="sm" />
       </div>
     </div>
   </div>
@@ -361,7 +340,12 @@ export const ProofOfBuildSection = () => (
   >
     <BackgroundCodeWatermark />
     <Stagger trigger="view" className="flex flex-col gap-10">
-      <ProofOfBuildHeader />
+      <SectionHeader
+        reverse
+        title="PROOF_OF_BUILD"
+        subtitle="[ INTEGRITY: PRODUCTION_READY // SPEC: 2026_V1 ]"
+        status={<HeaderProbe />}
+      />
       <div className="relative flex w-full flex-col gap-6 lg:pl-28 xl:pl-36">
         <SectorRail />
         <div className="flex flex-col gap-8">
