@@ -58,9 +58,9 @@ const RootLayout = ({ children }: { children: React.ReactNode }) => {
       >
         <SmoothScroll>
           <MotionProvider>
-            {/* <NavigationHud /> */}
+            <NavigationHud />
             <div className="flex-1">{children}</div>
-            {/* <Footer /> */}
+            <Footer />
           </MotionProvider>
         </SmoothScroll>
       </body>
