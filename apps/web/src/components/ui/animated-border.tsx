@@ -1,26 +1,9 @@
 'use client';
 
 import { cn } from '@acme/ui';
-import { type ComponentProps, type Ref, useEffect, useMemo, useRef, useState } from 'react';
+import { type ComponentProps, type Ref, useMemo } from 'react';
 
-function useInView<T extends Element>(options?: IntersectionObserverInit) {
-  const ref = useRef<T>(null);
-  const [inView, setInView] = useState(false);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry) setInView(entry.isIntersecting);
-    }, options);
-
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, [options]);
-
-  return [ref, inView] as const;
-}
+import { useInView } from './animated-border-utils/use-in-view';
 
 function mergeRefs<T>(...refs: (Ref<T> | undefined)[]) {
   return (node: T | null) => {
@@ -33,11 +16,8 @@ function mergeRefs<T>(...refs: (Ref<T> | undefined)[]) {
 
 export interface AnimatedBorderProps extends ComponentProps<'div'> {
   duration?: number;
-
   color?: string;
-
   width?: number;
-
   contentClassName?: string;
 }
 
