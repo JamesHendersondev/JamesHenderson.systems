@@ -158,22 +158,6 @@ const Step01Stage = () => (
   </div>
 );
 
-const CircuitConnector = ({ align = 'left' }: { readonly align?: 'left' | 'right' }) => (
-  <div
-    aria-hidden="true"
-    className={`relative flex h-14 w-full items-center px-4 sm:px-12 lg:px-24 ${
-      align === 'right' ? 'justify-end' : 'justify-start'
-    }`}
-  >
-    <div className="relative flex items-center">
-      <div className="h-px w-20 bg-primary-signal/50 shadow-[0_0_8px_rgba(46,91,255,0.4)] sm:w-36" />
-      <div className="size-2 rounded-full bg-primary-signal shadow-[0_0_8px_#2E5BFF]" />
-      <div className="h-10 w-px bg-primary-signal/30" />
-      <div className="size-1.5 rounded-full bg-status-success shadow-[0_0_6px_#10B981]" />
-    </div>
-  </div>
-);
-
 const UTILITY_CODE_LINES = [
   { id: 'code-01', line: '01', code: '@utility system-bevel {', tag: 'keyword' },
   { id: 'code-02', line: '02', code: '  background: var(--surface-elevated);', tag: 'prop' },
@@ -383,9 +367,7 @@ export const ProductionEngineSection = () => (
     <Stagger trigger="view" className="flex flex-col gap-8">
       <ProductionEngineHeader />
       <Step01Stage />
-      <CircuitConnector align="left" />
       <Step02Card />
-      <CircuitConnector align="right" />
       <Step03Stage />
     </Stagger>
   </section>
