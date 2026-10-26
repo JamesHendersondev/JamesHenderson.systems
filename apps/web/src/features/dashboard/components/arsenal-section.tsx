@@ -4,29 +4,7 @@ import * as m from 'motion/react-m';
 import * as React from 'react';
 import { MOTION_EASE, Stagger, StaggerItem } from '@/components/providers/motion-primitives';
 import { AnimatedBorder } from '@/components/ui/animated-border';
-
-const HeaderTitle = () => (
-  <div className="flex flex-col gap-1">
-    <StaggerItem variant="slide">
-      <h2 className="font-clash text-4xl font-extrabold tracking-wider text-text-high uppercase sm:text-6xl xl:text-7xl">
-        <span className="relative inline-grid">
-          <span className="col-start-1 row-start-1">ARSENAL</span>
-          <span
-            aria-hidden="true"
-            className="pointer-events-none col-start-1 row-start-1 bg-[url('/images/NoiseAndTexture.svg')] bg-repeat bg-clip-text text-transparent opacity-20 [-webkit-background-clip:text]"
-          >
-            ARSENAL
-          </span>
-        </span>
-      </h2>
-    </StaggerItem>
-    <StaggerItem variant="fade">
-      <span className="font-mono text-xs font-semibold tracking-widest text-primary-signal uppercase sm:text-sm">
-        [STATUS: FULLY_OPERATIONAL]
-      </span>
-    </StaggerItem>
-  </div>
-);
+import { SectionHeader } from '@/components/ui/section-header';
 
 const HeaderTelemetry = () => (
   <StaggerItem
@@ -37,13 +15,6 @@ const HeaderTelemetry = () => (
     <span>[ NODE_COUNT: 12 ]</span>
     <span>[ UPTIME: 99.998% ]</span>
   </StaggerItem>
-);
-
-const ArsenalHeader = () => (
-  <div className="z-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
-    <HeaderTitle />
-    <HeaderTelemetry />
-  </div>
 );
 
 const TechBadge = ({ label }: { readonly label: string }) => (
@@ -362,7 +333,11 @@ export const ArsenalSection = () => (
     className="relative flex w-full flex-col gap-8"
   >
     <Stagger trigger="view" className="flex flex-col gap-8">
-      <ArsenalHeader />
+      <SectionHeader
+        title="ARSENAL"
+        subtitle="[STATUS: FULLY_OPERATIONAL]"
+        status={<HeaderTelemetry />}
+      />
       <div className="z-10 flex flex-col gap-4 lg:gap-6">
         <div className="flex flex-col gap-4 lg:flex-row lg:gap-6">
           <BackendCard />
