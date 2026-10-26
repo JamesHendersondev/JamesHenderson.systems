@@ -1,7 +1,9 @@
 'use client';
 
+import { StatusBeacon } from '@acme/ui';
 import { Stagger, StaggerItem } from '@/components/providers/motion-primitives';
 import { AnimatedBorder } from '@/components/ui/animated-border';
+import { SectionHeader } from '@/components/ui/section-header';
 
 const HeaderStatus = () => (
   <StaggerItem
@@ -13,42 +15,12 @@ const HeaderStatus = () => (
   </StaggerItem>
 );
 
-const HeaderTitle = () => (
-  <div className="flex flex-col gap-1">
-    <StaggerItem variant="slide">
-      <h2 className="font-clash text-4xl font-bold uppercase leading-none text-text-high sm:text-6xl xl:text-7xl">
-        THE PRODUCTION ENGINE
-      </h2>
-    </StaggerItem>
-    <StaggerItem variant="fade">
-      <span className="font-mono text-sm font-medium tracking-tight text-primary-signal uppercase">
-        DESIGN-TO-EDGE
-      </span>
-    </StaggerItem>
-  </div>
-);
-
-const ProductionEngineHeader = () => (
-  <header className="z-10 flex flex-col justify-between gap-6 border-b border-border-subtle pb-8 md:flex-row md:items-end">
-    <HeaderTitle />
-    <HeaderStatus />
-  </header>
-);
-
-interface StepHeaderProps {
-  readonly step: string;
-  readonly label: string;
-}
-
-const StepHeader = ({ step, label }: StepHeaderProps) => (
+const StepHeader = ({ step, label }: { readonly step: string; readonly label: string }) => (
   <div className="flex w-full items-center justify-between gap-2">
     <span className="font-mono text-[11px] font-bold tracking-wider text-text-dim uppercase sm:text-xs">
       [ {step} {'//'} {label} ]
     </span>
-    <div aria-hidden="true" className="relative flex size-3 items-center justify-center">
-      <span className="absolute size-3 rounded-full bg-primary-signal/50 blur-[2px]" />
-      <span className="relative size-1.5 rounded-full bg-white shadow-[0_0_6px_#ffffff]" />
-    </div>
+    <StatusBeacon variant="primary" size="md" />
   </div>
 );
 
@@ -113,12 +85,13 @@ const Step01Card = () => (
   </StaggerItem>
 );
 
-interface FlowNodeProps {
+const FlowNode = ({
+  label,
+  active = false,
+}: {
   readonly label: string;
   readonly active?: boolean;
-}
-
-const FlowNode = ({ label, active = false }: FlowNodeProps) => (
+}) => (
   <div
     className={`flex items-center justify-center rounded-lg border px-3 py-2 font-mono text-[11px] font-semibold uppercase tracking-wider transition-colors ${
       active
@@ -155,6 +128,22 @@ const Step01Stage = () => (
   <div className="flex flex-col items-stretch justify-between gap-6 lg:flex-row">
     <Step01Card />
     <BuildFlowchart />
+  </div>
+);
+
+const CircuitConnector = ({ align = 'left' }: { readonly align?: 'left' | 'right' }) => (
+  <div
+    aria-hidden="true"
+    className={`relative flex h-14 w-full items-center px-4 sm:px-12 lg:px-24 ${
+      align === 'right' ? 'justify-end' : 'justify-start'
+    }`}
+  >
+    <div className="relative flex items-center">
+      <div className="h-px w-20 bg-primary-signal/50 shadow-[0_0_8px_rgba(46,91,255,0.4)] sm:w-36" />
+      <div className="size-2 rounded-full bg-primary-signal shadow-[0_0_8px_#2E5BFF]" />
+      <div className="h-10 w-px bg-primary-signal/30" />
+      <div className="size-1.5 rounded-full bg-status-success shadow-[0_0_6px_#10B981]" />
+    </div>
   </div>
 );
 
@@ -365,9 +354,15 @@ export const ProductionEngineSection = () => (
     className="relative flex w-full flex-col gap-10"
   >
     <Stagger trigger="view" className="flex flex-col gap-8">
-      <ProductionEngineHeader />
+      <SectionHeader
+        title="THE PRODUCTION ENGINE"
+        subtitle="DESIGN-TO-EDGE"
+        status={<HeaderStatus />}
+      />
       <Step01Stage />
+      <CircuitConnector align="left" />
       <Step02Card />
+      <CircuitConnector align="right" />
       <Step03Stage />
     </Stagger>
   </section>

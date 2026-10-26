@@ -19,7 +19,7 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
         {label && (
           <label
             htmlFor={inputId}
-            className="flex items-center gap-1 font-medium tracking-wider text-(--color-text-muted,#888888)"
+            className="flex items-center gap-1 font-medium tracking-wider text-text-muted"
           >
             <span>&gt; {label}:</span>
           </label>
@@ -38,8 +38,8 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
               'transition-all duration-150 ease-out',
               'focus-visible:outline-none focus-visible:ring-1',
               error
-                ? 'border-(--color-status-error,#EF4444) focus-visible:border-(--color-status-error,#EF4444) focus-visible:ring-(--color-status-error,#EF4444)'
-                : 'border-(--color-border-default,#27272A) hover:border-(--color-text-dim,#52525B) focus-visible:border-(--color-primary-signal,#2E5BFF) focus-visible:ring-(--color-primary-signal,#2E5BFF)',
+                ? 'border-(--color-status-error,#EF4444) focus-visible:ring-(--color-status-error,#EF4444)'
+                : 'hover:border-(--color-text-dim,#52525B) focus-visible:border-(--color-primary-signal,#2E5BFF) focus-visible:ring-(--color-primary-signal,#2E5BFF)',
               disabled && 'cursor-not-allowed border-(--color-border-subtle,#1E1E22) opacity-40',
               className,
             )}
