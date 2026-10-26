@@ -15,7 +15,12 @@ const HeaderStatus = () => (
   </StaggerItem>
 );
 
-const StepHeader = ({ step, label }: { readonly step: string; readonly label: string }) => (
+interface StepHeaderProps {
+  readonly step: string;
+  readonly label: string;
+}
+
+const StepHeader = ({ step, label }: StepHeaderProps) => (
   <div className="flex w-full items-center justify-between gap-2">
     <span className="font-mono text-[11px] font-bold tracking-wider text-text-dim uppercase sm:text-xs">
       [ {step} {'//'} {label} ]
@@ -85,13 +90,12 @@ const Step01Card = () => (
   </StaggerItem>
 );
 
-const FlowNode = ({
-  label,
-  active = false,
-}: {
+interface FlowNodeProps {
   readonly label: string;
   readonly active?: boolean;
-}) => (
+}
+
+const FlowNode = ({ label, active = false }: FlowNodeProps) => (
   <div
     className={`flex items-center justify-center rounded-lg border px-3 py-2 font-mono text-[11px] font-semibold uppercase tracking-wider transition-colors ${
       active
@@ -215,41 +219,92 @@ const Step02Card = () => (
 
 const LatencyChart = () => (
   <div className="flex w-full flex-col gap-3 rounded-xl border border-border-subtle/40 bg-black/80 p-4 font-mono">
-    <div className="flex items-center justify-between text-xs font-bold text-primary-signal">
-      <span>API_LATENCY (P95)</span>
+    <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-bold">
+      <span className="text-primary-signal">API_LATENCY (P95)</span>
       <span className="text-status-success">[ TARGET_THRESHOLD: 20ms ]</span>
     </div>
-    <div className="relative h-28 w-full">
-      <svg
-        aria-hidden="true"
-        role="img"
-        viewBox="0 0 400 100"
-        preserveAspectRatio="none"
-        className="h-full w-full"
-      >
-        <title>P95 Latency Telemetry Curve</title>
-        <line
-          x1="0"
-          y1="66"
-          x2="400"
-          y2="66"
-          stroke="#10B981"
-          strokeDasharray="4 4"
-          strokeWidth="1.5"
-        />
-        <path
-          d="M 0,70 Q 30,20 60,65 T 120,40 T 180,55 T 240,30 T 300,60 T 360,75 T 400,60"
-          fill="none"
-          stroke="#2E5BFF"
-          strokeWidth="2.5"
-        />
-      </svg>
-    </div>
-    <div className="flex justify-between text-[10px] text-text-dim">
-      <span>14:30</span>
-      <span>14:40</span>
-      <span>14:50</span>
-      <span>15:00</span>
+
+    <div className="flex w-full items-stretch gap-3">
+      <div className="flex flex-col justify-between text-[10px] text-text-dim select-none pb-5">
+        <span>60</span>
+        <span>40</span>
+        <span className="font-bold text-status-success">20</span>
+        <span>00</span>
+      </div>
+
+      <div className="relative flex-1">
+        <div className="relative h-28 w-full">
+          <svg
+            aria-hidden="true"
+            role="img"
+            viewBox="0 0 500 100"
+            preserveAspectRatio="none"
+            className="h-full w-full overflow-visible"
+          >
+            <title>P95 Latency Telemetry Curve</title>
+            <defs>
+              <linearGradient id="latencyGlow" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stopColor="#2E5BFF" stopOpacity="0.25" />
+                <stop offset="100%" stopColor="#2E5BFF" stopOpacity="0.0" />
+              </linearGradient>
+            </defs>
+
+            <line
+              x1="0"
+              y1="20"
+              x2="500"
+              y2="20"
+              stroke="#27272A"
+              strokeWidth="0.5"
+              strokeDasharray="2 4"
+            />
+            <line
+              x1="0"
+              y1="45"
+              x2="500"
+              y2="45"
+              stroke="#27272A"
+              strokeWidth="0.5"
+              strokeDasharray="2 4"
+            />
+            <line x1="0" y1="95" x2="500" y2="95" stroke="#27272A" strokeWidth="0.75" />
+
+            <line
+              x1="0"
+              y1="70"
+              x2="500"
+              y2="70"
+              stroke="#10B981"
+              strokeDasharray="4 4"
+              strokeWidth="1.5"
+            />
+
+            <path
+              d="M 0,65 L 35,24 L 75,55 L 110,32 L 150,60 L 190,52 L 230,28 L 270,58 L 310,50 L 350,30 L 390,52 L 430,34 L 465,68 L 500,50 L 500,95 L 0,95 Z"
+              fill="url(#latencyGlow)"
+            />
+
+            <polyline
+              fill="none"
+              stroke="#2E5BFF"
+              strokeWidth="2.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              points="0,65 35,24 75,55 110,32 150,60 190,52 230,28 270,58 310,50 350,30 390,52 430,34 465,68 500,50"
+            />
+          </svg>
+        </div>
+
+        <div className="mt-2 flex justify-between text-[10px] text-text-dim">
+          <span>14:30</span>
+          <span>14:35</span>
+          <span>14:40</span>
+          <span>14:45</span>
+          <span>14:50</span>
+          <span>14:55</span>
+          <span>15:00</span>
+        </div>
+      </div>
     </div>
   </div>
 );
