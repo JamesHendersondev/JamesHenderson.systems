@@ -140,6 +140,79 @@ const Step01Stage = () => (
   </div>
 );
 
+const CircuitConnector = () => (
+  <div aria-hidden="true" className="relative flex h-12 w-full items-center px-8 lg:px-24">
+    <div className="h-px w-24 bg-primary-signal/40 shadow-[0_0_8px_rgba(46,91,255,0.3)] sm:w-48" />
+    <div className="size-2 rounded-full bg-primary-signal shadow-[0_0_6px_#2E5BFF]" />
+    <div className="h-px flex-1 bg-border-subtle/30" />
+  </div>
+);
+
+const UTILITY_CODE_LINES = [
+  { line: '01', code: '@utility system-bevel {', tag: 'keyword' },
+  { line: '02', code: '  background: var(--surface-elevated);', tag: 'prop' },
+  { line: '03', code: '  box-shadow: inset 0 1px 0', tag: 'prop' },
+  { line: '', code: '    rgba(255, 255, 255, 0.15);', tag: 'value' },
+  { line: '04', code: '}', tag: 'keyword' },
+] as const;
+
+const Step02CodeSnippet = () => (
+  <div className="flex w-full flex-col gap-1 rounded-lg border border-border-subtle/40 bg-black/80 p-3.5 font-mono text-xs leading-relaxed sm:p-4 lg:w-[50%]">
+    {UTILITY_CODE_LINES.map((row, idx) => (
+      <div key={`${row.line}-${idx}`} className="flex items-baseline gap-3">
+        <span className="w-5 text-right text-text-dim select-none">{row.line}</span>
+        <span
+          className={
+            row.tag === 'keyword'
+              ? 'text-primary-signal'
+              : row.tag === 'comment'
+                ? 'text-text-dim italic'
+                : 'text-text-muted'
+          }
+        >
+          {row.code}
+        </span>
+      </div>
+    ))}
+  </div>
+);
+
+const Step02Wireframe = () => (
+  <div className="flex w-full flex-col gap-2 rounded-lg border border-border-subtle/40 bg-black/60 p-4 lg:w-[50%]">
+    <div className="flex items-center justify-between border-b border-border-subtle/30 pb-2 font-mono text-[10px] text-text-dim uppercase">
+      <span>[ WIREFRAME_LAYOUT ]</span>
+      <span className="text-primary-signal">SLOT_SYSTEM: ACTIVE</span>
+    </div>
+    <div className="grid grid-cols-3 gap-2">
+      <div className="col-span-2 h-14 rounded border border-dashed border-primary-signal/40 bg-primary-signal/5" />
+      <div className="col-span-1 h-14 rounded border border-border-subtle bg-black/40" />
+      <div className="col-span-1 h-10 rounded border border-border-subtle bg-black/40" />
+      <div className="col-span-1 h-10 rounded border border-border-subtle bg-black/40" />
+      <div className="col-span-1 h-10 rounded border border-border-subtle bg-black/40" />
+    </div>
+  </div>
+);
+
+const Step02Card = () => (
+  <StaggerItem variant="rise" className="w-full">
+    <AnimatedBorder
+      duration={4}
+      color="#ffffff"
+      className="w-full"
+      contentClassName="relative flex flex-col gap-6 overflow-hidden rounded-2xl border border-white/10 bg-black p-5 sm:p-7 shadow-[inset_0px_1px_0px_0px_rgba(255,255,255,0.1)]"
+    >
+      <StepHeader step="STEP_02" label="SYSTEM_BUILD_OPTIMIZATION" />
+      <h3 className="font-clash text-2xl font-bold uppercase tracking-wide text-text-high sm:text-3xl">
+        HYBRID RENDER PIPELINE
+      </h3>
+      <div className="flex flex-col gap-4 lg:flex-row">
+        <Step02CodeSnippet />
+        <Step02Wireframe />
+      </div>
+    </AnimatedBorder>
+  </StaggerItem>
+);
+
 export const ProductionEngineSection = () => (
   <section
     id="production-engine"
@@ -149,6 +222,8 @@ export const ProductionEngineSection = () => (
     <Stagger trigger="view" className="flex flex-col gap-10">
       <ProductionEngineHeader />
       <Step01Stage />
+      <CircuitConnector />
+      <Step02Card />
     </Stagger>
   </section>
 );
