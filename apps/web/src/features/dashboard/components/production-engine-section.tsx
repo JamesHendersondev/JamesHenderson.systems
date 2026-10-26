@@ -154,6 +154,7 @@ const UTILITY_CODE_LINES = [
   { line: '03', code: '  box-shadow: inset 0 1px 0', tag: 'prop' },
   { line: '', code: '    rgba(255, 255, 255, 0.15);', tag: 'value' },
   { line: '04', code: '}', tag: 'keyword' },
+  { line: '06', code: '// compiled successfully', tag: 'comment' },
 ] as const;
 
 const Step02CodeSnippet = () => (
@@ -211,6 +212,76 @@ const Step02Card = () => (
       </div>
     </AnimatedBorder>
   </StaggerItem>
+);
+
+const LatencyChart = () => (
+  <div className="flex w-full flex-col gap-3 rounded-xl border border-border-subtle/40 bg-black/80 p-4 font-mono">
+    <div className="flex items-center justify-between text-xs font-bold text-primary-signal">
+      <span>API_LATENCY (P95)</span>
+      <span className="text-status-success">[ TARGET_THRESHOLD: 20ms ]</span>
+    </div>
+    <div className="relative h-28 w-full">
+      <svg viewBox="0 0 400 100" preserveAspectRatio="none" className="h-full w-full">
+        <line
+          x1="0"
+          y1="66"
+          x2="400"
+          y2="66"
+          stroke="#10B981"
+          strokeDasharray="4 4"
+          strokeWidth="1.5"
+        />
+        <path
+          d="M 0,70 Q 30,20 60,65 T 120,40 T 180,55 T 240,30 T 300,60 T 360,75 T 400,60"
+          fill="none"
+          stroke="#2E5BFF"
+          strokeWidth="2.5"
+        />
+      </svg>
+    </div>
+    <div className="flex justify-between text-[10px] text-text-dim">
+      <span>14:30</span>
+      <span>14:40</span>
+      <span>14:50</span>
+      <span>15:00</span>
+    </div>
+  </div>
+);
+
+const EdgeRadarScope = () => (
+  <div className="relative flex aspect-square w-full max-w-72 items-center justify-center font-mono">
+    <svg viewBox="0 0 200 200" className="size-full">
+      <circle
+        cx="100"
+        cy="100"
+        r="90"
+        fill="none"
+        stroke="#2E5BFF"
+        strokeWidth="1"
+        strokeDasharray="3 3"
+        opacity="0.4"
+      />
+      <circle cx="100" cy="100" r="60" fill="none" stroke="#2E5BFF" strokeWidth="1" opacity="0.3" />
+      <circle
+        cx="100"
+        cy="100"
+        r="30"
+        fill="none"
+        stroke="#2E5BFF"
+        strokeWidth="1.5"
+        opacity="0.6"
+      />
+      <line x1="100" y1="10" x2="100" y2="190" stroke="#ffffff" strokeWidth="0.75" opacity="0.2" />
+      <line x1="10" y1="100" x2="190" y2="100" stroke="#ffffff" strokeWidth="0.75" opacity="0.2" />
+      <circle cx="100" cy="100" r="4" fill="#2E5BFF" />
+    </svg>
+    <span className="absolute top-1 text-[9px] text-text-dim">[ RANGE: 5200KM ]</span>
+    <span className="absolute bottom-1 text-[9px] font-bold text-status-success">
+      [ ADDR_NODE_LHR ]
+    </span>
+    <span className="absolute left-1 text-[9px] text-text-dim">[ LAT: 51.50 ]</span>
+    <span className="absolute right-1 text-[9px] text-text-dim">[ LON: 0.12 ]</span>
+  </div>
 );
 
 export const ProductionEngineSection = () => (
