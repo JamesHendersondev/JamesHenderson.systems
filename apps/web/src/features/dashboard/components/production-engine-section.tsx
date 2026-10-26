@@ -1,5 +1,17 @@
+'use client';
+
 import { Stagger, StaggerItem } from '@/components/providers/motion-primitives';
 import { AnimatedBorder } from '@/components/ui/animated-border';
+
+const HeaderStatus = () => (
+  <StaggerItem
+    variant="fade"
+    className="flex flex-wrap items-center gap-4 font-mono text-xs font-medium tracking-tight sm:justify-end"
+  >
+    <span className="text-status-success uppercase">[ PIPELINE_STATUS: ACTIVE ]</span>
+    <span className="text-primary-signal uppercase">[ SPEED: 8.00ms ]</span>
+  </StaggerItem>
+);
 
 const HeaderTitle = () => (
   <div className="flex flex-col gap-1">
@@ -16,16 +28,6 @@ const HeaderTitle = () => (
   </div>
 );
 
-const HeaderStatus = () => (
-  <StaggerItem
-    variant="fade"
-    className="flex flex-wrap items-center gap-4 font-mono text-xs font-medium tracking-tight sm:justify-end"
-  >
-    <span className="text-status-success uppercase">[ PIPELINE_STATUS: ACTIVE ]</span>
-    <span className="text-primary-signal uppercase">[ SPEED: 8.00ms ]</span>
-  </StaggerItem>
-);
-
 const ProductionEngineHeader = () => (
   <header className="z-10 flex flex-col justify-between gap-6 border-b border-border-subtle pb-8 md:flex-row md:items-end">
     <HeaderTitle />
@@ -33,7 +35,12 @@ const ProductionEngineHeader = () => (
   </header>
 );
 
-const StepHeader = ({ step, label }: { readonly step: string; readonly label: string }) => (
+interface StepHeaderProps {
+  readonly step: string;
+  readonly label: string;
+}
+
+const StepHeader = ({ step, label }: StepHeaderProps) => (
   <div className="flex w-full items-center justify-between gap-2">
     <span className="font-mono text-[11px] font-bold tracking-wider text-text-dim uppercase sm:text-xs">
       [ {step} {'//'} {label} ]
@@ -46,9 +53,22 @@ const StepHeader = ({ step, label }: { readonly step: string; readonly label: st
 );
 
 const TOKEN_LOGS = [
-  { line: '1024', tag: '[FIGMATOKENS]', text: 'Reading design-tokens.json...', isSuccess: false },
-  { line: '1025', tag: '[FIGMATOKENS]', text: 'Compiling variables to CSS...', isSuccess: false },
   {
+    id: 'log-1024',
+    line: '1024',
+    tag: '[FIGMA_TOKENS]',
+    text: 'Reading design-tokens.json...',
+    isSuccess: false,
+  },
+  {
+    id: 'log-1025',
+    line: '1025',
+    tag: '[FIGMA_TOKENS]',
+    text: 'Compiling variables to CSS...',
+    isSuccess: false,
+  },
+  {
+    id: 'log-1026',
     line: '1026',
     tag: '[SUCCESS]',
     text: 'Exported 48 semantic color keys to variables.css',
@@ -59,7 +79,7 @@ const TOKEN_LOGS = [
 const Step01Terminal = () => (
   <div className="flex w-full flex-col gap-2 rounded-lg border border-border-subtle/40 bg-black/80 p-3.5 font-mono text-xs leading-relaxed sm:p-4">
     {TOKEN_LOGS.map((log) => (
-      <div key={log.line} className="flex flex-wrap items-baseline gap-2">
+      <div key={log.id} className="flex flex-wrap items-baseline gap-2">
         <span className="text-text-dim">{log.line}</span>
         <span
           className={
@@ -77,7 +97,7 @@ const Step01Terminal = () => (
 );
 
 const Step01Card = () => (
-  <StaggerItem variant="rise" className="w-full lg:w-[52%]">
+  <StaggerItem variant="rise" className="w-full lg:w-[54%]">
     <AnimatedBorder
       duration={4}
       color="#ffffff"
@@ -93,13 +113,12 @@ const Step01Card = () => (
   </StaggerItem>
 );
 
-const FlowNode = ({
-  label,
-  active = false,
-}: {
+interface FlowNodeProps {
   readonly label: string;
   readonly active?: boolean;
-}) => (
+}
+
+const FlowNode = ({ label, active = false }: FlowNodeProps) => (
   <div
     className={`flex items-center justify-center rounded-lg border px-3 py-2 font-mono text-[11px] font-semibold uppercase tracking-wider transition-colors ${
       active
@@ -112,7 +131,7 @@ const FlowNode = ({
 );
 
 const BuildFlowchart = () => (
-  <div className="flex w-full flex-col items-center justify-center gap-4 rounded-2xl border border-border-subtle/40 bg-black/60 p-5 lg:w-[48%]">
+  <div className="flex w-full flex-col items-center justify-center gap-4 rounded-2xl border border-border-subtle/40 bg-black/60 p-5 lg:w-[46%]">
     <FlowNode label="fig-token-resolver" active />
     <div className="flex h-5 w-px bg-primary-signal/50" />
     <div className="grid w-full grid-cols-2 gap-3">
@@ -139,27 +158,35 @@ const Step01Stage = () => (
   </div>
 );
 
-const CircuitConnector = () => (
-  <div aria-hidden="true" className="relative flex h-12 w-full items-center px-8 lg:px-24">
-    <div className="h-px w-24 bg-primary-signal/40 shadow-[0_0_8px_rgba(46,91,255,0.3)] sm:w-48" />
-    <div className="size-2 rounded-full bg-primary-signal shadow-[0_0_6px_#2E5BFF]" />
-    <div className="h-px flex-1 bg-border-subtle/30" />
+const CircuitConnector = ({ align = 'left' }: { readonly align?: 'left' | 'right' }) => (
+  <div
+    aria-hidden="true"
+    className={`relative flex h-14 w-full items-center px-4 sm:px-12 lg:px-24 ${
+      align === 'right' ? 'justify-end' : 'justify-start'
+    }`}
+  >
+    <div className="relative flex items-center">
+      <div className="h-px w-20 bg-primary-signal/50 shadow-[0_0_8px_rgba(46,91,255,0.4)] sm:w-36" />
+      <div className="size-2 rounded-full bg-primary-signal shadow-[0_0_8px_#2E5BFF]" />
+      <div className="h-10 w-px bg-primary-signal/30" />
+      <div className="size-1.5 rounded-full bg-status-success shadow-[0_0_6px_#10B981]" />
+    </div>
   </div>
 );
 
 const UTILITY_CODE_LINES = [
-  { line: '01', code: '@utility system-bevel {', tag: 'keyword' },
-  { line: '02', code: '  background: var(--surface-elevated);', tag: 'prop' },
-  { line: '03', code: '  box-shadow: inset 0 1px 0', tag: 'prop' },
-  { line: '', code: '    rgba(255, 255, 255, 0.15);', tag: 'value' },
-  { line: '04', code: '}', tag: 'keyword' },
-  { line: '06', code: '// compiled successfully', tag: 'comment' },
+  { id: 'code-01', line: '01', code: '@utility system-bevel {', tag: 'keyword' },
+  { id: 'code-02', line: '02', code: '  background: var(--surface-elevated);', tag: 'prop' },
+  { id: 'code-03', line: '03', code: '  box-shadow: inset 0 1px 0', tag: 'prop' },
+  { id: 'code-03b', line: '', code: '    rgba(255, 255, 255, 0.15);', tag: 'value' },
+  { id: 'code-04', line: '04', code: '}', tag: 'keyword' },
+  { id: 'code-06', line: '06', code: '// compiled successfully', tag: 'comment' },
 ] as const;
 
 const Step02CodeSnippet = () => (
-  <div className="flex w-full flex-col gap-1 rounded-lg border border-border-subtle/40 bg-black/80 p-3.5 font-mono text-xs leading-relaxed sm:p-4 lg:w-[50%]">
-    {UTILITY_CODE_LINES.map((row, idx) => (
-      <div key={`${row.line}-${idx}`} className="flex items-baseline gap-3">
+  <div className="flex w-full flex-col gap-1 rounded-lg border border-border-subtle/40 bg-black/80 p-3.5 font-mono text-xs leading-relaxed sm:p-4 lg:w-[48%]">
+    {UTILITY_CODE_LINES.map((row) => (
+      <div key={row.id} className="flex items-baseline gap-3">
         <span className="w-5 text-right text-text-dim select-none">{row.line}</span>
         <span
           className={
@@ -178,7 +205,7 @@ const Step02CodeSnippet = () => (
 );
 
 const Step02Wireframe = () => (
-  <div className="flex w-full flex-col gap-2 rounded-lg border border-border-subtle/40 bg-black/60 p-4 lg:w-[50%]">
+  <div className="flex w-full flex-col gap-2 rounded-lg border border-border-subtle/40 bg-black/60 p-4 lg:w-[52%]">
     <div className="flex items-center justify-between border-b border-border-subtle/30 pb-2 font-mono text-[10px] text-text-dim uppercase">
       <span>[ WIREFRAME_LAYOUT ]</span>
       <span className="text-primary-signal">SLOT_SYSTEM: ACTIVE</span>
@@ -194,7 +221,7 @@ const Step02Wireframe = () => (
 );
 
 const Step02Card = () => (
-  <StaggerItem variant="rise" className="w-full">
+  <StaggerItem variant="rise" className="w-full max-w-5xl self-center">
     <AnimatedBorder
       duration={4}
       color="#ffffff"
@@ -220,7 +247,14 @@ const LatencyChart = () => (
       <span className="text-status-success">[ TARGET_THRESHOLD: 20ms ]</span>
     </div>
     <div className="relative h-28 w-full">
-      <svg viewBox="0 0 400 100" preserveAspectRatio="none" className="h-full w-full">
+      <svg
+        aria-hidden="true"
+        role="img"
+        viewBox="0 0 400 100"
+        preserveAspectRatio="none"
+        className="h-full w-full"
+      >
+        <title>P95 Latency Telemetry Curve</title>
         <line
           x1="0"
           y1="66"
@@ -248,43 +282,70 @@ const LatencyChart = () => (
 );
 
 const EdgeRadarScope = () => (
-  <div className="relative flex aspect-square w-full max-w-72 items-center justify-center font-mono">
-    <svg viewBox="0 0 200 200" className="size-full">
-      <circle
-        cx="100"
-        cy="100"
-        r="90"
-        fill="none"
-        stroke="#2E5BFF"
-        strokeWidth="1"
-        strokeDasharray="3 3"
-        opacity="0.4"
-      />
-      <circle cx="100" cy="100" r="60" fill="none" stroke="#2E5BFF" strokeWidth="1" opacity="0.3" />
-      <circle
-        cx="100"
-        cy="100"
-        r="30"
-        fill="none"
-        stroke="#2E5BFF"
-        strokeWidth="1.5"
-        opacity="0.6"
-      />
-      <line x1="100" y1="10" x2="100" y2="190" stroke="#ffffff" strokeWidth="0.75" opacity="0.2" />
-      <line x1="10" y1="100" x2="190" y2="100" stroke="#ffffff" strokeWidth="0.75" opacity="0.2" />
-      <circle cx="100" cy="100" r="4" fill="#2E5BFF" />
-    </svg>
-    <span className="absolute top-1 text-[9px] text-text-dim">[ RANGE: 5200KM ]</span>
-    <span className="absolute bottom-1 text-[9px] font-bold text-status-success">
-      [ ADDR_NODE_LHR ]
-    </span>
-    <span className="absolute left-1 text-[9px] text-text-dim">[ LAT: 51.50 ]</span>
-    <span className="absolute right-1 text-[9px] text-text-dim">[ LON: 0.12 ]</span>
+  <div className="flex w-full items-center justify-center rounded-2xl border border-border-subtle/40 bg-black/60 p-6 lg:w-[46%]">
+    <div className="relative flex aspect-square w-full max-w-64 items-center justify-center font-mono">
+      <svg aria-hidden="true" role="img" viewBox="0 0 200 200" className="size-full">
+        <title>Edge Ingress Radar Scope</title>
+        <circle
+          cx="100"
+          cy="100"
+          r="90"
+          fill="none"
+          stroke="#2E5BFF"
+          strokeWidth="1"
+          strokeDasharray="3 3"
+          opacity="0.4"
+        />
+        <circle
+          cx="100"
+          cy="100"
+          r="60"
+          fill="none"
+          stroke="#2E5BFF"
+          strokeWidth="1"
+          opacity="0.3"
+        />
+        <circle
+          cx="100"
+          cy="100"
+          r="30"
+          fill="none"
+          stroke="#2E5BFF"
+          strokeWidth="1.5"
+          opacity="0.6"
+        />
+        <line
+          x1="100"
+          y1="10"
+          x2="100"
+          y2="190"
+          stroke="#ffffff"
+          strokeWidth="0.75"
+          opacity="0.2"
+        />
+        <line
+          x1="10"
+          y1="100"
+          x2="190"
+          y2="100"
+          stroke="#ffffff"
+          strokeWidth="0.75"
+          opacity="0.2"
+        />
+        <circle cx="100" cy="100" r="4" fill="#2E5BFF" />
+      </svg>
+      <span className="absolute top-1 text-[9px] text-text-dim">[ RANGE: 5200KM ]</span>
+      <span className="absolute bottom-1 text-[9px] font-bold text-status-success">
+        [ ADDR_NODE_LHR ]
+      </span>
+      <span className="absolute left-1 text-[9px] text-text-dim">[ LAT: 51.50 ]</span>
+      <span className="absolute right-1 text-[9px] text-text-dim">[ LON: 0.12 ]</span>
+    </div>
   </div>
 );
 
 const Step03Card = () => (
-  <StaggerItem variant="rise" className="w-full">
+  <StaggerItem variant="rise" className="w-full lg:w-[54%]">
     <AnimatedBorder
       duration={4}
       color="#ffffff"
@@ -296,21 +357,21 @@ const Step03Card = () => (
         <h3 className="font-clash text-2xl font-bold uppercase tracking-wide text-text-high sm:text-3xl">
           ZERO-LATENCY GLOBAL EDGE
         </h3>
-        <p className="max-w-2xl font-sans text-xs leading-relaxed text-text-muted sm:text-sm">
+        <p className="max-w-xl font-sans text-xs leading-relaxed text-text-muted sm:text-sm">
           Bundling UI layouts and database models into Cloudflare Edge Worker handlers. Real-time
           logging through ClickHouse database telemetry.
         </p>
       </div>
-      <div className="flex flex-col items-center justify-between gap-6 lg:flex-row">
-        <div className="w-full lg:flex-1">
-          <LatencyChart />
-        </div>
-        <div className="flex w-full items-center justify-center lg:w-auto">
-          <EdgeRadarScope />
-        </div>
-      </div>
+      <LatencyChart />
     </AnimatedBorder>
   </StaggerItem>
+);
+
+const Step03Stage = () => (
+  <div className="flex flex-col items-stretch justify-between gap-6 lg:flex-row">
+    <Step03Card />
+    <EdgeRadarScope />
+  </div>
 );
 
 export const ProductionEngineSection = () => (
@@ -319,13 +380,13 @@ export const ProductionEngineSection = () => (
     aria-label="Design to Edge Production Pipeline"
     className="relative flex w-full flex-col gap-10"
   >
-    <Stagger trigger="view" className="flex flex-col gap-10">
+    <Stagger trigger="view" className="flex flex-col gap-8">
       <ProductionEngineHeader />
       <Step01Stage />
-      <CircuitConnector />
+      <CircuitConnector align="left" />
       <Step02Card />
-      <CircuitConnector />
-      <Step03Card />
+      <CircuitConnector align="right" />
+      <Step03Stage />
     </Stagger>
   </section>
 );
