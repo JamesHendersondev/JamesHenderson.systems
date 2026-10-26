@@ -32,12 +32,7 @@ const ProductionEngineHeader = () => (
   </header>
 );
 
-interface StepHeaderProps {
-  readonly step: string;
-  readonly label: string;
-}
-
-const StepHeader = ({ step, label }: StepHeaderProps) => (
+const StepHeader = ({ step, label }: { readonly step: string; readonly label: string }) => (
   <div className="flex w-full items-center justify-between gap-2">
     <span className="font-mono text-[11px] font-bold tracking-wider text-text-dim uppercase sm:text-xs">
       [ {step} {'//'} {label} ]
@@ -46,6 +41,37 @@ const StepHeader = ({ step, label }: StepHeaderProps) => (
       <span className="absolute size-3 rounded-full bg-primary-signal/50 blur-[2px]" />
       <span className="relative size-1.5 rounded-full bg-white shadow-[0_0_6px_#ffffff]" />
     </div>
+  </div>
+);
+
+const TOKEN_LOGS = [
+  { line: '1024', tag: '[FIGMATOKENS]', text: 'Reading design-tokens.json...', isSuccess: false },
+  { line: '1025', tag: '[FIGMATOKENS]', text: 'Compiling variables to CSS...', isSuccess: false },
+  {
+    line: '1026',
+    tag: '[SUCCESS]',
+    text: 'Exported 48 semantic color keys to variables.css',
+    isSuccess: true,
+  },
+] as const;
+
+const Step01Terminal = () => (
+  <div className="flex w-full flex-col gap-2 rounded-lg border border-border-subtle/40 bg-black/80 p-3.5 font-mono text-xs leading-relaxed sm:p-4">
+    {TOKEN_LOGS.map((log) => (
+      <div key={log.line} className="flex flex-wrap items-baseline gap-2">
+        <span className="text-text-dim">{log.line}</span>
+        <span
+          className={
+            log.isSuccess
+              ? 'font-semibold text-status-success'
+              : 'font-semibold text-primary-signal'
+          }
+        >
+          {log.tag}
+        </span>
+        <span className="text-text-muted">{log.text}</span>
+      </div>
+    ))}
   </div>
 );
 
