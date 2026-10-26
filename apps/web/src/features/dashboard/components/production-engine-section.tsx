@@ -15,6 +15,23 @@ const HeaderTitle = () => (
   </div>
 );
 
+const HeaderStatus = () => (
+  <StaggerItem
+    variant="fade"
+    className="flex flex-wrap items-center gap-4 font-mono text-xs font-medium tracking-tight sm:justify-end"
+  >
+    <span className="text-status-success uppercase">[ PIPELINE_STATUS: ACTIVE ]</span>
+    <span className="text-primary-signal uppercase">[ SPEED: 8.00ms ]</span>
+  </StaggerItem>
+);
+
+const ProductionEngineHeader = () => (
+  <header className="z-10 flex flex-col justify-between gap-6 border-b border-border-subtle pb-8 md:flex-row md:items-end">
+    <HeaderTitle />
+    <HeaderStatus />
+  </header>
+);
+
 export const ProductionEngineSection = () => (
   <section
     id="production-engine"
@@ -22,7 +39,7 @@ export const ProductionEngineSection = () => (
     className="relative flex w-full flex-col gap-10"
   >
     <Stagger trigger="view" className="flex flex-col gap-10">
-      <HeaderTitle />
+      <ProductionEngineHeader />
     </Stagger>
   </section>
 );
