@@ -1,4 +1,5 @@
 import { Stagger, StaggerItem } from '@/components/providers/motion-primitives';
+import { AnimatedBorder } from '@/components/ui/animated-border';
 
 const HeaderTitle = () => (
   <div className="flex flex-col gap-1">
@@ -73,6 +74,23 @@ const Step01Terminal = () => (
       </div>
     ))}
   </div>
+);
+
+const Step01Card = () => (
+  <StaggerItem variant="rise" className="w-full">
+    <AnimatedBorder
+      duration={4}
+      color="#ffffff"
+      className="w-full"
+      contentClassName="relative flex flex-col gap-6 overflow-hidden rounded-2xl border border-white/10 bg-black p-5 sm:p-7 shadow-[inset_0px_1px_0px_0px_rgba(255,255,255,0.1)]"
+    >
+      <StepHeader step="STEP_01" label="COMPILE_DESIGN_VARIABLES" />
+      <h3 className="font-clash text-2xl font-bold uppercase tracking-wide text-text-high sm:text-3xl">
+        COMPILING TOKENS TO VARIABLES
+      </h3>
+      <Step01Terminal />
+    </AnimatedBorder>
+  </StaggerItem>
 );
 
 export const ProductionEngineSection = () => (
