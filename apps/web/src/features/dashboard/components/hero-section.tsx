@@ -1,7 +1,6 @@
 'use client';
 
-import { useReducedMotion } from 'motion/react';
-import * as m from 'motion/react-m';
+import { StatusBeacon } from '@acme/ui';
 import Image from 'next/image';
 import { Reveal, Stagger, StaggerItem } from '@/components/providers/motion-primitives';
 import { CharacterMorph, HighlightText, ShinyText } from '@/components/ui/text-effects';
@@ -29,18 +28,6 @@ const HeroBackground = () => {
   );
 };
 
-const StatusDot = () => {
-  const reduceMotion = useReducedMotion();
-  return (
-    <m.span
-      aria-hidden="true"
-      className="inline-block h-1.5 w-1.5 rounded-full bg-primary-signal shadow-[0_0_8px_2px_rgba(46,91,255,0.7)]"
-      animate={reduceMotion ? undefined : { opacity: [1, 0.25, 1], scale: [1, 0.8, 1] }}
-      transition={{ duration: 1.8, repeat: Number.POSITIVE_INFINITY, ease: 'easeInOut' }}
-    />
-  );
-};
-
 const HeroCornerTelemetry = () => {
   return (
     <>
@@ -59,7 +46,7 @@ const HeroCornerTelemetry = () => {
         className="absolute right-4 top-4 flex flex-col items-end gap-0.5 font-mono text-[8px] text-primary-signal sm:right-6 sm:top-6 sm:gap-1 sm:text-[9px]"
       >
         <span className="flex items-center gap-1.5">
-          <StatusDot />
+          <StatusBeacon variant="primary" size="sm" pulse />
           [SYS_LOAD: {siteConfig.systemMetadata.sysLoad}]
         </span>
         <span>[BUFFER: {siteConfig.systemMetadata.buffer}]</span>
@@ -91,7 +78,7 @@ const HeroRuler = () => {
       className="absolute bottom-0 left-52 top-0 hidden w-8 flex-col justify-between border-l border-border-subtle lg:flex"
     >
       <div className="absolute -left-1 top-40 flex items-center gap-1.5 font-mono text-[8px] text-text-muted">
-        <span className="h-1.5 w-1.5 rounded-full bg-primary-signal shadow-[0_0_8px_2px_rgba(46,91,255,0.7)]" />
+        <StatusBeacon variant="primary" size="sm" />
         <span className="whitespace-nowrap">[V_ALIGN: 01]</span>
       </div>
       {ticks.map((tick) => (
