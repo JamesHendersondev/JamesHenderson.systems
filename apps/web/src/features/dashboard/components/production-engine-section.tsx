@@ -1,4 +1,3 @@
-import * as React from 'react';
 import { Stagger, StaggerItem } from '@/components/providers/motion-primitives';
 import { AnimatedBorder } from '@/components/ui/animated-border';
 
@@ -284,6 +283,36 @@ const EdgeRadarScope = () => (
   </div>
 );
 
+const Step03Card = () => (
+  <StaggerItem variant="rise" className="w-full">
+    <AnimatedBorder
+      duration={4}
+      color="#ffffff"
+      className="w-full"
+      contentClassName="relative flex flex-col gap-6 overflow-hidden rounded-2xl border border-white/10 bg-black p-5 sm:p-7 shadow-[inset_0px_1px_0px_0px_rgba(255,255,255,0.1)]"
+    >
+      <StepHeader step="STEP_03" label="GLOBAL_EDGE_RESOLUTION" />
+      <div className="flex flex-col gap-3">
+        <h3 className="font-clash text-2xl font-bold uppercase tracking-wide text-text-high sm:text-3xl">
+          ZERO-LATENCY GLOBAL EDGE
+        </h3>
+        <p className="max-w-2xl font-sans text-xs leading-relaxed text-text-muted sm:text-sm">
+          Bundling UI layouts and database models into Cloudflare Edge Worker handlers. Real-time
+          logging through ClickHouse database telemetry.
+        </p>
+      </div>
+      <div className="flex flex-col items-center justify-between gap-6 lg:flex-row">
+        <div className="w-full lg:flex-1">
+          <LatencyChart />
+        </div>
+        <div className="flex w-full items-center justify-center lg:w-auto">
+          <EdgeRadarScope />
+        </div>
+      </div>
+    </AnimatedBorder>
+  </StaggerItem>
+);
+
 export const ProductionEngineSection = () => (
   <section
     id="production-engine"
@@ -295,6 +324,8 @@ export const ProductionEngineSection = () => (
       <Step01Stage />
       <CircuitConnector />
       <Step02Card />
+      <CircuitConnector />
+      <Step03Card />
     </Stagger>
   </section>
 );
