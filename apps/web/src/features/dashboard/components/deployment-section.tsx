@@ -1,11 +1,7 @@
-
-
 'use client';
-
 
 import { HoldButton } from '@acme/ui';
 import * as React from 'react';
-
 import { Stagger, StaggerItem } from '@/components/providers/motion-primitives';
 import { SectionHeader } from '@/components/ui/section-header';
 
@@ -19,7 +15,11 @@ const TelemetryRow = ({ label, value, isSuccess = false }: TelemetryRowProps) =>
   <div className="flex items-center justify-between gap-2 font-mono text-xs">
     <span className="truncate text-text-muted">{label}</span>
     <span aria-hidden="true" className="mx-2 h-px flex-1 border-b border-dotted border-zinc-800" />
-    <span className={isSuccess ? 'shrink-0 font-bold text-status-success' : 'shrink-0 font-medium text-text-high'}>
+    <span
+      className={
+        isSuccess ? 'shrink-0 font-bold text-status-success' : 'shrink-0 font-medium text-text-high'
+      }
+    >
       [ {value} ]
     </span>
   </div>
@@ -32,7 +32,12 @@ const SignalOscilloscope = () => (
       <span className="text-primary-signal">CARRIER_SIGNAL: LOCKED</span>
     </div>
     <div className="relative flex h-14 w-full items-center justify-center overflow-hidden">
-      <svg aria-hidden="true" viewBox="0 0 400 60" preserveAspectRatio="none" className="h-full w-full">
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 400 60"
+        preserveAspectRatio="none"
+        className="h-full w-full"
+      >
         <path
           d="M0 30 Q50 5 100 30 T200 30 T300 30 T400 30"
           fill="none"
@@ -76,10 +81,22 @@ const TerminalInput = ({ label, placeholder, isTextarea = false }: TerminalInput
   </div>
 );
 
+interface ProtocolStepProps {
+  readonly step: string;
+  readonly title: string;
+  readonly description: string;
+}
+
+const ProtocolStep = ({ step, title, description }: ProtocolStepProps) => (
+  <div className="relative flex flex-1 flex-col gap-1 rounded-xl border border-white/5 bg-white/[0.01] p-4 font-mono">
+    <span className="text-[10px] font-bold text-primary-signal uppercase">{step}</span>
+    <span className="text-xs font-bold text-text-high uppercase">{title}</span>
+    <span className="font-sans text-[11px] leading-tight text-text-muted">{description}</span>
+  </div>
+);
+
 export const DeploymentInitiationSection = () => {
-
   const [isSecured, setIsSecured] = React.useState<boolean>(false);
-
 
   return (
     <section
@@ -103,7 +120,9 @@ export const DeploymentInitiationSection = () => {
             <div className="flex flex-col justify-between gap-8 lg:col-span-5 lg:border-r lg:border-white/10 lg:pr-10">
               <div className="flex flex-col gap-6">
                 <div className="flex items-center justify-between font-mono text-xs">
-                  <span className="font-semibold text-primary-signal uppercase">[SYSTEM_TELEMETRY]</span>
+                  <span className="font-semibold text-primary-signal uppercase">
+                    [SYSTEM_TELEMETRY]
+                  </span>
                   <span className="font-bold text-status-success uppercase">[ ONLINE ]</span>
                 </div>
                 <div className="flex flex-col gap-4">
@@ -119,21 +138,30 @@ export const DeploymentInitiationSection = () => {
 
             <div className="flex flex-col justify-between gap-8 lg:col-span-7">
               <div className="flex flex-col gap-5">
-                <TerminalInput label="IDENTIFIER [ NAME / ORG ]" placeholder=">_ ENTER_CALLSIGN..." />
-                <TerminalInput label="RETURN_ADDRESS [ EMAIL ]" placeholder=">_ AGENT@ORGANIZATION.COM..." />
-                <TerminalInput label="ENCRYPTED_PAYLOAD [ MESSAGE ]" placeholder=">_ INPUT_MISSION_BRIEFING..." isTextarea />
+                <TerminalInput
+                  label="IDENTIFIER [ NAME / ORG ]"
+                  placeholder=">_ ENTER_CALLSIGN..."
+                />
+                <TerminalInput
+                  label="RETURN_ADDRESS [ EMAIL ]"
+                  placeholder=">_ AGENT@ORGANIZATION.COM..."
+                />
+                <TerminalInput
+                  label="ENCRYPTED_PAYLOAD [ MESSAGE ]"
+                  placeholder=">_ INPUT_MISSION_BRIEFING..."
+                  isTextarea
+                />
               </div>
-
 
               <div className="pt-2">
                 <HoldButton
                   onComplete={() => setIsSecured(true)}
                   holdDurationMs={1500}
-                  primaryLabel={isSecured ? '[ SECURED ] HANDSHAKE TERMINATED' : '[ EXECUTE_HANDSHAKE ]'}
-                  subLabel={isSecured ? '
+                  primaryLabel={
+                    isSecured ? '[ SECURED ] HANDSHAKE TERMINATED' : '[ EXECUTE_HANDSHAKE ]'
+                  }
                 />
               </div>
-
             </div>
           </div>
         </StaggerItem>
