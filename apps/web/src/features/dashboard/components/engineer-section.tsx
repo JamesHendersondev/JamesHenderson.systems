@@ -98,6 +98,38 @@ const ResourceRow = ({ label, href, statusText }: ResourceRowProps) => (
   </a>
 );
 
+const ResourceConnectivityCard = () => (
+  <StaggerItem
+    variant="rise"
+    className="flex flex-col justify-between gap-6 rounded-2xl border border-white/10 bg-black p-5 sm:p-6 font-mono"
+  >
+    <div className="flex items-center justify-between text-xs">
+      <span className="text-primary-signal">[SYSTEM_RESOURCE_CONNECTIVITY]</span>
+      <span className="text-text-dim">NODE_LOC: {siteConfig.location.split('//')[0]?.trim()}</span>
+    </div>
+    <div className="flex flex-col gap-4">
+      <ResourceRow
+        label="01 // GITHUB_NODE_INTERFACE"
+        href={siteConfig.links.github}
+        statusText="ACTIVE"
+      />
+      <ResourceRow
+        label="02 // LINKEDIN_NODE_INTERFACE"
+        href={siteConfig.links.linkedin}
+        statusText="ACTIVE"
+      />
+      <ResourceRow
+        label="03 // DATA_PAYLOAD_EXTRACT"
+        href={siteConfig.links.resume}
+        statusText="RESUME.PDF"
+      />
+    </div>
+    <span className="text-[10px] text-text-dim">
+      SHA256_HASH_AUTH: 8f9a2e1d4c7b8a3f9e2d1c7b8a3f9e2
+    </span>
+  </StaggerItem>
+);
+
 export const EngineerSection = () => {
   return (
     <section
@@ -122,6 +154,7 @@ export const EngineerSection = () => {
             </div>
             <div className="flex flex-col justify-between gap-8 lg:col-span-5">
               <HeadshotCard />
+              <ResourceConnectivityCard />
             </div>
           </div>
         </div>
