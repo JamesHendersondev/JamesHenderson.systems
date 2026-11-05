@@ -1,7 +1,6 @@
 'use client';
 
 import Image from 'next/image';
-
 import { Stagger, StaggerItem } from '@/components/providers/motion-primitives';
 import { SectionHeader } from '@/components/ui/section-header';
 import { siteConfig } from '@/config/site';
@@ -74,6 +73,29 @@ const HeadshotCard = () => (
       className="object-cover object-top"
     />
   </StaggerItem>
+);
+
+interface ResourceRowProps {
+  readonly label: string;
+  readonly href: string;
+  readonly statusText: string;
+}
+
+const ResourceRow = ({ label, href, statusText }: ResourceRowProps) => (
+  <a
+    href={href}
+    target="_blank"
+    rel="noopener noreferrer"
+    className="group flex items-center justify-between gap-2 font-mono text-xs transition-colors"
+  >
+    <span className="truncate text-text-high transition-colors group-hover:text-primary-signal">
+      {label}
+    </span>
+    <span aria-hidden="true" className="mx-2 h-px flex-1 border-b border-dashed border-white/20" />
+    <span className="shrink-0 font-bold text-status-success transition-transform group-hover:translate-x-0.5">
+      [ {statusText} ] ↗
+    </span>
+  </a>
 );
 
 export const EngineerSection = () => {
