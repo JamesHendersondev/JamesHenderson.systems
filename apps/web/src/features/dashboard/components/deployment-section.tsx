@@ -26,7 +26,7 @@ const TelemetryRow = ({ label, value, isSuccess = false }: TelemetryRowProps) =>
 );
 
 const SignalOscilloscope = () => (
-  <div className="relative flex h-28 w-full flex-col justify-between rounded-xl border border-white/5 bg-white/[0.02] p-3 font-mono">
+  <div className="relative flex h-28 w-full flex-col justify-between rounded-xl border border-white/5 bg-white/2 p-3 font-mono">
     <div className="flex items-center justify-between text-[10px] text-text-dim">
       <span>FREQ: 142.8MHZ</span>
       <span className="text-primary-signal">CARRIER_SIGNAL: LOCKED</span>
@@ -160,9 +160,36 @@ export const DeploymentInitiationSection = () => {
                   primaryLabel={
                     isSecured ? '[ SECURED ] HANDSHAKE TERMINATED' : '[ EXECUTE_HANDSHAKE ]'
                   }
+                  subLabel={isSecured ? '// CONNECTION MUTUAL' : '// HOLD TO EXECUTE (1.5S)'}
                 />
               </div>
             </div>
+          </div>
+
+          <div className="mt-10 flex flex-col gap-3 border-t border-white/10 pt-8 lg:flex-row lg:items-center">
+            <ProtocolStep
+              step="01 // PRESS"
+              title="PRESS & HOLD"
+              description="Touch and hold to begin authorization"
+            />
+            <span className="hidden font-mono text-xs text-primary-signal lg:inline">&gt;</span>
+            <ProtocolStep
+              step="02 // CHARGE"
+              title="PROGRESS (1.5S)"
+              description="Capacitive blue bar fills to 100%"
+            />
+            <span className="hidden font-mono text-xs text-primary-signal lg:inline">&gt;</span>
+            <ProtocolStep
+              step="03 // TRANSMIT"
+              title="TRANSMITTING"
+              description="Payload is encrypted and dispatched"
+            />
+            <span className="hidden font-mono text-xs text-primary-signal lg:inline">&gt;</span>
+            <ProtocolStep
+              step="04 // SECURED"
+              title="HANDSHAKE LOCKED"
+              description="Mutual connection established"
+            />
           </div>
         </StaggerItem>
       </Stagger>
