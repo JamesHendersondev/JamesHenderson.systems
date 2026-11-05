@@ -1,9 +1,24 @@
-'use client';
+import {
+  ArsenalSection,
+  DashboardContainer,
+  DeploymentInitiationSection,
+  EngineerSection,
+  HeroSection,
+  ProductionEngineSection,
+  ProofOfBuildSection,
+} from '@/features/dashboard';
 
 const HomePage = () => {
-  return <main></main>;
+  return (
+    <DashboardContainer>
+      <HeroSection />
+      <ArsenalSection />
+      <ProofOfBuildSection />
+      <ProductionEngineSection />
+      <EngineerSection />
+      <DeploymentInitiationSection />
+    </DashboardContainer>
+  );
 };
-
-// NOTHING YET
 
 export default HomePage;
