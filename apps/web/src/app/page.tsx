@@ -1,19 +1,19 @@
 import {
-  // ArsenalSection,
+  ArsenalSection,
   DashboardContainer,
   EngineerSection,
-  // HeroSection,
-  // ProductionEngineSection,
-  // ProofOfBuildSection,
+  HeroSection,
+  ProductionEngineSection,
+  ProofOfBuildSection,
 } from '@/features/dashboard';
 
 const HomePage = () => {
   return (
     <DashboardContainer>
-      {/* <HeroSection /> */}
-      {/* <ArsenalSection /> */}
-      {/* <ProofOfBuildSection /> */}
-      {/* <ProductionEngineSection /> */}
+      <HeroSection />
+      <ArsenalSection />
+      <ProofOfBuildSection />
+      <ProductionEngineSection />
       <EngineerSection />
     </DashboardContainer>
   );
