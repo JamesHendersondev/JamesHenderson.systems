@@ -34,7 +34,7 @@ const renderText = (text: string) => {
     if (part.startsWith('<B>') && part.endsWith('</B>')) {
       const content = part.slice(3, -4);
       return (
-        <strong key={`bold-${content}`} className="font-extrabold text-text-high">
+        <strong key={`bold-${content}`} className="font-extrabold text-white">
           {content}
         </strong>
       );
@@ -52,7 +52,7 @@ const TextSection = ({ subtitle, title, text }: SystemArchitectLogType) => (
       <h3 className="font-clash text-2xl font-bold uppercase text-text-high sm:text-3xl">
         {title}
       </h3>
-      <p className="whitespace-pre-line font-sans text-sm leading-relaxed text-text-muted sm:text-base">
+      <p className="whitespace-pre-line font-sans text-sm leading-relaxed text-zinc-200 sm:font-medium sm:text-base">
         {renderText(text)}
       </p>
     </div>
@@ -62,10 +62,10 @@ const TextSection = ({ subtitle, title, text }: SystemArchitectLogType) => (
 const HeadshotCard = () => (
   <StaggerItem
     variant="rise"
-    className="relative aspect-4/5 w-full overflow-hidden rounded-2xl border border-white/10 bg-black"
+    className="relative aspect-4/5 w-full overflow-hidden rounded-2xl border border-white/10 bg-black shadow-[inset_0px_1px_0px_0px_rgba(255,255,255,0.15)]"
   >
     <Image
-      src="/images/portrait.png"
+      src="/images/james.webp"
       alt={`${siteConfig.name} - ${siteConfig.role}`}
       fill
       sizes="(min-width: 1024px) 35vw, 90vw"
@@ -79,9 +79,10 @@ interface ResourceRowProps {
   readonly label: string;
   readonly href: string;
   readonly statusText: string;
+  readonly showArrow?: boolean;
 }
 
-const ResourceRow = ({ label, href, statusText }: ResourceRowProps) => (
+const ResourceRow = ({ label, href, statusText, showArrow = true }: ResourceRowProps) => (
   <a
     href={href}
     target="_blank"
@@ -91,9 +92,9 @@ const ResourceRow = ({ label, href, statusText }: ResourceRowProps) => (
     <span className="truncate text-text-high transition-colors group-hover:text-primary-signal">
       {label}
     </span>
-    <span aria-hidden="true" className="mx-2 h-px flex-1 border-b border-dashed border-white/20" />
+    <span aria-hidden="true" className="mx-2 h-px flex-1 border-b border-dotted border-zinc-700" />
     <span className="shrink-0 font-bold text-status-success transition-transform group-hover:translate-x-0.5">
-      [ {statusText} ] ↗
+      [ {statusText} ]{showArrow ? ' ↗' : ''}
     </span>
   </a>
 );
@@ -101,13 +102,14 @@ const ResourceRow = ({ label, href, statusText }: ResourceRowProps) => (
 const ResourceConnectivityCard = () => (
   <StaggerItem
     variant="rise"
-    className="flex flex-col justify-between gap-6 rounded-2xl border border-white/10 bg-black p-5 sm:p-6 font-mono"
+    className="flex flex-col justify-between gap-6 rounded-2xl border border-white/10 bg-black p-5 sm:p-6 font-mono shadow-[inset_0px_1px_0px_0px_rgba(255,255,255,0.15)]"
   >
     <div className="flex items-center justify-between text-xs">
       <span className="text-primary-signal">[SYSTEM_RESOURCE_CONNECTIVITY]</span>
       <span className="text-text-dim">NODE_LOC: {siteConfig.location.split('//')[0]?.trim()}</span>
     </div>
-    <div className="flex flex-col gap-4">
+
+    <div className="flex flex-col gap-5">
       <ResourceRow
         label="01 // GITHUB_NODE_INTERFACE"
         href={siteConfig.links.github}
@@ -122,8 +124,10 @@ const ResourceConnectivityCard = () => (
         label="03 // DATA_PAYLOAD_EXTRACT"
         href={siteConfig.links.resume}
         statusText="RESUME.PDF"
+        showArrow={false}
       />
     </div>
+
     <span className="text-[10px] text-text-dim">
       SHA256_HASH_AUTH: 8f9a2e1d4c7b8a3f9e2d1c7b8a3f9e2
     </span>
@@ -142,7 +146,7 @@ export const EngineerSection = () => {
           align="center"
           title="THE ENGINEER"
           subtitle="[ CORE_ID: JAMES_ARMSTRONG ] [ SEC_LVL: 01_AUTODIDACT ]"
-          subtitleClassName="text-text-muted font-mono"
+          subtitleClassName="text-zinc-400 font-mono"
         />
 
         <div className="rounded-3xl border border-white/10 bg-black p-6 sm:p-10 lg:p-12">
@@ -152,7 +156,8 @@ export const EngineerSection = () => {
                 <TextSection key={entry.subtitle} {...entry} />
               ))}
             </div>
-            <div className="flex flex-col justify-between gap-8 lg:col-span-5">
+
+            <div className="flex flex-col justify-start gap-6 lg:col-span-5 lg:gap-8">
               <HeadshotCard />
               <ResourceConnectivityCard />
             </div>
