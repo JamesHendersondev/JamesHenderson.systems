@@ -5,6 +5,7 @@ import Image from 'next/image';
 import { Reveal, Stagger, StaggerItem } from '@/components/providers/motion-primitives';
 import { CharacterMorph, HighlightText, ShinyText } from '@/components/ui/text-effects';
 import { siteConfig } from '@/config/site';
+import { en } from '@/content';
 
 const NAME_MORPH_TEXTS = [siteConfig.name];
 
@@ -106,7 +107,8 @@ const HeroLeftGutter = () => {
     >
       <div className="absolute left-0 top-1/2 -translate-y-1/2">
         <div className="rotate-180 font-mono text-[8px] tracking-widest text-text-dim uppercase [writing-mode:vertical-rl]">
-          INITIALIZING_SYSTEM_CORE {'//'} STATUS: STABLE {'//'} LOC: {siteConfig.coordinates}
+          {en.hero.telemetry.initializing} {'//'} {en.hero.telemetry.status} {'//'} LOC:{' '}
+          {siteConfig.coordinates}
         </div>
       </div>
       <div className="absolute left-12 top-4/12 -translate-y-1/2">
@@ -122,10 +124,9 @@ const HeroLeftGutter = () => {
         </div>
       </div>
       <div className="absolute bottom-8 left-12 flex rotate-180 flex-col gap-1 font-mono text-[10px] tracking-wider text-text-muted uppercase [writing-mode:vertical-rl]">
-        <span>INITIALIZING_SYSTEM_CORE...</span>
-        <span>ARCHITECTURE: DISTRIBUTED_EDGE</span>
-        <span>STATUS: HIGH_VELOCITY_EXECUTION</span>
-        <span>MISSION: BUILDING_BULLETPROOF_BACKENDS</span>
+        {en.hero.telemetry.logs.map((log) => (
+          <span key={log}>{log}</span>
+        ))}
       </div>
     </Reveal>
   );
@@ -154,16 +155,16 @@ const HeroHeadline = () => {
   return (
     <div className="flex select-none flex-col items-start font-clash text-[clamp(1.1rem,5.8vw,1.75rem)] uppercase sm:text-2xl md:text-3xl lg:text-5xl">
       <StaggerItem variant="slide" className="whitespace-nowrap font-extrabold text-text-high">
-        SYSTEMS THAT SCALE
+        {en.hero.headline[0]}
       </StaggerItem>
       <StaggerItem variant="slide" className="whitespace-nowrap font-extralight">
         <ShinyText color="#9a9aa5" shineColor="#ffffff" speed={3} delay={2.5}>
-          INTERFACES THAT FEEL
+          {en.hero.headline[1]}
         </ShinyText>
       </StaggerItem>
       <StaggerItem variant="slide" className="whitespace-nowrap font-extrabold text-text-high">
-        <HighlightText variant="underline" color={'#2E5BFF'} delay={0.9} duration={0.9}>
-          INEVITABLE
+        <HighlightText variant="underline" color="#2E5BFF" delay={0.9} duration={0.9}>
+          {en.hero.headline[2]}
         </HighlightText>
       </StaggerItem>
     </div>
@@ -174,9 +175,7 @@ const HeroDescription = () => {
   return (
     <StaggerItem variant="fade">
       <p className="max-w-md font-sans text-xs leading-relaxed text-text-muted sm:text-sm md:max-w-lg">
-        Engineering high-performance systems through high-velocity backends and high-fidelity
-        interfaces. Building the technical substrate of the 2026 web. Focused on execution,
-        performance, and bulletproof reliability.
+        {en.hero.description}
       </p>
     </StaggerItem>
   );
@@ -197,7 +196,7 @@ export const HeroSection = () => {
         trigger="mount"
         className="relative z-10 flex flex-col gap-4 sm:gap-6 lg:absolute lg:left-64 lg:top-44"
       >
-        <div style={{ transitionDelay: '250ms' }}>
+        <div>
           <HeroMobileHeader />
           <div className="flex flex-col items-start gap-5 pt-6 md:gap-6 lg:gap-14 lg:pt-0">
             <HeroHeadline />
