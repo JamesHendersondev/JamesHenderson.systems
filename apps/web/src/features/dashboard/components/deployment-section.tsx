@@ -14,7 +14,7 @@ interface TelemetryRowProps {
 const TelemetryRow = ({ label, value, isSuccess = false }: TelemetryRowProps) => (
   <div className="flex items-center justify-between gap-2 font-mono text-xs">
     <span className="truncate text-text-muted">{label}</span>
-    <span aria-hidden="true" className="mx-2 h-px flex-1 border-b border-dotted border-zinc-800" />
+    <span aria-hidden="true" className="mx-2 h-px flex-1 border-b border-dotted border-zinc-700" />
     <span
       className={
         isSuccess ? 'shrink-0 font-bold text-status-success' : 'shrink-0 font-medium text-text-high'
@@ -62,24 +62,32 @@ interface TerminalInputProps {
   readonly isTextarea?: boolean;
 }
 
-const TerminalInput = ({ label, placeholder, isTextarea = false }: TerminalInputProps) => (
-  <div className="flex flex-col gap-2 font-mono text-xs">
-    <label className="text-text-muted">&gt; {label}:</label>
-    {isTextarea ? (
-      <textarea
-        rows={3}
-        placeholder={placeholder}
-        className="w-full resize-none rounded-lg border border-white/10 bg-white/[0.02] p-3 text-sm text-text-high placeholder:text-text-dim transition-colors focus:border-primary-signal focus:outline-none focus:ring-1 focus:ring-primary-signal"
-      />
-    ) : (
-      <input
-        type="text"
-        placeholder={placeholder}
-        className="h-11 w-full rounded-lg border border-white/10 bg-white/[0.02] px-3.5 text-sm text-text-high placeholder:text-text-dim transition-colors focus:border-primary-signal focus:outline-none focus:ring-1 focus:ring-primary-signal"
-      />
-    )}
-  </div>
-);
+const TerminalInput = ({ label, placeholder, isTextarea = false }: TerminalInputProps) => {
+  const inputId = React.useId();
+
+  return (
+    <div className="flex flex-col gap-2 font-mono text-xs">
+      <label htmlFor={inputId} className="text-text-muted">
+        &gt; {label}:
+      </label>
+      {isTextarea ? (
+        <textarea
+          id={inputId}
+          rows={3}
+          placeholder={placeholder}
+          className="w-full resize-none rounded-lg border border-white/10 bg-white/2 p-3 text-sm text-text-high transition-colors focus:outline-none focus:ring-1 focus:ring-primary-signal"
+        />
+      ) : (
+        <input
+          id={inputId}
+          type="text"
+          placeholder={placeholder}
+          className="h-11 w-full rounded-lg border border-white/10 bg-white/2 px-3.5 text-sm text-text-high transition-colors focus:outline-none focus:ring-1 focus:ring-primary-signal"
+        />
+      )}
+    </div>
+  );
+};
 
 interface ProtocolStepProps {
   readonly step: string;
@@ -88,7 +96,7 @@ interface ProtocolStepProps {
 }
 
 const ProtocolStep = ({ step, title, description }: ProtocolStepProps) => (
-  <div className="relative flex flex-1 flex-col gap-1 rounded-xl border border-white/5 bg-white/[0.01] p-4 font-mono">
+  <div className="relative flex flex-1 flex-col gap-1 rounded-xl border border-white/5 bg-white/1 p-4 font-mono">
     <span className="text-[10px] font-bold text-primary-signal uppercase">{step}</span>
     <span className="text-xs font-bold text-text-high uppercase">{title}</span>
     <span className="font-sans text-[11px] leading-tight text-text-muted">{description}</span>
@@ -108,6 +116,7 @@ export const DeploymentInitiationSection = () => {
         <SectionHeader
           align="center"
           title="DEPLOYMENT_INITIATION"
+          titleClassName="text-[clamp(1.35rem,6.2vw,4.5rem)] leading-none tracking-tight"
           subtitle="[ PROTOCOL: SECURE_HANDSHAKE ] [ STATUS: AWAITING_PAYLOAD ]"
           subtitleClassName="text-text-dim font-mono"
         />
@@ -117,7 +126,7 @@ export const DeploymentInitiationSection = () => {
           className="rounded-3xl border border-white/10 bg-black p-6 sm:p-10 lg:p-12 shadow-2xl"
         >
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-14">
-            <div className="flex flex-col justify-between gap-8 lg:col-span-5 lg:border-r lg:border-white/10 lg:pr-10">
+            <div className="flex flex-col justify-between gap-8 border-b border-white/10 pb-10 lg:col-span-5 lg:border-b-0 lg:border-r lg:pb-0 lg:pr-10">
               <div className="flex flex-col gap-6">
                 <div className="flex items-center justify-between font-mono text-xs">
                   <span className="font-semibold text-primary-signal uppercase">
