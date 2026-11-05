@@ -4,7 +4,7 @@ import { cn } from '@acme/ui';
 import type * as React from 'react';
 import { StaggerItem } from '@/components/providers/motion-primitives';
 
-export type SectionHeaderAlign = 'left' | 'center' | 'right';
+type SectionHeaderAlign = 'left' | 'center' | 'right';
 
 export interface SectionHeaderProps {
   readonly title: string;
