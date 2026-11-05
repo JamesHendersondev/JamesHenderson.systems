@@ -1,9 +1,10 @@
-// filepath: apps/web/src/features/dashboard/components/engineer-section.tsx
-// new-lines: baseline (normalized) | cumulative-file-lines: 83 | base-export: EngineerSection
 'use client';
+
+import Image from 'next/image';
 
 import { Stagger, StaggerItem } from '@/components/providers/motion-primitives';
 import { SectionHeader } from '@/components/ui/section-header';
+import { siteConfig } from '@/config/site';
 
 interface SystemArchitectLogType {
   readonly subtitle: string;
@@ -59,6 +60,22 @@ const TextSection = ({ subtitle, title, text }: SystemArchitectLogType) => (
   </StaggerItem>
 );
 
+const HeadshotCard = () => (
+  <StaggerItem
+    variant="rise"
+    className="relative aspect-4/5 w-full overflow-hidden rounded-2xl border border-white/10 bg-black"
+  >
+    <Image
+      src="/images/portrait.png"
+      alt={`${siteConfig.name} - ${siteConfig.role}`}
+      fill
+      sizes="(min-width: 1024px) 35vw, 90vw"
+      priority
+      className="object-cover object-top"
+    />
+  </StaggerItem>
+);
+
 export const EngineerSection = () => {
   return (
     <section
@@ -75,10 +92,15 @@ export const EngineerSection = () => {
         />
 
         <div className="rounded-3xl border border-white/10 bg-black p-6 sm:p-10 lg:p-12">
-          <div className="flex flex-col gap-12 lg:w-[58%]">
-            {SYSTEM_ARCHITECT_LOGS.map((entry) => (
-              <TextSection key={entry.subtitle} {...entry} />
-            ))}
+          <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-14 xl:gap-20">
+            <div className="flex flex-col gap-12 lg:col-span-7">
+              {SYSTEM_ARCHITECT_LOGS.map((entry) => (
+                <TextSection key={entry.subtitle} {...entry} />
+              ))}
+            </div>
+            <div className="flex flex-col justify-between gap-8 lg:col-span-5">
+              <HeadshotCard />
+            </div>
           </div>
         </div>
       </Stagger>
