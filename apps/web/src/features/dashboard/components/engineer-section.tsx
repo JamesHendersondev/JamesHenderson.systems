@@ -1,12 +1,17 @@
+// filepath: apps/web/src/features/dashboard/components/engineer-section.tsx
+// new-lines: baseline (normalized) | cumulative-file-lines: 83 | base-export: EngineerSection
+'use client';
+
+import { Stagger, StaggerItem } from '@/components/providers/motion-primitives';
 import { SectionHeader } from '@/components/ui/section-header';
 
 interface SystemArchitectLogType {
-  subtitle: string;
-  title: string;
-  text: string;
+  readonly subtitle: string;
+  readonly title: string;
+  readonly text: string;
 }
 
-const systemArchitectLog: SystemArchitectLogType[] = [
+const SYSTEM_ARCHITECT_LOGS: readonly SystemArchitectLogType[] = [
   {
     subtitle: '[ LOG_ENTRY: 05_01_AUTODIDACT_MOAT ]',
     title: 'THE SYSTEM ARCHITECT',
@@ -28,9 +33,8 @@ const renderText = (text: string) => {
   return text.split(/(<B>[\s\S]*?<\/B>)/g).map((part) => {
     if (part.startsWith('<B>') && part.endsWith('</B>')) {
       const content = part.slice(3, -4);
-
       return (
-        <strong key={`bold-${content}`} className="text-white">
+        <strong key={`bold-${content}`} className="font-extrabold text-text-high">
           {content}
         </strong>
       );
@@ -39,40 +43,45 @@ const renderText = (text: string) => {
   });
 };
 
-const TextSection = (props: SystemArchitectLogType) => {
-  return (
-    <div className="flex flex-col justify-start gap-8">
-      <div className="flex flex-col justify-start gap-5">
-        <p className="self-stretch justify-start text-blue-600 text-xs font-medium font-mono uppercase tracking-tight">
-          {props.subtitle}
-        </p>
-        <h1 className="self-stretch justify-start text-white text-3xl font-bold font-clash">
-          {props.title}
-        </h1>
-      </div>
-      <p className="whitespace-pre-line text-zinc-500 text-base font-sans leading-6">
-        {renderText(props.text)}
+const TextSection = ({ subtitle, title, text }: SystemArchitectLogType) => (
+  <StaggerItem variant="rise" className="flex flex-col gap-4">
+    <span className="font-mono text-xs font-semibold uppercase tracking-tight text-primary-signal">
+      {subtitle}
+    </span>
+    <div className="flex flex-col gap-3">
+      <h3 className="font-clash text-2xl font-bold uppercase text-text-high sm:text-3xl">
+        {title}
+      </h3>
+      <p className="whitespace-pre-line font-sans text-sm leading-relaxed text-text-muted sm:text-base">
+        {renderText(text)}
       </p>
     </div>
-  );
-};
+  </StaggerItem>
+);
 
 export const EngineerSection = () => {
   return (
-    <>
-      <SectionHeader
-        title="THE ENGINEER"
-        titleClassName="font-clash font-bold leading-[90%] tracking-[-0.04em]"
-        subtitle="[ CORE_ID: JAMES_ARMSTRONG ] [ SEC_LVL: 01_AUTODIDACT ]"
-        subtitleClassName="text-text-muted font-mono"
-        align="center"
-      />
+    <section
+      id="the-engineer"
+      aria-label="The Engineer Overview and Background"
+      className="relative flex w-full flex-col gap-10"
+    >
+      <Stagger trigger="view" className="flex flex-col gap-10">
+        <SectionHeader
+          align="center"
+          title="THE ENGINEER"
+          subtitle="[ CORE_ID: JAMES_ARMSTRONG ] [ SEC_LVL: 01_AUTODIDACT ]"
+          subtitleClassName="text-text-muted font-mono"
+        />
 
-      <div className="flex flex-col justify-start gap-10">
-        {systemArchitectLog.map((entry) => (
-          <TextSection key={entry.subtitle} {...entry} />
-        ))}
-      </div>
-    </>
+        <div className="rounded-3xl border border-white/10 bg-black p-6 sm:p-10 lg:p-12">
+          <div className="flex flex-col gap-12 lg:w-[58%]">
+            {SYSTEM_ARCHITECT_LOGS.map((entry) => (
+              <TextSection key={entry.subtitle} {...entry} />
+            ))}
+          </div>
+        </div>
+      </Stagger>
+    </section>
   );
 };
