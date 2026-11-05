@@ -341,7 +341,7 @@ export const ProofOfBuildSection = () => (
     <BackgroundCodeWatermark />
     <Stagger trigger="view" className="flex flex-col gap-10">
       <SectionHeader
-        reverse
+        align="right"
         title="PROOF_OF_BUILD"
         subtitle="[ INTEGRITY: PRODUCTION_READY // SPEC: 2026_V1 ]"
         status={<HeaderProbe />}
