@@ -54,6 +54,31 @@ const SignalOscilloscope = () => (
   </div>
 );
 
+interface TerminalInputProps {
+  readonly label: string;
+  readonly placeholder: string;
+  readonly isTextarea?: boolean;
+}
+
+const TerminalInput = ({ label, placeholder, isTextarea = false }: TerminalInputProps) => (
+  <div className="flex flex-col gap-2 font-mono text-xs">
+    <label className="text-text-muted">&gt; {label}:</label>
+    {isTextarea ? (
+      <textarea
+        rows={3}
+        placeholder={placeholder}
+        className="w-full resize-none rounded-lg border border-white/10 bg-white/[0.02] p-3 text-sm text-text-high placeholder:text-text-dim transition-colors focus:border-primary-signal focus:outline-none focus:ring-1 focus:ring-primary-signal"
+      />
+    ) : (
+      <input
+        type="text"
+        placeholder={placeholder}
+        className="h-11 w-full rounded-lg border border-white/10 bg-white/[0.02] px-3.5 text-sm text-text-high placeholder:text-text-dim transition-colors focus:border-primary-signal focus:outline-none focus:ring-1 focus:ring-primary-signal"
+      />
+    )}
+  </div>
+);
+
 export const DeploymentInitiationSection = () => {
   return (
     <section
@@ -94,9 +119,21 @@ export const DeploymentInitiationSection = () => {
             </div>
 
             <div className="flex flex-col justify-between gap-8 lg:col-span-7">
-              <span className="font-mono text-xs uppercase text-text-dim">
-                HANDSHAKE_TERMINAL_STANDBY
-              </span>
+              <div className="flex flex-col gap-5">
+                <TerminalInput
+                  label="IDENTIFIER [ NAME / ORG ]"
+                  placeholder=">_ ENTER_CALLSIGN..."
+                />
+                <TerminalInput
+                  label="RETURN_ADDRESS [ EMAIL ]"
+                  placeholder=">_ AGENT@ORGANIZATION.COM..."
+                />
+                <TerminalInput
+                  label="ENCRYPTED_PAYLOAD [ MESSAGE ]"
+                  placeholder=">_ INPUT_MISSION_BRIEFING..."
+                  isTextarea
+                />
+              </div>
             </div>
           </div>
         </StaggerItem>
