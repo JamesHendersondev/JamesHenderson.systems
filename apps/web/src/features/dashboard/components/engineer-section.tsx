@@ -68,7 +68,11 @@ export const EngineerSection = () => {
         align="center"
       />
 
-      <TextSection {...systemArchitectLog[0]} />
+      <div className="flex flex-col justify-start gap-10">
+        {systemArchitectLog.map((entry) => (
+          <TextSection key={entry.subtitle} {...entry} />
+        ))}
+      </div>
     </>
   );
 };
