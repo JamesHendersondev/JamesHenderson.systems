@@ -23,6 +23,37 @@ const TelemetryRow = ({ label, value, isSuccess = false }: TelemetryRowProps) =>
   </div>
 );
 
+const SignalOscilloscope = () => (
+  <div className="relative flex h-28 w-full flex-col justify-between rounded-xl border border-white/5 bg-white/[0.02] p-3 font-mono">
+    <div className="flex items-center justify-between text-[10px] text-text-dim">
+      <span>FREQ: 142.8MHZ</span>
+      <span className="text-primary-signal">CARRIER_SIGNAL: LOCKED</span>
+    </div>
+    <div className="relative flex h-14 w-full items-center justify-center overflow-hidden">
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 400 60"
+        preserveAspectRatio="none"
+        className="h-full w-full"
+      >
+        <path
+          d="M0 30 Q50 5 100 30 T200 30 T300 30 T400 30"
+          fill="none"
+          stroke="#2E5BFF"
+          strokeWidth="1.5"
+          opacity="0.8"
+        />
+        <circle cx="200" cy="30" r="4" fill="#2E5BFF" className="animate-ping" />
+        <circle cx="200" cy="30" r="3" fill="#FFFFFF" />
+      </svg>
+    </div>
+    <div className="flex justify-between text-[9px] text-text-dim">
+      <span>GAIN: +12DB</span>
+      <span>SAMPLING: 96KHZ</span>
+    </div>
+  </div>
+);
+
 export const DeploymentInitiationSection = () => {
   return (
     <section
@@ -58,6 +89,8 @@ export const DeploymentInitiationSection = () => {
                   <TelemetryRow label="NODE_STATUS" value="ONLINE" isSuccess />
                 </div>
               </div>
+
+              <SignalOscilloscope />
             </div>
 
             <div className="flex flex-col justify-between gap-8 lg:col-span-7">
