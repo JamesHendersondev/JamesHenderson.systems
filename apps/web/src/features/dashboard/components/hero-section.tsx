@@ -5,68 +5,61 @@ import Image from 'next/image';
 import { Reveal, Stagger, StaggerItem } from '@/components/providers/motion-primitives';
 import { CharacterMorph, HighlightText, ShinyText } from '@/components/ui/text-effects';
 import { siteConfig } from '@/config/site';
-import { en } from '@/content';
+import { useContent } from '@/content';
 
 const NAME_MORPH_TEXTS = [siteConfig.name];
 
-const HeroBackground = () => {
-  return (
-    <div
-      aria-hidden="true"
-      className="pointer-events-none absolute inset-0 z-0 select-none overflow-hidden rounded-2xl bg-black"
-    >
-      <Image
-        src="/images/hero-circuit-bg.webp"
-        alt=""
-        fill
-        priority
-        sizes="(min-width: 1360px) 1360px, 100vw"
-        className="object-cover object-center opacity-40 contrast-125 brightness-75"
-      />
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_25%,rgba(0,0,0,0.95)_75%,#000000_100%)]" />
-      <div className="absolute inset-0 bg-linear-to-b from-black/20 via-transparent to-black/40" />
-    </div>
-  );
-};
+const HeroBackground = () => (
+  <div
+    aria-hidden="true"
+    className="pointer-events-none absolute inset-0 z-0 select-none overflow-hidden rounded-2xl bg-black"
+  >
+    <Image
+      src="/images/hero-circuit-bg.webp"
+      alt=""
+      fill
+      priority
+      sizes="(min-width: 1360px) 1360px, 100vw"
+      className="object-cover object-center opacity-40 contrast-125 brightness-75"
+    />
+    <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_25%,rgba(0,0,0,0.95)_75%,#000000_100%)]" />
+    <div className="absolute inset-0 bg-linear-to-b from-black/20 via-transparent to-black/40" />
+  </div>
+);
 
-const HeroCornerTelemetry = () => {
-  return (
-    <>
-      <Reveal
-        decorative
-        y={0}
-        delay={0.35}
-        className="absolute left-4 top-4 font-mono text-[8px] text-text-dim sm:left-6 sm:top-6 sm:text-[9px]"
-      >
-        [SYS_REF: {siteConfig.systemMetadata.sysRef}]
-      </Reveal>
-      <Reveal
-        decorative
-        y={0}
-        delay={0.45}
-        className="absolute right-4 top-4 flex flex-col items-end gap-0.5 font-mono text-[8px] text-primary-signal sm:right-6 sm:top-6 sm:gap-1 sm:text-[9px]"
-      >
-        <span className="flex items-center gap-1.5">
-          <StatusBeacon variant="primary" size="sm" pulse />
-          [SYS_LOAD: {siteConfig.systemMetadata.sysLoad}]
-        </span>
-        <span>[BUFFER: {siteConfig.systemMetadata.buffer}]</span>
-        <span className="hidden sm:inline">
-          [ENCRYPTION: {siteConfig.systemMetadata.encryption}]
-        </span>
-      </Reveal>
-      <Reveal
-        decorative
-        y={0}
-        delay={0.55}
-        className="absolute bottom-4 right-4 hidden font-mono text-[9px] text-text-dim sm:right-6 lg:block"
-      >
-        [LATENCY: {siteConfig.systemMetadata.latency} {'//'} SCALE:{' '}
-        {siteConfig.systemMetadata.scale}]
-      </Reveal>
-    </>
-  );
-};
+const HeroCornerTelemetry = () => (
+  <>
+    <Reveal
+      decorative
+      y={0}
+      delay={0.35}
+      className="absolute left-4 top-4 font-mono text-[8px] text-text-dim sm:left-6 sm:top-6 sm:text-[9px]"
+    >
+      [SYS_REF: {siteConfig.systemMetadata.sysRef}]
+    </Reveal>
+    <Reveal
+      decorative
+      y={0}
+      delay={0.45}
+      className="absolute right-4 top-4 flex flex-col items-end gap-0.5 font-mono text-[8px] text-primary-signal sm:right-6 sm:top-6 sm:gap-1 sm:text-[9px]"
+    >
+      <span className="flex items-center gap-1.5">
+        <StatusBeacon variant="primary" size="sm" pulse />
+        [SYS_LOAD: {siteConfig.systemMetadata.sysLoad}]
+      </span>
+      <span>[BUFFER: {siteConfig.systemMetadata.buffer}]</span>
+      <span className="hidden sm:inline">[ENCRYPTION: {siteConfig.systemMetadata.encryption}]</span>
+    </Reveal>
+    <Reveal
+      decorative
+      y={0}
+      delay={0.55}
+      className="absolute bottom-4 right-4 hidden font-mono text-[9px] text-text-dim sm:right-6 lg:block"
+    >
+      [LATENCY: {siteConfig.systemMetadata.latency} {'//'} SCALE: {siteConfig.systemMetadata.scale}]
+    </Reveal>
+  </>
+);
 
 const HeroRuler = () => {
   const ticks = ['000', '080', '160', '240', '320', '400', '480', '560', '640', '720', '800'];
@@ -97,91 +90,26 @@ const HeroRuler = () => {
   );
 };
 
-const HeroLeftGutter = () => {
-  return (
-    <Reveal
-      decorative
-      y={0}
-      delay={0.35}
-      className="absolute bottom-0 left-6 top-0 hidden w-96 select-none lg:flex"
-    >
-      <div className="absolute left-0 top-1/2 -translate-y-1/2">
-        <div className="rotate-180 font-mono text-[8px] tracking-widest text-text-dim uppercase [writing-mode:vertical-rl]">
-          {en.hero.telemetry.initializing} {'//'} {en.hero.telemetry.status} {'//'} LOC:{' '}
-          {siteConfig.coordinates}
-        </div>
-      </div>
-      <div className="absolute left-12 top-4/12 -translate-y-1/2">
-        <div className="flex items-center gap-0">
-          <CharacterMorph
-            texts={NAME_MORPH_TEXTS}
-            glass
-            className="rotate-180 font-clash text-3xl font-bold tracking-wider uppercase [writing-mode:vertical-rl]"
-          />
-          <span className="rotate-180 font-mono text-sm font-medium tracking-widest text-text-muted uppercase [writing-mode:vertical-rl]">
-            {siteConfig.role}
-          </span>
-        </div>
-      </div>
-      <div className="absolute bottom-8 left-12 flex rotate-180 flex-col gap-1 font-mono text-[10px] tracking-wider text-text-muted uppercase [writing-mode:vertical-rl]">
-        {en.hero.telemetry.logs.map((log) => (
-          <span key={log}>{log}</span>
-        ))}
-      </div>
-    </Reveal>
-  );
-};
-
-const HeroMobileHeader = () => {
-  return (
-    <StaggerItem
-      variant="fade"
-      className="flex flex-col gap-1.5 border-b border-white/10 pb-5 lg:hidden"
-    >
-      <CharacterMorph
-        texts={NAME_MORPH_TEXTS}
-        charDuration={0.4}
-        glass
-        className="font-clash text-xl font-semibold tracking-[0.12em] uppercase sm:text-2xl"
-      />
-      <span className="font-mono text-[10px] font-medium tracking-[0.24em] text-text-muted uppercase sm:text-xs">
-        {siteConfig.role}
-      </span>
-    </StaggerItem>
-  );
-};
-
-const HeroHeadline = () => {
-  return (
-    <div className="flex select-none flex-col items-start font-clash text-[clamp(1.1rem,5.8vw,1.75rem)] uppercase sm:text-2xl md:text-3xl lg:text-5xl">
-      <StaggerItem variant="slide" className="whitespace-nowrap font-extrabold text-text-high">
-        {en.hero.headline[0]}
-      </StaggerItem>
-      <StaggerItem variant="slide" className="whitespace-nowrap font-extralight">
-        <ShinyText color="#9a9aa5" shineColor="#ffffff" speed={3} delay={2.5}>
-          {en.hero.headline[1]}
-        </ShinyText>
-      </StaggerItem>
-      <StaggerItem variant="slide" className="whitespace-nowrap font-extrabold text-text-high">
-        <HighlightText variant="underline" color="#2E5BFF" delay={0.9} duration={0.9}>
-          {en.hero.headline[2]}
-        </HighlightText>
-      </StaggerItem>
-    </div>
-  );
-};
-
-const HeroDescription = () => {
-  return (
-    <StaggerItem variant="fade">
-      <p className="max-w-md font-sans text-xs leading-relaxed text-text-muted sm:text-sm md:max-w-lg">
-        {en.hero.description}
-      </p>
-    </StaggerItem>
-  );
-};
+const HeroMobileHeader = () => (
+  <StaggerItem
+    variant="fade"
+    className="flex flex-col gap-1.5 border-b border-white/10 pb-5 lg:hidden"
+  >
+    <CharacterMorph
+      texts={NAME_MORPH_TEXTS}
+      charDuration={0.4}
+      glass
+      className="font-clash text-xl font-semibold tracking-[0.12em] uppercase sm:text-2xl"
+    />
+    <span className="font-mono text-[10px] font-medium tracking-[0.24em] text-text-muted uppercase sm:text-xs">
+      {siteConfig.role}
+    </span>
+  </StaggerItem>
+);
 
 export const HeroSection = () => {
+  const content = useContent();
+
   return (
     <section
       id="biometric-overview"
@@ -190,8 +118,40 @@ export const HeroSection = () => {
     >
       <HeroBackground />
       <HeroCornerTelemetry />
-      <HeroLeftGutter />
+
+      <Reveal
+        decorative
+        y={0}
+        delay={0.35}
+        className="absolute bottom-0 left-6 top-0 hidden w-96 select-none lg:flex"
+      >
+        <div className="absolute left-0 top-1/2 -translate-y-1/2">
+          <div className="rotate-180 font-mono text-[8px] tracking-widest text-text-dim uppercase [writing-mode:vertical-rl]">
+            {content.hero.telemetry.initializing} {'//'} {content.hero.telemetry.status} {'//'} LOC:{' '}
+            {siteConfig.coordinates}
+          </div>
+        </div>
+        <div className="absolute left-12 top-4/12 -translate-y-1/2">
+          <div className="flex items-center gap-0">
+            <CharacterMorph
+              texts={NAME_MORPH_TEXTS}
+              glass
+              className="rotate-180 font-clash text-3xl font-bold tracking-wider uppercase [writing-mode:vertical-rl]"
+            />
+            <span className="rotate-180 font-mono text-sm font-medium tracking-widest text-text-muted uppercase [writing-mode:vertical-rl]">
+              {siteConfig.role}
+            </span>
+          </div>
+        </div>
+        <div className="absolute bottom-8 left-12 flex rotate-180 flex-col gap-1 font-mono text-[10px] tracking-wider text-text-muted uppercase [writing-mode:vertical-rl]">
+          {content.hero.telemetry.logs.map((log) => (
+            <span key={log}>{log}</span>
+          ))}
+        </div>
+      </Reveal>
+
       <HeroRuler />
+
       <Stagger
         trigger="mount"
         className="relative z-10 flex flex-col gap-4 sm:gap-6 lg:absolute lg:left-64 lg:top-44"
@@ -199,8 +159,32 @@ export const HeroSection = () => {
         <div>
           <HeroMobileHeader />
           <div className="flex flex-col items-start gap-5 pt-6 md:gap-6 lg:gap-14 lg:pt-0">
-            <HeroHeadline />
-            <HeroDescription />
+            <div className="flex select-none flex-col items-start font-clash text-[clamp(1.1rem,5.8vw,1.75rem)] uppercase sm:text-2xl md:text-3xl lg:text-5xl">
+              <StaggerItem
+                variant="slide"
+                className="whitespace-nowrap font-extrabold text-text-high"
+              >
+                {content.hero.headline[0]}
+              </StaggerItem>
+              <StaggerItem variant="slide" className="whitespace-nowrap font-extralight">
+                <ShinyText color="#9a9aa5" shineColor="#ffffff" speed={3} delay={2.5}>
+                  {content.hero.headline[1]}
+                </ShinyText>
+              </StaggerItem>
+              <StaggerItem
+                variant="slide"
+                className="whitespace-nowrap font-extrabold text-text-high"
+              >
+                <HighlightText variant="underline" color="#2E5BFF" delay={0.9} duration={0.9}>
+                  {content.hero.headline[2]}
+                </HighlightText>
+              </StaggerItem>
+            </div>
+            <StaggerItem variant="fade">
+              <p className="max-w-md font-sans text-xs leading-relaxed text-text-muted sm:text-sm md:max-w-lg">
+                {content.hero.description}
+              </p>
+            </StaggerItem>
           </div>
         </div>
       </Stagger>
