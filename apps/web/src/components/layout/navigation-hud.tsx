@@ -102,11 +102,11 @@ const NavLinkItem = ({ href, label, active, onNavigate }: NavLinkItemProps) => (
     href={href}
     aria-current={active ? 'page' : undefined}
     onClick={onNavigate}
-    className={`relative block rounded-xl px-3.5 py-2 font-mono text-[11px] font-extrabold uppercase tracking-tight transition-colors duration-200 md:px-4 md:text-sm ${
+    className={`relative flex min-w-20 items-center justify-center rounded-xl px-2 py-2 text-center font-mono text-[11px] font-extrabold uppercase tracking-tight transition-colors duration-200 sm:min-w-22 md:min-w-26 md:text-sm ${
       active ? 'bg-white/6 text-white' : 'text-zinc-500 hover:bg-white/3 hover:text-white'
     }`}
   >
-    {label}
+    <span className="truncate">{label}</span>
     {active && (
       <span
         aria-hidden="true"
@@ -124,8 +124,6 @@ const LanguageSwitcher = () => {
   const toggleLocale = (nextLocale: 'en' | 'de') => {
     if (nextLocale === locale) return;
 
-    document.cookie = `NEXT_LOCALE=${nextLocale}; path=/; max-age=31536000; SameSite=Lax`;
-
     const cleanPath = pathname.replace(/^\/de/, '') || '/';
     const targetPath = nextLocale === 'de' ? `/de${cleanPath === '/' ? '' : cleanPath}` : cleanPath;
 
@@ -134,10 +132,7 @@ const LanguageSwitcher = () => {
   };
 
   return (
-    <div
-      aria-label="Language Selector"
-      className="flex items-center rounded-xl border border-white/10 bg-white/4 p-1 font-mono text-[10px]"
-    >
+    <div className="flex items-center rounded-xl border border-white/10 bg-white/4 p-1 font-mono text-[10px]">
       <button
         type="button"
         onClick={() => toggleLocale('en')}
