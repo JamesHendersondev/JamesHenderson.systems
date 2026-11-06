@@ -4,6 +4,7 @@ import { HoldButton } from '@acme/ui';
 import * as React from 'react';
 import { Stagger, StaggerItem } from '@/components/providers/motion-primitives';
 import { SectionHeader } from '@/components/ui/section-header';
+import { en } from '@/content';
 
 interface TelemetryRowProps {
   readonly label: string;
@@ -115,9 +116,9 @@ export const DeploymentInitiationSection = () => {
       <Stagger trigger="view" className="flex flex-col gap-10">
         <SectionHeader
           align="center"
-          title="DEPLOYMENT_INITIATION"
+          title={en.deployment.header.title}
           titleClassName="text-[clamp(1.35rem,6.2vw,4.5rem)] leading-none tracking-tight"
-          subtitle="[ PROTOCOL: SECURE_HANDSHAKE ] [ STATUS: AWAITING_PAYLOAD ]"
+          subtitle={en.deployment.header.subtitle}
           subtitleClassName="text-text-dim font-mono"
         />
 
