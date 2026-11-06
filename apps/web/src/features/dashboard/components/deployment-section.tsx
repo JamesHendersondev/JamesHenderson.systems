@@ -4,7 +4,7 @@ import { HoldButton } from '@acme/ui';
 import * as React from 'react';
 import { Stagger, StaggerItem } from '@/components/providers/motion-primitives';
 import { SectionHeader } from '@/components/ui/section-header';
-import { en } from '@/content';
+import { useContent } from '@/content';
 
 interface TelemetryRowProps {
   readonly label: string;
@@ -76,7 +76,7 @@ const TerminalInput = ({ label, placeholder, isTextarea = false }: TerminalInput
           id={inputId}
           rows={3}
           placeholder={placeholder}
-          className="w-full resize-none rounded-lg border border-white/10 bg-white/2 p-3 text-sm text-text-high transition-colors focus:outline-none focus:ring-1 focus:ring-primary-signal"
+          className="w-full resize-none rounded-lg border border-white/10 bg-white/2 p-3 text-sm placeholder:text-text-dim transition-colors focus:outline-none focus:ring-1 focus:ring-primary-signal"
         />
       ) : (
         <input
@@ -106,6 +106,7 @@ const ProtocolStep = ({ step, title, description }: ProtocolStepProps) => (
 
 export const DeploymentInitiationSection = () => {
   const [isSecured, setIsSecured] = React.useState<boolean>(false);
+  const content = useContent();
 
   return (
     <section
@@ -116,9 +117,9 @@ export const DeploymentInitiationSection = () => {
       <Stagger trigger="view" className="flex flex-col gap-10">
         <SectionHeader
           align="center"
-          title={en.deployment.header.title}
+          title={content.deployment.header.title}
           titleClassName="text-[clamp(1.35rem,6.2vw,4.5rem)] leading-none tracking-tight"
-          subtitle={en.deployment.header.subtitle}
+          subtitle={content.deployment.header.subtitle}
           subtitleClassName="text-text-dim font-mono"
         />
 

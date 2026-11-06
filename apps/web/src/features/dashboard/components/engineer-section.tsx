@@ -4,7 +4,7 @@ import Image from 'next/image';
 import { Stagger, StaggerItem } from '@/components/providers/motion-primitives';
 import { SectionHeader } from '@/components/ui/section-header';
 import { siteConfig } from '@/config/site';
-import { en } from '@/content';
+import { useContent } from '@/content';
 
 interface SystemArchitectLogType {
   readonly subtitle: string;
@@ -118,6 +118,8 @@ const ResourceConnectivityCard = () => (
 );
 
 export const EngineerSection = () => {
+  const content = useContent();
+
   return (
     <section
       id="the-engineer"
@@ -127,15 +129,15 @@ export const EngineerSection = () => {
       <Stagger trigger="view" className="flex flex-col gap-10">
         <SectionHeader
           align="center"
-          title={en.engineer.header.title}
-          subtitle={en.engineer.header.subtitle}
+          title={content.engineer.header.title}
+          subtitle={content.engineer.header.subtitle}
           subtitleClassName="text-zinc-400 font-mono"
         />
 
         <div className="rounded-3xl border border-white/10 bg-black p-6 sm:p-10 lg:p-12">
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-14 xl:gap-20">
             <div className="flex flex-col gap-12 lg:col-span-7">
-              {en.engineer.logs.map((entry) => (
+              {content.engineer.logs.map((entry) => (
                 <TextSection key={entry.subtitle} {...entry} />
               ))}
             </div>
