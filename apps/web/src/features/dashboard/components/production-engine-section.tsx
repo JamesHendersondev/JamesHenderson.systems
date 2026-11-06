@@ -4,6 +4,7 @@ import { StatusBeacon } from '@acme/ui';
 import { Stagger, StaggerItem } from '@/components/providers/motion-primitives';
 import { AnimatedBorder } from '@/components/ui/animated-border';
 import { SectionHeader } from '@/components/ui/section-header';
+import { en } from '@/content';
 
 const HeaderStatus = () => (
   <StaggerItem
@@ -410,8 +411,8 @@ export const ProductionEngineSection = () => (
   >
     <Stagger trigger="view" className="flex flex-col gap-8">
       <SectionHeader
-        title="THE PRODUCTION ENGINE"
-        subtitle="DESIGN-TO-EDGE"
+        title={en.productionEngine.header.title}
+        subtitle={en.productionEngine.header.subtitle}
         status={<HeaderStatus />}
       />
       <Step01Stage />
