@@ -1,4 +1,14 @@
 export const en = {
+  meta: {
+    title: 'Systems Architect & Full-Stack Engineer',
+    description: 'Edge-native systems engineering portfolio and live telemetry dashboard.',
+  },
+  nav: [
+    { label: 'COMMAND', href: '#biometric-overview' },
+    { label: 'ARSENAL', href: '#arsenal-matrix' },
+    { label: 'PROOF', href: '#proof-of-build' },
+    { label: 'ARCHIVE', href: '/archive' },
+  ] as const,
   hero: {
     headline: ['SYSTEMS THAT SCALE', 'INTERFACES THAT FEEL', 'INEVITABLE'] as const,
     description:
@@ -15,5 +25,3 @@ export const en = {
     },
   },
 } as const;
-
-export type ContentDictionary = typeof en;

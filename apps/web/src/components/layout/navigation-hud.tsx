@@ -9,6 +9,7 @@ import { usePathname } from 'next/navigation';
 import * as React from 'react';
 import { MOTION_EASE } from '@/components/providers/motion-primitives';
 import { siteConfig } from '@/config/site';
+import { en } from '@/content';
 
 const PILL =
   'rounded-2xl border border-white/5 bg-black/95 transition-colors duration-200 hover:border-white/10';
@@ -142,7 +143,7 @@ export const NavigationHud = () => {
     };
   }, [open, closeMenu]);
 
-  const navLinks = siteConfig.navItems.map((item) => ({
+  const navLinks = en.nav.map((item) => ({
     href: item.href,
     label: item.label,
     active: isNavLinkActive(item.href, pathname),
