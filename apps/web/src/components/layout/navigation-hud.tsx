@@ -1,6 +1,6 @@
 'use client';
 
-import { ChevronDown } from 'lucide-react';
+import { Check, ChevronDown } from 'lucide-react';
 import { AnimatePresence, type Variants } from 'motion/react';
 import * as m from 'motion/react-m';
 import Image from 'next/image';
@@ -49,6 +49,21 @@ const MENU_LINK_VARIANTS: Variants = {
       duration: 0.18,
       ease: MOTION_EASE,
     },
+  },
+};
+
+const DROPDOWN_VARIANTS: Variants = {
+  closed: {
+    opacity: 0,
+    y: -6,
+    scale: 0.95,
+    transition: { duration: 0.12, ease: MOTION_EASE },
+  },
+  open: {
+    opacity: 1,
+    y: 0,
+    scale: 1,
+    transition: { duration: 0.18, ease: MOTION_EASE },
   },
 };
 
@@ -116,7 +131,9 @@ const NavLinkItem = ({ href, label, active, onNavigate }: NavLinkItemProps) => (
   </Link>
 );
 
-const LanguageSwitcher = () => {
+const LanguageDropdown = () => {
+  const [isOpen, setIsOpen] = React.useState<boolean>(false);
+  const dropdownRef = React.useRef<HTMLDivElement>(null);
   const locale = useCurrentLocale();
   const pathname = usePathname();
 
@@ -124,30 +141,92 @@ const LanguageSwitcher = () => {
   const enHref = cleanPath;
   const deHref = `/de${cleanPath === '/' ? '' : cleanPath}`;
 
+  React.useEffect(() => {
+    if (!isOpen) return;
+
+    const handlePointerDown = (event: PointerEvent) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
+        setIsOpen(false);
+      }
+    };
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setIsOpen(false);
+      }
+    };
+
+    document.addEventListener('pointerdown', handlePointerDown);
+    document.addEventListener('keydown', handleKeyDown);
+
+    return () => {
+      document.removeEventListener('pointerdown', handlePointerDown);
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [isOpen]);
+
   return (
-    <div className="flex h-9 items-center rounded-xl border border-white/10 bg-white/3 p-1 font-mono text-[11px] md:h-10">
-      <Link
-        href={enHref}
-        aria-current={locale === 'en' ? 'true' : undefined}
-        className={`flex h-7 w-8 items-center justify-center rounded-lg font-bold tracking-wider uppercase transition-all md:h-8 md:w-9 ${
-          locale === 'en'
-            ? 'bg-white/15 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.25)]'
-            : 'text-zinc-500 hover:text-zinc-300'
-        }`}
+    <div ref={dropdownRef} className="relative">
+      <button
+        type="button"
+        onClick={() => setIsOpen((prev) => !prev)}
+        aria-expanded={isOpen}
+        aria-haspopup="true"
+        className="flex h-9 items-center gap-1.5 rounded-xl border border-white/10 bg-white/[0.03] px-2.5 font-mono text-xs text-text-high transition-all hover:border-white/20 active:scale-95 md:h-10"
       >
-        EN
-      </Link>
-      <Link
-        href={deHref}
-        aria-current={locale === 'de' ? 'true' : undefined}
-        className={`flex h-7 w-8 items-center justify-center rounded-lg font-bold tracking-wider uppercase transition-all md:h-8 md:w-9 ${
-          locale === 'de'
-            ? 'bg-primary-signal text-white shadow-[0_0_12px_rgba(46,91,255,0.4)]'
-            : 'text-zinc-500 hover:text-zinc-300'
-        }`}
-      >
-        DE
-      </Link>
+        <span className="text-sm leading-none">{locale === 'de' ? '🇩🇪' : '🇺🇸'}</span>
+        <span className="font-bold uppercase tracking-wider">{locale}</span>
+        <ChevronDown
+          aria-hidden="true"
+          className={`size-3 text-text-dim transition-transform duration-200 ${
+            isOpen ? 'rotate-180 text-white' : ''
+          }`}
+        />
+      </button>
+
+      <AnimatePresence>
+        {isOpen && (
+          <m.div
+            variants={DROPDOWN_VARIANTS}
+            initial="closed"
+            animate="open"
+            exit="closed"
+            className="absolute right-0 top-full z-50 mt-2 flex w-40 flex-col gap-1 rounded-2xl border border-white/10 bg-black/95 p-1.5 shadow-2xl backdrop-blur-2xl"
+          >
+            <Link
+              href={enHref}
+              onClick={() => setIsOpen(false)}
+              className={`flex items-center justify-between rounded-xl px-3 py-2 text-xs font-mono transition-colors ${
+                locale === 'en'
+                  ? 'bg-white/10 font-bold text-white'
+                  : 'text-text-muted hover:bg-white/5 hover:text-white'
+              }`}
+            >
+              <div className="flex items-center gap-2">
+                <span>🇺🇸</span>
+                <span>English (EN)</span>
+              </div>
+              {locale === 'en' && <Check className="size-3.5 text-primary-signal" />}
+            </Link>
+
+            <Link
+              href={deHref}
+              onClick={() => setIsOpen(false)}
+              className={`flex items-center justify-between rounded-xl px-3 py-2 text-xs font-mono transition-colors ${
+                locale === 'de'
+                  ? 'bg-primary-signal/15 font-bold text-white'
+                  : 'text-text-muted hover:bg-white/5 hover:text-white'
+              }`}
+            >
+              <div className="flex items-center gap-2">
+                <span>🇩🇪</span>
+                <span>Deutsch (DE)</span>
+              </div>
+              {locale === 'de' && <Check className="size-3.5 text-primary-signal" />}
+            </Link>
+          </m.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 };
@@ -237,7 +316,7 @@ export const NavigationHud = () => {
               <Image src="/icon/Github.svg" width={18} height={18} alt="GitHub icon" priority />
             </a>
 
-            <LanguageSwitcher />
+            <LanguageDropdown />
           </div>
 
           <button
