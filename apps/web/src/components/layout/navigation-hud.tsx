@@ -5,11 +5,11 @@ import { AnimatePresence, type Variants } from 'motion/react';
 import * as m from 'motion/react-m';
 import Image from 'next/image';
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import * as React from 'react';
 import { MOTION_EASE } from '@/components/providers/motion-primitives';
 import { siteConfig } from '@/config/site';
-import { useContent } from '@/content';
+import { useContent, useCurrentLocale } from '@/content';
 
 const PILL =
   'rounded-2xl border border-white/5 bg-black/95 transition-colors duration-200 hover:border-white/10';
@@ -70,22 +70,28 @@ const isProofOfBuildLink = (href: string): boolean =>
 const isHashLink = (href: string): boolean => href.startsWith('#') || href.startsWith('/#');
 
 const isArchivePath = (pathname: string): boolean =>
-  pathname === '/archive' || pathname.startsWith('/archive/');
+  pathname === '/archive' ||
+  pathname.startsWith('/archive/') ||
+  pathname === '/de/archive' ||
+  pathname.startsWith('/de/archive/');
 
 const isProjectPath = (pathname: string): boolean =>
-  pathname.startsWith('/axiom-core') || pathname.startsWith('/sonderix-v1');
+  pathname.includes('/axiom-core') || pathname.includes('/sonderix-v1');
 
 const matchesRoute = (href: string, pathname: string): boolean => {
   const normalizedHref = href.length > 1 ? href.replace(/\/+$/, '') : href;
+  const normalizedPath = pathname.replace(/^\/de/, '') || '/';
 
-  return pathname === normalizedHref || pathname.startsWith(`${normalizedHref}/`);
+  return normalizedPath === normalizedHref || normalizedPath.startsWith(`${normalizedHref}/`);
 };
 
 const isNavLinkActive = (href: string, pathname: string): boolean => {
-  if (isOverviewLink(href)) return pathname === '/';
+  const normalizedPath = pathname.replace(/^\/de/, '') || '/';
+
+  if (isOverviewLink(href)) return normalizedPath === '/';
   if (isArchiveLink(href)) return isArchivePath(pathname);
   if (isProofOfBuildLink(href)) return isProjectPath(pathname);
-  if (href === '/') return pathname === '/';
+  if (href === '/') return normalizedPath === '/';
   if (isHashLink(href)) return false;
 
   return matchesRoute(href, pathname);
@@ -109,6 +115,57 @@ const NavLinkItem = ({ href, label, active, onNavigate }: NavLinkItemProps) => (
     )}
   </Link>
 );
+
+const LanguageSwitcher = () => {
+  const locale = useCurrentLocale();
+  const router = useRouter();
+  const pathname = usePathname();
+
+  const toggleLocale = (nextLocale: 'en' | 'de') => {
+    if (nextLocale === locale) return;
+
+    document.cookie = `NEXT_LOCALE=${nextLocale}; path=/; max-age=31536000; SameSite=Lax`;
+
+    const cleanPath = pathname.replace(/^\/de/, '') || '/';
+    const targetPath = nextLocale === 'de' ? `/de${cleanPath === '/' ? '' : cleanPath}` : cleanPath;
+
+    router.push(targetPath);
+    router.refresh();
+  };
+
+  return (
+    <div
+      aria-label="Language Selector"
+      className="flex items-center rounded-xl border border-white/10 bg-white/4 p-1 font-mono text-[10px]"
+    >
+      <button
+        type="button"
+        onClick={() => toggleLocale('en')}
+        aria-pressed={locale === 'en'}
+        className={`rounded-lg px-2 py-1 font-bold uppercase transition-all ${
+          locale === 'en'
+            ? 'bg-primary-signal text-white shadow-[0_0_10px_rgba(46,91,255,0.4)]'
+            : 'text-text-muted hover:text-white'
+        }`}
+      >
+        EN
+      </button>
+      <span className="px-0.5 text-text-dim">/</span>
+      <button
+        type="button"
+        onClick={() => toggleLocale('de')}
+        aria-pressed={locale === 'de'}
+        className={`rounded-lg px-2 py-1 font-bold uppercase transition-all ${
+          locale === 'de'
+            ? 'bg-primary-signal text-white shadow-[0_0_10px_rgba(46,91,255,0.4)]'
+            : 'text-text-muted hover:text-white'
+        }`}
+      >
+        DE
+      </button>
+    </div>
+  );
+};
 
 export const NavigationHud = () => {
   const [open, setOpen] = React.useState<boolean>(false);
@@ -173,7 +230,7 @@ export const NavigationHud = () => {
           </Link>
 
           <div
-            className={`${PILL} flex h-11 items-center gap-4 px-4 md:order-3 md:h-14 md:gap-5 md:px-5`}
+            className={`${PILL} flex h-11 items-center gap-3 px-3 md:order-3 md:h-14 md:gap-4 md:px-4`}
           >
             <a
               href={siteConfig.links.linkedin}
@@ -194,6 +251,8 @@ export const NavigationHud = () => {
             >
               <Image src="/icon/Github.svg" width={18} height={18} alt="GitHub icon" priority />
             </a>
+
+            <LanguageSwitcher />
           </div>
 
           <button

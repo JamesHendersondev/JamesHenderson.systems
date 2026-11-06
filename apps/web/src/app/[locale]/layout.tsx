@@ -61,18 +61,19 @@ export default async function RootLayout({ children, params }: RootLayoutProps) 
     notFound();
   }
 
-  const content = locale === 'de' ? de : en;
+  const activeLocale = locale as 'en' | 'de';
+  const content = activeLocale === 'de' ? de : en;
 
   return (
     <html
-      lang={locale}
+      lang={activeLocale}
       className={`dark ${syne.variable} ${geistSans.variable} ${jetbrainsMono.variable} ${clashGrotesk.variable}`}
     >
       <body
         suppressHydrationWarning
         className="flex min-h-screen flex-col bg-black font-sans text-text-high antialiased selection:bg-primary-signal selection:text-white"
       >
-        <ContentProvider content={content}>
+        <ContentProvider content={content} locale={activeLocale}>
           <SmoothScroll>
             <MotionProvider>
               <NavigationHud />
