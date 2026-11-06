@@ -6,6 +6,7 @@ import Image from 'next/image';
 import { MOTION_EASE, Stagger, StaggerItem } from '@/components/providers/motion-primitives';
 import { AnimatedBorder } from '@/components/ui/animated-border';
 import { SectionHeader } from '@/components/ui/section-header';
+import { en } from '@/content';
 
 interface ProjectLogEntry {
   readonly tag: string;
@@ -342,8 +343,8 @@ export const ProofOfBuildSection = () => (
     <Stagger trigger="view" className="flex flex-col gap-10">
       <SectionHeader
         align="right"
-        title="PROOF_OF_BUILD"
-        subtitle="[ INTEGRITY: PRODUCTION_READY // SPEC: 2026_V1 ]"
+        title={en.proofOfBuild.header.title}
+        subtitle={en.proofOfBuild.header.subtitle}
         status={<HeaderProbe />}
       />
       <div className="relative flex w-full flex-col gap-6 lg:pl-28 xl:pl-36">
