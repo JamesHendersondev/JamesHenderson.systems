@@ -1,13 +1,108 @@
 'use client';
 
 import { cn } from '@acme/ui';
-import { AnimatePresence, useReducedMotion } from 'motion/react';
+import { AnimatePresence, type Transition, useReducedMotion } from 'motion/react';
 import * as m from 'motion/react-m';
 import { type ReactNode, useEffect, useRef, useState } from 'react';
 
 const GLASS_GRADIENT = 'linear-gradient(to bottom, #ffffff 0%, #dcdce4 45%, #7b7b88 100%)';
 const GLASS_SHEEN =
   'linear-gradient(120deg, transparent 38%, rgba(255,255,255,0.95) 50%, transparent 62%)';
+const CHAR_EASE: [number, number, number, number] = [0.215, 0.61, 0.355, 1];
+
+const nonBreaking = (char: string): string => (char === ' ' ? '\u00A0' : char);
+
+interface MorphCharItemProps {
+  readonly char: string;
+  readonly index: number;
+  readonly reduceMotion: boolean;
+  readonly charDuration: number;
+  readonly staggerDelay: number;
+  readonly glass: boolean;
+  readonly textured: boolean;
+}
+
+const MorphCharItem = ({
+  char,
+  index,
+  reduceMotion,
+  charDuration,
+  staggerDelay,
+  glass,
+  textured,
+}: MorphCharItemProps) => {
+  const displayChar = nonBreaking(char);
+
+  const initial = reduceMotion
+    ? { opacity: 0 }
+    : { opacity: 0, y: 20, filter: 'blur(8px)', rotateX: -90 };
+
+  const animate = reduceMotion
+    ? { opacity: 1 }
+    : { opacity: 1, y: 0, filter: 'blur(0px)', rotateX: 0 };
+
+  const exit = reduceMotion
+    ? { opacity: 0 }
+    : { opacity: 0, y: -20, filter: 'blur(8px)', rotateX: 90 };
+
+  const transition: Transition = reduceMotion
+    ? { duration: 0.1 }
+    : {
+        duration: charDuration,
+        delay: index * staggerDelay,
+        ease: CHAR_EASE,
+      };
+
+  const sheenAnimation = reduceMotion
+    ? undefined
+    : { backgroundPosition: ['150% 0, 0 0', '-50% 0, 0 0'] };
+
+  return (
+    <m.span
+      initial={initial}
+      animate={animate}
+      exit={exit}
+      transition={transition}
+      style={reduceMotion ? undefined : { transformStyle: 'preserve-3d' }}
+      className="relative inline-grid"
+    >
+      <span className="col-start-1 row-start-1">
+        {glass ? (
+          <m.span
+            className="inline-block bg-clip-text text-transparent"
+            style={{
+              backgroundImage: `${GLASS_SHEEN}, ${GLASS_GRADIENT}`,
+              backgroundSize: '250% 100%, 100% 100%',
+              backgroundRepeat: 'no-repeat',
+              WebkitBackgroundClip: 'text',
+            }}
+            initial={{ backgroundPosition: '150% 0, 0 0' }}
+            animate={sheenAnimation}
+            transition={{
+              duration: 1.6,
+              delay: 1.2 + index * 0.07,
+              ease: 'easeInOut',
+              repeat: Number.POSITIVE_INFINITY,
+              repeatDelay: 3.4,
+            }}
+          >
+            {displayChar}
+          </m.span>
+        ) : (
+          displayChar
+        )}
+      </span>
+      {textured && (
+        <span
+          aria-hidden="true"
+          className="pointer-events-none col-start-1 row-start-1 bg-[url('/images/NoiseAndTexture.svg')] bg-repeat bg-clip-text text-transparent opacity-20 [-webkit-background-clip:text]"
+        >
+          {displayChar}
+        </span>
+      )}
+    </m.span>
+  );
+};
 
 export type CharacterMorphProps = {
   readonly texts: string[];
@@ -29,7 +124,7 @@ export const CharacterMorph = ({
   textured = false,
 }: CharacterMorphProps) => {
   const [index, setIndex] = useState(0);
-  const reduceMotion = useReducedMotion();
+  const reduceMotion = Boolean(useReducedMotion());
   const current = texts[index] ?? '';
   const maxLength = Math.max(...texts.map((t) => t.length));
 
@@ -49,66 +144,138 @@ export const CharacterMorph = ({
     <span className={cn('relative inline-flex whitespace-nowrap', className)}>
       <AnimatePresence mode="popLayout">
         {chars.map(({ char, id }, i) => (
-          <m.span
+          <MorphCharItem
             key={id}
-            initial={{ opacity: 0, y: 20, filter: 'blur(8px)', rotateX: -90 }}
-            animate={{ opacity: 1, y: 0, filter: 'blur(0px)', rotateX: 0 }}
-            exit={{ opacity: 0, y: -20, filter: 'blur(8px)', rotateX: 90 }}
-            transition={{
-              duration: charDuration,
-              delay: i * staggerDelay,
-              ease: [0.215, 0.61, 0.355, 1],
-            }}
-            className="relative inline-grid"
-            style={{ transformStyle: 'preserve-3d' }}
-          >
-            <span className="col-start-1 row-start-1">
-              {glass ? (
-                <m.span
-                  className="inline-block bg-clip-text text-transparent"
-                  style={{
-                    backgroundImage: `${GLASS_SHEEN}, ${GLASS_GRADIENT}`,
-                    backgroundSize: '250% 100%, 100% 100%',
-                    backgroundRepeat: 'no-repeat',
-                    WebkitBackgroundClip: 'text',
-                  }}
-                  initial={{ backgroundPosition: '150% 0, 0 0' }}
-                  animate={
-                    reduceMotion
-                      ? undefined
-                      : { backgroundPosition: ['150% 0, 0 0', '-50% 0, 0 0'] }
-                  }
-                  transition={{
-                    duration: 1.6,
-                    delay: 1.2 + i * 0.07,
-                    ease: 'easeInOut',
-                    repeat: Number.POSITIVE_INFINITY,
-                    repeatDelay: 3.4,
-                  }}
-                >
-                  {char === ' ' ? '\u00A0' : char}
-                </m.span>
-              ) : char === ' ' ? (
-                '\u00A0'
-              ) : (
-                char
-              )}
-            </span>
-            {textured && (
-              <span
-                aria-hidden="true"
-                className="pointer-events-none col-start-1 row-start-1 bg-[url('/images/NoiseAndTexture.svg')] bg-repeat bg-clip-text text-transparent opacity-20 [-webkit-background-clip:text]"
-              >
-                {char === ' ' ? '\u00A0' : char}
-              </span>
-            )}
-          </m.span>
+            char={char}
+            index={i}
+            reduceMotion={reduceMotion}
+            charDuration={charDuration}
+            staggerDelay={staggerDelay}
+            glass={glass}
+            textured={textured}
+          />
         ))}
       </AnimatePresence>
       <span className="invisible absolute" aria-hidden="true">
         {'M'.repeat(maxLength)}
       </span>
     </span>
+  );
+};
+
+interface ShapeBaseProps {
+  readonly width: number;
+  readonly height: number;
+  readonly pad: number;
+  readonly color: string;
+  readonly glow: boolean;
+}
+
+interface MarkerShapeProps extends ShapeBaseProps {
+  readonly visible: boolean;
+  readonly duration: number;
+  readonly delay: number;
+  readonly ease: string;
+  readonly reduceMotion: boolean;
+}
+
+const MarkerShape = ({
+  width,
+  height,
+  pad,
+  color,
+  glow,
+  visible,
+  duration,
+  delay,
+  ease,
+  reduceMotion,
+}: MarkerShapeProps) => {
+  const transition = reduceMotion ? 'none' : `opacity ${duration}s ${ease} ${delay}s`;
+
+  return (
+    <svg
+      style={{
+        position: 'absolute',
+        top: -pad,
+        left: -pad,
+        width: width + pad * 2,
+        height: height + pad * 2,
+        overflow: 'visible',
+        pointerEvents: 'none',
+        filter: glow ? `drop-shadow(0 0 6px ${color})` : undefined,
+      }}
+      aria-hidden="true"
+    >
+      <rect
+        x={pad - 2}
+        y={pad - 2}
+        width={width + 4}
+        height={height + 4}
+        rx={2}
+        fill={color}
+        style={{
+          opacity: visible ? 0.3 : 0,
+          transition,
+        }}
+      />
+    </svg>
+  );
+};
+
+interface UnderlineShapeProps extends ShapeBaseProps {
+  readonly visible: boolean;
+  readonly duration: number;
+  readonly delay: number;
+  readonly ease: string;
+  readonly strokeWidth: number;
+  readonly reduceMotion: boolean;
+}
+
+const UnderlineShape = ({
+  width,
+  height,
+  pad,
+  color,
+  glow,
+  visible,
+  duration,
+  delay,
+  ease,
+  strokeWidth,
+  reduceMotion,
+}: UnderlineShapeProps) => {
+  const y = height + pad + 2;
+  const len = width + 10;
+  const d = `M ${pad - 2} ${y} Q ${pad + width * 0.25} ${y - 3} ${pad + width * 0.5} ${y} T ${pad + width + 2} ${y}`;
+  const transition = reduceMotion ? 'none' : `stroke-dashoffset ${duration}s ${ease} ${delay}s`;
+
+  return (
+    <svg
+      style={{
+        position: 'absolute',
+        top: -pad,
+        left: -pad,
+        width: width + pad * 2,
+        height: height + pad * 2,
+        overflow: 'visible',
+        pointerEvents: 'none',
+        filter: glow ? `drop-shadow(0 0 6px ${color})` : undefined,
+      }}
+      aria-hidden="true"
+    >
+      <path
+        d={d}
+        fill="none"
+        stroke={color}
+        strokeWidth={strokeWidth}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeDasharray={len}
+        strokeDashoffset={visible ? 0 : len}
+        style={{ transition }}
+      />
+    </svg>
   );
 };
 
@@ -136,6 +303,7 @@ export const HighlightText = ({
   const ref = useRef<HTMLSpanElement>(null);
   const [visible, setVisible] = useState(false);
   const [size, setSize] = useState({ width: 0, height: 0 });
+  const reduceMotion = Boolean(useReducedMotion());
 
   useEffect(() => {
     const el = ref.current;
@@ -166,62 +334,39 @@ export const HighlightText = ({
   const { width, height } = size;
   const pad = 8;
   const ease = 'cubic-bezier(0.65, 0, 0.35, 1)';
-
-  const renderShape = () => {
-    if (!width || !height) return null;
-    const svgStyle: React.CSSProperties = {
-      position: 'absolute',
-      top: -pad,
-      left: -pad,
-      width: width + pad * 2,
-      height: height + pad * 2,
-      overflow: 'visible',
-      pointerEvents: 'none',
-      filter: glow ? `drop-shadow(0 0 6px ${color})` : undefined,
-    };
-
-    if (variant === 'marker') {
-      return (
-        <svg style={svgStyle} aria-hidden="true">
-          <rect
-            x={pad - 2}
-            y={pad - 2}
-            width={width + 4}
-            height={height + 4}
-            rx={2}
-            fill={color}
-            style={{
-              opacity: visible ? 0.3 : 0,
-              transition: `opacity ${duration}s ${ease} ${delay}s`,
-            }}
-          />
-        </svg>
-      );
-    }
-
-    const y = height + pad + 2;
-    const len = width + 10;
-    const d = `M ${pad - 2} ${y} Q ${pad + width * 0.25} ${y - 3} ${pad + width * 0.5} ${y} T ${pad + width + 2} ${y}`;
-    return (
-      <svg style={svgStyle} aria-hidden="true">
-        <path
-          d={d}
-          fill="none"
-          stroke={color}
-          strokeWidth={strokeWidth}
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          strokeDasharray={len}
-          strokeDashoffset={visible ? 0 : len}
-          style={{ transition: `stroke-dashoffset ${duration}s ${ease} ${delay}s` }}
-        />
-      </svg>
-    );
-  };
+  const hasDimensions = width > 0 && height > 0;
 
   return (
     <span ref={ref} className={cn('relative inline-block', className)}>
-      {renderShape()}
+      {hasDimensions &&
+        (variant === 'marker' ? (
+          <MarkerShape
+            width={width}
+            height={height}
+            pad={pad}
+            color={color}
+            glow={glow}
+            visible={visible}
+            duration={duration}
+            delay={delay}
+            ease={ease}
+            reduceMotion={reduceMotion}
+          />
+        ) : (
+          <UnderlineShape
+            width={width}
+            height={height}
+            pad={pad}
+            color={color}
+            glow={glow}
+            visible={visible}
+            duration={duration}
+            delay={delay}
+            ease={ease}
+            strokeWidth={strokeWidth}
+            reduceMotion={reduceMotion}
+          />
+        ))}
       <span className="relative z-10">{children}</span>
     </span>
   );
