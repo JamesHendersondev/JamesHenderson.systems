@@ -5,7 +5,7 @@ import { AnimatePresence, type Variants } from 'motion/react';
 import * as m from 'motion/react-m';
 import Image from 'next/image';
 import Link from 'next/link';
-import { usePathname, useRouter } from 'next/navigation';
+import { usePathname } from 'next/navigation';
 import * as React from 'react';
 import { MOTION_EASE } from '@/components/providers/motion-primitives';
 import { siteConfig } from '@/config/site';
@@ -118,46 +118,36 @@ const NavLinkItem = ({ href, label, active, onNavigate }: NavLinkItemProps) => (
 
 const LanguageSwitcher = () => {
   const locale = useCurrentLocale();
-  const router = useRouter();
   const pathname = usePathname();
 
-  const toggleLocale = (nextLocale: 'en' | 'de') => {
-    if (nextLocale === locale) return;
-
-    const cleanPath = pathname.replace(/^\/de/, '') || '/';
-    const targetPath = nextLocale === 'de' ? `/de${cleanPath === '/' ? '' : cleanPath}` : cleanPath;
-
-    router.push(targetPath);
-    router.refresh();
-  };
+  const cleanPath = pathname.replace(/^\/de/, '') || '/';
+  const enHref = cleanPath;
+  const deHref = `/de${cleanPath === '/' ? '' : cleanPath}`;
 
   return (
-    <div className="flex items-center rounded-xl border border-white/10 bg-white/4 p-1 font-mono text-[10px]">
-      <button
-        type="button"
-        onClick={() => toggleLocale('en')}
-        aria-pressed={locale === 'en'}
-        className={`rounded-lg px-2 py-1 font-bold uppercase transition-all ${
+    <div className="flex h-9 items-center rounded-xl border border-white/10 bg-white/3 p-1 font-mono text-[11px] md:h-10">
+      <Link
+        href={enHref}
+        aria-current={locale === 'en' ? 'true' : undefined}
+        className={`flex h-7 w-8 items-center justify-center rounded-lg font-bold tracking-wider uppercase transition-all md:h-8 md:w-9 ${
           locale === 'en'
-            ? 'bg-primary-signal text-white shadow-[0_0_10px_rgba(46,91,255,0.4)]'
-            : 'text-text-muted hover:text-white'
+            ? 'bg-white/15 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.25)]'
+            : 'text-zinc-500 hover:text-zinc-300'
         }`}
       >
         EN
-      </button>
-      <span className="px-0.5 text-text-dim">/</span>
-      <button
-        type="button"
-        onClick={() => toggleLocale('de')}
-        aria-pressed={locale === 'de'}
-        className={`rounded-lg px-2 py-1 font-bold uppercase transition-all ${
+      </Link>
+      <Link
+        href={deHref}
+        aria-current={locale === 'de' ? 'true' : undefined}
+        className={`flex h-7 w-8 items-center justify-center rounded-lg font-bold tracking-wider uppercase transition-all md:h-8 md:w-9 ${
           locale === 'de'
-            ? 'bg-primary-signal text-white shadow-[0_0_10px_rgba(46,91,255,0.4)]'
-            : 'text-text-muted hover:text-white'
+            ? 'bg-primary-signal text-white shadow-[0_0_12px_rgba(46,91,255,0.4)]'
+            : 'text-zinc-500 hover:text-zinc-300'
         }`}
       >
         DE
-      </button>
+      </Link>
     </div>
   );
 };
