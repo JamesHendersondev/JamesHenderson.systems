@@ -1,9 +1,7 @@
 'use client';
 
 import * as React from 'react';
-import type { en } from './en';
-
-type ContentDictionary = typeof en;
+import type { ContentDictionary } from './types';
 
 const ContentContext = React.createContext<ContentDictionary | null>(null);
 

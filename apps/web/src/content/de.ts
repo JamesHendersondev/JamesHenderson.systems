@@ -1,6 +1,6 @@
-import type { en } from './en';
+import type { ContentDictionary } from './types';
 
-export const de: typeof en = {
+export const de: ContentDictionary = {
   meta: {
     title: 'Systemarchitekt & Full-Stack-Entwickler',
     description: 'Edge-native Systems-Engineering-Portfolio und Live-Telemetrie-Dashboard.',
@@ -10,13 +10,9 @@ export const de: typeof en = {
     { label: 'ARSENAL', href: '#arsenal-matrix' },
     { label: 'NACHWEIS', href: '#proof-of-build' },
     { label: 'ARCHIV', href: '/archive' },
-  ] as const,
+  ],
   hero: {
-    headline: [
-      'SYSTEME, DIE SKALIEREN',
-      'SCHNITTSTELLEN, DIE SICH',
-      'INEVITABEL ANFÜHLEN',
-    ] as const,
+    headline: ['SYSTEME, DIE SKALIEREN', 'SCHNITTSTELLEN, DIE SICH', 'INEVITABEL ANFÜHLEN'],
     description:
       'Entwicklung von Hochleistungssystemen durch hochfrequente Backends und präzise Benutzeroberflächen. Aufbau des technischen Substrats des Webs von 2026. Fokussiert auf Ausführung, Leistung und kompromisslose Zuverlässigkeit.',
     telemetry: {
@@ -27,7 +23,7 @@ export const de: typeof en = {
         'ARCHITEKTUR: DISTRIBUTED_EDGE',
         'STATUS: HOCHGESCHWINDIGKEIT',
         'MISSION: ENTWICKLUNG_ROBUSTER_BACKENDS',
-      ] as const,
+      ],
     },
   },
   arsenal: {
@@ -94,7 +90,7 @@ export const de: typeof en = {
         title: 'WARUM ICH EIN STRATEGISCHER VORTEIL BIN',
         text: 'Ich bringe einen <B>Autodidakten-Burgfried</B> in jedes Projekt ein. Durch das Überwinden persönlicher Herausforderungen wie der <B>Disziplinierung meiner Kommunikation</B> kann ich <B>komplexe technische Kompromisse</B> verständlich für Entwickler und Führungskräfte aufschlüsseln.\n\nMein Werdegang ist der Beweis, dass ich <B>unter Druck lerne, mich anpasse</B> und <B>herausragende Engineering- und Design-Ergebnisse</B> liefere, selbst wenn die Bedingungen anspruchsvoll sind.',
       },
-    ] as const,
+    ],
   },
   deployment: {
     header: {
