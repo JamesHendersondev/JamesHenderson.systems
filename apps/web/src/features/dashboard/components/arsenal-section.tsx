@@ -5,6 +5,7 @@ import * as React from 'react';
 import { MOTION_EASE, Stagger, StaggerItem } from '@/components/providers/motion-primitives';
 import { AnimatedBorder } from '@/components/ui/animated-border';
 import { SectionHeader } from '@/components/ui/section-header';
+import { en } from '@/content';
 
 const HeaderTelemetry = () => (
   <StaggerItem
@@ -157,9 +158,9 @@ const BackendCard = () => (
   <ArsenalCard className="lg:flex-[1.2]">
     <CardBody>
       <CardCopy
-        sysRef="BACKEND_CORE_V1.0"
-        title="DISTRIBUTED BACKENDS"
-        description="Engineering high-velocity, modular monoliths and edge-native APIs with strict type-safety and hexagonal architecture."
+        sysRef={en.arsenal.cards.backend.sysRef}
+        title={en.arsenal.cards.backend.title}
+        description={en.arsenal.cards.backend.description}
       />
       <LiveMetricsPanel />
     </CardBody>
@@ -206,9 +207,9 @@ const SecurityCard = () => (
     <CardBody stackUntilXl>
       <div className="xl:w-60 xl:flex-none">
         <CardCopy
-          sysRef="SECURITY_LAYER_V1.0"
-          title="SECURITY PROTOCOL"
-          description="Implementing modern authentication standards and cryptographic practices to ensure data integrity and user trust."
+          sysRef={en.arsenal.cards.security.sysRef}
+          title={en.arsenal.cards.security.title}
+          description={en.arsenal.cards.security.description}
         />
       </div>
       <SecurityTerminal />
@@ -256,9 +257,9 @@ const InfraCard = () => (
   <ArsenalCard className="lg:flex-[0.85]">
     <CardBody>
       <CardCopy
-        sysRef="INFRA_OPS_V1.0"
-        title="EDGE INFRA"
-        description="Resilient deployment pipelines and high-velocity data ingestion layers."
+        sysRef={en.arsenal.cards.infra.sysRef}
+        title={en.arsenal.cards.infra.title}
+        description={en.arsenal.cards.infra.description}
       />
       <InfraPipeline />
     </CardBody>
@@ -316,9 +317,9 @@ const InterfaceCard = () => (
   <ArsenalCard className="lg:flex-[1.15]">
     <CardBody>
       <CardCopy
-        sysRef="UI_SUBSYSTEM_V1.0"
-        title="PIXEL-PERFECT INTERFACES"
-        description="Translating complex data into intuitive, Tier-1 SaaS dashboards using modern rendering patterns."
+        sysRef={en.arsenal.cards.interfaces.sysRef}
+        title={en.arsenal.cards.interfaces.title}
+        description={en.arsenal.cards.interfaces.description}
       />
       <InterfaceBlueprint />
     </CardBody>
@@ -334,8 +335,8 @@ export const ArsenalSection = () => (
   >
     <Stagger trigger="view" className="flex flex-col gap-8">
       <SectionHeader
-        title="ARSENAL"
-        subtitle="[STATUS: FULLY_OPERATIONAL]"
+        title={en.arsenal.header.title}
+        subtitle={en.arsenal.header.subtitle}
         status={<HeaderTelemetry />}
       />
       <div className="z-10 flex flex-col gap-4 lg:gap-6">
