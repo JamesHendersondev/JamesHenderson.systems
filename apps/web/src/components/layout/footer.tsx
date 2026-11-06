@@ -1,19 +1,15 @@
+'use client';
+
 import Link from 'next/link';
 import { Stagger, StaggerItem } from '@/components/providers/motion-primitives';
 import { siteConfig } from '@/config/site';
-
-interface DirectoryNode {
-  readonly id: string;
-  readonly label: string;
-  readonly href: string;
-  readonly isLast?: boolean;
-}
+import { useContent } from '@/content';
 
 const sectionTitle =
   'text-xs font-semibold uppercase tracking-wider text-primary-signal md:text-sm';
 
 export const Footer = () => {
-  const footerNodes = siteConfig.footerNodes as readonly DirectoryNode[];
+  const content = useContent();
 
   return (
     <footer className="w-full border-t border-border-default bg-black font-mono text-text-high">
@@ -23,10 +19,10 @@ export const Footer = () => {
       >
         <div className="grid grid-cols-1 gap-10 md:grid-cols-2 md:gap-x-12 md:gap-y-12 lg:grid-cols-3 lg:gap-16">
           <StaggerItem className="flex flex-col gap-4">
-            <h3 className={sectionTitle}>[ ROOT_DIRECTORY ]</h3>
+            <h3 className={sectionTitle}>{content.footer.rootDirectoryTitle}</h3>
 
             <nav aria-label="Footer Directory" className="flex flex-col">
-              {footerNodes.map((node) => (
+              {content.footer.nodes.map((node) => (
                 <Link
                   key={node.id}
                   href={node.href}
@@ -38,7 +34,7 @@ export const Footer = () => {
                   >
                     <span
                       className={`absolute left-2 top-0 w-px bg-current ${
-                        node.isLast ? 'h-1/2' : 'h-full'
+                        'isLast' in node && node.isLast ? 'h-1/2' : 'h-full'
                       }`}
                     />
                     <span className="absolute left-2 top-1/2 h-px w-5 bg-current" />
@@ -51,7 +47,7 @@ export const Footer = () => {
 
           <StaggerItem className="flex flex-col justify-between gap-8">
             <div className="flex flex-col gap-4">
-              <h3 className={sectionTitle}>[ SERVER_ROUTING_NODE ]</h3>
+              <h3 className={sectionTitle}>{content.footer.serverRoutingTitle}</h3>
 
               <dl className="flex flex-col gap-2.5 text-xs tracking-wide md:text-sm">
                 <div className="flex flex-col gap-0.5 sm:flex-row sm:gap-2">
@@ -62,16 +58,16 @@ export const Footer = () => {
                 </div>
                 <div className="flex flex-col gap-0.5 sm:flex-row sm:gap-2">
                   <dt className="text-text-muted">DNS_RESOLUTION:</dt>
-                  <dd className="text-text-high">SECURE {'//'} EDGE_HONO</dd>
+                  <dd className="text-text-high">{content.footer.dnsResolution}</dd>
                 </div>
                 <div className="flex flex-col gap-0.5 sm:flex-row sm:gap-2">
                   <dt className="text-text-muted">CERTIFICATE:</dt>
-                  <dd className="text-text-high">SHA256_VERIFIED</dd>
+                  <dd className="text-text-high">{content.footer.certificate}</dd>
                 </div>
                 <div className="flex flex-col gap-0.5 sm:flex-row sm:gap-2">
                   <dt className="text-text-muted">GATEWAY_STATUS:</dt>
                   <dd className="font-semibold text-status-success">
-                    [ {siteConfig.systemMetadata.gatewayStatus} ]
+                    [ {content.footer.gatewayStatus} ]
                   </dd>
                 </div>
               </dl>
@@ -79,20 +75,20 @@ export const Footer = () => {
 
             <div className="flex flex-col gap-2 border-t border-border-subtle pt-4">
               <h4 className="text-[11px] font-semibold uppercase tracking-wider text-primary-signal">
-                [ CORE_POWER_STATE ]
+                {content.footer.corePowerStateTitle}
               </h4>
               <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs">
                 <span className="h-2 w-2 shrink-0 rounded-full bg-status-success shadow-[0_0_8px_rgba(16,185,129,0.6)]" />
                 <span className="font-medium text-text-high">SYSTEM_INTEGRITY:</span>
                 <span className="font-bold text-status-success">
-                  [ {siteConfig.systemMetadata.systemIntegrity} ]
+                  [ {content.footer.systemIntegrity} ]
                 </span>
               </div>
             </div>
           </StaggerItem>
 
           <StaggerItem className="flex flex-col gap-4 md:col-span-2 lg:col-span-1">
-            <h3 className={sectionTitle}>[ SYSTEM_ENDPOINTS ]</h3>
+            <h3 className={sectionTitle}>{content.footer.systemEndpointsTitle}</h3>
 
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-1">
               {siteConfig.systemEndpoints.map((endpoint) => (
@@ -134,12 +130,12 @@ export const Footer = () => {
               <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-amber-500" />
             </div>
             <span className="text-[11px] uppercase tracking-wider text-text-dim">
-              [ SYSTEM_CORE: OFFLINE_STANDBY ]
+              {content.footer.systemCoreOffline}
             </span>
           </div>
 
           <p className="font-sans text-[11px] uppercase leading-relaxed tracking-wider text-text-dim md:text-right">
-            © 2026 {siteConfig.name.toUpperCase()} {'//'} EST_UTC_LHR. ALL ENGINES SECURED.
+            © 2026 {siteConfig.name.toUpperCase()} {'//'} {content.footer.allEnginesSecured}
           </p>
         </StaggerItem>
       </Stagger>
