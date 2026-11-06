@@ -5,7 +5,7 @@ import * as React from 'react';
 import { MOTION_EASE, Stagger, StaggerItem } from '@/components/providers/motion-primitives';
 import { AnimatedBorder } from '@/components/ui/animated-border';
 import { SectionHeader } from '@/components/ui/section-header';
-import { en } from '@/content';
+import { useContent } from '@/content';
 
 const HeaderTelemetry = () => (
   <StaggerItem
@@ -154,19 +154,23 @@ const LiveMetricsPanel = () => (
 
 const backendTags = ['NODE JS', 'TYPESCRIPT', 'HONO (EDGE)', 'DRIZZLE ORM', 'POSTGRESQL'] as const;
 
-const BackendCard = () => (
-  <ArsenalCard className="lg:flex-[1.2]">
-    <CardBody>
-      <CardCopy
-        sysRef={en.arsenal.cards.backend.sysRef}
-        title={en.arsenal.cards.backend.title}
-        description={en.arsenal.cards.backend.description}
-      />
-      <LiveMetricsPanel />
-    </CardBody>
-    <TagList tags={backendTags} />
-  </ArsenalCard>
-);
+const BackendCard = () => {
+  const content = useContent();
+
+  return (
+    <ArsenalCard className="lg:flex-[1.2]">
+      <CardBody>
+        <CardCopy
+          sysRef={content.arsenal.cards.backend.sysRef}
+          title={content.arsenal.cards.backend.title}
+          description={content.arsenal.cards.backend.description}
+        />
+        <LiveMetricsPanel />
+      </CardBody>
+      <TagList tags={backendTags} />
+    </ArsenalCard>
+  );
+};
 
 const securityLogs = [
   { line: '1024', tag: '[AUTH]', text: 'Initializing OAuth 2.1 Authorization Server...' },
@@ -202,21 +206,25 @@ const SecurityTerminal = () => (
 
 const securityTags = ['OIDC', 'TOTP', 'KMS', 'PASETO', 'ARGON2ID'] as const;
 
-const SecurityCard = () => (
-  <ArsenalCard className="lg:flex-1">
-    <CardBody stackUntilXl>
-      <div className="xl:w-60 xl:flex-none">
-        <CardCopy
-          sysRef={en.arsenal.cards.security.sysRef}
-          title={en.arsenal.cards.security.title}
-          description={en.arsenal.cards.security.description}
-        />
-      </div>
-      <SecurityTerminal />
-    </CardBody>
-    <TagList tags={securityTags} />
-  </ArsenalCard>
-);
+const SecurityCard = () => {
+  const content = useContent();
+
+  return (
+    <ArsenalCard className="lg:flex-1">
+      <CardBody stackUntilXl>
+        <div className="xl:w-60 xl:flex-none">
+          <CardCopy
+            sysRef={content.arsenal.cards.security.sysRef}
+            title={content.arsenal.cards.security.title}
+            description={content.arsenal.cards.security.description}
+          />
+        </div>
+        <SecurityTerminal />
+      </CardBody>
+      <TagList tags={securityTags} />
+    </ArsenalCard>
+  );
+};
 
 const pipelineSteps = ['BUILD', 'TEST', 'SCAN', 'DEPLOY'] as const;
 
@@ -253,19 +261,23 @@ const InfraPipeline = () => (
 
 const infraTags = ['DOCKER', 'CLOUDFLARE', 'CLICKHOUSE', 'REDIS'] as const;
 
-const InfraCard = () => (
-  <ArsenalCard className="lg:flex-[0.85]">
-    <CardBody>
-      <CardCopy
-        sysRef={en.arsenal.cards.infra.sysRef}
-        title={en.arsenal.cards.infra.title}
-        description={en.arsenal.cards.infra.description}
-      />
-      <InfraPipeline />
-    </CardBody>
-    <TagList tags={infraTags} />
-  </ArsenalCard>
-);
+const InfraCard = () => {
+  const content = useContent();
+
+  return (
+    <ArsenalCard className="lg:flex-[0.85]">
+      <CardBody>
+        <CardCopy
+          sysRef={content.arsenal.cards.infra.sysRef}
+          title={content.arsenal.cards.infra.title}
+          description={content.arsenal.cards.infra.description}
+        />
+        <InfraPipeline />
+      </CardBody>
+      <TagList tags={infraTags} />
+    </ArsenalCard>
+  );
+};
 
 const blockClass = 'border-border-subtle bg-transparent rounded border';
 
@@ -313,42 +325,50 @@ const InterfaceBlueprint = () => (
 
 const interfaceTags = ['NEXT.JS 15', 'REACT', 'TAILWIND CSS 4', 'FRAMER MOTION', 'GSAP'] as const;
 
-const InterfaceCard = () => (
-  <ArsenalCard className="lg:flex-[1.15]">
-    <CardBody>
-      <CardCopy
-        sysRef={en.arsenal.cards.interfaces.sysRef}
-        title={en.arsenal.cards.interfaces.title}
-        description={en.arsenal.cards.interfaces.description}
-      />
-      <InterfaceBlueprint />
-    </CardBody>
-    <TagList tags={interfaceTags} />
-  </ArsenalCard>
-);
+const InterfaceCard = () => {
+  const content = useContent();
 
-export const ArsenalSection = () => (
-  <section
-    id="arsenal-matrix"
-    aria-label="Technical Arsenal and Systems Telemetry"
-    className="relative flex w-full flex-col gap-8"
-  >
-    <Stagger trigger="view" className="flex flex-col gap-8">
-      <SectionHeader
-        title={en.arsenal.header.title}
-        subtitle={en.arsenal.header.subtitle}
-        status={<HeaderTelemetry />}
-      />
-      <div className="z-10 flex flex-col gap-4 lg:gap-6">
-        <div className="flex flex-col gap-4 lg:flex-row lg:gap-6">
-          <BackendCard />
-          <SecurityCard />
+  return (
+    <ArsenalCard className="lg:flex-[1.15]">
+      <CardBody>
+        <CardCopy
+          sysRef={content.arsenal.cards.interfaces.sysRef}
+          title={content.arsenal.cards.interfaces.title}
+          description={content.arsenal.cards.interfaces.description}
+        />
+        <InterfaceBlueprint />
+      </CardBody>
+      <TagList tags={interfaceTags} />
+    </ArsenalCard>
+  );
+};
+
+export const ArsenalSection = () => {
+  const content = useContent();
+
+  return (
+    <section
+      id="arsenal-matrix"
+      aria-label="Technical Arsenal and Systems Telemetry"
+      className="relative flex w-full flex-col gap-8"
+    >
+      <Stagger trigger="view" className="flex flex-col gap-8">
+        <SectionHeader
+          title={content.arsenal.header.title}
+          subtitle={content.arsenal.header.subtitle}
+          status={<HeaderTelemetry />}
+        />
+        <div className="z-10 flex flex-col gap-4 lg:gap-6">
+          <div className="flex flex-col gap-4 lg:flex-row lg:gap-6">
+            <BackendCard />
+            <SecurityCard />
+          </div>
+          <div className="flex flex-col gap-4 lg:flex-row lg:gap-6">
+            <InfraCard />
+            <InterfaceCard />
+          </div>
         </div>
-        <div className="flex flex-col gap-4 lg:flex-row lg:gap-6">
-          <InfraCard />
-          <InterfaceCard />
-        </div>
-      </div>
-    </Stagger>
-  </section>
-);
+      </Stagger>
+    </section>
+  );
+};
