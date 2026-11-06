@@ -56,7 +56,7 @@ const DROPDOWN_VARIANTS: Variants = {
   closed: {
     opacity: 0,
     y: -6,
-    scale: 0.95,
+    scale: 0.96,
     transition: { duration: 0.12, ease: MOTION_EASE },
   },
   open: {
@@ -172,7 +172,7 @@ const LanguageDropdown = () => {
         onClick={() => setIsOpen((prev) => !prev)}
         aria-expanded={isOpen}
         aria-haspopup="true"
-        className="flex h-9 items-center gap-1.5 rounded-xl border border-white/10 bg-white/3 px-2.5 font-mono text-xs text-text-high transition-all hover:border-white/20 active:scale-95 md:h-10"
+        className="flex h-9 min-w-20 items-center justify-center gap-1.5 rounded-xl border border-white/10 bg-white/4 px-2.5 font-mono text-xs text-text-high transition-all hover:border-white/20 active:scale-95 md:h-10"
       >
         <span className="text-sm leading-none">{locale === 'de' ? '🇩🇪' : '🇺🇸'}</span>
         <span className="font-bold uppercase tracking-wider">{locale}</span>
@@ -191,19 +191,19 @@ const LanguageDropdown = () => {
             initial="closed"
             animate="open"
             exit="closed"
-            className="absolute right-0 top-full z-50 mt-2 flex w-40 flex-col gap-1 rounded-2xl border border-white/10 bg-black/95 p-1.5 shadow-2xl backdrop-blur-2xl"
+            className="absolute right-0 top-full z-50 mt-2 flex w-48 flex-col gap-1 rounded-2xl border border-white/10 bg-black/95 p-1.5 shadow-2xl backdrop-blur-2xl"
           >
             <Link
               href={enHref}
               onClick={() => setIsOpen(false)}
-              className={`flex items-center justify-between rounded-xl px-3 py-2 text-xs font-mono transition-colors ${
+              className={`flex items-center justify-between rounded-xl px-3 py-2 text-xs font-mono whitespace-nowrap transition-colors ${
                 locale === 'en'
-                  ? 'bg-white/10 font-bold text-white'
+                  ? 'bg-primary-signal/15 font-bold text-white'
                   : 'text-text-muted hover:bg-white/5 hover:text-white'
               }`}
             >
               <div className="flex items-center gap-2">
-                <span>🇺🇸</span>
+                <span className="text-sm leading-none">🇺🇸</span>
                 <span>English (EN)</span>
               </div>
               {locale === 'en' && <Check className="size-3.5 text-primary-signal" />}
@@ -212,14 +212,14 @@ const LanguageDropdown = () => {
             <Link
               href={deHref}
               onClick={() => setIsOpen(false)}
-              className={`flex items-center justify-between rounded-xl px-3 py-2 text-xs font-mono transition-colors ${
+              className={`flex items-center justify-between rounded-xl px-3 py-2 text-xs font-mono whitespace-nowrap transition-colors ${
                 locale === 'de'
                   ? 'bg-primary-signal/15 font-bold text-white'
                   : 'text-text-muted hover:bg-white/5 hover:text-white'
               }`}
             >
               <div className="flex items-center gap-2">
-                <span>🇩🇪</span>
+                <span className="text-sm leading-none">🇩🇪</span>
                 <span>Deutsch (DE)</span>
               </div>
               {locale === 'de' && <Check className="size-3.5 text-primary-signal" />}

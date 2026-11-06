@@ -7,7 +7,11 @@ type DeepDictionary<T> = {
       : readonly string[]
     : T[K] extends object
       ? DeepDictionary<T[K]>
-      : string;
+      : T[K] extends boolean
+        ? boolean
+        : T[K] extends number
+          ? number
+          : string;
 };
 
 export type ContentDictionary = DeepDictionary<typeof en>;
