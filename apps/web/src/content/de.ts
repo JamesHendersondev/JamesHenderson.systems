@@ -1,4 +1,4 @@
-import type { ContentDictionary } from './types';
+import type { ContentDictionary } from './en';
 
 export const de: ContentDictionary = {
   meta: {
@@ -153,10 +153,10 @@ export const de: ContentDictionary = {
     systemCoreOffline: '[ SYSTEMKERN: OFFLINE_BEREITSCHAFT ]',
     allEnginesSecured: 'ALLE ENGINES GESICHERT.',
     nodes: [
-      { id: '01', label: '01_KOMMANDOZENTRALE', href: '#biometric-overview' },
-      { id: '02', label: '02_DAS_ARSENAL', href: '#arsenal-matrix' },
-      { id: '03', label: '03_BAUNACHWEIS', href: '#proof-of-build' },
-      { id: '04', label: '04_DER_INGENIEUR', href: '#the-spark' },
+      { id: '01', label: '01_KOMMANDOZENTRALE', href: '#biometric-overview', isLast: false },
+      { id: '02', label: '02_DAS_ARSENAL', href: '#arsenal-matrix', isLast: false },
+      { id: '03', label: '03_BAUNACHWEIS', href: '#proof-of-build', isLast: false },
+      { id: '04', label: '04_DER_INGENIEUR', href: '#the-spark', isLast: false },
       { id: '05', label: '05_BEREITSTELLUNGS_INIT', href: '#deployment-initiation', isLast: true },
     ],
   },

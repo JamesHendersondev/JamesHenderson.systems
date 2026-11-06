@@ -8,9 +8,9 @@ export const en = {
     { label: 'ARSENAL', href: '#arsenal-matrix' },
     { label: 'PROOF', href: '#proof-of-build' },
     { label: 'ARCHIVE', href: '/archive' },
-  ] as const,
+  ],
   hero: {
-    headline: ['SYSTEMS THAT SCALE', 'INTERFACES THAT FEEL', 'INEVITABLE'] as const,
+    headline: ['SYSTEMS THAT SCALE', 'INTERFACES THAT FEEL', 'INEVITABLE'],
     description:
       'Engineering high-performance systems through high-velocity backends and high-fidelity interfaces. Building the technical substrate of the 2026 web. Focused on execution, performance, and bulletproof reliability.',
     telemetry: {
@@ -21,7 +21,7 @@ export const en = {
         'ARCHITECTURE: DISTRIBUTED_EDGE',
         'STATUS: HIGH_VELOCITY_EXECUTION',
         'MISSION: BUILDING_BULLETPROOF_BACKENDS',
-      ] as const,
+      ],
     },
   },
   arsenal: {
@@ -88,7 +88,7 @@ export const en = {
         title: 'WHY I AM A STRATEGIC ASSET',
         text: "I bring an <B>autodidact's moat </B>to every engineering project. Having overcome significant challenges including <B>mastering personal communication through pure discipline</B> I can <B>break down complex technical trade-offs </B>for both engineering teams and executive stakeholders.\n\nI view my non-traditional background as undeniable evidence that I can <B>learn under pressure, adapt without guarantees</B>, and deliver <B>elite-level engineering and design output </B>when the odds are stacked against me.",
       },
-    ] as const,
+    ],
   },
   deployment: {
     header: {
@@ -137,7 +137,7 @@ export const en = {
         title: 'HANDSHAKE LOCKED',
         description: 'Mutual connection established',
       },
-    ] as const,
+    ],
   },
   footer: {
     rootDirectoryTitle: '[ ROOT_DIRECTORY ]',
@@ -151,11 +151,13 @@ export const en = {
     systemCoreOffline: '[ SYSTEM_CORE: OFFLINE_STANDBY ]',
     allEnginesSecured: 'ALL ENGINES SECURED.',
     nodes: [
-      { id: '01', label: '01_COMMAND_CENTER', href: '#biometric-overview' },
-      { id: '02', label: '02_THE_ARSENAL', href: '#arsenal-matrix' },
-      { id: '03', label: '03_PROOF_OF_BUILD', href: '#proof-of-build' },
-      { id: '04', label: '04_THE_ENGINEER', href: '#the-spark' },
+      { id: '01', label: '01_COMMAND_CENTER', href: '#biometric-overview', isLast: false },
+      { id: '02', label: '02_THE_ARSENAL', href: '#arsenal-matrix', isLast: false },
+      { id: '03', label: '03_PROOF_OF_BUILD', href: '#proof-of-build', isLast: false },
+      { id: '04', label: '04_THE_ENGINEER', href: '#the-spark', isLast: false },
       { id: '05', label: '05_DEPLOYMENT_INIT', href: '#deployment-initiation', isLast: true },
-    ] as const,
+    ],
   },
-} as const;
+};
+
+export type ContentDictionary = typeof en;

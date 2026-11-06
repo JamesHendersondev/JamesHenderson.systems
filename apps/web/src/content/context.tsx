@@ -1,7 +1,7 @@
 'use client';
 
 import * as React from 'react';
-import type { ContentDictionary } from './types';
+import type { ContentDictionary } from './en';
 
 interface ContentContextValue {
   readonly content: ContentDictionary;
