@@ -1,41 +1,20 @@
 {
   "$schema": "https://unpkg.com/knip@6/schema.json",
-
-  "entry": ["*.config.{mjs,ts,js}", "biome.json", "knip.json", "lefthook.yml", "turbo.json"],
   "ignoreDependencies": [
     "@acme/contracts",
     "@acme/tsconfig",
     "@acme/utils",
     "@secretlint/secretlint-rule-preset-recommend",
-    "lefthook",
-    "lucide-react",
-    "turbo"
+    "lucide-react"
   ],
   "workspaces": {
     "apps/web": {
       "entry": [
         "src/app/**/{page,layout,template,error,not-found,global-error,loading,default}.tsx",
         "src/app/{robots,sitemap}.ts",
-        "src/proxy.ts",
-        "next.config.ts",
-        "postcss.config.mjs",
         "src/types/**/*.d.ts"
       ]
     },
-    "apps/api": {
-      "entry": ["src/index.ts"]
-    },
-    "packages/contracts": {
-      "entry": ["src/index.ts"]
-    },
-    "packages/db": {
-      "entry": ["src/index.ts", "drizzle.config.ts"]
-    },
-    "packages/ui": {
-      "entry": ["src/index.ts"]
-    },
-    "packages/utils": {
-      "entry": ["src/index.ts"]
-    }
+    "packages/*": {}
   }
 }
