@@ -15,10 +15,7 @@
     "no-debugger": "error",
     "no-console": ["warn", { "allow": ["warn", "error"] }],
 
-    "no-unused-vars": [
-      "error",
-      { "argsIgnorePattern": "^_", "varsIgnorePattern": "^_" }
-    ],
+    "no-unused-vars": ["error", { "argsIgnorePattern": "^_", "varsIgnorePattern": "^_" }],
     "typescript/no-explicit-any": "error",
     "typescript/no-non-null-assertion": "error",
 
@@ -36,10 +33,5 @@
     }
   ],
 
-  "ignorePatterns": [
-    "**/dist/**",
-    "**/.next/**",
-    "**/node_modules/**",
-    "**/.turbo/**"
-  ]
+  "ignorePatterns": ["**/dist/**", "**/.next/**", "**/node_modules/**", "**/.turbo/**"]
 }
