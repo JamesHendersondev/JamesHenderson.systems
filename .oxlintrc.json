@@ -1,5 +1,11 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
+
+  "env": {
+    "browser": true,
+    "node": true
+  },
+
   "categories": {
     "correctness": "error",
     "perf": "warn",
@@ -8,10 +14,32 @@
   "rules": {
     "no-debugger": "error",
     "no-console": ["warn", { "allow": ["warn", "error"] }],
+
+    "no-unused-vars": [
+      "error",
+      { "argsIgnorePattern": "^_", "varsIgnorePattern": "^_" }
+    ],
     "typescript/no-explicit-any": "error",
+    "typescript/no-non-null-assertion": "error",
+
     "typescript/consistent-type-imports": "error",
     "import/no-cycle": "error",
     "import/no-self-import": "error"
   },
-  "ignorePatterns": ["**/dist/**", "**/.next/**", "**/node_modules/**", "**/.turbo/**"]
+
+  "overrides": [
+    {
+      "files": ["**/*.config.{ts,mjs,js}", "**/scripts/**"],
+      "rules": {
+        "no-console": "off"
+      }
+    }
+  ],
+
+  "ignorePatterns": [
+    "**/dist/**",
+    "**/.next/**",
+    "**/node_modules/**",
+    "**/.turbo/**"
+  ]
 }
