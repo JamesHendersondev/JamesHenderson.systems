@@ -1,6 +1,6 @@
 :root {
-  /* Surface Tokens (60% / 30%) */
-  --color-bg-base: #050505;
+  /* Surface Tokens (Pure AMOLED Black) */
+  --color-bg-base: #000000;
   --color-bg-elevated: #0f0f12;
   --color-bg-surface-hover: #18181b;
   --color-border-default: #27272a;
