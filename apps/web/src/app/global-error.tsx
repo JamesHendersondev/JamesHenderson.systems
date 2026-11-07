@@ -7,6 +7,12 @@ interface GlobalErrorProps {
   readonly reset: () => void;
 }
 
+const handleHardReload = () => {
+  if (typeof window !== 'undefined') {
+    window.location.href = '/';
+  }
+};
+
 export default function GlobalError({ error, reset }: GlobalErrorProps) {
   React.useEffect(() => {
     // biome-ignore lint/suspicious/noConsole: Root kernel panic error logging
@@ -16,12 +22,6 @@ export default function GlobalError({ error, reset }: GlobalErrorProps) {
       stack: error.stack,
     });
   }, [error]);
-
-  const handleHardReload = () => {
-    if (typeof window !== 'undefined') {
-      window.location.href = '/';
-    }
-  };
 
   return (
     <html lang="en" className="dark">
