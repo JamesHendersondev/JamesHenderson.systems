@@ -43,6 +43,35 @@ export const viewport: Viewport = {
   colorScheme: 'dark',
 };
 
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Person',
+      '@id': `${siteConfig.url}/#person`,
+      name: siteConfig.name,
+      jobTitle: siteConfig.role,
+      url: siteConfig.url,
+      sameAs: [siteConfig.links.github, siteConfig.links.linkedin],
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: 'Colombo',
+        addressCountry: 'LK',
+      },
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${siteConfig.url}/#website`,
+      url: siteConfig.url,
+      name: siteConfig.name,
+      description: siteConfig.description,
+      publisher: {
+        '@id': `${siteConfig.url}/#person`,
+      },
+    },
+  ],
+};
+
 interface RootLayoutProps {
   readonly children: React.ReactNode;
   readonly params: Promise<{ locale: string }>;
@@ -67,6 +96,10 @@ export default async function RootLayout({ children, params }: RootLayoutProps) 
         suppressHydrationWarning
         className="flex min-h-screen flex-col bg-black font-sans text-text-high antialiased selection:bg-primary-signal selection:text-white"
       >
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+        />
         <ContentProvider content={content} locale={activeLocale}>
           <SmoothScroll>
             <MotionProvider>

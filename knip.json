@@ -9,7 +9,11 @@
   ],
   "workspaces": {
     "apps/web": {
-      "entry": ["src/app/**/{page,layout,loading,error,not-found}.tsx", "src/types/**/*.d.ts"]
+      "entry": [
+        "src/app/**/{page,layout,loading,error,not-found}.tsx",
+        "src/app/{robots,sitemap}.ts",
+        "src/types/**/*.d.ts"
+      ]
     },
     "packages/*": {}
   }
