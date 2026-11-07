@@ -19,9 +19,12 @@ const lanIPv4s = (): string[] => {
 const nextConfig: NextConfig = {
   transpilePackages: ['@acme/ui', '@acme/contracts', '@acme/utils'],
   reactCompiler: true,
+  typedRoutes: true,
   experimental: {
     useTypeScriptCli: true,
     optimizePackageImports: ['lucide-react'],
+    turbopackFileSystemCacheForDev: true,
+    turbopackFileSystemCacheForBuild: true,
   },
   allowedDevOrigins: process.env.NODE_ENV !== 'production' ? lanIPv4s() : [],
   async headers() {
