@@ -138,12 +138,12 @@ export const HoldButton = ({
       onKeyUp={handleKeyUp}
       className={cn(
         'group relative flex h-14 w-full select-none flex-col items-center justify-center overflow-hidden rounded-xl border font-mono transition-all duration-150',
-        'touch-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--color-primary-signal,#2E5BFF) focus-visible:ring-offset-2 focus-visible:ring-offset-surface-base',
+        'touch-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--color-primary-signal,#2E5BFF) focus-visible:ring-offset-2 focus-visible:ring-offset-black',
         isCompleted
-          ? 'border-(--color-status-success,#10B981) bg-(--color-status-success,#10B981) text-surface-base'
+          ? 'border-(--color-status-success,#10B981) bg-(--color-status-success,#10B981) text-black'
           : disabled
-            ? 'cursor-not-allowed border-(--color-border-default,#27272A) bg-surface-card opacity-40'
-            : 'cursor-pointer border-(--color-primary-signal,#2E5BFF) bg-surface-card hover:border-(--color-primary-hover,#4D73FF) hover:shadow-[0_0_25px_rgba(46,91,255,0.25)]',
+            ? 'cursor-not-allowed border-(--color-border-default,#27272A) bg-black opacity-40'
+            : 'cursor-pointer border-(--color-primary-signal,#2E5BFF) bg-black hover:border-(--color-primary-hover,#4D73FF) hover:shadow-[0_0_25px_rgba(46,91,255,0.25)]',
         className,
       )}
     >
@@ -162,7 +162,7 @@ export const HoldButton = ({
         <span
           className={cn(
             'text-sm font-medium tracking-wider',
-            isCompleted ? 'text-surface-base font-bold' : 'text-(--color-text-high,#FFFFFF)',
+            isCompleted ? 'text-black font-bold' : 'text-(--color-text-high,#FFFFFF)',
           )}
         >
           {calculatedPrimaryLabel}
@@ -172,7 +172,7 @@ export const HoldButton = ({
           className={cn(
             'text-[11px] tracking-tight',
             isCompleted
-              ? 'text-surface-base font-semibold'
+              ? 'text-black font-semibold'
               : disabled
                 ? 'text-(--color-text-dim,#52525B)'
                 : 'text-(--color-primary-signal,#2E5BFF)',
