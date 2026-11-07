@@ -11,12 +11,6 @@ import { siteConfig } from '@/config/site';
 import { ContentProvider, de, en } from '@/content';
 import { routing } from '@/i18n/routing';
 
-const syne = localFont({
-  src: '../../../public/fonts/Syne-VariableFont_wght.ttf',
-  variable: '--font-syne',
-  display: 'swap',
-});
-
 const geistSans = localFont({
   src: '../../../public/fonts/Geist-VariableFont_wght.ttf',
   variable: '--font-geist-sans',
@@ -67,7 +61,7 @@ export default async function RootLayout({ children, params }: RootLayoutProps) 
   return (
     <html
       lang={activeLocale}
-      className={`dark ${syne.variable} ${geistSans.variable} ${jetbrainsMono.variable} ${clashGrotesk.variable}`}
+      className={`dark ${geistSans.variable} ${jetbrainsMono.variable} ${clashGrotesk.variable}`}
     >
       <body
         suppressHydrationWarning
