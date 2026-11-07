@@ -33,7 +33,7 @@
         "useIsNan": "error"
       },
       "suspicious": {
-        "noExplicitAny": "warn",
+        "noExplicitAny": "error",
         "noConsole": "warn",
         "noDoubleEquals": "error",
         "noDebugger": "error",
