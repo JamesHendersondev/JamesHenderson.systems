@@ -135,7 +135,8 @@ export const Footer = () => {
           </div>
 
           <p className="font-sans text-[11px] uppercase leading-relaxed tracking-wider text-text-dim md:text-right">
-            © 2026 {siteConfig.name.toUpperCase()} {'//'} {content.footer.allEnginesSecured}
+            © 2026 {siteConfig.name.toUpperCase()} {'//'} {siteConfig.timezoneLabel} {'//'}{' '}
+            {content.footer.allEnginesSecured}
           </p>
         </StaggerItem>
       </Stagger>
