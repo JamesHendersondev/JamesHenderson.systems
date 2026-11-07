@@ -96,10 +96,7 @@ export default async function RootLayout({ children, params }: RootLayoutProps) 
         suppressHydrationWarning
         className="flex min-h-screen flex-col bg-black font-sans text-text-high antialiased selection:bg-primary-signal selection:text-white"
       >
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
-        />
+        <script type="application/ld+json">{JSON.stringify(structuredData)}</script>
         <ContentProvider content={content} locale={activeLocale}>
           <SmoothScroll>
             <MotionProvider>
