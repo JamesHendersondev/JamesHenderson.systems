@@ -13,16 +13,19 @@ export const Card = React.forwardRef<HTMLDivElement, CardProps>(
         ref={ref}
         className={cn(
           'relative overflow-hidden rounded-2xl border font-sans text-(--color-text-high,#FFFFFF) transition-all duration-150 ease-out',
-          'bg-[#0A0A0C] border-(--color-border-default,#27272A) shadow-[0_8px_32px_rgba(0,0,0,0.6)]',
+
+          'bg-black border-(--color-border-default,#27272A) shadow-[0_8px_32px_rgba(0,0,0,0.8)]',
+
           variant === 'interactive' && [
             'cursor-pointer',
             'hover:border-(--color-primary-signal,#2E5BFF) hover:shadow-[0_0_25px_rgba(46,91,255,0.18)] hover:-translate-y-0.5',
             'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--color-primary-signal,#2E5BFF)',
             'active:translate-y-0 active:scale-[0.99]',
           ],
-          variant === 'terminal' && 'bg-[#060608] border-(--color-border-subtle,#1E1E22) font-mono',
-          variant === 'subtle' &&
-            'bg-(--color-bg-base,#050505) border-(--color-border-subtle,#1E1E22)',
+
+          variant === 'terminal' && 'bg-black border-(--color-border-subtle,#1E1E22) font-mono',
+          variant === 'subtle' && 'bg-black border-(--color-border-subtle,#1E1E22)',
+
           className,
         )}
         {...props}
@@ -69,11 +72,7 @@ export const CardDescription = React.forwardRef<
   HTMLParagraphElement,
   React.HTMLAttributes<HTMLParagraphElement>
 >(({ className, ...props }, ref) => (
-  <p
-    ref={ref}
-    className={cn('text-xs text-(--color-text-muted,#888888) leading-relaxed', className)}
-    {...props}
-  />
+  <p ref={ref} className={cn('text-xs text-text-muted leading-relaxed', className)} {...props} />
 ));
 CardDescription.displayName = 'CardDescription';
 
