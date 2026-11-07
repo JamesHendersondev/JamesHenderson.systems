@@ -1,13 +1,13 @@
-// SOME OF THE THINGS IN HERE ARE NOT YET ACCURATE UNTIL THIS ENTIRE WEBSITE FULLY BUILD. SOME OF THE THINGS ARE JUST PLACEHOLDERS FOR DEVELOPMENT PURPOSES.
-
 export const siteConfig = {
   name: 'James Armstrong',
   role: 'Full Stack Systems Engineer',
   location: 'Colombo, LK // UTC+5:30',
-  coordinates: '51.5074° N',
+  coordinates: '6.9271° N, 79.8612° E',
+  timezoneLabel: 'CMB_UTC+05:30',
   url: 'https://jamesarmstrong.dev',
   description: 'Edge-native systems engineering portfolio and live telemetry dashboard.',
   links: {
+    // TODO(prod): Replace with verified personal handles prior to domain deployment
     github: 'https://github.com/james',
     linkedin: 'https://linkedin.com/in/james',
     resume: '/James_Armstrong_Resume.pdf',
