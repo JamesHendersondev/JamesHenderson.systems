@@ -4,10 +4,19 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy"
+  },
+  "dependencies": {
+    "@acme/contracts": "workspace:*",
+    "@acme/utils": "workspace:*",
+    "hono": "^4.7.2"
   },
   "devDependencies": {
     "@acme/tsconfig": "workspace:*",
-    "typescript": "catalog:"
+    "@cloudflare/workers-types": "^4.20250224.0",
+    "typescript": "catalog:",
+    "wrangler": "^3.111.0"
   }
 }
