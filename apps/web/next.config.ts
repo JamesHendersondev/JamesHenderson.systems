@@ -21,6 +21,7 @@ const nextConfig: NextConfig = {
   reactCompiler: true,
   experimental: {
     useTypeScriptCli: true,
+    optimizePackageImports: ['lucide-react'],
   },
   allowedDevOrigins: process.env.NODE_ENV !== 'production' ? lanIPv4s() : [],
   async headers() {
