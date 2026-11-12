@@ -4,6 +4,7 @@ import { HoldButton } from '@acme/ui';
 import * as React from 'react';
 import { Stagger, StaggerItem } from '@/components/providers/motion-primitives';
 import { SectionHeader } from '@/components/ui/section-header';
+import { useContent } from '@/content';
 
 interface TelemetryRowProps {
   readonly label: string;
@@ -75,14 +76,14 @@ const TerminalInput = ({ label, placeholder, isTextarea = false }: TerminalInput
           id={inputId}
           rows={3}
           placeholder={placeholder}
-          className="w-full resize-none rounded-lg border border-white/10 bg-white/2 p-3 text-sm text-text-high transition-colors focus:outline-none focus:ring-1 focus:ring-primary-signal"
+          className="w-full resize-none rounded-lg border bg-white/2 p-3 text-sm text-text-high transition-colors focus:border-primary-signal focus:outline-none focus:ring-1 focus:ring-primary-signal"
         />
       ) : (
         <input
           id={inputId}
           type="text"
           placeholder={placeholder}
-          className="h-11 w-full rounded-lg border border-white/10 bg-white/2 px-3.5 text-sm text-text-high transition-colors focus:outline-none focus:ring-1 focus:ring-primary-signal"
+          className="h-11 w-full rounded-lg border border-white/10 bg-white/2 px-3.5 text-sm placeholder:text-text-dim transition-colors focus:outline-none focus:ring-1 focus:ring-primary-signal"
         />
       )}
     </div>
@@ -105,6 +106,7 @@ const ProtocolStep = ({ step, title, description }: ProtocolStepProps) => (
 
 export const DeploymentInitiationSection = () => {
   const [isSecured, setIsSecured] = React.useState<boolean>(false);
+  const content = useContent();
 
   return (
     <section
@@ -115,9 +117,9 @@ export const DeploymentInitiationSection = () => {
       <Stagger trigger="view" className="flex flex-col gap-10">
         <SectionHeader
           align="center"
-          title="DEPLOYMENT_INITIATION"
+          title={content.deployment.header.title}
           titleClassName="text-[clamp(1.35rem,6.2vw,4.5rem)] leading-none tracking-tight"
-          subtitle="[ PROTOCOL: SECURE_HANDSHAKE ] [ STATUS: AWAITING_PAYLOAD ]"
+          subtitle={content.deployment.header.subtitle}
           subtitleClassName="text-text-dim font-mono"
         />
 
@@ -130,15 +132,21 @@ export const DeploymentInitiationSection = () => {
               <div className="flex flex-col gap-6">
                 <div className="flex items-center justify-between font-mono text-xs">
                   <span className="font-semibold text-primary-signal uppercase">
-                    [SYSTEM_TELEMETRY]
+                    {content.deployment.telemetry.header}
                   </span>
-                  <span className="font-bold text-status-success uppercase">[ ONLINE ]</span>
+                  <span className="font-bold text-status-success uppercase">
+                    {content.deployment.telemetry.online}
+                  </span>
                 </div>
                 <div className="flex flex-col gap-4">
-                  <TelemetryRow label="GITHUB_COMMITS_YTD" value="1,204" />
-                  <TelemetryRow label="AVG_RESPONSE_TIME" value="12MS" />
-                  <TelemetryRow label="STACK_ALIGNMENT" value="100%" />
-                  <TelemetryRow label="NODE_STATUS" value="ONLINE" isSuccess />
+                  <TelemetryRow label={content.deployment.telemetry.commits} value="1,204" />
+                  <TelemetryRow label={content.deployment.telemetry.latency} value="12MS" />
+                  <TelemetryRow label={content.deployment.telemetry.alignment} value="100%" />
+                  <TelemetryRow
+                    label={content.deployment.telemetry.status}
+                    value="ONLINE"
+                    isSuccess
+                  />
                 </div>
               </div>
 
@@ -148,16 +156,16 @@ export const DeploymentInitiationSection = () => {
             <div className="flex flex-col justify-between gap-8 lg:col-span-7">
               <div className="flex flex-col gap-5">
                 <TerminalInput
-                  label="IDENTIFIER [ NAME / ORG ]"
-                  placeholder=">_ ENTER_CALLSIGN..."
+                  label={content.deployment.form.identifier}
+                  placeholder={content.deployment.form.identifierPlaceholder}
                 />
                 <TerminalInput
-                  label="RETURN_ADDRESS [ EMAIL ]"
-                  placeholder=">_ AGENT@ORGANIZATION.COM..."
+                  label={content.deployment.form.returnAddress}
+                  placeholder={content.deployment.form.returnAddressPlaceholder}
                 />
                 <TerminalInput
-                  label="ENCRYPTED_PAYLOAD [ MESSAGE ]"
-                  placeholder=">_ INPUT_MISSION_BRIEFING..."
+                  label={content.deployment.form.payload}
+                  placeholder={content.deployment.form.payloadPlaceholder}
                   isTextarea
                 />
               </div>
@@ -167,38 +175,35 @@ export const DeploymentInitiationSection = () => {
                   onComplete={() => setIsSecured(true)}
                   holdDurationMs={1500}
                   primaryLabel={
-                    isSecured ? '[ SECURED ] HANDSHAKE TERMINATED' : '[ EXECUTE_HANDSHAKE ]'
+                    isSecured
+                      ? content.deployment.form.buttonSecured
+                      : content.deployment.form.button
                   }
-                  subLabel={isSecured ? '// CONNECTION MUTUAL' : '// HOLD TO EXECUTE (1.5S)'}
+                  subLabel={
+                    isSecured
+                      ? content.deployment.form.buttonSecuredSub
+                      : content.deployment.form.buttonSub
+                  }
                 />
               </div>
             </div>
           </div>
 
           <div className="mt-10 flex flex-col gap-3 border-t border-white/10 pt-8 lg:flex-row lg:items-center">
-            <ProtocolStep
-              step="01 // PRESS"
-              title="PRESS & HOLD"
-              description="Touch and hold to begin authorization"
-            />
-            <span className="hidden font-mono text-xs text-primary-signal lg:inline">&gt;</span>
-            <ProtocolStep
-              step="02 // CHARGE"
-              title="PROGRESS (1.5S)"
-              description="Capacitive blue bar fills to 100%"
-            />
-            <span className="hidden font-mono text-xs text-primary-signal lg:inline">&gt;</span>
-            <ProtocolStep
-              step="03 // TRANSMIT"
-              title="TRANSMITTING"
-              description="Payload is encrypted and dispatched"
-            />
-            <span className="hidden font-mono text-xs text-primary-signal lg:inline">&gt;</span>
-            <ProtocolStep
-              step="04 // SECURED"
-              title="HANDSHAKE LOCKED"
-              description="Mutual connection established"
-            />
+            {content.deployment.steps.map((stepItem, idx) => (
+              <React.Fragment key={stepItem.step}>
+                <ProtocolStep
+                  step={stepItem.step}
+                  title={stepItem.title}
+                  description={stepItem.description}
+                />
+                {idx < content.deployment.steps.length - 1 && (
+                  <span className="hidden font-mono text-xs text-primary-signal lg:inline">
+                    &gt;
+                  </span>
+                )}
+              </React.Fragment>
+            ))}
           </div>
         </StaggerItem>
       </Stagger>

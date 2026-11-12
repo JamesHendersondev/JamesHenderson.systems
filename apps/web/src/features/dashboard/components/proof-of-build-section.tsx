@@ -6,6 +6,7 @@ import Image from 'next/image';
 import { MOTION_EASE, Stagger, StaggerItem } from '@/components/providers/motion-primitives';
 import { AnimatedBorder } from '@/components/ui/animated-border';
 import { SectionHeader } from '@/components/ui/section-header';
+import { useContent } from '@/content';
 
 interface ProjectLogEntry {
   readonly tag: string;
@@ -332,36 +333,40 @@ const SectorRail = () => (
   </aside>
 );
 
-export const ProofOfBuildSection = () => (
-  <section
-    id="proof-of-build"
-    aria-label="Proof of Build Project Showcase"
-    className="relative flex w-full flex-col gap-10"
-  >
-    <BackgroundCodeWatermark />
-    <Stagger trigger="view" className="flex flex-col gap-10">
-      <SectionHeader
-        align="right"
-        title="PROOF_OF_BUILD"
-        subtitle="[ INTEGRITY: PRODUCTION_READY // SPEC: 2026_V1 ]"
-        status={<HeaderProbe />}
-      />
-      <div className="relative flex w-full flex-col gap-6 lg:pl-28 xl:pl-36">
-        <SectorRail />
-        <div className="flex flex-col gap-8">
-          {PROJECTS.map((project, index) => {
-            const { cardWidth, offset } = getStaggerClasses(index);
-            return (
-              <ProjectCard
-                key={project.id}
-                project={project}
-                cardWidth={cardWidth}
-                offsetClass={offset}
-              />
-            );
-          })}
+export const ProofOfBuildSection = () => {
+  const content = useContent();
+
+  return (
+    <section
+      id="proof-of-build"
+      aria-label="Proof of Build Project Showcase"
+      className="relative flex w-full flex-col gap-10"
+    >
+      <BackgroundCodeWatermark />
+      <Stagger trigger="view" className="flex flex-col gap-10">
+        <SectionHeader
+          align="right"
+          title={content.proofOfBuild.header.title}
+          subtitle={content.proofOfBuild.header.subtitle}
+          status={<HeaderProbe />}
+        />
+        <div className="relative flex w-full flex-col gap-6 lg:pl-28 xl:pl-36">
+          <SectorRail />
+          <div className="flex flex-col gap-8">
+            {PROJECTS.map((project, index) => {
+              const { cardWidth, offset } = getStaggerClasses(index);
+              return (
+                <ProjectCard
+                  key={project.id}
+                  project={project}
+                  cardWidth={cardWidth}
+                  offsetClass={offset}
+                />
+              );
+            })}
+          </div>
         </div>
-      </div>
-    </Stagger>
-  </section>
-);
+      </Stagger>
+    </section>
+  );
+};

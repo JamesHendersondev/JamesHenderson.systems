@@ -1,6 +1,6 @@
 'use client';
 
-import { ChevronDown } from 'lucide-react';
+import { Check, ChevronDown } from 'lucide-react';
 import { AnimatePresence, type Variants } from 'motion/react';
 import * as m from 'motion/react-m';
 import Image from 'next/image';
@@ -9,6 +9,7 @@ import { usePathname } from 'next/navigation';
 import * as React from 'react';
 import { MOTION_EASE } from '@/components/providers/motion-primitives';
 import { siteConfig } from '@/config/site';
+import { useContent, useCurrentLocale } from '@/content';
 
 const PILL =
   'rounded-2xl border border-white/5 bg-black/95 transition-colors duration-200 hover:border-white/10';
@@ -51,6 +52,21 @@ const MENU_LINK_VARIANTS: Variants = {
   },
 };
 
+const DROPDOWN_VARIANTS: Variants = {
+  closed: {
+    opacity: 0,
+    y: -6,
+    scale: 0.96,
+    transition: { duration: 0.12, ease: MOTION_EASE },
+  },
+  open: {
+    opacity: 1,
+    y: 0,
+    scale: 1,
+    transition: { duration: 0.18, ease: MOTION_EASE },
+  },
+};
+
 interface NavLinkItemProps {
   readonly href: string;
   readonly label: string;
@@ -69,22 +85,28 @@ const isProofOfBuildLink = (href: string): boolean =>
 const isHashLink = (href: string): boolean => href.startsWith('#') || href.startsWith('/#');
 
 const isArchivePath = (pathname: string): boolean =>
-  pathname === '/archive' || pathname.startsWith('/archive/');
+  pathname === '/archive' ||
+  pathname.startsWith('/archive/') ||
+  pathname === '/de/archive' ||
+  pathname.startsWith('/de/archive/');
 
 const isProjectPath = (pathname: string): boolean =>
-  pathname.startsWith('/axiom-core') || pathname.startsWith('/sonderix-v1');
+  pathname.includes('/axiom-core') || pathname.includes('/sonderix-v1');
 
 const matchesRoute = (href: string, pathname: string): boolean => {
   const normalizedHref = href.length > 1 ? href.replace(/\/+$/, '') : href;
+  const normalizedPath = pathname.replace(/^\/de/, '') || '/';
 
-  return pathname === normalizedHref || pathname.startsWith(`${normalizedHref}/`);
+  return normalizedPath === normalizedHref || normalizedPath.startsWith(`${normalizedHref}/`);
 };
 
 const isNavLinkActive = (href: string, pathname: string): boolean => {
-  if (isOverviewLink(href)) return pathname === '/';
+  const normalizedPath = pathname.replace(/^\/de/, '') || '/';
+
+  if (isOverviewLink(href)) return normalizedPath === '/';
   if (isArchiveLink(href)) return isArchivePath(pathname);
   if (isProofOfBuildLink(href)) return isProjectPath(pathname);
-  if (href === '/') return pathname === '/';
+  if (href === '/') return normalizedPath === '/';
   if (isHashLink(href)) return false;
 
   return matchesRoute(href, pathname);
@@ -95,11 +117,11 @@ const NavLinkItem = ({ href, label, active, onNavigate }: NavLinkItemProps) => (
     href={href}
     aria-current={active ? 'page' : undefined}
     onClick={onNavigate}
-    className={`relative block rounded-xl px-3.5 py-2 font-mono text-[11px] font-extrabold uppercase tracking-tight transition-colors duration-200 md:px-4 md:text-sm ${
+    className={`relative flex min-w-20 items-center justify-center rounded-xl px-2 py-2 text-center font-mono text-[11px] font-extrabold uppercase tracking-tight transition-colors duration-200 sm:min-w-22 md:min-w-26 md:text-sm ${
       active ? 'bg-white/6 text-white' : 'text-zinc-500 hover:bg-white/3 hover:text-white'
     }`}
   >
-    {label}
+    <span className="truncate">{label}</span>
     {active && (
       <span
         aria-hidden="true"
@@ -109,10 +131,111 @@ const NavLinkItem = ({ href, label, active, onNavigate }: NavLinkItemProps) => (
   </Link>
 );
 
+const LanguageDropdown = () => {
+  const [isOpen, setIsOpen] = React.useState<boolean>(false);
+  const dropdownRef = React.useRef<HTMLDivElement>(null);
+  const locale = useCurrentLocale();
+  const pathname = usePathname();
+
+  const cleanPath = pathname.replace(/^\/de/, '') || '/';
+  const enHref = cleanPath;
+  const deHref = `/de${cleanPath === '/' ? '' : cleanPath}`;
+
+  React.useEffect(() => {
+    if (!isOpen) return;
+
+    const handlePointerDown = (event: PointerEvent) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
+        setIsOpen(false);
+      }
+    };
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setIsOpen(false);
+      }
+    };
+
+    document.addEventListener('pointerdown', handlePointerDown);
+    document.addEventListener('keydown', handleKeyDown);
+
+    return () => {
+      document.removeEventListener('pointerdown', handlePointerDown);
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [isOpen]);
+
+  return (
+    <div ref={dropdownRef} className="relative">
+      <button
+        type="button"
+        onClick={() => setIsOpen((prev) => !prev)}
+        aria-expanded={isOpen}
+        aria-haspopup="true"
+        className="flex h-9 min-w-20 items-center justify-center gap-1.5 rounded-xl border border-white/10 bg-white/4 px-2.5 font-mono text-xs text-text-high transition-all hover:border-white/20 active:scale-95 md:h-10"
+      >
+        <span className="text-sm leading-none">{locale === 'de' ? '🇩🇪' : '🇺🇸'}</span>
+        <span className="font-bold uppercase tracking-wider">{locale}</span>
+        <ChevronDown
+          aria-hidden="true"
+          className={`size-3 text-text-dim transition-transform duration-200 ${
+            isOpen ? 'rotate-180 text-white' : ''
+          }`}
+        />
+      </button>
+
+      <AnimatePresence>
+        {isOpen && (
+          <m.div
+            variants={DROPDOWN_VARIANTS}
+            initial="closed"
+            animate="open"
+            exit="closed"
+            className="absolute right-0 top-full z-50 mt-2 flex w-48 flex-col gap-1 rounded-2xl border border-white/10 bg-black/95 p-1.5 shadow-2xl backdrop-blur-2xl"
+          >
+            <Link
+              href={enHref}
+              onClick={() => setIsOpen(false)}
+              className={`flex items-center justify-between rounded-xl px-3 py-2 text-xs font-mono whitespace-nowrap transition-colors ${
+                locale === 'en'
+                  ? 'bg-primary-signal/15 font-bold text-white'
+                  : 'text-text-muted hover:bg-white/5 hover:text-white'
+              }`}
+            >
+              <div className="flex items-center gap-2">
+                <span className="text-sm leading-none">🇺🇸</span>
+                <span>English (EN)</span>
+              </div>
+              {locale === 'en' && <Check className="size-3.5 text-primary-signal" />}
+            </Link>
+
+            <Link
+              href={deHref}
+              onClick={() => setIsOpen(false)}
+              className={`flex items-center justify-between rounded-xl px-3 py-2 text-xs font-mono whitespace-nowrap transition-colors ${
+                locale === 'de'
+                  ? 'bg-primary-signal/15 font-bold text-white'
+                  : 'text-text-muted hover:bg-white/5 hover:text-white'
+              }`}
+            >
+              <div className="flex items-center gap-2">
+                <span className="text-sm leading-none">🇩🇪</span>
+                <span>Deutsch (DE)</span>
+              </div>
+              {locale === 'de' && <Check className="size-3.5 text-primary-signal" />}
+            </Link>
+          </m.div>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+};
+
 export const NavigationHud = () => {
   const [open, setOpen] = React.useState<boolean>(false);
   const headerRef = React.useRef<HTMLElement>(null);
   const pathname = usePathname();
+  const content = useContent();
 
   const closeMenu = React.useCallback(() => {
     setOpen(false);
@@ -142,7 +265,7 @@ export const NavigationHud = () => {
     };
   }, [open, closeMenu]);
 
-  const navLinks = siteConfig.navItems.map((item) => ({
+  const navLinks = content.nav.map((item) => ({
     href: item.href,
     label: item.label,
     active: isNavLinkActive(item.href, pathname),
@@ -171,7 +294,7 @@ export const NavigationHud = () => {
           </Link>
 
           <div
-            className={`${PILL} flex h-11 items-center gap-4 px-4 md:order-3 md:h-14 md:gap-5 md:px-5`}
+            className={`${PILL} flex h-11 items-center gap-3 px-3 md:order-3 md:h-14 md:gap-4 md:px-4`}
           >
             <a
               href={siteConfig.links.linkedin}
@@ -192,6 +315,8 @@ export const NavigationHud = () => {
             >
               <Image src="/icon/Github.svg" width={18} height={18} alt="GitHub icon" priority />
             </a>
+
+            <LanguageDropdown />
           </div>
 
           <button

@@ -4,6 +4,7 @@ import { StatusBeacon } from '@acme/ui';
 import { Stagger, StaggerItem } from '@/components/providers/motion-primitives';
 import { AnimatedBorder } from '@/components/ui/animated-border';
 import { SectionHeader } from '@/components/ui/section-header';
+import { useContent } from '@/content';
 
 const HeaderStatus = () => (
   <StaggerItem
@@ -402,23 +403,27 @@ const Step03Stage = () => (
   </div>
 );
 
-export const ProductionEngineSection = () => (
-  <section
-    id="production-engine"
-    aria-label="Design to Edge Production Pipeline"
-    className="relative flex w-full flex-col gap-10"
-  >
-    <Stagger trigger="view" className="flex flex-col gap-8">
-      <SectionHeader
-        title="THE PRODUCTION ENGINE"
-        subtitle="DESIGN-TO-EDGE"
-        status={<HeaderStatus />}
-      />
-      <Step01Stage />
-      <CircuitConnector align="left" />
-      <Step02Card />
-      <CircuitConnector align="right" />
-      <Step03Stage />
-    </Stagger>
-  </section>
-);
+export const ProductionEngineSection = () => {
+  const content = useContent();
+
+  return (
+    <section
+      id="production-engine"
+      aria-label="Design to Edge Production Pipeline"
+      className="relative flex w-full flex-col gap-10"
+    >
+      <Stagger trigger="view" className="flex flex-col gap-8">
+        <SectionHeader
+          title={content.productionEngine.header.title}
+          subtitle={content.productionEngine.header.subtitle}
+          status={<HeaderStatus />}
+        />
+        <Step01Stage />
+        <CircuitConnector align="left" />
+        <Step02Card />
+        <CircuitConnector align="right" />
+        <Step03Stage />
+      </Stagger>
+    </section>
+  );
+};

@@ -23,7 +23,7 @@ const ErrorBoundary = ({ error, reset }: ErrorProps) => {
           <span>[ STATUS: 500_KERNEL_PANIC ]</span>
         </div>
 
-        <h1 className="w-full font-syne text-[clamp(1rem,4.8vw,2.75rem)] font-extrabold tracking-tight text-text-high text-balance leading-tight">
+        <h1 className="w-full font-clash text-[clamp(1rem,4.8vw,2.75rem)] font-extrabold tracking-tight text-text-high text-balance leading-tight">
           SYSTEM_DEGRADED
         </h1>
 

@@ -33,7 +33,7 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
             aria-invalid={Boolean(error)}
             aria-describedby={error ? errorId : helperText ? helperId : undefined}
             className={cn(
-              'h-11 w-full rounded-lg border bg-[#0A0A0C] px-3.5 text-sm text-(--color-text-high,#FFFFFF)',
+              'h-11 w-full rounded-lg border bg-black px-3.5 text-sm text-(--color-text-high,#FFFFFF)',
               'placeholder:text-(--color-text-dim,#52525B) selection:bg-(--color-primary-signal,#2E5BFF) selection:text-white',
               'transition-all duration-150 ease-out',
               'focus-visible:outline-none focus-visible:ring-1',

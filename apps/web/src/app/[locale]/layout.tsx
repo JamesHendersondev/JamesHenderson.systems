@@ -1,0 +1,114 @@
+import '@/styles/globals.css';
+
+import type { Metadata, Viewport } from 'next';
+import localFont from 'next/font/local';
+import { notFound } from 'next/navigation';
+import { Footer } from '@/components/layout/footer';
+import { NavigationHud } from '@/components/layout/navigation-hud';
+import { MotionProvider } from '@/components/providers/motion-primitives';
+import { SmoothScroll } from '@/components/providers/smooth-scroll';
+import { WebVitals } from '@/components/providers/web-vitals';
+import { siteConfig } from '@/config/site';
+import { ContentProvider, de, en } from '@/content';
+import { routing } from '@/i18n/routing';
+
+const geistSans = localFont({
+  src: '../../../public/fonts/Geist-VariableFont_wght.ttf',
+  variable: '--font-geist-sans',
+  display: 'swap',
+});
+
+const jetbrainsMono = localFont({
+  src: '../../../public/fonts/JetBrainsMono-VariableFont_wght.ttf',
+  variable: '--font-mono',
+  display: 'swap',
+});
+
+const clashGrotesk = localFont({
+  src: '../../../public/fonts/ClashGrotesk-Variable.ttf',
+  variable: '--font-clash',
+  display: 'swap',
+});
+
+export const metadata: Metadata = {
+  title: {
+    default: `${siteConfig.name} | Systems Architect & Full-Stack Engineer`,
+    template: `%s | ${siteConfig.name}`,
+  },
+  description: siteConfig.description,
+  metadataBase: new URL(siteConfig.url),
+};
+
+export const viewport: Viewport = {
+  themeColor: '#000000',
+  colorScheme: 'dark',
+};
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Person',
+      '@id': `${siteConfig.url}/#person`,
+      name: siteConfig.name,
+      jobTitle: siteConfig.role,
+      url: siteConfig.url,
+      sameAs: [siteConfig.links.github, siteConfig.links.linkedin],
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: 'Colombo',
+        addressCountry: 'LK',
+      },
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${siteConfig.url}/#website`,
+      url: siteConfig.url,
+      name: siteConfig.name,
+      description: siteConfig.description,
+      publisher: {
+        '@id': `${siteConfig.url}/#person`,
+      },
+    },
+  ],
+};
+
+interface RootLayoutProps {
+  readonly children: React.ReactNode;
+  readonly params: Promise<{ locale: string }>;
+}
+
+export default async function RootLayout({ children, params }: RootLayoutProps) {
+  const { locale } = await params;
+
+  if (!routing.locales.includes(locale as 'en' | 'de')) {
+    notFound();
+  }
+
+  const activeLocale = locale as 'en' | 'de';
+  const content = activeLocale === 'de' ? de : en;
+
+  return (
+    <html
+      lang={activeLocale}
+      className={`dark ${geistSans.variable} ${jetbrainsMono.variable} ${clashGrotesk.variable}`}
+    >
+      <body
+        suppressHydrationWarning
+        className="flex min-h-screen flex-col bg-black font-sans text-text-high antialiased selection:bg-primary-signal selection:text-white"
+      >
+        <script type="application/ld+json">{JSON.stringify(structuredData)}</script>
+        <WebVitals />
+        <ContentProvider content={content} locale={activeLocale}>
+          <SmoothScroll>
+            <MotionProvider>
+              <NavigationHud />
+              <div className="flex-1">{children}</div>
+              <Footer />
+            </MotionProvider>
+          </SmoothScroll>
+        </ContentProvider>
+      </body>
+    </html>
+  );
+}

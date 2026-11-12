@@ -18,10 +18,30 @@ const lanIPv4s = (): string[] => {
 
 const nextConfig: NextConfig = {
   transpilePackages: ['@acme/ui', '@acme/contracts', '@acme/utils'],
+  reactCompiler: true,
   experimental: {
     useTypeScriptCli: true,
+    optimizePackageImports: ['lucide-react'],
+    turbopackFileSystemCacheForDev: true,
+    turbopackFileSystemCacheForBuild: true,
   },
   allowedDevOrigins: process.env.NODE_ENV !== 'production' ? lanIPv4s() : [],
+  async headers() {
+    return [
+      {
+        source: '/(.*)',
+        headers: [
+          { key: 'X-Content-Type-Options', value: 'nosniff' },
+          { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+          { key: 'X-Frame-Options', value: 'DENY' },
+          {
+            key: 'Permissions-Policy',
+            value: 'camera=(), microphone=(), geolocation=(), payment=()',
+          },
+        ],
+      },
+    ];
+  },
 };
 
 export default nextConfig;
