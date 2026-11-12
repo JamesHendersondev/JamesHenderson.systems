@@ -11,12 +11,12 @@
   "dependencies": {
     "@acme/contracts": "workspace:*",
     "@acme/utils": "workspace:*",
-    "hono": "^4.7.2"
+    "hono": "^4.13.18"
   },
   "devDependencies": {
     "@acme/tsconfig": "workspace:*",
-    "@cloudflare/workers-types": "^4.20250224.0",
+    "@cloudflare/workers-types": "^4.20260702.1",
     "typescript": "catalog:",
-    "wrangler": "^3.111.0"
+    "wrangler": "^3.114.17"
   }
 }

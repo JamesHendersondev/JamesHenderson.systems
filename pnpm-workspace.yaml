@@ -13,14 +13,14 @@ allowBuilds:
 
 catalog:
   typescript: "^7.0.2"
-  "@types/node": "^26.6.4"
-  zod: "^4.6.5"
-  drizzle-orm: "^0.45.3"
+  "@types/node": ^26.6.6
+  zod: ^4.6.7
+  drizzle-orm: ^0.45.4
   "@neondatabase/serverless": "^1.2.0"
   clsx: "^2.1.1"
   "tailwind-merge": "^3.7.0"
   "class-variance-authority": "^0.7.1"
-  "lucide-react": "^1.51.0"
+  "lucide-react": ^1.72.0
 
 minimumReleaseAgeExclude:
   - "@secretlint/config-creator@13.0.7"
@@ -44,3 +44,13 @@ minimumReleaseAgeExclude:
   - pino@10.4.0
   - secretlint@13.0.7
   - turbo@2.11.7
+  - "@biomejs/cli-android-arm64@2.6.7"
+  - "@biomejs/cli-android-x64@2.6.7"
+  - "@biomejs/cli-darwin-arm64@2.6.7"
+  - "@biomejs/cli-darwin-x64@2.6.7"
+  - "@biomejs/cli-linux-arm64-musl@2.6.7"
+  - "@biomejs/cli-linux-arm64@2.6.7"
+  - "@biomejs/cli-linux-x64-musl@2.6.7"
+  - "@biomejs/cli-linux-x64@2.6.7"
+  - "@biomejs/cli-win32-arm64@2.6.7"
+  - "@biomejs/cli-win32-x64@2.6.7"
