@@ -1,10 +1,6 @@
 {
   "hero": {
-    "headline": [
-      "SYSTEME, DIE SKALIEREN",
-      "SCHNITTSTELLEN, DIE SICH",
-      "INEVITABEL ANFÜHLEN"
-    ],
+    "headline": ["SYSTEME, DIE SKALIEREN", "SCHNITTSTELLEN, DIE SICH", "INEVITABEL ANFÜHLEN"],
     "description": "Entwicklung von Hochleistungssystemen durch hochfrequente Backends und präzise Benutzeroberflächen. Aufbau des technischen Substrats des Webs von 2026. Fokussiert auf Ausführung, Leistung und kompromisslose Zuverlässigkeit.",
     "telemetry": {
       "initializing": "INITIALISIERE_SYSTEMKERN",
