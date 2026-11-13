@@ -1,8 +1,27 @@
 'use client';
 
-import { type ComponentProps, type Ref, useMemo } from 'react';
-import { useInView } from './animated-border-utils/use-in-view';
+import { type ComponentProps, type Ref, useEffect, useMemo, useRef, useState } from 'react';
 import { cn } from './cn';
+
+function useInView<T extends Element>(options?: IntersectionObserverInit) {
+  const ref = useRef<T>(null);
+  const [inView, setInView] = useState(false);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+
+    const observer = new IntersectionObserver(([entry]) => {
+      setInView(entry ? entry.isIntersecting : false);
+    }, options);
+
+    observer.observe(el);
+
+    return () => observer.disconnect();
+  }, [options]);
+
+  return [ref, inView] as const;
+}
 
 function mergeRefs<T>(...refs: (Ref<T> | undefined)[]) {
   return (node: T | null) => {
