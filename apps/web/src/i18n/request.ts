@@ -8,11 +8,22 @@ export default getRequestConfig(async ({ requestLocale }) => {
     locale = routing.defaultLocale;
   }
 
-  const dictionary =
-    locale === 'de' ? (await import('@/content/de')).de : (await import('@/content/en')).en;
+  const activeLocale = locale as 'en' | 'de';
+
+  const [site, navbar, footer, landing] = await Promise.all([
+    import(`../../messages/${activeLocale}/site.json`).then((m) => m.default),
+    import(`../../messages/${activeLocale}/navbar.json`).then((m) => m.default),
+    import(`../../messages/${activeLocale}/footer.json`).then((m) => m.default),
+    import(`../../messages/${activeLocale}/landing.json`).then((m) => m.default),
+  ]);
 
   return {
-    locale,
-    messages: dictionary,
+    locale: activeLocale,
+    messages: {
+      site,
+      navbar,
+      footer,
+      landing,
+    },
   };
 });
