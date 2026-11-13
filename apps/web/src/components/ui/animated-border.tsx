@@ -1,9 +1,8 @@
 'use client';
 
-import { cn } from '@acme/ui';
 import { type ComponentProps, type Ref, useMemo } from 'react';
-
 import { useInView } from './animated-border-utils/use-in-view';
+import { cn } from './cn';
 
 function mergeRefs<T>(...refs: (Ref<T> | undefined)[]) {
   return (node: T | null) => {

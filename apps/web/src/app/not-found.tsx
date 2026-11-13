@@ -1,7 +1,7 @@
 'use client';
 
-import { Button } from '@acme/ui';
 import Link from 'next/link';
+import { Button } from '@/components/ui';
 
 const NotFound = () => {
   return (
