@@ -1,6 +1,10 @@
 {
   "hero": {
-    "headline": ["SYSTEME, DIE SKALIEREN", "BENUTZEROBERFLÄCHEN, DIE SICH", "RICHTIG ANFÜHLEN"],
+    "headline": [
+      "SYSTEME, DIE SKALIEREN",
+      "BENUTZEROBERFLÄCHEN, DIE SICH",
+      "RICHTIG ANFÜHLEN"
+    ],
     "description": "Entwicklung robuster Systeme durch hochperformante Backends und präzise Benutzerinterfaces. Ich baue das technische Fundament des Webs von 2026 – mit Fokus auf Ausführung, Geschwindigkeit und kompromisslose Zuverlässigkeit.",
     "telemetry": {
       "initializing": "SYSTEMKERN_WIRD_INITIALISIERT",
@@ -62,17 +66,17 @@
       {
         "subtitle": "[ LOG_EINTRAG: 05_01_AUTODIDAKTISCHER_VORTEIL ]",
         "title": "DER SYSTEMARCHITEKT",
-        "text": "James:<B> Autodidaktischer Full-Stack-Systemingenieur</B>, spezialisiert auf<B> hochperformante Anwendungen, verteilte Backend-Systeme</B> und <B>pixelgenaue Benutzeroberflächen</B>.\n\nMein Weg in die Technologie wurde nicht durch akademische Strukturen definiert. Bei frühen Rückschlägen übernahm ich die <B>volle Verantwortung</B> für meine Ausbildung und <B>tauschte das traditionelle Klassenzimmer gegen die Codebasis</B>. Meine Expertise entstand durch Beharrlichkeit, rigoroses Ausprobieren und <B>Tausende Stunden disziplinierten, unabhängigen Lernens.</B>"
+        "text": "James:<bold> Autodidaktischer Full-Stack-Systemingenieur</bold>, spezialisiert auf<bold> hochperformante Anwendungen, verteilte Backend-Systeme</bold> und <bold>pixelgenaue Benutzeroberflächen</bold>.\n\nMein Weg in die Technologie wurde nicht durch akademische Strukturen definiert. Bei frühen Rückschlägen übernahm ich die <bold>volle Verantwortung</B> für meine Ausbildung und <bold>tauschte das traditionelle Klassenzimmer gegen die Codebasis</bold>. Meine Expertise entstand durch Beharrlichkeit, rigoroses Ausprobieren und <bold>Tausende Stunden disziplinierten, unabhängigen Lernens.</bold>"
       },
       {
         "subtitle": "[ LOG_EINTRAG: 05_02_URSPRUNG_DES_FUNKENS ]",
         "title": "VOM NUTZER ZUM ENTWICKLER",
-        "text": "Meine Reise begann in der 6. Klasse mit einem Mini-Laptop. Neugier entwickelte sich vom bloßen Benutzen von Software zum <B>Zerlegen von Hardware</B>. In der 8. Klasse öffnete ich Geräte, um <B>die zugrunde liegende Mechanik zu verstehen.</B>\n\nEin Spiel im FPS Creator zeigte mir, dass ich <B>digitale Produkte erschaffen</B> kann, statt sie nur zu konsumieren. Später bewies der Verkauf von Video-Intros, dass das Internet <B>Fähigkeit, Ausführung und Initiative belohnt</B>. Ich erkannte früh, dass ich Wert nach meinen eigenen Regeln schaffen konnte."
+        "text": "Meine Reise begann in der 6. Klasse mit einem Mini-Laptop. Neugier entwickelte sich vom bloßen Benutzen von Software zum <bold>Zerlegen von Hardware</bold>. In der 8. Klasse öffnete ich Geräte, um <bold>die zugrunde liegende Mechanik zu verstehen.</bold>\n\nEin Spiel im FPS Creator zeigte mir, dass ich <bold>digitale Produkte erschaffen</bold> kann, statt sie nur zu konsumieren. Später bewies der Verkauf von Video-Intros, dass das Internet <bold>Fähigkeit, Ausführung und Initiative belohnt</bold>. Ich erkannte früh, dass ich Wert nach meinen eigenen Regeln schaffen konnte."
       },
       {
         "subtitle": "[ LOG_EINTRAG: 05_03_KOMPETENZ_METRIKEN ]",
         "title": "WARUM ICH EIN STRATEGISCHER VORTEIL BIN",
-        "text": "Ich bringe einen <B>autodidaktischen Vorsprung</B> in jedes Projekt ein. Durch das Überwinden persönlicher Herausforderungen wie der <B>Disziplinierung meiner Kommunikation</B> kann ich <B>komplexe technische Kompromisse für Entwickler und Führungskräfte verständlich aufschlüsseln</B>.\n\nMein Werdegang ist der Beweis, dass ich <B>unter Druck lerne, mich anpasse</B> und <B>herausragende Engineering- und Design-Ergebnisse</B> liefere, selbst wenn die Bedingungen anspruchsvoll sind."
+        "text": "Ich bringe einen <bold>autodidaktischen Vorsprung</bold> in jedes Projekt ein. Durch das Überwinden persönlicher Herausforderungen wie der <bold>Disziplinierung meiner Kommunikation</bold> kann ich <bold>komplexe technische Kompromisse für Entwickler und Führungskräfte verständlich aufschlüsseln</bold>.\n\nMein Werdegang ist der Beweis, dass ich <bold>unter Druck lerne, mich anpasse</bold> und <bold>herausragende Engineering- und Design-Ergebnisse</bold> liefere, selbst wenn die Bedingungen anspruchsvoll sind."
       }
     ]
   },
