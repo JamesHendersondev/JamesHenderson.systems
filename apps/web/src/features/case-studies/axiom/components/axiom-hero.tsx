@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import * as React from 'react';
+import { StatusBeacon } from '@/components/ui';
 
 const CornerBrackets = () => (
   <div aria-hidden="true" className="pointer-events-none absolute inset-0 select-none">
@@ -13,6 +14,23 @@ const CornerBrackets = () => (
     <div className="absolute bottom-0 right-0 h-1 w-6 bg-white" />
   </div>
 );
+
+// ── NEW IN THIS CHUNK ──────────────────────────────
+const StackAlignmentBadge = () => (
+  <div className="relative z-10 flex flex-col gap-2 rounded-2xl border border-white/10 bg-black/95 p-4 sm:p-5 font-mono text-xs text-white shadow-[0_0_24px_rgba(0,0,0,0.8)] sm:self-end">
+    <div className="flex items-center gap-2 border-b border-white/5 pb-2">
+      <StatusBeacon variant="success" size="sm" pulse />
+      <span className="font-bold text-primary-signal uppercase">[ STACK_ALIGNMENT ]</span>
+    </div>
+    <div className="flex flex-col gap-1 text-[11px] text-zinc-400">
+      <span>&gt; RUNTIME: HONO_EDGE</span>
+      <span>&gt; SECURITY: PASETO_V4_ED25519</span>
+      <span>&gt; DB: POSTGRES_NEON</span>
+      <span>&gt; ANALYTICS: CLICKHOUSE_COLUMNAR</span>
+    </div>
+  </div>
+);
+// ── END NEW IN THIS CHUNK ──────────────────────────
 
 export const AxiomHero = () => {
   return (
@@ -87,6 +105,8 @@ export * from './tenants';
           />
         </div>
       </div>
+
+      <StackAlignmentBadge />
     </section>
   );
 };
