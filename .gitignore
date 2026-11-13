@@ -1,10 +1,8 @@
 # Dependencies & Package Managers
-
 node_modules/
 .pnpm-store/
 
 # Build & Compilation Outputs
-
 .next/
 out/
 dist/
@@ -12,33 +10,28 @@ build/
 .turbo/
 
 # Edge & Serverless Runtimes
-
 .wrangler/
 .mf/
 
 # TypeScript Build Info
-
 **/*.tsbuildinfo
 **/next-env.d.ts
 
 # Environment & Secrets (Never commit secrets)
-
 .env
-.env.\*
+.env.*
 !.env.example
 !.env.test
 
 # Logs & Diagnostics
-
 logs/
-_.log
-npm-debug.log_
+*.log
+npm-debug.log*
 yarn-debug.log*
 pnpm-debug.log*
-report.[0-9]_.[0-9]_.[0-9]_.[0-9]_.json
+report.[0-9]*.[0-9]*.[0-9]*.[0-9]*.json
 
 # Testing & Coverage
-
 coverage/
 .nyc_output/
 test-results/
@@ -46,27 +39,26 @@ playwright-report/
 blob-report/
 
 # OS Artifacts
-
 .DS_Store
 Thumbs.db
 Desktop.ini
 
 # IDE & Editor State
-
 .idea/
-_.suo
-_.ntvs\*
-_.njsproj
-_.sln
-\*.sw?
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
 
 # Local Developer Scratchpad
-
 .local/
 
-# Local Media & Personal Assets (Deferred until Production Gate)
-
+# Web Public Assets (Whitelist essential production assets)
 apps/web/public/*
 !apps/web/public/.gitkeep
-apps/web/src/app/favicon.ico
-apps/web/src/app/icon.png
+!apps/web/public/fonts/**
+!apps/web/public/icon/**
+!apps/web/public/images/**
+!apps/web/public/logo.svg
+!apps/web/public/James_Armstrong_Resume.pdf

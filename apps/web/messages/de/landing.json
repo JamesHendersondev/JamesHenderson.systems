@@ -1,14 +1,18 @@
 {
   "hero": {
-    "headline": ["SYSTEME, DIE SKALIEREN", "SCHNITTSTELLEN, DIE SICH", "INEVITABEL ANFÜHLEN"],
-    "description": "Entwicklung von Hochleistungssystemen durch hochfrequente Backends und präzise Benutzeroberflächen. Aufbau des technischen Substrats des Webs von 2026. Fokussiert auf Ausführung, Leistung und kompromisslose Zuverlässigkeit.",
+    "headline": [
+      "SYSTEME, DIE SKALIEREN",
+      "BENUTZEROBERFLÄCHEN, DIE SICH",
+      "RICHTIG ANFÜHLEN"
+    ],
+    "description": "Entwicklung robuster Systeme durch hochperformante Backends und präzise Benutzerinterfaces. Ich baue das technische Fundament des Webs von 2026 – mit Fokus auf Ausführung, Geschwindigkeit und kompromisslose Zuverlässigkeit.",
     "telemetry": {
-      "initializing": "INITIALISIERE_SYSTEMKERN",
-      "status": "STATUS: STABIL",
+      "initializing": "SYSTEMKERN_WIRD_INITIALISIERT",
+      "status": "STATUS: HOCHLEISTUNGSBETRIEB",
       "logs": [
-        "INITIALISIERE_SYSTEMKERN...",
+        "SYSTEMKERN_WIRD_INITIALISIERT...",
         "ARCHITEKTUR: DISTRIBUTED_EDGE",
-        "STATUS: HOCHGESCHWINDIGKEIT",
+        "STATUS: VOLLE_GESCHWINDIGKEIT",
         "MISSION: ENTWICKLUNG_ROBUSTER_BACKENDS"
       ]
     }
@@ -32,25 +36,25 @@
       "infra": {
         "sysRef": "INFRA_OPS_V1.0",
         "title": "EDGE-INFRASTRUKTUR",
-        "description": "Robuste Deployment-Pipelines und hochfrequente Datenaufnahme-Layer."
+        "description": "Robuste Deployment-Pipelines und leistungsstarke Datenerfassungsschichten."
       },
       "interfaces": {
         "sysRef": "UI_SUBSYSTEM_V1.0",
-        "title": "PRÄZISE SCHNITTSTELLEN",
-        "description": "Übersetzung komplexer Daten in intuitive Tier-1-SaaS-Dashboards unter Verwendung moderner Rendering-Muster."
+        "title": "PRÄZISE INTERFACES",
+        "description": "Komplexe Daten in intuitive Tier-1-SaaS-Dashboards überführen – mit modernen Rendering-Mustern."
       }
     }
   },
   "proofOfBuild": {
     "header": {
-      "title": "BAUNACHWEIS",
+      "title": "PROJEKTNACHWEIS",
       "subtitle": "[ INTEGRITÄT: PRODUKTIONSREIF // SPEZ: 2026_V1 ]"
     }
   },
   "productionEngine": {
     "header": {
       "title": "DIE PRODUKTIONS-ENGINE",
-      "subtitle": "VOM_DESIGN_ZUR_EDGE"
+      "subtitle": "VOM_DESIGN_BIS_ZUR_EDGE"
     }
   },
   "engineer": {
@@ -60,32 +64,32 @@
     },
     "logs": [
       {
-        "subtitle": "[ LOG_EINTRAG: 05_01_AUTODIDAKTEN_BURGFRIED ]",
+        "subtitle": "[ LOG_EINTRAG: 05_01_AUTODIDAKTISCHER_VORTEIL ]",
         "title": "DER SYSTEMARCHITEKT",
-        "text": "James:<B> Autodidaktischer Full-Stack-Systemingenieur</B>, spezialisiert auf<B> Hochgeschwindigkeitsanwendungen, verteilte Backend-Systeme</B> und <B>pixelgenaue Benutzeroberflächen</B>.\n\nMein Weg in die Technologie wurde nicht durch akademische Strukturen definiert. Bei frühen Rückschlägen übernahm ich die <B>volle Verantwortung</B> für meine Ausbildung und <B>tauschte den traditionellen Klassenraum gegen die Codebasis</B>. Meine Expertise entstand durch Beharrlichkeit, rigoroses Ausprobieren und <B>tausende Stunden disziplinierten, unabhängigen Lernens.</B>"
+        "text": "James:<B> Autodidaktischer Full-Stack-Systemingenieur</B>, spezialisiert auf<B> hochperformante Anwendungen, verteilte Backend-Systeme</B> und <B>pixelgenaue Benutzeroberflächen</B>.\n\nMein Weg in die Technologie wurde nicht durch akademische Strukturen definiert. Bei frühen Rückschlägen übernahm ich die <B>volle Verantwortung</B> für meine Ausbildung und <B>tauschte das traditionelle Klassenzimmer gegen die Codebasis</B>. Meine Expertise entstand durch Beharrlichkeit, rigoroses Ausprobieren und <B>Tausende Stunden disziplinierten, unabhängigen Lernens.</B>"
       },
       {
-        "subtitle": "[ LOG_EINTRAG: 05_02_URSPRUNG_DER_FUNKE ]",
-        "title": "VOM KONSUMENTEN ZUM SCHÖPFER",
-        "text": "Meine Reise begann in der 6. Klasse mit einem Mini-Laptop. Neugier entwickelte sich vom Nutzen von Software zum <B>Zerlegen von Hardware</B>. In der 8. Klasse öffnete ich Geräte, um <B>die zugrunde liegende Mechanik zu verstehen.</B>\n\nEin Spiel im FPS Creator zeigte mir, dass ich <B>digitale Produkte erschaffen</B> kann, statt sie nur zu konsumieren. Später bewies der Verkauf von Video-Intros, dass das Internet <B>Fähigkeit, Ausführung und Initiative belohnt</B>. Ich erkannte früh, dass ich Wert nach meinen eigenen Regeln schaffen konnte."
+        "subtitle": "[ LOG_EINTRAG: 05_02_URSPRUNG_DES_FUNKENS ]",
+        "title": "VOM NUTZER ZUM ENTWICKLER",
+        "text": "Meine Reise begann in der 6. Klasse mit einem Mini-Laptop. Neugier entwickelte sich vom bloßen Benutzen von Software zum <B>Zerlegen von Hardware</B>. In der 8. Klasse öffnete ich Geräte, um <B>die zugrunde liegende Mechanik zu verstehen.</B>\n\nEin Spiel im FPS Creator zeigte mir, dass ich <B>digitale Produkte erschaffen</B> kann, statt sie nur zu konsumieren. Später bewies der Verkauf von Video-Intros, dass das Internet <B>Fähigkeit, Ausführung und Initiative belohnt</B>. Ich erkannte früh, dass ich Wert nach meinen eigenen Regeln schaffen konnte."
       },
       {
         "subtitle": "[ LOG_EINTRAG: 05_03_KOMPETENZ_METRIKEN ]",
         "title": "WARUM ICH EIN STRATEGISCHER VORTEIL BIN",
-        "text": "Ich bringe einen <B>Autodidakten-Burgfried</B> in jedes Projekt ein. Durch das Überwinden persönlicher Herausforderungen wie der <B>Disziplinierung meiner Kommunikation</B> kann ich <B>komplexe technische Kompromisse</B> verständlich für Entwickler und Führungskräfte aufschlüsseln.\n\nMein Werdegang ist der Beweis, dass ich <B>unter Druck lerne, mich anpasse</B> und <B>herausragende Engineering- und Design-Ergebnisse</B> liefere, selbst wenn die Bedingungen anspruchsvoll sind."
+        "text": "Ich bringe einen <B>autodidaktischen Vorsprung</B> in jedes Projekt ein. Durch das Überwinden persönlicher Herausforderungen wie der <B>Disziplinierung meiner Kommunikation</B> kann ich <B>komplexe technische Kompromisse für Entwickler und Führungskräfte verständlich aufschlüsseln</B>.\n\nMein Werdegang ist der Beweis, dass ich <B>unter Druck lerne, mich anpasse</B> und <B>herausragende Engineering- und Design-Ergebnisse</B> liefere, selbst wenn die Bedingungen anspruchsvoll sind."
       }
     ]
   },
   "deployment": {
     "header": {
-      "title": "BEREITSTELLUNGS_INITIIERUNG",
-      "subtitle": "[ PROTOKOLL: SICHERER_HANDSHAKE ] [ STATUS: WARTE_AUF_NUTZLAST ]"
+      "title": "DEPLOYMENT_STARTEN",
+      "subtitle": "[ PROTOKOLL: SICHERER_HANDSHAKE ] [ STATUS: WARTET_AUF_NUTZLAST ]"
     },
     "telemetry": {
       "header": "[SYSTEM_TELEMETRIE]",
       "online": "[ ONLINE ]",
-      "commits": "GITHUB_COMMITS_LFD_JAHR",
-      "latency": "DURCHN_ANTWORTZEIT",
+      "commits": "GITHUB_COMMITS_DIESES_JAHR",
+      "latency": "Ø_ANTWORTZEIT",
       "alignment": "STACK_AUSRICHTUNG",
       "status": "KNOTEN_STATUS"
     },
@@ -97,31 +101,31 @@
       "payload": "VERSCHLÜSSELTE_NUTZLAST [ NACHRICHT ]",
       "payloadPlaceholder": ">_ EINSATZBRIEFING_EINGEBEN...",
       "button": "[ HANDSHAKE_AUSFÜHREN ]",
-      "buttonHolding": "ÜBERTRAGE_NUTZLAST...",
+      "buttonHolding": "NUTZLAST_WIRD_ÜBERTRAGEN...",
       "buttonSub": "// ZUM AUSFÜHREN HALTEN (1.5S)",
-      "buttonSecured": "[ GESICHERT ] HANDSHAKE BEENDET",
-      "buttonSecuredSub": "// VERBINDUNG HERGESTELLT"
+      "buttonSecured": "[ GESICHERT ] HANDSHAKE_ABGESCHLOSSEN",
+      "buttonSecuredSub": "// VERBINDUNG BEIDSEITIG BESTÄTIGT"
     },
     "steps": [
       {
         "step": "01 // DRÜCKEN",
         "title": "DRÜCKEN & HALTEN",
-        "description": "Berühren und halten zur Autorisierung"
+        "description": "Zum Autorisieren berühren und halten"
       },
       {
         "step": "02 // LADEN",
         "title": "FORTSCHRITT (1.5S)",
-        "description": "Kapazitiver blauer Balken füllt sich auf 100%"
+        "description": "Der kapazitive blaue Balken füllt sich auf 100 %"
       },
       {
         "step": "03 // SENDEN",
         "title": "ÜBERTRAGUNG",
-        "description": "Nutzlast wird verschlüsselt und versendet"
+        "description": "Nutzlast wird verschlüsselt und übertragen"
       },
       {
         "step": "04 // GESICHERT",
-        "title": "HANDSHAKE VERRIEGELT",
-        "description": "Gegenseitige Verbindung hergestellt"
+        "title": "HANDSHAKE GESICHERT",
+        "description": "Verbindung beidseitig bestätigt"
       }
     ]
   }
