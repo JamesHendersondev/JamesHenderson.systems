@@ -1,15 +1,23 @@
 'use client';
 
 import Link from 'next/link';
+import { useTranslations } from 'next-intl';
 import { Stagger, StaggerItem } from '@/components/providers/motion-primitives';
 import { siteConfig } from '@/config/site';
-import { useContent } from '@/content';
 
 const sectionTitle =
   'text-xs font-semibold uppercase tracking-wider text-primary-signal md:text-sm';
 
+interface FooterNode {
+  readonly id: string;
+  readonly label: string;
+  readonly href: string;
+  readonly isLast?: boolean;
+}
+
 export const Footer = () => {
-  const content = useContent();
+  const t = useTranslations('footer');
+  const nodes = t.raw('nodes') as readonly FooterNode[];
 
   return (
     <footer className="w-full border-t border-border-default bg-black font-mono text-text-high">
@@ -19,10 +27,10 @@ export const Footer = () => {
       >
         <div className="grid grid-cols-1 gap-10 md:grid-cols-2 md:gap-x-12 md:gap-y-12 lg:grid-cols-3 lg:gap-16">
           <StaggerItem className="flex flex-col gap-4">
-            <h3 className={sectionTitle}>{content.footer.rootDirectoryTitle}</h3>
+            <h3 className={sectionTitle}>{t('rootDirectoryTitle')}</h3>
 
             <nav aria-label="Footer Directory" className="flex flex-col">
-              {content.footer.nodes.map((node) => (
+              {nodes.map((node) => (
                 <Link
                   key={node.id}
                   href={node.href}
@@ -34,7 +42,7 @@ export const Footer = () => {
                   >
                     <span
                       className={`absolute left-2 top-0 w-px bg-current ${
-                        'isLast' in node && node.isLast ? 'h-1/2' : 'h-full'
+                        node.isLast ? 'h-1/2' : 'h-full'
                       }`}
                     />
                     <span className="absolute left-2 top-1/2 h-px w-5 bg-current" />
@@ -47,7 +55,7 @@ export const Footer = () => {
 
           <StaggerItem className="flex flex-col justify-between gap-8">
             <div className="flex flex-col gap-4">
-              <h3 className={sectionTitle}>{content.footer.serverRoutingTitle}</h3>
+              <h3 className={sectionTitle}>{t('serverRoutingTitle')}</h3>
 
               <dl className="flex flex-col gap-2.5 text-xs tracking-wide md:text-sm">
                 <div className="flex flex-col gap-0.5 sm:flex-row sm:gap-2">
@@ -58,37 +66,33 @@ export const Footer = () => {
                 </div>
                 <div className="flex flex-col gap-0.5 sm:flex-row sm:gap-2">
                   <dt className="text-text-muted">DNS_RESOLUTION:</dt>
-                  <dd className="text-text-high">{content.footer.dnsResolution}</dd>
+                  <dd className="text-text-high">{t('dnsResolution')}</dd>
                 </div>
                 <div className="flex flex-col gap-0.5 sm:flex-row sm:gap-2">
                   <dt className="text-text-muted">CERTIFICATE:</dt>
-                  <dd className="text-text-high">{content.footer.certificate}</dd>
+                  <dd className="text-text-high">{t('certificate')}</dd>
                 </div>
                 <div className="flex flex-col gap-0.5 sm:flex-row sm:gap-2">
                   <dt className="text-text-muted">GATEWAY_STATUS:</dt>
-                  <dd className="font-semibold text-status-success">
-                    [ {content.footer.gatewayStatus} ]
-                  </dd>
+                  <dd className="font-semibold text-status-success">[ {t('gatewayStatus')} ]</dd>
                 </div>
               </dl>
             </div>
 
             <div className="flex flex-col gap-2 border-t border-border-subtle pt-4">
               <h4 className="text-[11px] font-semibold uppercase tracking-wider text-primary-signal">
-                {content.footer.corePowerStateTitle}
+                {t('corePowerStateTitle')}
               </h4>
               <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs">
                 <span className="h-2 w-2 shrink-0 rounded-full bg-status-success shadow-[0_0_8px_rgba(16,185,129,0.6)]" />
                 <span className="font-medium text-text-high">SYSTEM_INTEGRITY:</span>
-                <span className="font-bold text-status-success">
-                  [ {content.footer.systemIntegrity} ]
-                </span>
+                <span className="font-bold text-status-success">[ {t('systemIntegrity')} ]</span>
               </div>
             </div>
           </StaggerItem>
 
           <StaggerItem className="flex flex-col gap-4 md:col-span-2 lg:col-span-1">
-            <h3 className={sectionTitle}>{content.footer.systemEndpointsTitle}</h3>
+            <h3 className={sectionTitle}>{t('systemEndpointsTitle')}</h3>
 
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-1">
               {siteConfig.systemEndpoints.map((endpoint) => (
@@ -130,13 +134,13 @@ export const Footer = () => {
               <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-amber-500" />
             </div>
             <span className="text-[11px] uppercase tracking-wider text-text-dim">
-              {content.footer.systemCoreOffline}
+              {t('systemCoreOffline')}
             </span>
           </div>
 
           <p className="font-sans text-[11px] uppercase leading-relaxed tracking-wider text-text-dim md:text-right">
             © 2026 {siteConfig.name.toUpperCase()} {'//'} {siteConfig.timezoneLabel} {'//'}{' '}
-            {content.footer.allEnginesSecured}
+            {t('allEnginesSecured')}
           </p>
         </StaggerItem>
       </Stagger>

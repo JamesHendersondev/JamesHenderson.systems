@@ -1,10 +1,10 @@
 'use client';
 
 import Image from 'next/image';
+import { useTranslations } from 'next-intl';
 import { Reveal, Stagger, StaggerItem } from '@/components/providers/motion-primitives';
 import { CharacterMorph, HighlightText, ShinyText, StatusBeacon } from '@/components/ui';
 import { siteConfig } from '@/config/site';
-import { useContent } from '@/content';
 
 const NAME_MORPH_TEXTS = [siteConfig.name];
 
@@ -107,7 +107,9 @@ const HeroMobileHeader = () => (
 );
 
 export const HeroSection = () => {
-  const content = useContent();
+  const t = useTranslations('landing.hero');
+  const headline = t.raw('headline') as readonly string[];
+  const telemetryLogs = t.raw('telemetry.logs') as readonly string[];
 
   return (
     <section
@@ -126,7 +128,7 @@ export const HeroSection = () => {
       >
         <div className="absolute left-0 top-1/2 -translate-y-1/2">
           <div className="rotate-180 font-mono text-[8px] tracking-widest text-text-dim uppercase [writing-mode:vertical-rl]">
-            {content.hero.telemetry.initializing} {'//'} {content.hero.telemetry.status} {'//'} LOC:{' '}
+            {t('telemetry.initializing')} {'//'} {t('telemetry.status')} {'//'} LOC:{' '}
             {siteConfig.coordinates}
           </div>
         </div>
@@ -143,7 +145,7 @@ export const HeroSection = () => {
           </div>
         </div>
         <div className="absolute bottom-8 left-12 flex rotate-180 flex-col gap-1 font-mono text-[10px] tracking-wider text-text-muted uppercase [writing-mode:vertical-rl]">
-          {content.hero.telemetry.logs.map((log) => (
+          {telemetryLogs.map((log) => (
             <span key={log}>{log}</span>
           ))}
         </div>
@@ -163,11 +165,11 @@ export const HeroSection = () => {
                 variant="slide"
                 className="whitespace-nowrap font-extrabold text-text-high"
               >
-                {content.hero.headline[0]}
+                {headline[0]}
               </StaggerItem>
               <StaggerItem variant="slide" className="whitespace-nowrap font-extralight">
                 <ShinyText color="#9a9aa5" shineColor="#ffffff" speed={3} delay={2.5}>
-                  {content.hero.headline[1]}
+                  {headline[1]}
                 </ShinyText>
               </StaggerItem>
               <StaggerItem
@@ -175,13 +177,13 @@ export const HeroSection = () => {
                 className="whitespace-nowrap font-extrabold text-text-high"
               >
                 <HighlightText variant="underline" color="#2E5BFF" delay={0.9} duration={0.9}>
-                  {content.hero.headline[2]}
+                  {headline[2]}
                 </HighlightText>
               </StaggerItem>
             </div>
             <StaggerItem variant="fade">
               <p className="max-w-md font-sans text-xs leading-relaxed text-text-muted sm:text-sm md:max-w-lg">
-                {content.hero.description}
+                {t('description')}
               </p>
             </StaggerItem>
           </div>
