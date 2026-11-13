@@ -1,3 +1,19 @@
+import Image from 'next/image';
+import * as React from 'react';
+
+const CornerBrackets = () => (
+  <div aria-hidden="true" className="pointer-events-none absolute inset-0 select-none">
+    <div className="absolute left-0 top-0 h-6 w-1 bg-white" />
+    <div className="absolute left-0 top-0 h-1 w-6 bg-white" />
+    <div className="absolute right-0 top-0 h-6 w-1 bg-white" />
+    <div className="absolute right-0 top-0 h-1 w-6 bg-white" />
+    <div className="absolute bottom-0 left-0 h-6 w-1 bg-white" />
+    <div className="absolute bottom-0 left-0 h-1 w-6 bg-white" />
+    <div className="absolute bottom-0 right-0 h-6 w-1 bg-white" />
+    <div className="absolute bottom-0 right-0 h-1 w-6 bg-white" />
+  </div>
+);
+
 export const AxiomHero = () => {
   return (
     <section
@@ -49,12 +65,27 @@ export * from './tenants';
       >
         [01]
       </div>
+
       <div className="relative z-10 flex flex-col gap-2 pt-12 sm:pt-16">
         <h1 className="font-clash text-5xl font-extrabold uppercase tracking-tight text-white sm:text-7xl lg:text-[110px] lg:leading-[105px]">
           AXIOM_CORE
           <br />
           <span className="text-zinc-500">MISSION_BRIEF</span>
         </h1>
+      </div>
+
+      <div className="relative z-10 flex w-full items-center justify-center py-8 lg:py-12">
+        <div className="relative aspect-square w-72 p-4 sm:w-88 lg:w-96">
+          <CornerBrackets />
+          <Image
+            src="/images/case-studies/axiom/axiom-node-cube.png"
+            alt="Axiom Node v1.0 Cryptographic Edge Hardware Isolate"
+            fill
+            sizes="(max-width: 768px) 288px, 384px"
+            priority
+            className="object-contain p-2"
+          />
+        </div>
       </div>
     </section>
   );
