@@ -1,0 +1,19 @@
+{
+  "meta": {
+    "title": "Axiom Core Fallstudie | Edge-Natives IDaaS",
+    "description": "Kryptografische Edge-Authentifizierungsarchitektur mit PASETO v4 und Cloudflare Workers."
+  },
+  "hero": {
+    "projectId": "PROJEKT_ID: AXIOM_CORE",
+    "class": "KLASSE: IDaaS_EDGE_NATIV",
+    "authLevel": "SICHERHEITSSTUFE: HOHE_BERECHTIGUNG",
+    "ref": "REF: 1440_960_AXIOM_V1",
+    "titleMain": "AXIOM_KERN",
+    "titleSub": "EINSATZ_BRIEFING",
+    "stackAlignment": "STACK_AUSRICHTUNG",
+    "runtime": "LAUFZEIT: HONO_EDGE",
+    "security": "SICHERHEIT: PASETO_V4_ED25519",
+    "db": "DATENBANK: POSTGRES_NEON",
+    "analytics": "ANALYTIK: CLICKHOUSE_SPALTENBASIERT"
+  }
+}

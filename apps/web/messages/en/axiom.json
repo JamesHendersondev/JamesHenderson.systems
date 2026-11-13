@@ -1,0 +1,19 @@
+{
+  "meta": {
+    "title": "Axiom Core Case Study | Edge-Native IDaaS",
+    "description": "Cryptographic edge authentication architecture built with PASETO v4 and Cloudflare Workers."
+  },
+  "hero": {
+    "projectId": "PROJECT_ID: AXIOM_CORE",
+    "class": "CLASS: IDaaS_EDGE_NATIVE",
+    "authLevel": "AUTH_LEVEL: HIGH_PRIVILEGE",
+    "ref": "REF: 1440_960_AXIOM_V1",
+    "titleMain": "AXIOM_CORE",
+    "titleSub": "MISSION_BRIEF",
+    "stackAlignment": "STACK_ALIGNMENT",
+    "runtime": "RUNTIME: HONO_EDGE",
+    "security": "SECURITY: PASETO_V4_ED25519",
+    "db": "DB: POSTGRES_NEON",
+    "analytics": "ANALYTICS: CLICKHOUSE_COLUMNAR"
+  }
+}
