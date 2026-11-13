@@ -1,11 +1,8 @@
 export const siteConfig = {
   name: 'James Armstrong',
-  role: 'Full Stack Systems Engineer',
-  location: 'Colombo, LK // UTC+5:30',
   coordinates: '6.9271° N, 79.8612° E',
   timezoneLabel: 'CMB_UTC+05:30',
   url: 'https://jamesarmstrong.dev',
-  description: 'Edge-native systems engineering portfolio and live telemetry dashboard.',
   links: {
     github: 'https://github.com/james',
     linkedin: 'https://linkedin.com/in/james',
@@ -32,12 +29,6 @@ export const siteConfig = {
       caseStudyHref: 'https://github.com/james/ai-commit-gen',
     },
   },
-  navItems: [
-    { label: 'COMMAND', href: '#biometric-overview' },
-    { label: 'ARSENAL', href: '#arsenal-matrix' },
-    { label: 'PROOF', href: '#proof-of-build' },
-    { label: 'ARCHIVE', href: '/archive' },
-  ] as const,
   systemEndpoints: [
     {
       id: '01',
@@ -61,12 +52,9 @@ export const siteConfig = {
   systemMetadata: {
     sysRef: '1360_800_V1',
     sysLoad: '0.004%',
-    buffer: 'STABLE',
     encryption: 'PASETO_V4',
     latency: '0.004MS',
     scale: '1.0',
     ipAddress: '127.0.0.1 (LOCALHOST)',
-    gatewayStatus: 'ACTIVE',
-    systemIntegrity: 'NOMINAL_100%',
   },
 } as const;

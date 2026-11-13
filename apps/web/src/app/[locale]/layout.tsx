@@ -4,7 +4,7 @@ import type { Metadata, Viewport } from 'next';
 import localFont from 'next/font/local';
 import { notFound } from 'next/navigation';
 import { NextIntlClientProvider } from 'next-intl';
-import { getMessages, getTranslations, setRequestLocale } from 'next-intl/server';
+import { getMessages, getTranslations } from 'next-intl/server';
 import { Footer } from '@/components/layout/footer';
 import { NavigationHud } from '@/components/layout/navigation-hud';
 import { MotionProvider } from '@/components/providers/motion-primitives';
@@ -58,35 +58,6 @@ export const viewport: Viewport = {
   colorScheme: 'dark',
 };
 
-const structuredData = {
-  '@context': 'https://schema.org',
-  '@graph': [
-    {
-      '@type': 'Person',
-      '@id': `${siteConfig.url}/#person`,
-      name: siteConfig.name,
-      jobTitle: siteConfig.role,
-      url: siteConfig.url,
-      sameAs: [siteConfig.links.github, siteConfig.links.linkedin],
-      address: {
-        '@type': 'PostalAddress',
-        addressLocality: 'Colombo',
-        addressCountry: 'LK',
-      },
-    },
-    {
-      '@type': 'WebSite',
-      '@id': `${siteConfig.url}/#website`,
-      url: siteConfig.url,
-      name: siteConfig.name,
-      description: siteConfig.description,
-      publisher: {
-        '@id': `${siteConfig.url}/#person`,
-      },
-    },
-  ],
-};
-
 interface RootLayoutProps {
   readonly children: React.ReactNode;
   readonly params: Promise<{ locale: string }>;
@@ -99,8 +70,39 @@ export default async function RootLayout({ children, params }: RootLayoutProps) 
     notFound();
   }
 
-  setRequestLocale(locale);
-  const messages = await getMessages();
+  const [messages, tSite] = await Promise.all([
+    getMessages(),
+    getTranslations({ locale, namespace: 'site' }),
+  ]);
+
+  const structuredData = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Person',
+        '@id': `${siteConfig.url}/#person`,
+        name: siteConfig.name,
+        jobTitle: tSite('role'),
+        url: siteConfig.url,
+        sameAs: [siteConfig.links.github, siteConfig.links.linkedin],
+        address: {
+          '@type': 'PostalAddress',
+          addressLocality: 'Colombo',
+          addressCountry: 'LK',
+        },
+      },
+      {
+        '@type': 'WebSite',
+        '@id': `${siteConfig.url}/#website`,
+        url: siteConfig.url,
+        name: siteConfig.name,
+        description: tSite('description'),
+        publisher: {
+          '@id': `${siteConfig.url}/#person`,
+        },
+      },
+    ],
+  };
 
   return (
     <html
