@@ -4,6 +4,7 @@ import {
   AxiomHero,
   AxiomMotherboardSection,
   AxiomSecuritySection,
+  AxiomTelemetrySection,
   AxiomThesisSection,
 } from '@/features/case-studies/axiom/index';
 
@@ -29,6 +30,7 @@ const AxiomCorePage = () => {
         <AxiomThesisSection />
         <AxiomMotherboardSection />
         <AxiomSecuritySection />
+        <AxiomTelemetrySection />
       </div>
     </main>
   );
