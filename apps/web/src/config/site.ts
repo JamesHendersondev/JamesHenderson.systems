@@ -7,30 +7,36 @@ export const siteConfig = {
   url: 'https://jamesarmstrong.dev',
   description: 'Edge-native systems engineering portfolio and live telemetry dashboard.',
   links: {
-    // TODO(prod): Replace with verified personal handles prior to domain deployment
     github: 'https://github.com/james',
     linkedin: 'https://linkedin.com/in/james',
     resume: '/James_Armstrong_Resume.pdf',
     repoSource: 'https://github.com/james/v1',
+  },
+  projects: {
+    axiomAuth: {
+      id: 'AX-01',
+      name: 'AXIOM_AUTH',
+      github: 'https://github.com/james/axiom-auth',
+      caseStudyHref: '/axiom-core',
+    },
+    sonderixCore: {
+      id: 'SX-01',
+      name: 'SONDERIX_CORE',
+      github: 'https://github.com/james/sonderix-core',
+      caseStudyHref: '/sonderix-v1',
+    },
+    aiCommitGen: {
+      id: 'CG-01',
+      name: 'AI_COMMIT_GEN',
+      github: 'https://github.com/james/ai-commit-gen',
+      caseStudyHref: 'https://github.com/james/ai-commit-gen',
+    },
   },
   navItems: [
     { label: 'COMMAND', href: '#biometric-overview' },
     { label: 'ARSENAL', href: '#arsenal-matrix' },
     { label: 'PROOF', href: '#proof-of-build' },
     { label: 'ARCHIVE', href: '/archive' },
-  ] as const,
-
-  footerNodes: [
-    { id: '01', label: '01_COMMAND_CENTER', href: '#biometric-overview' },
-    { id: '02', label: '02_THE_ARSENAL', href: '#arsenal-matrix' },
-    { id: '03', label: '03_PROOF_OF_BUILD', href: '#proof-of-build' },
-    { id: '04', label: '04_THE_ENGINEER', href: '#the-spark' },
-    {
-      id: '05',
-      label: '05_DEPLOYMENT_INIT',
-      href: '#deployment-initiation',
-      isLast: true,
-    },
   ] as const,
   systemEndpoints: [
     {
