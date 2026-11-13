@@ -1,5 +1,3 @@
-import * as React from 'react';
-
 export const AxiomHero = () => {
   return (
     <section
@@ -12,8 +10,9 @@ export const AxiomHero = () => {
         className="pointer-events-none absolute left-6 top-16 hidden font-mono text-xs font-semibold tracking-wider text-zinc-500 uppercase lg:block"
       >
         <span className="rotate-180 [writing-mode:vertical-rl]">
-          [ PROJECT_ID: AXIOM_CORE ]{' '}
-          {/* [ CLASS: IDaaS_EDGE_NATIVE ] // [ AUTH_LEVEL: HIGH_PRIVILEGE */}]
+          {
+            '[ PROJECT_ID: AXIOM_CORE ] // [ CLASS: IDaaS_EDGE_NATIVE ] // [ AUTH_LEVEL: HIGH_PRIVILEGE ]'
+          }
         </span>
       </div>
 
@@ -21,6 +20,35 @@ export const AxiomHero = () => {
         <span>[ REF: 1440_960_AXIOM_V1 ]</span>
       </div>
 
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute right-8 top-1/3 z-0 hidden select-none font-mono text-[11px] leading-5 text-white/40 blur-[0.6px] lg:block"
+      >
+        <pre className="font-mono">
+          {`/**
+ * PROJECT_AXIOM // CORE_DATABASE_SCHEMA
+ * ARCHITECTURE: RELATIONAL_MULTI_TENANT
+ * ORM: DRIZZLE_V0.45.1
+ */
+
+export * from './agents';
+export * from './auth';
+export * from './organizations';
+export * from './outbox';
+export * from './tenants';
+
+// SYSTEM_INTEGRITY_CHECK: PASSED
+// DATA_PLANE_ISOLATION: ENFORCED
+// [ 06/15/2026 17:13:04 ]`}
+        </pre>
+      </div>
+
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute right-24 bottom-24 z-0 hidden select-none font-clash text-[220px] font-bold leading-none text-white/5 lg:block"
+      >
+        [01]
+      </div>
       <div className="relative z-10 flex flex-col gap-2 pt-12 sm:pt-16">
         <h1 className="font-clash text-5xl font-extrabold uppercase tracking-tight text-white sm:text-7xl lg:text-[110px] lg:leading-[105px]">
           AXIOM_CORE
