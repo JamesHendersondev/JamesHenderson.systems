@@ -1,11 +1,9 @@
 'use client';
 
-import { StatusBeacon } from '@acme/ui';
 import * as m from 'motion/react-m';
 import Image from 'next/image';
 import { MOTION_EASE, Stagger, StaggerItem } from '@/components/providers/motion-primitives';
-import { AnimatedBorder } from '@/components/ui/animated-border';
-import { SectionHeader } from '@/components/ui/section-header';
+import { AnimatedBorder, SectionHeader, StatusBeacon } from '@/components/ui';
 import { useContent } from '@/content';
 
 interface ProjectLogEntry {

@@ -1,9 +1,8 @@
 'use client';
 
-import { HoldButton } from '@acme/ui';
 import * as React from 'react';
 import { Stagger, StaggerItem } from '@/components/providers/motion-primitives';
-import { SectionHeader } from '@/components/ui/section-header';
+import { HoldButton, SectionHeader } from '@/components/ui';
 import { useContent } from '@/content';
 
 interface TelemetryRowProps {

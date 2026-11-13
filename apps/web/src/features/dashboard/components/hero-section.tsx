@@ -1,9 +1,8 @@
 'use client';
 
-import { StatusBeacon } from '@acme/ui';
 import Image from 'next/image';
 import { Reveal, Stagger, StaggerItem } from '@/components/providers/motion-primitives';
-import { CharacterMorph, HighlightText, ShinyText } from '@/components/ui/text-effects';
+import { CharacterMorph, HighlightText, ShinyText, StatusBeacon } from '@/components/ui';
 import { siteConfig } from '@/config/site';
 import { useContent } from '@/content';
 
