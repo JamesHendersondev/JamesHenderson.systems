@@ -1,17 +1,12 @@
 {
   "$schema": "https://unpkg.com/knip@6/schema.json",
-  "ignoreDependencies": [
-    "@acme/contracts",
-    "@acme/tsconfig",
-    "@acme/utils",
-    "@secretlint/secretlint-rule-preset-recommend",
-    "lucide-react"
-  ],
+  "ignoreDependencies": ["@acme/tsconfig", "@secretlint/secretlint-rule-preset-recommend"],
   "workspaces": {
     "apps/web": {
       "entry": [
         "src/app/**/{page,layout,template,error,not-found,global-error,loading,default}.tsx",
         "src/app/{robots,sitemap}.ts",
+        "src/components/ui/index.ts",
         "src/types/**/*.d.ts"
       ]
     },

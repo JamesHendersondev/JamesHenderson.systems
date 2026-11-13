@@ -4,7 +4,7 @@ import type { Metadata, Viewport } from 'next';
 import localFont from 'next/font/local';
 import { notFound } from 'next/navigation';
 import { NextIntlClientProvider } from 'next-intl';
-import { getMessages, setRequestLocale } from 'next-intl/server';
+import { getMessages, getTranslations, setRequestLocale } from 'next-intl/server';
 import { Footer } from '@/components/layout/footer';
 import { NavigationHud } from '@/components/layout/navigation-hud';
 import { MotionProvider } from '@/components/providers/motion-primitives';
@@ -31,14 +31,27 @@ const clashGrotesk = localFont({
   display: 'swap',
 });
 
-export const metadata: Metadata = {
-  title: {
-    default: `${siteConfig.name} | Systems Architect & Full-Stack Engineer`,
-    template: `%s | ${siteConfig.name}`,
-  },
-  description: siteConfig.description,
-  metadataBase: new URL(siteConfig.url),
-};
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  if (!routing.locales.includes(locale as 'en' | 'de')) {
+    return {};
+  }
+
+  const t = await getTranslations({ locale, namespace: 'site' });
+
+  return {
+    title: {
+      default: t('title'),
+      template: `%s | ${siteConfig.name}`,
+    },
+    description: t('description'),
+    metadataBase: new URL(siteConfig.url),
+  };
+}
 
 export const viewport: Viewport = {
   themeColor: '#000000',
