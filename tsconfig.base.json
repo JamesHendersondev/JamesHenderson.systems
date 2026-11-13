@@ -20,9 +20,7 @@
       "@acme/db": ["./packages/db/src/index.ts"],
       "@acme/db/*": ["./packages/db/src/*"],
       "@acme/utils": ["./packages/utils/src/index.ts"],
-      "@acme/utils/*": ["./packages/utils/src/*"],
-      "@acme/ui": ["./packages/ui/src/index.ts"],
-      "@acme/ui/*": ["./packages/ui/src/*"]
+      "@acme/utils/*": ["./packages/utils/src/*"]
     }
   }
 }

@@ -1,11 +1,10 @@
 'use client';
 
 import * as m from 'motion/react-m';
+import { useTranslations } from 'next-intl';
 import * as React from 'react';
 import { MOTION_EASE, Stagger, StaggerItem } from '@/components/providers/motion-primitives';
-import { AnimatedBorder } from '@/components/ui/animated-border';
-import { SectionHeader } from '@/components/ui/section-header';
-import { useContent } from '@/content';
+import { AnimatedBorder, SectionHeader } from '@/components/ui';
 
 const HeaderTelemetry = () => (
   <StaggerItem
@@ -155,16 +154,12 @@ const LiveMetricsPanel = () => (
 const backendTags = ['NODE JS', 'TYPESCRIPT', 'HONO (EDGE)', 'DRIZZLE ORM', 'POSTGRESQL'] as const;
 
 const BackendCard = () => {
-  const content = useContent();
+  const t = useTranslations('landing.arsenal.cards.backend');
 
   return (
     <ArsenalCard className="lg:flex-[1.2]">
       <CardBody>
-        <CardCopy
-          sysRef={content.arsenal.cards.backend.sysRef}
-          title={content.arsenal.cards.backend.title}
-          description={content.arsenal.cards.backend.description}
-        />
+        <CardCopy sysRef={t('sysRef')} title={t('title')} description={t('description')} />
         <LiveMetricsPanel />
       </CardBody>
       <TagList tags={backendTags} />
@@ -207,17 +202,13 @@ const SecurityTerminal = () => (
 const securityTags = ['OIDC', 'TOTP', 'KMS', 'PASETO', 'ARGON2ID'] as const;
 
 const SecurityCard = () => {
-  const content = useContent();
+  const t = useTranslations('landing.arsenal.cards.security');
 
   return (
     <ArsenalCard className="lg:flex-1">
       <CardBody stackUntilXl>
         <div className="xl:w-60 xl:flex-none">
-          <CardCopy
-            sysRef={content.arsenal.cards.security.sysRef}
-            title={content.arsenal.cards.security.title}
-            description={content.arsenal.cards.security.description}
-          />
+          <CardCopy sysRef={t('sysRef')} title={t('title')} description={t('description')} />
         </div>
         <SecurityTerminal />
       </CardBody>
@@ -262,16 +253,12 @@ const InfraPipeline = () => (
 const infraTags = ['DOCKER', 'CLOUDFLARE', 'CLICKHOUSE', 'REDIS'] as const;
 
 const InfraCard = () => {
-  const content = useContent();
+  const t = useTranslations('landing.arsenal.cards.infra');
 
   return (
     <ArsenalCard className="lg:flex-[0.85]">
       <CardBody>
-        <CardCopy
-          sysRef={content.arsenal.cards.infra.sysRef}
-          title={content.arsenal.cards.infra.title}
-          description={content.arsenal.cards.infra.description}
-        />
+        <CardCopy sysRef={t('sysRef')} title={t('title')} description={t('description')} />
         <InfraPipeline />
       </CardBody>
       <TagList tags={infraTags} />
@@ -326,16 +313,12 @@ const InterfaceBlueprint = () => (
 const interfaceTags = ['NEXT.JS 15', 'REACT', 'TAILWIND CSS 4', 'FRAMER MOTION', 'GSAP'] as const;
 
 const InterfaceCard = () => {
-  const content = useContent();
+  const t = useTranslations('landing.arsenal.cards.interfaces');
 
   return (
     <ArsenalCard className="lg:flex-[1.15]">
       <CardBody>
-        <CardCopy
-          sysRef={content.arsenal.cards.interfaces.sysRef}
-          title={content.arsenal.cards.interfaces.title}
-          description={content.arsenal.cards.interfaces.description}
-        />
+        <CardCopy sysRef={t('sysRef')} title={t('title')} description={t('description')} />
         <InterfaceBlueprint />
       </CardBody>
       <TagList tags={interfaceTags} />
@@ -344,7 +327,7 @@ const InterfaceCard = () => {
 };
 
 export const ArsenalSection = () => {
-  const content = useContent();
+  const t = useTranslations('landing.arsenal.header');
 
   return (
     <section
@@ -353,11 +336,7 @@ export const ArsenalSection = () => {
       className="relative flex w-full flex-col gap-8"
     >
       <Stagger trigger="view" className="flex flex-col gap-8">
-        <SectionHeader
-          title={content.arsenal.header.title}
-          subtitle={content.arsenal.header.subtitle}
-          status={<HeaderTelemetry />}
-        />
+        <SectionHeader title={t('title')} subtitle={t('subtitle')} status={<HeaderTelemetry />} />
         <div className="z-10 flex flex-col gap-4 lg:gap-6">
           <div className="flex flex-col gap-4 lg:flex-row lg:gap-6">
             <BackendCard />

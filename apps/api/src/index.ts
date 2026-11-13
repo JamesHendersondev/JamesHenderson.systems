@@ -1,4 +1,5 @@
 import { CreateContactRequestSchema } from '@acme/contracts';
+import { toProblemDetails, ValidationError } from '@acme/utils';
 import { Hono } from 'hono';
 
 const app = new Hono();
@@ -26,18 +27,12 @@ app.post('/v1/contact', async (c) => {
     const result = CreateContactRequestSchema.safeParse(rawBody);
 
     if (!result.success) {
-      return c.json(
-        {
-          type: 'https://api.jamesarmstrong.dev/errors/validation-failed',
-          title: 'Validation Failed',
-          status: 422,
-          detail: 'Contact submission fields failed Zod schema checks.',
-          instance: '/v1/contact',
-          code: 'VALIDATION_FAILED',
-          errors: result.error.flatten().fieldErrors,
-        },
-        422,
+      const validationError = new ValidationError(
+        'Contact submission fields failed Zod schema checks.',
+        JSON.stringify(result.error.flatten().fieldErrors),
       );
+
+      return c.json(toProblemDetails(validationError, '/v1/contact'), 422);
     }
 
     return c.json(
@@ -49,16 +44,8 @@ app.post('/v1/contact', async (c) => {
       },
       201,
     );
-  } catch {
-    return c.json(
-      {
-        type: 'https://api.jamesarmstrong.dev/errors/invalid-json',
-        title: 'Bad Request',
-        status: 400,
-        detail: 'Invalid JSON request payload.',
-      },
-      400,
-    );
+  } catch (err) {
+    return c.json(toProblemDetails(err, '/v1/contact'), 400);
   }
 });
 

@@ -1,12 +1,11 @@
 'use client';
 
-import { StatusBeacon } from '@acme/ui';
 import * as m from 'motion/react-m';
 import Image from 'next/image';
+import { useTranslations } from 'next-intl';
 import { MOTION_EASE, Stagger, StaggerItem } from '@/components/providers/motion-primitives';
-import { AnimatedBorder } from '@/components/ui/animated-border';
-import { SectionHeader } from '@/components/ui/section-header';
-import { useContent } from '@/content';
+import { AnimatedBorder, SectionHeader, StatusBeacon } from '@/components/ui';
+import { siteConfig } from '@/config/site';
 
 interface ProjectLogEntry {
   readonly tag: string;
@@ -26,11 +25,11 @@ interface ProjectItem {
 }
 
 const AXIOM_ITEM: ProjectItem = {
-  id: 'AX-01',
+  id: siteConfig.projects.axiomAuth.id,
   sectorId: '01',
   sectorAddr: '0xAXIOM_CORE',
-  title: 'AXIOM_AUTH',
-  githubUrl: 'https://github.com/james',
+  title: siteConfig.projects.axiomAuth.name,
+  githubUrl: siteConfig.projects.axiomAuth.github,
   imageSrc: '/images/proof-of-build/AxiomAuth.png',
   imageAlt: 'Axiom Auth PASETO v4 isolate telemetry chamber',
   logs: [
@@ -49,11 +48,11 @@ const AXIOM_ITEM: ProjectItem = {
 };
 
 const SONDERIX_ITEM: ProjectItem = {
-  id: 'SX-01',
+  id: siteConfig.projects.sonderixCore.id,
   sectorId: '02',
   sectorAddr: '0xSONDERIX_SUB',
-  title: 'SONDERIX_CORE',
-  githubUrl: 'https://github.com/james',
+  title: siteConfig.projects.sonderixCore.name,
+  githubUrl: siteConfig.projects.sonderixCore.github,
   imageSrc: '/images/proof-of-build/SonderixCore.png',
   imageAlt: 'Sonderix Core hexagonal billing engine model',
   logs: [
@@ -72,11 +71,11 @@ const SONDERIX_ITEM: ProjectItem = {
 };
 
 const COMMIT_GEN_ITEM: ProjectItem = {
-  id: 'CG-01',
+  id: siteConfig.projects.aiCommitGen.id,
   sectorId: '03',
   sectorAddr: '0xSEMANTIC_REF',
-  title: 'AI_COMMIT_GEN',
-  githubUrl: 'https://github.com/james',
+  title: siteConfig.projects.aiCommitGen.name,
+  githubUrl: siteConfig.projects.aiCommitGen.github,
   imageSrc: '/images/proof-of-build/AiCommitGen.png',
   imageAlt: 'AI Commit Gen semantic diff terminal engine',
   logs: [
@@ -334,7 +333,7 @@ const SectorRail = () => (
 );
 
 export const ProofOfBuildSection = () => {
-  const content = useContent();
+  const t = useTranslations('landing.proofOfBuild.header');
 
   return (
     <section
@@ -346,8 +345,8 @@ export const ProofOfBuildSection = () => {
       <Stagger trigger="view" className="flex flex-col gap-10">
         <SectionHeader
           align="right"
-          title={content.proofOfBuild.header.title}
-          subtitle={content.proofOfBuild.header.subtitle}
+          title={t('title')}
+          subtitle={t('subtitle')}
           status={<HeaderProbe />}
         />
         <div className="relative flex w-full flex-col gap-6 lg:pl-28 xl:pl-36">

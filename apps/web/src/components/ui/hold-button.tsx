@@ -1,5 +1,7 @@
+'use client';
+
 import * as React from 'react';
-import { cn } from '../utils/cn';
+import { cn } from './cn';
 
 export interface HoldButtonProps {
   onComplete: () => void;
@@ -138,12 +140,15 @@ export const HoldButton = ({
       onKeyUp={handleKeyUp}
       className={cn(
         'group relative flex h-14 w-full select-none flex-col items-center justify-center overflow-hidden rounded-xl border font-mono transition-all duration-150',
-        'touch-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--color-primary-signal,#2E5BFF) focus-visible:ring-offset-2 focus-visible:ring-offset-black',
+        'touch-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-signal focus-visible:ring-offset-2 focus-visible:ring-offset-black',
+        isHolding && 'scale-[0.99]',
         isCompleted
-          ? 'border-(--color-status-success,#10B981) bg-(--color-status-success,#10B981) text-black'
+          ? 'border-status-success bg-status-success text-black shadow-[0_0_24px_rgba(16,185,129,0.35)]'
           : disabled
-            ? 'cursor-not-allowed border-(--color-border-default,#27272A) bg-black opacity-40'
-            : 'cursor-pointer border-(--color-primary-signal,#2E5BFF) bg-black hover:border-(--color-primary-hover,#4D73FF) hover:shadow-[0_0_25px_rgba(46,91,255,0.25)]',
+            ? 'cursor-not-allowed border-border-default bg-black opacity-40'
+            : isHolding
+              ? 'border-primary-signal bg-black shadow-[0_0_30px_rgba(46,91,255,0.35)]'
+              : 'cursor-pointer border-primary-signal bg-black hover:border-primary-hover hover:shadow-[0_0_24px_rgba(46,91,255,0.25)]',
         className,
       )}
     >
@@ -153,7 +158,7 @@ export const HoldButton = ({
         aria-valuemin={0}
         aria-valuemax={100}
         className={cn(
-          'pointer-events-none absolute inset-y-0 inset-s-0 bg-(--color-primary-signal,#2E5BFF) transition-all',
+          'pointer-events-none absolute inset-y-0 inset-s-0 bg-primary-signal transition-all',
           isHolding ? 'duration-75 ease-linear' : 'duration-150 ease-out',
         )}
         style={{ width: `${progress}%` }}
@@ -162,7 +167,7 @@ export const HoldButton = ({
         <span
           className={cn(
             'text-sm font-medium tracking-wider',
-            isCompleted ? 'text-black font-bold' : 'text-(--color-text-high,#FFFFFF)',
+            isCompleted ? 'text-black font-bold' : 'text-text-high',
           )}
         >
           {calculatedPrimaryLabel}
@@ -174,8 +179,8 @@ export const HoldButton = ({
             isCompleted
               ? 'text-black font-semibold'
               : disabled
-                ? 'text-(--color-text-dim,#52525B)'
-                : 'text-(--color-primary-signal,#2E5BFF)',
+                ? 'text-text-dim'
+                : 'text-primary-signal',
           )}
         >
           {calculatedSubLabel}

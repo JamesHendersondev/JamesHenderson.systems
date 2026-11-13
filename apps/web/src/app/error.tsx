@@ -1,8 +1,8 @@
 'use client';
 
-import { Button } from '@acme/ui';
 import Link from 'next/link';
 import * as React from 'react';
+import { Button } from '@/components/ui';
 
 interface ErrorProps {
   readonly error: Error & { digest?: string };

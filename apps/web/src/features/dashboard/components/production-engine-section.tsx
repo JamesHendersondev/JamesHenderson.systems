@@ -1,10 +1,8 @@
 'use client';
 
-import { StatusBeacon } from '@acme/ui';
+import { useTranslations } from 'next-intl';
 import { Stagger, StaggerItem } from '@/components/providers/motion-primitives';
-import { AnimatedBorder } from '@/components/ui/animated-border';
-import { SectionHeader } from '@/components/ui/section-header';
-import { useContent } from '@/content';
+import { AnimatedBorder, SectionHeader, StatusBeacon } from '@/components/ui';
 
 const HeaderStatus = () => (
   <StaggerItem
@@ -404,7 +402,7 @@ const Step03Stage = () => (
 );
 
 export const ProductionEngineSection = () => {
-  const content = useContent();
+  const t = useTranslations('landing.productionEngine.header');
 
   return (
     <section
@@ -413,11 +411,7 @@ export const ProductionEngineSection = () => {
       className="relative flex w-full flex-col gap-10"
     >
       <Stagger trigger="view" className="flex flex-col gap-8">
-        <SectionHeader
-          title={content.productionEngine.header.title}
-          subtitle={content.productionEngine.header.subtitle}
-          status={<HeaderStatus />}
-        />
+        <SectionHeader title={t('title')} subtitle={t('subtitle')} status={<HeaderStatus />} />
         <Step01Stage />
         <CircuitConnector align="left" />
         <Step02Card />

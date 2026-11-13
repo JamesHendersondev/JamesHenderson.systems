@@ -1,9 +1,9 @@
 'use client';
 
-import { cn } from '@acme/ui';
 import { AnimatePresence, type Transition, useReducedMotion } from 'motion/react';
 import * as m from 'motion/react-m';
 import { type ReactNode, useEffect, useRef, useState } from 'react';
+import { cn } from './cn';
 
 const GLASS_GRADIENT = 'linear-gradient(to bottom, #ffffff 0%, #dcdce4 45%, #7b7b88 100%)';
 const GLASS_SHEEN =

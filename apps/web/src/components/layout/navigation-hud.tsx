@@ -6,10 +6,10 @@ import * as m from 'motion/react-m';
 import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { useLocale, useTranslations } from 'next-intl';
 import * as React from 'react';
 import { MOTION_EASE } from '@/components/providers/motion-primitives';
 import { siteConfig } from '@/config/site';
-import { useContent, useCurrentLocale } from '@/content';
 
 const PILL =
   'rounded-2xl border border-white/5 bg-black/95 transition-colors duration-200 hover:border-white/10';
@@ -19,10 +19,7 @@ const MENU_VARIANTS: Variants = {
     opacity: 0,
     y: -8,
     scale: 0.96,
-    transition: {
-      duration: 0.15,
-      ease: MOTION_EASE,
-    },
+    transition: { duration: 0.15, ease: MOTION_EASE },
   },
   open: {
     opacity: 1,
@@ -38,33 +35,13 @@ const MENU_VARIANTS: Variants = {
 };
 
 const MENU_LINK_VARIANTS: Variants = {
-  closed: {
-    opacity: 0,
-    y: -4,
-  },
-  open: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: 0.18,
-      ease: MOTION_EASE,
-    },
-  },
+  closed: { opacity: 0, y: -4 },
+  open: { opacity: 1, y: 0, transition: { duration: 0.18, ease: MOTION_EASE } },
 };
 
 const DROPDOWN_VARIANTS: Variants = {
-  closed: {
-    opacity: 0,
-    y: -6,
-    scale: 0.96,
-    transition: { duration: 0.12, ease: MOTION_EASE },
-  },
-  open: {
-    opacity: 1,
-    y: 0,
-    scale: 1,
-    transition: { duration: 0.18, ease: MOTION_EASE },
-  },
+  closed: { opacity: 0, y: -6, scale: 0.96, transition: { duration: 0.12, ease: MOTION_EASE } },
+  open: { opacity: 1, y: 0, scale: 1, transition: { duration: 0.18, ease: MOTION_EASE } },
 };
 
 interface NavLinkItemProps {
@@ -96,19 +73,16 @@ const isProjectPath = (pathname: string): boolean =>
 const matchesRoute = (href: string, pathname: string): boolean => {
   const normalizedHref = href.length > 1 ? href.replace(/\/+$/, '') : href;
   const normalizedPath = pathname.replace(/^\/de/, '') || '/';
-
   return normalizedPath === normalizedHref || normalizedPath.startsWith(`${normalizedHref}/`);
 };
 
 const isNavLinkActive = (href: string, pathname: string): boolean => {
   const normalizedPath = pathname.replace(/^\/de/, '') || '/';
-
   if (isOverviewLink(href)) return normalizedPath === '/';
   if (isArchiveLink(href)) return isArchivePath(pathname);
   if (isProofOfBuildLink(href)) return isProjectPath(pathname);
   if (href === '/') return normalizedPath === '/';
   if (isHashLink(href)) return false;
-
   return matchesRoute(href, pathname);
 };
 
@@ -134,7 +108,8 @@ const NavLinkItem = ({ href, label, active, onNavigate }: NavLinkItemProps) => (
 const LanguageDropdown = () => {
   const [isOpen, setIsOpen] = React.useState<boolean>(false);
   const dropdownRef = React.useRef<HTMLDivElement>(null);
-  const locale = useCurrentLocale();
+  const locale = useLocale();
+  const t = useTranslations('navbar');
   const pathname = usePathname();
 
   const cleanPath = pathname.replace(/^\/de/, '') || '/';
@@ -204,7 +179,7 @@ const LanguageDropdown = () => {
             >
               <div className="flex items-center gap-2">
                 <span className="text-sm leading-none">🇺🇸</span>
-                <span>English (EN)</span>
+                <span>{t('localeEn')}</span>
               </div>
               {locale === 'en' && <Check className="size-3.5 text-primary-signal" />}
             </Link>
@@ -220,7 +195,7 @@ const LanguageDropdown = () => {
             >
               <div className="flex items-center gap-2">
                 <span className="text-sm leading-none">🇩🇪</span>
-                <span>Deutsch (DE)</span>
+                <span>{t('localeDe')}</span>
               </div>
               {locale === 'de' && <Check className="size-3.5 text-primary-signal" />}
             </Link>
@@ -235,7 +210,7 @@ export const NavigationHud = () => {
   const [open, setOpen] = React.useState<boolean>(false);
   const headerRef = React.useRef<HTMLElement>(null);
   const pathname = usePathname();
-  const content = useContent();
+  const t = useTranslations('navbar');
 
   const closeMenu = React.useCallback(() => {
     setOpen(false);
@@ -265,11 +240,24 @@ export const NavigationHud = () => {
     };
   }, [open, closeMenu]);
 
-  const navLinks = content.nav.map((item) => ({
-    href: item.href,
-    label: item.label,
-    active: isNavLinkActive(item.href, pathname),
-  }));
+  const navLinks = [
+    {
+      href: '#biometric-overview',
+      label: t('command'),
+      active: isNavLinkActive('#biometric-overview', pathname),
+    },
+    {
+      href: '#arsenal-matrix',
+      label: t('arsenal'),
+      active: isNavLinkActive('#arsenal-matrix', pathname),
+    },
+    {
+      href: '#proof-of-build',
+      label: t('proof'),
+      active: isNavLinkActive('#proof-of-build', pathname),
+    },
+    { href: '/archive', label: t('archive'), active: isNavLinkActive('/archive', pathname) },
+  ];
 
   return (
     <header

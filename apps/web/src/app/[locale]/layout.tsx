@@ -3,13 +3,14 @@ import '@/styles/globals.css';
 import type { Metadata, Viewport } from 'next';
 import localFont from 'next/font/local';
 import { notFound } from 'next/navigation';
+import { NextIntlClientProvider } from 'next-intl';
+import { getMessages, getTranslations } from 'next-intl/server';
 import { Footer } from '@/components/layout/footer';
 import { NavigationHud } from '@/components/layout/navigation-hud';
 import { MotionProvider } from '@/components/providers/motion-primitives';
 import { SmoothScroll } from '@/components/providers/smooth-scroll';
 import { WebVitals } from '@/components/providers/web-vitals';
 import { siteConfig } from '@/config/site';
-import { ContentProvider, de, en } from '@/content';
 import { routing } from '@/i18n/routing';
 
 const geistSans = localFont({
@@ -30,47 +31,31 @@ const clashGrotesk = localFont({
   display: 'swap',
 });
 
-export const metadata: Metadata = {
-  title: {
-    default: `${siteConfig.name} | Systems Architect & Full-Stack Engineer`,
-    template: `%s | ${siteConfig.name}`,
-  },
-  description: siteConfig.description,
-  metadataBase: new URL(siteConfig.url),
-};
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  if (!routing.locales.includes(locale as 'en' | 'de')) {
+    return {};
+  }
+
+  const t = await getTranslations({ locale, namespace: 'site' });
+
+  return {
+    title: {
+      default: t('title'),
+      template: `%s | ${siteConfig.name}`,
+    },
+    description: t('description'),
+    metadataBase: new URL(siteConfig.url),
+  };
+}
 
 export const viewport: Viewport = {
   themeColor: '#000000',
   colorScheme: 'dark',
-};
-
-const structuredData = {
-  '@context': 'https://schema.org',
-  '@graph': [
-    {
-      '@type': 'Person',
-      '@id': `${siteConfig.url}/#person`,
-      name: siteConfig.name,
-      jobTitle: siteConfig.role,
-      url: siteConfig.url,
-      sameAs: [siteConfig.links.github, siteConfig.links.linkedin],
-      address: {
-        '@type': 'PostalAddress',
-        addressLocality: 'Colombo',
-        addressCountry: 'LK',
-      },
-    },
-    {
-      '@type': 'WebSite',
-      '@id': `${siteConfig.url}/#website`,
-      url: siteConfig.url,
-      name: siteConfig.name,
-      description: siteConfig.description,
-      publisher: {
-        '@id': `${siteConfig.url}/#person`,
-      },
-    },
-  ],
 };
 
 interface RootLayoutProps {
@@ -85,12 +70,43 @@ export default async function RootLayout({ children, params }: RootLayoutProps) 
     notFound();
   }
 
-  const activeLocale = locale as 'en' | 'de';
-  const content = activeLocale === 'de' ? de : en;
+  const [messages, tSite] = await Promise.all([
+    getMessages(),
+    getTranslations({ locale, namespace: 'site' }),
+  ]);
+
+  const structuredData = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Person',
+        '@id': `${siteConfig.url}/#person`,
+        name: siteConfig.name,
+        jobTitle: tSite('role'),
+        url: siteConfig.url,
+        sameAs: [siteConfig.links.github, siteConfig.links.linkedin],
+        address: {
+          '@type': 'PostalAddress',
+          addressLocality: 'Colombo',
+          addressCountry: 'LK',
+        },
+      },
+      {
+        '@type': 'WebSite',
+        '@id': `${siteConfig.url}/#website`,
+        url: siteConfig.url,
+        name: siteConfig.name,
+        description: tSite('description'),
+        publisher: {
+          '@id': `${siteConfig.url}/#person`,
+        },
+      },
+    ],
+  };
 
   return (
     <html
-      lang={activeLocale}
+      lang={locale}
       className={`dark ${geistSans.variable} ${jetbrainsMono.variable} ${clashGrotesk.variable}`}
     >
       <body
@@ -99,7 +115,7 @@ export default async function RootLayout({ children, params }: RootLayoutProps) 
       >
         <script type="application/ld+json">{JSON.stringify(structuredData)}</script>
         <WebVitals />
-        <ContentProvider content={content} locale={activeLocale}>
+        <NextIntlClientProvider locale={locale} messages={messages}>
           <SmoothScroll>
             <MotionProvider>
               <NavigationHud />
@@ -107,7 +123,7 @@ export default async function RootLayout({ children, params }: RootLayoutProps) 
               <Footer />
             </MotionProvider>
           </SmoothScroll>
-        </ContentProvider>
+        </NextIntlClientProvider>
       </body>
     </html>
   );
