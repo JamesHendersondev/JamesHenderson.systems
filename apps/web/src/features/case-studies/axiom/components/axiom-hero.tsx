@@ -20,7 +20,7 @@ const CornerBrackets = () => (
 const BlueprintGrid = () => (
   <div
     aria-hidden="true"
-    className="pointer-events-none absolute inset-0 z-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.04)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.04)_1px,transparent_1px)] bg-[size:48px_48px] [mask-image:radial-gradient(ellipse_at_center,black_40%,transparent_85%)]"
+    className="pointer-events-none absolute inset-0 z-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.04)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.04)_1px,transparent_1px)] bg-size-[48px_48px] mask-[radial-gradient(ellipse_at_center,black_40%,transparent_85%)]"
   />
 );
 
@@ -105,7 +105,7 @@ export * from './webhooks';
       <div className="relative z-10 flex flex-col gap-1 pt-12 sm:pt-16">
         <h1 className="flex flex-col font-clash text-5xl font-extrabold uppercase tracking-tight text-white sm:text-7xl lg:text-[110px] lg:leading-none">
           <span className="drop-shadow-[0_2px_12px_rgba(255,255,255,0.15)]">{t('titleMain')}</span>
-          <span className="bg-gradient-to-r from-blue-700 via-primary-signal to-sky-400 bg-clip-text text-transparent drop-shadow-[0_0_35px_rgba(46,91,255,0.4)]">
+          <span className="bg-linear-to-r from-blue-700 via-primary-signal to-sky-400 bg-clip-text text-transparent drop-shadow-[0_0_35px_rgba(46,91,255,0.4)]">
             {t('titleSub')}
           </span>
         </h1>

@@ -15,5 +15,62 @@
     "security": "SECURITY: PASETO_V4_ED25519",
     "db": "DB: POSTGRES_NEON",
     "analytics": "ANALYTICS: CLICKHOUSE_COLUMNAR"
+  },
+  "thesis": {
+    "header": {
+      "title": "THE_TECHNICAL_THESIS",
+      "subtitle": "[ SPEC: CAPABILITY_OVER_NECESSITY ]"
+    },
+    "cards": {
+      "edge": {
+        "id": "ARCH_01 // LATENCY_OPTIMIZED",
+        "title": "DISTRIBUTED EDGE VS CENTRAL MONOLITH",
+        "desc": "Centralized auth monoliths introduce 120ms regional cross-continent round-trip latency. Axiom terminates auth within Cloudflare V8 worker isolates in <18ms globally.",
+        "metric": "P95_LATENCY: 18ms",
+        "tags": ["HONO_EDGE", "V8_ISOLATE", "ANYCAST_CDN"]
+      },
+      "orm": {
+        "id": "DB_02 // MEMORY_ISOLATION",
+        "title": "DRIZZLE ORM VS PRISMA BINARY",
+        "desc": "Prisma's Rust query engine binary exceeds the 128MB V8 isolate memory limit. Drizzle compiles directly to lightweight SQL over Neon HTTP pooling with under 12MB RAM.",
+        "metric": "MEMORY_USE: <15MB",
+        "tags": ["DRIZZLE_ORM", "NEON_POSTGRES", "ZERO_CPP_ENGINE"]
+      },
+      "crypto": {
+        "id": "SEC_03 // ASYMMETRIC_CRYPTO",
+        "title": "PASETO V4 VS LEGACY JWT",
+        "desc": "JWT suffers from algorithm confusion and weak 'none' ciphers. PASETO v4 enforces Ed25519 asymmetric public-key cryptography with non-extractable client keys.",
+        "metric": "CIPHER: ED25519_V4",
+        "tags": ["PASETO_V4", "ED25519", "ZERO_JWT_EXPLOIT"]
+      }
+    }
+  },
+  "motherboard": {
+    "header": {
+      "title": "SYSTEM_MOTHERBOARD",
+      "subtitle": "[ ARCHITECTURE: V8_ISOLATE_TOPOLOGY // SPEC: 2026_EDGE ]"
+    },
+    "stages": {
+      "ingress": {
+        "tag": "STAGE_01 // INGRESS",
+        "title": "ANYCAST EDGE GATEWAY",
+        "desc": "TLS termination and WAF DDoS mitigation at 330+ Cloudflare edge nodes."
+      },
+      "isolate": {
+        "tag": "STAGE_02 // COMPUTATION",
+        "title": "HONO V8 ISOLATE CHAMBER",
+        "desc": "Stateless PASETO token verification with sub-1ms execution budgets."
+      },
+      "persistence": {
+        "tag": "STAGE_03 // STORAGE",
+        "title": "NEON POSTGRES POOL",
+        "desc": "Serverless transactional writes with automated branching and HTTP pooling."
+      },
+      "telemetry": {
+        "tag": "STAGE_04 // OBSERVABILITY",
+        "title": "CLICKHOUSE COLUMNAR SINK",
+        "desc": "High-cardinality audit log streaming with OpenTelemetry context propagation."
+      }
+    }
   }
 }

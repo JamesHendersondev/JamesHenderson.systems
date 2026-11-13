@@ -15,5 +15,62 @@
     "security": "SICHERHEIT: PASETO_V4_ED25519",
     "db": "DATENBANK: POSTGRES_NEON",
     "analytics": "ANALYTIK: CLICKHOUSE_SPALTENBASIERT"
+  },
+  "thesis": {
+    "header": {
+      "title": "DIE_TECHNISCHE_THESE",
+      "subtitle": "[ SPEZ: FÄHIGKEIT_STATT_NOTWENDIGKEIT ]"
+    },
+    "cards": {
+      "edge": {
+        "id": "ARCH_01 // LATENZ_OPTIMIERT",
+        "title": "VERTEILTE EDGE VS ZENTRALER MONOLITH",
+        "desc": "Zentrale Auth-Monolithen erzeugen 120ms regionale Transaktionslatenzen. Axiom validiert Sitzungen global in Cloudflare V8-Isolaten in unter 18ms.",
+        "metric": "P95_LATENZ: 18ms",
+        "tags": ["HONO_EDGE", "V8_ISOLATE", "ANYCAST_CDN"]
+      },
+      "orm": {
+        "id": "DB_02 // SPEICHER_ISOLIERUNG",
+        "title": "DRIZZLE ORM VS PRISMA-ENGINE",
+        "desc": "Prismas C++ Query-Engine überschreitet das 128MB Isolat-Speicherlimit. Drizzle kompiliert reines SQL über Neon HTTP-Pooling mit unter 12MB RAM.",
+        "metric": "SPEICHERBEDARF: <15MB",
+        "tags": ["DRIZZLE_ORM", "NEON_POSTGRES", "KEINE_BINÄRDATEI"]
+      },
+      "crypto": {
+        "id": "SEC_03 // ASYMMETRISCHE_KRYPTO",
+        "title": "PASETO V4 VS VERALTETE JWTS",
+        "desc": "JWT leidet unter Algorithmen-Confusion und schwachen 'none'-Chiffren. PASETO v4 erzwingt asymmetrische Ed25519-Signaturverfahren auf Protokollebene.",
+        "metric": "CHIFFRE: ED25519_V4",
+        "tags": ["PASETO_V4", "ED25519", "KEINE_JWT_SCHWÄCHEN"]
+      }
+    }
+  },
+  "motherboard": {
+    "header": {
+      "title": "SYSTEM_MOTHERBOARD",
+      "subtitle": "[ ARCHITEKTUR: V8_ISOLATE_TOPOLOGIE // SPEZ: 2026_EDGE ]"
+    },
+    "stages": {
+      "ingress": {
+        "tag": "STUFE_01 // INGRESS",
+        "title": "ANYCAST EDGE GATEWAY",
+        "desc": "TLS-Terminierung und DDoS-Schutz an über 330 Cloudflare-Standorten."
+      },
+      "isolate": {
+        "tag": "STUFE_02 // BERECHNUNG",
+        "title": "HONO V8 ISOLAT-KAMMER",
+        "desc": "Zustandslose PASETO-Verifizierung in unter 1ms Ausführungszeit."
+      },
+      "persistence": {
+        "tag": "STUFE_03 // SPEICHERUNG",
+        "title": "NEON POSTGRES POOL",
+        "desc": "Serverlose Transaktionsschreibvorgänge mit automatischer Verzweigung."
+      },
+      "telemetry": {
+        "tag": "STUFE_04 // BEOBACHTBARKEIT",
+        "title": "CLICKHOUSE SPALTEN-SENKE",
+        "desc": "Hochkardinales Audit-Log-Streaming mit OpenTelemetry-Verfolgung."
+      }
+    }
   }
 }
