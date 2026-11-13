@@ -1,6 +1,8 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
+import { Stagger } from '@/components/providers/motion-primitives';
+import { SectionHeader } from '@/components/ui';
 
 const DependencyCruiserCard = () => (
   <div
@@ -96,18 +98,22 @@ export const AxiomSecuritySection = () => {
       aria-label="Axiom Cryptographic Security Boundary"
       className="relative flex w-full flex-col gap-12 pt-8"
     >
-      <div className="relative mx-auto flex min-h-145 w-full max-w-6xl flex-col items-start justify-center rounded-3xl p-4 sm:p-8 lg:flex-row lg:items-center lg:justify-start">
-        <DependencyCruiserCard />
-        <TokenServiceCard />
-        <FloatingAuditBadge />
-      </div>
+      <Stagger trigger="view" className="flex flex-col gap-8">
+        <SectionHeader title={t('header.title')} subtitle={t('header.subtitle')} />
 
-      <div className="relative flex items-center justify-center">
-        <div className="h-px w-full bg-[linear-gradient(to_right,transparent,rgba(46,91,255,0.6)_30%,rgba(46,91,255,0.6)_70%,transparent)] shadow-[0_0_12px_rgba(46,91,255,0.4)]" />
-        <span className="absolute bg-black px-4 font-mono text-xs font-semibold tracking-wider text-primary-signal uppercase">
-          [ {t('boundaryTag')} ]
-        </span>
-      </div>
+        <div className="relative mx-auto flex min-h-145 w-full max-w-6xl flex-col items-start justify-center rounded-3xl p-4 sm:p-8 lg:flex-row lg:items-center lg:justify-start">
+          <DependencyCruiserCard />
+          <TokenServiceCard />
+          <FloatingAuditBadge />
+        </div>
+
+        <div className="relative flex items-center justify-center pt-4">
+          <div className="h-px w-full bg-[linear-gradient(to_right,transparent,rgba(46,91,255,0.6)_30%,rgba(46,91,255,0.6)_70%,transparent)] shadow-[0_0_12px_rgba(46,91,255,0.4)]" />
+          <span className="absolute bg-black px-4 font-mono text-xs font-semibold tracking-wider text-primary-signal uppercase">
+            [ {t('boundaryTag')} ]
+          </span>
+        </div>
+      </Stagger>
     </section>
   );
 };
