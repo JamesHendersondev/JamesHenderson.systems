@@ -49,7 +49,7 @@ export const SectionHeader = ({
             titleClassName,
           )}
         >
-          <ScrambleText text={title} duration={0.5} />
+          <ScrambleText text={title} duration={0.8} />
         </h2>
       </StaggerItem>
       {subtitle && (
@@ -60,7 +60,7 @@ export const SectionHeader = ({
               subtitleClassName,
             )}
           >
-            <ScrambleText text={subtitle} duration={0.55} />
+            <ScrambleText text={subtitle} duration={0.9} />
           </span>
         </StaggerItem>
       )}

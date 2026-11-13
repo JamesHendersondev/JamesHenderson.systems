@@ -96,7 +96,7 @@ const NavLinkItem = ({ href, label, active, onNavigate }: NavLinkItemProps) => (
       active ? 'bg-white/6 text-white' : 'text-zinc-500 hover:bg-white/3 hover:text-white'
     }`}
   >
-    <ScrambleText text={label} scrambleChars=".:" duration={0.45} className="truncate" />
+    <ScrambleText text={label} scrambleChars=".:" duration={0.65} className="truncate" />
     {active && (
       <span
         aria-hidden="true"

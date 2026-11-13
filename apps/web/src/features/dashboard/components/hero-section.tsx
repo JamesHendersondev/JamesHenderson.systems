@@ -56,7 +56,7 @@ const HeroCornerTelemetry = () => {
           [SYS_LOAD: {siteConfig.systemMetadata.sysLoad}]
         </span>
         <span>
-          [BUFFER: <ScrambleText text={tSite('buffer')} duration={0.4} />]
+          [BUFFER: <ScrambleText text={tSite('buffer')} duration={0.6} />]
         </span>
         <span className="hidden sm:inline">
           [ENCRYPTION: {siteConfig.systemMetadata.encryption}]
@@ -119,7 +119,7 @@ const HeroMobileHeader = () => {
         className="font-clash text-xl font-semibold tracking-[0.12em] uppercase sm:text-2xl"
       />
       <span className="font-mono text-[10px] font-medium tracking-[0.24em] text-text-muted uppercase sm:text-xs">
-        <ScrambleText text={tSite('role')} duration={0.45} />
+        <ScrambleText text={tSite('role')} duration={0.7} />
       </span>
     </StaggerItem>
   );
@@ -160,7 +160,7 @@ export const HeroSection = () => {
               className="rotate-180 font-clash text-3xl font-bold tracking-wider uppercase [writing-mode:vertical-rl]"
             />
             <span className="rotate-180 font-mono text-sm font-medium tracking-widest text-text-muted uppercase [writing-mode:vertical-rl]">
-              <ScrambleText text={tSite('role')} duration={0.45} />
+              <ScrambleText text={tSite('role')} duration={0.7} />
             </span>
           </div>
         </div>
@@ -185,11 +185,11 @@ export const HeroSection = () => {
                 variant="slide"
                 className="whitespace-nowrap font-extrabold text-text-high"
               >
-                <ScrambleText text={headline[0] ?? ''} duration={0.5} />
+                <ScrambleText text={headline[0] ?? ''} duration={0.8} />
               </StaggerItem>
               <StaggerItem variant="slide" className="whitespace-nowrap font-extralight">
                 <ShinyText color="#9a9aa5" shineColor="#ffffff" speed={3} delay={2.5}>
-                  <ScrambleText text={headline[1] ?? ''} duration={0.55} />
+                  <ScrambleText text={headline[1] ?? ''} duration={0.9} />
                 </ShinyText>
               </StaggerItem>
               <StaggerItem
@@ -197,13 +197,13 @@ export const HeroSection = () => {
                 className="whitespace-nowrap font-extrabold text-text-high"
               >
                 <HighlightText variant="underline" color="#2E5BFF" delay={0.9} duration={0.9}>
-                  <ScrambleText text={headline[2] ?? ''} duration={0.6} />
+                  <ScrambleText text={headline[2] ?? ''} duration={1.0} />
                 </HighlightText>
               </StaggerItem>
             </div>
             <StaggerItem variant="fade">
               <p className="max-w-md font-sans text-xs leading-relaxed text-text-muted sm:text-sm md:max-w-lg">
-                <ScrambleText text={t('description')} duration={0.7} />
+                <ScrambleText text={t('description')} duration={1.1} />
               </p>
             </StaggerItem>
           </div>
