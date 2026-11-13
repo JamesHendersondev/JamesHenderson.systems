@@ -75,6 +75,44 @@ const IngestionVelocityCard = () => {
   );
 };
 
+const MemoryFootprintCard = () => {
+  const t = useTranslations('axiom.telemetry');
+
+  return (
+    <StaggerItem variant="rise" className="flex-1">
+      <div className="flex h-full flex-col justify-between items-center gap-4 rounded-2xl border border-white/10 bg-black p-6 font-mono">
+        <div className="flex w-full flex-col gap-1">
+          <span className="text-xs font-bold text-white uppercase">[ {t('memory')} ]</span>
+          <span className="text-[10px] text-primary-signal">{t('proxyStream')}</span>
+        </div>
+
+        <div className="relative flex size-32 items-center justify-center">
+          <svg aria-hidden="true" viewBox="0 0 100 100" className="size-full -rotate-90">
+            <circle cx="50" cy="50" r="42" fill="none" stroke="#27272A" strokeWidth="6" />
+            <circle
+              cx="50"
+              cy="50"
+              r="42"
+              fill="none"
+              stroke="#2E5BFF"
+              strokeWidth="6"
+              strokeDasharray="264"
+              strokeDashoffset="227"
+              strokeLinecap="round"
+            />
+          </svg>
+          <div className="absolute flex flex-col items-center">
+            <span className="font-clash text-3xl font-extrabold text-white">14%</span>
+            <span className="text-[10px] text-zinc-500">used</span>
+          </div>
+        </div>
+
+        <span className="text-[11px] font-semibold text-primary-signal">{t('heapDelta')}</span>
+      </div>
+    </StaggerItem>
+  );
+};
+
 export const AxiomTelemetrySection = () => {
   const t = useTranslations('axiom.telemetry');
 
@@ -93,6 +131,9 @@ export const AxiomTelemetrySection = () => {
           </div>
           <div className="lg:col-span-5">
             <IngestionVelocityCard />
+          </div>
+          <div className="lg:col-span-4">
+            <MemoryFootprintCard />
           </div>
         </div>
       </Stagger>
