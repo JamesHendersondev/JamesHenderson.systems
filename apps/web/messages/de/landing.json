@@ -1,10 +1,6 @@
 {
   "hero": {
-    "headline": [
-      "SYSTEME, DIE SKALIEREN",
-      "BENUTZEROBERFLÄCHEN, DIE SICH",
-      "RICHTIG ANFÜHLEN"
-    ],
+    "headline": ["SYSTEME, DIE SKALIEREN", "BENUTZEROBERFLÄCHEN, DIE SICH", "RICHTIG ANFÜHLEN"],
     "description": "Entwicklung robuster Systeme durch hochperformante Backends und präzise Benutzerinterfaces. Ich baue das technische Fundament des Webs von 2026 – mit Fokus auf Ausführung, Geschwindigkeit und kompromisslose Zuverlässigkeit.",
     "telemetry": {
       "initializing": "SYSTEMKERN_WIRD_INITIALISIERT",

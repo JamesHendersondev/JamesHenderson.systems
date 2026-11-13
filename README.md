@@ -30,6 +30,7 @@ The platform operates as an edge-native monorepo orchestrated via **Turborepo** 
 - **Contracts & Validation:** Shared Zod schemas strictly implementing boundary validation across clients and servers.
 - **Monorepo Engine:** Turborepo 2 with strict non-hoisted pnpm workspaces and centralized version catalogs.
 - **Type Soundness:** TypeScript 7 with native CLI compilation, `noUncheckedIndexedAccess`, and strict null checks.
+- **Typography:** Clash Grotesk (display), Geist Sans (body prose), and JetBrains Mono (telemetry/code).
 
 ---
 
@@ -38,37 +39,37 @@ The platform operates as an edge-native monorepo orchestrated via **Turborepo** 
 ```text
 .
 ├── apps/
-│   ├── web/        # Next.js App Router (RSC, Tailwind v4, Syne/Geist typography)
+│   ├── web/        # Next.js App Router (RSC, Tailwind v4, Clash/Geist/Mono typography)
 │   └── api/        # Edge API runtime (Cloudflare Workers / Hono router)
 └── packages/
-    ├── contracts/  # Shared boundary schemas & API contracts (Zod)
+    ├── contracts/  # Shared boundary schemas & API contracts (Zod + Vitest)
     ├── db/         # Drizzle ORM schemas, SQL migrations & Neon Postgres client
     ├── tsconfig/   # Centralized TypeScript compiler presets
-    ├── ui/         # Design system primitives & tactical-brutalist components
     └── utils/      # Shared environment validation, logging & RFC 9457 errors
 ```
 
 ### Package Boundary Rules
 
-- **UI Independence:** `packages/ui` contains pure design primitives and must never import database drivers or backend utilities.
-- **Contract Purity:** `packages/contracts` contains framework-agnostic runtime validation schemas and DTO types.
+- **Contract Purity:** `packages/contracts` contains framework-agnostic runtime validation schemas, DTO types, and Vitest contract suites.
 - **Infrastructure Isolation:** Database connections and SQL entities live exclusively inside `packages/db`.
+- **Utility Decoupling:** Logging, environment parsing, and Problem Details serialization live in `packages/utils`.
+- **UI Capsule:** Reusable design system primitives reside inside `apps/web/src/components/ui`.
 
 ---
 
 ## 3. The 7-Layer Quality Gate
 
-Every local commit and automated pipeline must pass a strict 6-layer automated verification cascade:
+Every local commit and automated pipeline must pass a strict 7-layer automated verification cascade:
 
-| Layer                  | Engine           | Responsibility                                 | Target Baseline |
-| :--------------------- | :--------------- | :--------------------------------------------- | :-------------- |
-| **1. Formatting**      | **Biome 2**      | Code style, import sorting, lint invariants    | < 50ms          |
-| **2. AST & Cycles**    | **Oxlint**       | Import graph cycles, Rust-speed AST rules      | < 15ms          |
-| **3. Monorepo Sanity** | **Sherif**       | Workspace catalog drift, version uniformity    | < 10ms          |
-| **4. Package Exports** | **Publint**      | Validates `package.json` export contracts      | < 50ms          |
-| **5. Dead Code**       | **Knip**         | Zombie files, unused exports & dependencies    | < 2.0s          |
-| **6. Secret Shield**   | **Secretlint**   | Blocks leaked API keys, tokens, credentials    | < 25ms          |
-| **7. Type Soundness**  | **TypeScript 7** | Full strict compilation (Zero `any` tolerance) | Full Turbo      |
+| Layer                  | Engine         | Responsibility                              | Target Baseline |
+| :--------------------- | :------------- | :------------------------------------------ | :-------------- |
+| **1. Unit Tests**      | **Vitest**     | Contract boundary schemas & DTO test suites | < 500ms         |
+| **2. Formatting**      | **Biome 2**    | Code style, import sorting, lint invariants | < 50ms          |
+| **3. AST & Cycles**    | **Oxlint**     | Import graph cycles, Rust-speed AST rules   | < 15ms          |
+| **4. Monorepo Sanity** | **Sherif**     | Workspace catalog drift, version uniformity | < 10ms          |
+| **5. Package Exports** | **Publint**    | Validates `package.json` export contracts   | < 50ms          |
+| **6. Dead Code**       | **Knip**       | Zombie files, unused exports & dependencies | < 2.0s          |
+| **7. Secret Shield**   | **Secretlint** | Blocks leaked API keys, tokens, credentials | < 25ms          |
 
 ---
 
@@ -85,7 +86,7 @@ Every local commit and automated pipeline must pass a strict 6-layer automated v
 # 1. Install workspace dependencies
 pnpm install
 
-# 2. Run the complete 6-layer Quality Gate
+# 2. Run the complete 7-layer Quality Gate
 pnpm verify
 
 # 3. Auto-fix formatting and safe lint rules
