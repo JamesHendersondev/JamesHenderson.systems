@@ -3,13 +3,14 @@ import '@/styles/globals.css';
 import type { Metadata, Viewport } from 'next';
 import localFont from 'next/font/local';
 import { notFound } from 'next/navigation';
+import { NextIntlClientProvider } from 'next-intl';
+import { getMessages, setRequestLocale } from 'next-intl/server';
 import { Footer } from '@/components/layout/footer';
 import { NavigationHud } from '@/components/layout/navigation-hud';
 import { MotionProvider } from '@/components/providers/motion-primitives';
 import { SmoothScroll } from '@/components/providers/smooth-scroll';
 import { WebVitals } from '@/components/providers/web-vitals';
 import { siteConfig } from '@/config/site';
-import { ContentProvider, de, en } from '@/content';
 import { routing } from '@/i18n/routing';
 
 const geistSans = localFont({
@@ -85,12 +86,12 @@ export default async function RootLayout({ children, params }: RootLayoutProps) 
     notFound();
   }
 
-  const activeLocale = locale as 'en' | 'de';
-  const content = activeLocale === 'de' ? de : en;
+  setRequestLocale(locale);
+  const messages = await getMessages();
 
   return (
     <html
-      lang={activeLocale}
+      lang={locale}
       className={`dark ${geistSans.variable} ${jetbrainsMono.variable} ${clashGrotesk.variable}`}
     >
       <body
@@ -99,7 +100,7 @@ export default async function RootLayout({ children, params }: RootLayoutProps) 
       >
         <script type="application/ld+json">{JSON.stringify(structuredData)}</script>
         <WebVitals />
-        <ContentProvider content={content} locale={activeLocale}>
+        <NextIntlClientProvider locale={locale} messages={messages}>
           <SmoothScroll>
             <MotionProvider>
               <NavigationHud />
@@ -107,7 +108,7 @@ export default async function RootLayout({ children, params }: RootLayoutProps) 
               <Footer />
             </MotionProvider>
           </SmoothScroll>
-        </ContentProvider>
+        </NextIntlClientProvider>
       </body>
     </html>
   );
