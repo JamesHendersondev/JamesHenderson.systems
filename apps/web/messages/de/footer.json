@@ -1,0 +1,44 @@
+{
+  "rootDirectoryTitle": "[ STAMMVERZEICHNIS ]",
+  "serverRoutingTitle": "[ SERVER_ROUTING_KNOTEN ]",
+  "systemEndpointsTitle": "[ SYSTEM_ENDPUNKTE ]",
+  "corePowerStateTitle": "[ KERN_ENERGIESTATUS ]",
+  "dnsResolution": "SICHER // EDGE_HONO",
+  "certificate": "SHA256_VERIFIZIERT",
+  "gatewayStatus": "AKTIV",
+  "systemIntegrity": "NOMINAL_100%",
+  "systemCoreOffline": "[ SYSTEMKERN: OFFLINE_BEREITSCHAFT ]",
+  "allEnginesSecured": "ALLE ENGINES GESICHERT.",
+  "nodes": [
+    {
+      "id": "01",
+      "label": "01_KOMMANDOZENTRALE",
+      "href": "#biometric-overview",
+      "isLast": false
+    },
+    {
+      "id": "02",
+      "label": "02_DAS_ARSENAL",
+      "href": "#arsenal-matrix",
+      "isLast": false
+    },
+    {
+      "id": "03",
+      "label": "03_BAUNACHWEIS",
+      "href": "#proof-of-build",
+      "isLast": false
+    },
+    {
+      "id": "04",
+      "label": "04_DER_INGENIEUR",
+      "href": "#the-spark",
+      "isLast": false
+    },
+    {
+      "id": "05",
+      "label": "05_BEREITSTELLUNGS_INIT",
+      "href": "#deployment-initiation",
+      "isLast": true
+    }
+  ]
+}
