@@ -48,6 +48,33 @@ const LatencyHeartbeatCard = () => {
   );
 };
 
+const IngestionVelocityCard = () => {
+  const t = useTranslations('axiom.telemetry');
+  const barWidths = ['w-[95%]', 'w-[75%]', 'w-[65%]', 'w-[55%]', 'w-[48%]'];
+
+  return (
+    <StaggerItem variant="rise" className="flex-1">
+      <div className="flex h-full flex-col justify-between gap-4 rounded-2xl border border-white/10 bg-black p-6 font-mono text-xs">
+        <span className="font-bold text-white uppercase">[ {t('velocity')} ]</span>
+        <div className="flex flex-col gap-2.5">
+          {barWidths.map((w, i) => (
+            <div key={w} className="flex items-center gap-3">
+              <span className="w-3 text-zinc-500">{i + 1}</span>
+              <div className="h-4 flex-1 rounded-xs bg-white/5">
+                <div className={`h-full rounded-xs bg-primary-signal ${w}`} />
+              </div>
+            </div>
+          ))}
+        </div>
+        <div className="flex items-center justify-between border-t border-white/5 pt-3 text-[11px] text-primary-signal">
+          <span>{t('batchSize')}</span>
+          <span>{t('flushInt')}</span>
+        </div>
+      </div>
+    </StaggerItem>
+  );
+};
+
 export const AxiomTelemetrySection = () => {
   const t = useTranslations('axiom.telemetry');
 
@@ -63,6 +90,9 @@ export const AxiomTelemetrySection = () => {
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <LatencyHeartbeatCard />
+          </div>
+          <div className="lg:col-span-5">
+            <IngestionVelocityCard />
           </div>
         </div>
       </Stagger>
