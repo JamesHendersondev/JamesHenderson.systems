@@ -1,6 +1,10 @@
 import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
-import { AxiomHero, AxiomThesisSection } from '@/features/case-studies/axiom/index';
+import {
+  AxiomHero,
+  AxiomMotherboardSection,
+  AxiomThesisSection,
+} from '@/features/case-studies/axiom/index';
 
 export async function generateMetadata({
   params,
@@ -19,9 +23,10 @@ export async function generateMetadata({
 const AxiomCorePage = () => {
   return (
     <main className="relative flex min-h-dvh w-full flex-col items-center bg-black px-4 pt-24 pb-20 text-white sm:pt-28 md:pt-32 lg:px-8">
-      <div className="mx-auto flex w-full max-w-7xl flex-col gap-16">
+      <div className="mx-auto flex w-full max-w-7xl flex-col gap-16 sm:gap-20">
         <AxiomHero />
         <AxiomThesisSection />
+        <AxiomMotherboardSection />
       </div>
     </main>
   );
