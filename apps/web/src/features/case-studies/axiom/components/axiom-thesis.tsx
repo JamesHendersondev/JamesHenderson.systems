@@ -32,6 +32,7 @@ const ThesisCard = ({ children }: ThesisCardProps) => (
 export const AxiomThesisSection = () => {
   const t = useTranslations('axiom.thesis');
   const edgeTags = t.raw('cards.edge.tags') as readonly string[];
+  const ormTags = t.raw('cards.orm.tags') as readonly string[];
 
   return (
     <section
@@ -65,6 +66,39 @@ export const AxiomThesisSection = () => {
               </div>
               <div className="flex flex-wrap gap-1.5">
                 {edgeTags.map((tag) => (
+                  <span
+                    key={tag}
+                    className="rounded-sm border border-white/10 px-2 py-0.5 font-mono text-[9px] font-semibold text-zinc-400 uppercase"
+                  >
+                    [ {tag} ]
+                  </span>
+                ))}
+              </div>
+            </div>
+          </ThesisCard>
+
+          <ThesisCard>
+            <div className="flex flex-col gap-4">
+              <div className="flex items-center justify-between border-b border-white/5 pb-3">
+                <span className="font-mono text-[10px] text-zinc-500 uppercase tracking-wider">
+                  {t('cards.orm.id')}
+                </span>
+                <StatusBeacon variant="primary" size="sm" />
+              </div>
+              <h3 className="font-clash text-2xl font-bold uppercase text-white sm:text-3xl leading-snug">
+                {t('cards.orm.title')}
+              </h3>
+              <p className="font-sans text-xs leading-relaxed text-zinc-300 sm:text-sm">
+                {t('cards.orm.desc')}
+              </p>
+            </div>
+            <div className="flex flex-col gap-4 border-t border-white/5 pt-4">
+              <div className="flex items-center justify-between font-mono text-xs">
+                <span className="text-zinc-500 uppercase">BENCHMARK:</span>
+                <span className="font-bold text-status-success">{t('cards.orm.metric')}</span>
+              </div>
+              <div className="flex flex-wrap gap-1.5">
+                {ormTags.map((tag) => (
                   <span
                     key={tag}
                     className="rounded-sm border border-white/10 px-2 py-0.5 font-mono text-[9px] font-semibold text-zinc-400 uppercase"
