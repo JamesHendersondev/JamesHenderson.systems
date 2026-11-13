@@ -113,6 +113,35 @@ const MemoryFootprintCard = () => {
   );
 };
 
+const SecurityComplianceCard = () => {
+  const t = useTranslations('axiom.telemetry');
+
+  return (
+    <StaggerItem variant="rise" className="flex-1">
+      <div className="flex h-full flex-col justify-between gap-4 rounded-2xl border border-white/10 bg-black p-6 font-mono text-xs leading-relaxed">
+        <span className="font-bold text-white uppercase">[ {t('compliance')} ]</span>
+        <div className="flex flex-col gap-3 py-2 text-[11px]">
+          <div className="flex flex-wrap items-baseline gap-2">
+            <span className="font-bold text-status-success">[ 08:15:17 ]</span>
+            <span className="text-zinc-300">&gt; KMS_ROTATION_SUCCESSFUL</span>
+          </div>
+          <div className="flex flex-wrap items-baseline gap-2">
+            <span className="font-bold text-status-success">[ 08:15:18 ]</span>
+            <span className="text-zinc-300">&gt; PASETO_V4_TOKEN_ISSUED [ KID: 0xAF4 ]</span>
+          </div>
+          <div className="flex flex-wrap items-baseline gap-2">
+            <span className="font-bold text-status-success">[ 08:15:19 ]</span>
+            <span className="text-zinc-300">&gt; CLICKHOUSE_BATCH_COMMIT [ 1000 ROWS ]</span>
+          </div>
+        </div>
+        <div className="border-t border-white/5 pt-2 text-[10px] text-zinc-500">
+          LOG_INGESTION_STATUS: CONTINUOUS_STREAM
+        </div>
+      </div>
+    </StaggerItem>
+  );
+};
+
 export const AxiomTelemetrySection = () => {
   const t = useTranslations('axiom.telemetry');
 
@@ -134,6 +163,9 @@ export const AxiomTelemetrySection = () => {
           </div>
           <div className="lg:col-span-4">
             <MemoryFootprintCard />
+          </div>
+          <div className="lg:col-span-8">
+            <SecurityComplianceCard />
           </div>
         </div>
       </Stagger>
