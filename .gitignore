@@ -1,3 +1,4 @@
+# filepath: .gitignore
 # Dependencies & Package Managers
 node_modules/
 .pnpm-store/
@@ -54,11 +55,12 @@ Desktop.ini
 # Local Developer Scratchpad
 .local/
 
-# Web Public Assets (Whitelist essential production assets)
+# Web Public Assets (Air-gap personal media and PDFs; track typography and UI vectors)
 apps/web/public/*
-!apps/web/public/.gitkeep
+!apps/web/public/fonts/
 !apps/web/public/fonts/**
+!apps/web/public/icon/
 !apps/web/public/icon/**
-!apps/web/public/images/**
 !apps/web/public/logo.svg
-!apps/web/public/James_Armstrong_Resume.pdf
+apps/web/src/app/favicon.ico
+apps/web/src/app/icon.png
