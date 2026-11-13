@@ -2,9 +2,9 @@
 
 import * as m from 'motion/react-m';
 import Image from 'next/image';
+import { useTranslations } from 'next-intl';
 import { MOTION_EASE, Stagger, StaggerItem } from '@/components/providers/motion-primitives';
 import { AnimatedBorder, SectionHeader, StatusBeacon } from '@/components/ui';
-import { useContent } from '@/content';
 
 interface ProjectLogEntry {
   readonly tag: string;
@@ -332,7 +332,7 @@ const SectorRail = () => (
 );
 
 export const ProofOfBuildSection = () => {
-  const content = useContent();
+  const t = useTranslations('landing.proofOfBuild.header');
 
   return (
     <section
@@ -344,8 +344,8 @@ export const ProofOfBuildSection = () => {
       <Stagger trigger="view" className="flex flex-col gap-10">
         <SectionHeader
           align="right"
-          title={content.proofOfBuild.header.title}
-          subtitle={content.proofOfBuild.header.subtitle}
+          title={t('title')}
+          subtitle={t('subtitle')}
           status={<HeaderProbe />}
         />
         <div className="relative flex w-full flex-col gap-6 lg:pl-28 xl:pl-36">
