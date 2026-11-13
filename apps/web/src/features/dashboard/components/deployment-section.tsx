@@ -1,9 +1,9 @@
 'use client';
 
+import { useTranslations } from 'next-intl';
 import * as React from 'react';
 import { Stagger, StaggerItem } from '@/components/providers/motion-primitives';
 import { HoldButton, SectionHeader } from '@/components/ui';
-import { useContent } from '@/content';
 
 interface TelemetryRowProps {
   readonly label: string;
@@ -105,7 +105,8 @@ const ProtocolStep = ({ step, title, description }: ProtocolStepProps) => (
 
 export const DeploymentInitiationSection = () => {
   const [isSecured, setIsSecured] = React.useState<boolean>(false);
-  const content = useContent();
+  const t = useTranslations('landing.deployment');
+  const steps = t.raw('steps') as readonly ProtocolStepProps[];
 
   return (
     <section
@@ -116,9 +117,9 @@ export const DeploymentInitiationSection = () => {
       <Stagger trigger="view" className="flex flex-col gap-10">
         <SectionHeader
           align="center"
-          title={content.deployment.header.title}
+          title={t('header.title')}
           titleClassName="text-[clamp(1.35rem,6.2vw,4.5rem)] leading-none tracking-tight"
-          subtitle={content.deployment.header.subtitle}
+          subtitle={t('header.subtitle')}
           subtitleClassName="text-text-dim font-mono"
         />
 
@@ -131,21 +132,17 @@ export const DeploymentInitiationSection = () => {
               <div className="flex flex-col gap-6">
                 <div className="flex items-center justify-between font-mono text-xs">
                   <span className="font-semibold text-primary-signal uppercase">
-                    {content.deployment.telemetry.header}
+                    {t('telemetry.header')}
                   </span>
                   <span className="font-bold text-status-success uppercase">
-                    {content.deployment.telemetry.online}
+                    {t('telemetry.online')}
                   </span>
                 </div>
                 <div className="flex flex-col gap-4">
-                  <TelemetryRow label={content.deployment.telemetry.commits} value="1,204" />
-                  <TelemetryRow label={content.deployment.telemetry.latency} value="12MS" />
-                  <TelemetryRow label={content.deployment.telemetry.alignment} value="100%" />
-                  <TelemetryRow
-                    label={content.deployment.telemetry.status}
-                    value="ONLINE"
-                    isSuccess
-                  />
+                  <TelemetryRow label={t('telemetry.commits')} value="1,204" />
+                  <TelemetryRow label={t('telemetry.latency')} value="12MS" />
+                  <TelemetryRow label={t('telemetry.alignment')} value="100%" />
+                  <TelemetryRow label={t('telemetry.status')} value="ONLINE" isSuccess />
                 </div>
               </div>
 
@@ -155,16 +152,16 @@ export const DeploymentInitiationSection = () => {
             <div className="flex flex-col justify-between gap-8 lg:col-span-7">
               <div className="flex flex-col gap-5">
                 <TerminalInput
-                  label={content.deployment.form.identifier}
-                  placeholder={content.deployment.form.identifierPlaceholder}
+                  label={t('form.identifier')}
+                  placeholder={t('form.identifierPlaceholder')}
                 />
                 <TerminalInput
-                  label={content.deployment.form.returnAddress}
-                  placeholder={content.deployment.form.returnAddressPlaceholder}
+                  label={t('form.returnAddress')}
+                  placeholder={t('form.returnAddressPlaceholder')}
                 />
                 <TerminalInput
-                  label={content.deployment.form.payload}
-                  placeholder={content.deployment.form.payloadPlaceholder}
+                  label={t('form.payload')}
+                  placeholder={t('form.payloadPlaceholder')}
                   isTextarea
                 />
               </div>
@@ -173,30 +170,22 @@ export const DeploymentInitiationSection = () => {
                 <HoldButton
                   onComplete={() => setIsSecured(true)}
                   holdDurationMs={1500}
-                  primaryLabel={
-                    isSecured
-                      ? content.deployment.form.buttonSecured
-                      : content.deployment.form.button
-                  }
-                  subLabel={
-                    isSecured
-                      ? content.deployment.form.buttonSecuredSub
-                      : content.deployment.form.buttonSub
-                  }
+                  primaryLabel={isSecured ? t('form.buttonSecured') : t('form.button')}
+                  subLabel={isSecured ? t('form.buttonSecuredSub') : t('form.buttonSub')}
                 />
               </div>
             </div>
           </div>
 
           <div className="mt-10 flex flex-col gap-3 border-t border-white/10 pt-8 lg:flex-row lg:items-center">
-            {content.deployment.steps.map((stepItem, idx) => (
+            {steps.map((stepItem, idx) => (
               <React.Fragment key={stepItem.step}>
                 <ProtocolStep
                   step={stepItem.step}
                   title={stepItem.title}
                   description={stepItem.description}
                 />
-                {idx < content.deployment.steps.length - 1 && (
+                {idx < steps.length - 1 && (
                   <span className="hidden font-mono text-xs text-primary-signal lg:inline">
                     &gt;
                   </span>
