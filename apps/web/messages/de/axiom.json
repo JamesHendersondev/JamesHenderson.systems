@@ -72,5 +72,28 @@
         "desc": "Hochkardinales Audit-Log-Streaming mit OpenTelemetry-Verfolgung."
       }
     }
+  },
+  "security": {
+    "boundaryTag": "SICHERHEITSGRENZE: V8_ISOLAT_WAND",
+    "auditTitle": "AUDIT_PROTOKOLL: SICHERHEITSDURCHSETZUNG",
+    "auditLines": [
+      "Ed25519 Signatur-Verifizierung",
+      "PASETO v4 Zustandslose Nutzlast",
+      "Atomare Uhrentoleranz: 1m"
+    ]
+  },
+  "telemetry": {
+    "header": {
+      "title": "LIVE_EDGE_TELEMETRIE",
+      "subtitle": "[ DATENSTROM: ECHTZEIT_BEOBACHTBARKEIT // QUELLE: CLICKHOUSE ]"
+    },
+    "latency": "GLOBALE_LATENZ_HERZSCHLAG",
+    "velocity": "DATENAUFNAHME_GESCHWINDIGKEIT",
+    "batchSize": "STAPELGRÖSSE: 1000_ZEILEN",
+    "flushInt": "FLUSH_INTERVALL: 5000MS",
+    "memory": "SPEICHER_FUSSABDRUCK",
+    "proxyStream": "ZERO-BYTE PROXING STREAM EFFIZIENZ",
+    "heapDelta": "HEAP_DELTA: <30MB",
+    "compliance": "SICHERHEITS_COMPLIANCE_PROTOKOLL"
   }
 }
