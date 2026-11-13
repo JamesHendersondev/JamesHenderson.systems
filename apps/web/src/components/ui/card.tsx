@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { cn } from '../utils/cn';
+import { cn } from './cn';
 
 export interface CardProps extends React.HTMLAttributes<HTMLDivElement> {
   variant?: 'default' | 'interactive' | 'terminal' | 'subtle';
@@ -13,19 +13,15 @@ export const Card = React.forwardRef<HTMLDivElement, CardProps>(
         ref={ref}
         className={cn(
           'relative overflow-hidden rounded-2xl border font-sans text-(--color-text-high,#FFFFFF) transition-all duration-150 ease-out',
-
           'bg-black border-(--color-border-default,#27272A) shadow-[0_8px_32px_rgba(0,0,0,0.8)]',
-
           variant === 'interactive' && [
             'cursor-pointer',
             'hover:border-(--color-primary-signal,#2E5BFF) hover:shadow-[0_0_25px_rgba(46,91,255,0.18)] hover:-translate-y-0.5',
             'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--color-primary-signal,#2E5BFF)',
             'active:translate-y-0 active:scale-[0.99]',
           ],
-
           variant === 'terminal' && 'bg-black border-(--color-border-subtle,#1E1E22) font-mono',
           variant === 'subtle' && 'bg-black border-(--color-border-subtle,#1E1E22)',
-
           className,
         )}
         {...props}

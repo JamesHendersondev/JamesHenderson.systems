@@ -1,5 +1,5 @@
 import type * as React from 'react';
-import { cn } from '../utils/cn';
+import { cn } from './cn';
 
 export interface StatusBeaconProps extends React.HTMLAttributes<HTMLDivElement> {
   variant?: 'primary' | 'success' | 'warning' | 'error';

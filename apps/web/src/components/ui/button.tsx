@@ -1,11 +1,10 @@
 import { Slot } from '@radix-ui/react-slot';
 import { cva, type VariantProps } from 'class-variance-authority';
 import * as React from 'react';
-import { cn } from '../utils/cn';
+import { cn } from './cn';
 
 const buttonVariants = cva(
   'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg font-mono text-sm font-medium transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--color-primary-signal,#2E5BFF) focus-visible:ring-offset-2 focus-visible:ring-offset-black disabled:pointer-events-none disabled:opacity-40 disabled:bg-(--color-border-default,#27272A) disabled:text-(--color-text-muted,#888888) active:scale-[0.98]',
-
   {
     variants: {
       variant: {
@@ -17,7 +16,6 @@ const buttonVariants = cva(
           'bg-transparent text-(--color-text-muted,#888888) hover:bg-(--color-bg-surface-hover,#18181B) hover:text-(--color-text-high,#FFFFFF)',
         danger:
           'bg-(--color-status-error,#EF4444) text-white hover:bg-red-600 hover:shadow-[0_0_15px_rgba(239,68,68,0.25)]',
-
         terminal:
           'bg-black border border-(--color-border-default,#27272A) text-(--color-primary-signal,#2E5BFF) hover:border-(--color-primary-signal,#2E5BFF) hover:text-white',
         icon: 'h-10 w-10 p-0 rounded-xl bg-black border border-(--color-border-default,#27272A) text-(--color-primary-signal,#2E5BFF) hover:border-(--color-primary-signal,#2E5BFF) hover:shadow-[0_0_15px_rgba(46,91,255,0.2)]',
