@@ -17,7 +17,7 @@ const lanIPv4s = (): string[] => {
 };
 
 const nextConfig: NextConfig = {
-  transpilePackages: ['@acme/ui', '@acme/contracts', '@acme/utils'],
+  transpilePackages: ['@acme/contracts', '@acme/utils'],
   reactCompiler: true,
   experimental: {
     useTypeScriptCli: true,
