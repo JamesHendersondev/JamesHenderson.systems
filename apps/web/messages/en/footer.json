@@ -1,0 +1,44 @@
+{
+  "rootDirectoryTitle": "[ ROOT_DIRECTORY ]",
+  "serverRoutingTitle": "[ SERVER_ROUTING_NODE ]",
+  "systemEndpointsTitle": "[ SYSTEM_ENDPOINTS ]",
+  "corePowerStateTitle": "[ CORE_POWER_STATE ]",
+  "dnsResolution": "SECURE // EDGE_HONO",
+  "certificate": "SHA256_VERIFIED",
+  "gatewayStatus": "ACTIVE",
+  "systemIntegrity": "NOMINAL_100%",
+  "systemCoreOffline": "[ SYSTEM_CORE: OFFLINE_STANDBY ]",
+  "allEnginesSecured": "ALL ENGINES SECURED.",
+  "nodes": [
+    {
+      "id": "01",
+      "label": "01_COMMAND_CENTER",
+      "href": "#biometric-overview",
+      "isLast": false
+    },
+    {
+      "id": "02",
+      "label": "02_THE_ARSENAL",
+      "href": "#arsenal-matrix",
+      "isLast": false
+    },
+    {
+      "id": "03",
+      "label": "03_PROOF_OF_BUILD",
+      "href": "#proof-of-build",
+      "isLast": false
+    },
+    {
+      "id": "04",
+      "label": "04_THE_ENGINEER",
+      "href": "#the-spark",
+      "isLast": false
+    },
+    {
+      "id": "05",
+      "label": "05_DEPLOYMENT_INIT",
+      "href": "#deployment-initiation",
+      "isLast": true
+    }
+  ]
+}
