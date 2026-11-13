@@ -31,14 +31,18 @@ const clashGrotesk = localFont({
   display: 'swap',
 });
 
+function isValidLocale(locale: string): locale is (typeof routing.locales)[number] {
+  return routing.locales.includes(locale as (typeof routing.locales)[number]);
+}
+
 export async function generateMetadata({
   params,
 }: {
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const { locale } = await params;
-  if (!routing.locales.includes(locale as 'en' | 'de')) {
-    return {};
+  if (!isValidLocale(locale)) {
+    notFound();
   }
 
   const t = await getTranslations({ locale, namespace: 'site' });
@@ -66,7 +70,7 @@ interface RootLayoutProps {
 export default async function RootLayout({ children, params }: RootLayoutProps) {
   const { locale } = await params;
 
-  if (!routing.locales.includes(locale as 'en' | 'de')) {
+  if (!isValidLocale(locale)) {
     notFound();
   }
 

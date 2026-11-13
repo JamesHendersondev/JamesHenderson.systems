@@ -18,7 +18,7 @@ const ErrorBoundary = ({ error, reset }: ErrorProps) => {
   return (
     <main className="flex min-h-[65vh] w-full flex-col items-center justify-center px-4 py-12 text-center font-mono sm:py-16">
       <div className="flex w-full max-w-sm flex-col items-center gap-5 sm:max-w-md sm:gap-6">
-        <div className="inline-flex items-center gap-2 rounded-lg border border-status-error/40 bg-surface-elevated px-3 py-1 text-[11px] text-status-error sm:text-xs">
+        <div className="inline-flex items-center gap-2 rounded-lg border border-status-error/40 bg-black px-3 py-1 text-[11px] text-status-error sm:text-xs">
           <span className="h-1.5 w-1.5 rounded-full bg-status-error animate-ping" />
           <span>[ STATUS: 500_KERNEL_PANIC ]</span>
         </div>

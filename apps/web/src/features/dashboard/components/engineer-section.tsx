@@ -13,9 +13,9 @@ interface SystemArchitectLogType {
 }
 
 const renderText = (text: string) => {
-  return text.split(/(<B>[\s\S]*?<\/B>)/g).map((part) => {
-    if (part.startsWith('<B>') && part.endsWith('</B>')) {
-      const content = part.slice(3, -4);
+  return text.split(/(<bold>[\s\S]*?<\/bold>)/g).map((part) => {
+    if (part.startsWith('<bold>') && part.endsWith('</bold>')) {
+      const content = part.slice(6, -7);
       return (
         <strong key={`bold-${content}`} className="font-extrabold text-white">
           {content}

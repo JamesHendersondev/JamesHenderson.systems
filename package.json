@@ -6,10 +6,11 @@
   "scripts": {
     "dev": "turbo run dev",
     "build": "turbo run build",
+    "test": "turbo run test",
     "check": "biome check .",
     "fix": "biome check --write .",
     "typecheck": "turbo run typecheck",
-    "verify": "turbo run typecheck && biome check . && oxlint --config .oxlintrc.json . && sherif && knip && secretlint \"**/*\"",
+    "verify": "turbo run typecheck && turbo run test && biome check . && oxlint --config .oxlintrc.json . && sherif && knip && secretlint \"**/*\"",
     "lint:oxlint": "oxlint --config .oxlintrc.json .",
     "lint:sherif": "sherif",
     "lint:packages": "turbo run lint:publint",

@@ -67,10 +67,16 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     { className, variant, size, asChild = false, isLoading = false, disabled, children, ...props },
     ref,
   ) => {
-    const Comp = asChild ? Slot : 'button';
+    if (asChild) {
+      return (
+        <Slot ref={ref} className={cn(buttonVariants({ variant, size, className }))} {...props}>
+          {children}
+        </Slot>
+      );
+    }
 
     return (
-      <Comp
+      <button
         ref={ref}
         disabled={disabled || isLoading}
         className={cn(buttonVariants({ variant, size, className }))}
@@ -80,7 +86,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
         <span className={cn('inline-flex items-center gap-2', isLoading && 'opacity-80')}>
           {children}
         </span>
-      </Comp>
+      </button>
     );
   },
 );
