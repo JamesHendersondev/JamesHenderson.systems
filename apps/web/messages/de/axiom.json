@@ -17,63 +17,78 @@
     "analytics": "ANALYTIK: CLICKHOUSE_SPALTENBASIERT"
   },
   "thesis": {
-    "header": {
-      "title": "DIE_TECHNISCHE_THESE",
-      "subtitle": "[ SPEZ: FÄHIGKEIT_STATT_NOTWENDIGKEIT ]"
+    "eyebrow": "DIE TECHNISCHE THESE",
+    "headline": "Fähigkeit statt Notwendigkeit",
+    "intro": {
+      "p1": "Das Axiom-Projekt entstand, um eine konkrete Frage zu beantworten: <bold>Was passiert, wenn Standard-Infrastruktur unter Druck gerät?</bold>",
+      "p2": "Mein vorheriges Projekt, Sonderix, war ein modularer Monolith. Es bewies, dass ich eine sichere Enterprise-REST-API entwickeln kann. Doch es warf tiefere Fragen über verteilte Systeme auf: Was passiert mit der Datenkonsistenz bei Verbindungsabbrüchen? Wie validieren globale Systeme Sitzungen ohne Latenznachteil?",
+      "p3": "Um diese Fragen zu beantworten, verließ ich die Sicherheit des Monolithen und ging an die Edge."
     },
-    "cards": {
-      "edge": {
-        "id": "ARCH_01 // LATENZ_OPTIMIERT",
-        "title": "VERTEILTE EDGE VS ZENTRALER MONOLITH",
-        "desc": "Zentrale Auth-Monolithen erzeugen 120ms regionale Transaktionslatenzen. Axiom validiert Sitzungen global in Cloudflare V8-Isolaten in unter 18ms.",
-        "metric": "P95_LATENZ: 18ms",
-        "tags": ["HONO_EDGE", "V8_ISOLATE", "ANYCAST_CDN"]
+    "migration": {
+      "monolith": {
+        "tag": "[ ARCHITEKTUR: MODULARER MONOLITH ]",
+        "stack": "Node.js // Express // Prisma"
       },
+      "edge": {
+        "tag": "[ ARCHITEKTUR: VERTEILTE EDGE ]",
+        "stack": "Cloudflare Workers // Hono // Drizzle"
+      }
+    },
+    "comparisons": {
       "orm": {
-        "id": "DB_02 // SPEICHER_ISOLIERUNG",
-        "title": "DRIZZLE ORM VS PRISMA-ENGINE",
-        "desc": "Prismas C++ Query-Engine überschreitet das 128MB Isolat-Speicherlimit. Drizzle kompiliert reines SQL über Neon HTTP-Pooling mit unter 12MB RAM.",
-        "metric": "SPEICHERBEDARF: <15MB",
-        "tags": ["DRIZZLE_ORM", "NEON_POSTGRES", "KEINE_BINÄRDATEI"]
+        "text": "Während Prisma eine unübertroffene Developer Experience (DX) bietet, kollidiert seine C++ Query-Engine mit V8-Isolat-Grenzen. Ich migrierte zu Drizzle ORM, um Rohabfrage-Performance zu maximieren und das 128MB Speicherlimit einzuhalten. Ich habe DX bewusst geopfert, um Ausführungsgeschwindigkeit zu priorisieren.",
+        "badge1": "DX: Prisma > Drizzle",
+        "badge2": "Performance: Drizzle > Prisma"
       },
       "crypto": {
-        "id": "SEC_03 // ASYMMETRISCHE_KRYPTO",
-        "title": "PASETO V4 VS VERALTETE JWTS",
-        "desc": "JWT leidet unter Algorithmen-Confusion und schwachen 'none'-Chiffren. PASETO v4 erzwingt asymmetrische Ed25519-Signaturverfahren auf Protokollebene.",
-        "metric": "CHIFFRE: ED25519_V4",
-        "tags": ["PASETO_V4", "ED25519", "KEINE_JWT_SCHWÄCHEN"]
+        "text": "JWTs sind flexibel, aber diese Flexibilität ist eine Schwachstelle. Sie erfordern Konfigurationsaufwand gegen 'alg: none'-Angriffe. Ich wählte PASETO v4 (Public), weil es durch sein Design sicher ist. Es erzwingt moderne Ed25519-Kryptografie und eliminiert Angriffsvektoren vollständig.",
+        "jwtTag": "[ VERALTET: JWT_STANDARD ]",
+        "pasetoTag": "[ MODERN: PASETO_V4_PUBLIC ]",
+        "status": "SICHERE_VERSION_GESPERRT_ED25519"
       }
+    },
+    "manifesto": {
+      "quote": "Bei diesem Projekt geht es nicht um Notwendigkeit. Es geht um Fähigkeit.",
+      "p1": "Ich weiß, dass eine typische SaaS-Anwendung kein WASM-optimiertes Argon2id an der Edge oder ein eigenes Key-Management mit Ed25519 benötigt. Viele dieser Implementierungen sind für den Standardfall bewusst überdimensioniert.",
+      "p2": "Aber Axiom wurde nicht gebaut, um Standard zu sein. Es ist eine technische These. Ich habe diese Muster von Grund auf entworfen, um meine Fähigkeit zu beweisen, mich in komplexe Paradigmen einzuarbeiten und auf Senior-Niveau abzuliefern. Es ist der physische Beweis meiner technischen Bandbreite."
     }
   },
   "motherboard": {
     "header": {
       "title": "SYSTEM_MOTHERBOARD",
-      "subtitle": "[ ARCHITEKTUR: V8_ISOLATE_TOPOLOGIE // SPEZ: 2026_EDGE ]"
+      "subtitle": "[ ARCHITEKTUR: VERTEILTE_EDGE_TOPOLOGIE // SPEZ: 2026_V8 ]"
     },
-    "stages": {
-      "ingress": {
-        "tag": "STUFE_01 // INGRESS",
-        "title": "ANYCAST EDGE GATEWAY",
-        "desc": "TLS-Terminierung und DDoS-Schutz an über 330 Cloudflare-Standorten."
-      },
-      "isolate": {
-        "tag": "STUFE_02 // BERECHNUNG",
-        "title": "HONO V8 ISOLAT-KAMMER",
-        "desc": "Zustandslose PASETO-Verifizierung in unter 1ms Ausführungszeit."
-      },
-      "persistence": {
-        "tag": "STUFE_03 // SPEICHERUNG",
-        "title": "NEON POSTGRES POOL",
-        "desc": "Serverlose Transaktionsschreibvorgänge mit automatischer Verzweigung."
-      },
-      "telemetry": {
-        "tag": "STUFE_04 // BEOBACHTBARKEIT",
-        "title": "CLICKHOUSE SPALTEN-SENKE",
-        "desc": "Hochkardinales Audit-Log-Streaming mit OpenTelemetry-Verfolgung."
-      }
+    "ingress": {
+      "tag": "PORT_01 // INGRESS_GATEWAY",
+      "title": "ANYCAST EDGE GATEWAY",
+      "desc": "Globales Anycast-Routing über mehr als 330 Cloudflare-Edge-Knoten. TLS 1.3-Terminierung und DDoS-Schutz in unter 2ms."
+    },
+    "isolate": {
+      "tag": "CORE_02 // ISOLAT_AUSFÜHRUNG",
+      "title": "HONO_V8_ISOLAT_KAMMER",
+      "desc": "Ausführungsumgebung ohne Kaltstarts. Erzwingt strikte 128MB RAM-Grenzen und validiert PASETO-Token ohne Node.js-Laufzeitbindungen."
+    },
+    "redis": {
+      "tag": "BUS_03A // EVENT_STROM",
+      "title": "REDIS_EPHEMERAL",
+      "desc": "Transaktions-Outbox-Broker mit Latenzen unter einer Millisekunde über Upstash Redis Streams."
+    },
+    "postgres": {
+      "tag": "BUS_03B // RELATIONALER_SPEICHER",
+      "title": "POSTGRES_CORE",
+      "desc": "Neon Serverless PostgreSQL über Drizzle ORM HTTP-Pooling mit ACID-Transaktionen."
+    },
+    "analytics": {
+      "tag": "DRAIN_04 // BEOBACHTBARKEIT",
+      "title": "CLICKHOUSE_ANALYTIK_SENKE",
+      "desc": "Asynchrone spaltenbasierte Log-Senke zur Erfassung hochkardinaler Sicherheitsereignisse."
     }
   },
   "security": {
+    "header": {
+      "title": "SICHERHEITSDURCHSETZUNG",
+      "subtitle": "[ V8_ISOLAT_WAND // KRYPTOGRAFISCHE_GRENZE ]"
+    },
     "boundaryTag": "SICHERHEITSGRENZE: V8_ISOLAT_WAND",
     "auditTitle": "AUDIT_PROTOKOLL: SICHERHEITSDURCHSETZUNG",
     "auditLines": [
