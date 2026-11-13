@@ -35,6 +35,42 @@ const DependencyCruiserCard = () => (
   </div>
 );
 
+const TokenServiceCard = () => (
+  <div className="relative z-10 w-full max-w-xl rounded-2xl border border-white/10 bg-black/95 p-5 sm:p-7 font-mono text-xs shadow-2xl">
+    <div className="mb-4 flex items-center justify-between border-b border-white/10 pb-3">
+      <span className="font-semibold text-primary-signal">token.service.ts</span>
+      <span className="text-[10px] text-zinc-500">[ ED25519_PUBLIC ]</span>
+    </div>
+
+    <pre className="overflow-x-auto text-[11px] leading-relaxed text-zinc-300">
+      <span className="text-zinc-500">
+        {`/**
+ * AXIOM_CRYPTO_CORE // TOKEN_VERIFICATION
+ * PROTOCOL: PASETO_V4_PUBLIC (Ed25519)
+ */`}
+      </span>
+      {'\n'}
+      <span className="text-primary-signal">async verifyToken</span>
+      {'(token: string): '}
+      <span className="text-sky-400">{'Promise<UserPayload>'}</span>
+      {" {\n  const parts = token.split('.');\n"}
+      {'  if (parts.length !== 4) {\n    '}
+      <span className="text-status-error">{"throw new BaseError('Invalid Token Structure');"}</span>
+      {'\n  }\n\n  const footer = parts[3];\n  const decoded = '}
+      <span className="text-primary-signal">new TextDecoder</span>
+      {
+        '().decode(base64url.decode(footer));\n  const parsed = JSON.parse(decoded);\n\n  const payload = await '
+      }
+      <span className="text-sky-400">V4.verify</span>
+      {
+        '(token, publicKey, {\n    issuer: this.issuer,\n    audience: this.audience,\n    clockTolerance: '
+      }
+      <span className="text-status-success">"'1m'"</span>
+      {',\n  });\n  return payload as UserPayload;\n}'}
+    </pre>
+  </div>
+);
+
 export const AxiomSecuritySection = () => {
   const t = useTranslations('axiom.security');
 
@@ -46,6 +82,7 @@ export const AxiomSecuritySection = () => {
     >
       <div className="relative mx-auto flex min-h-[580px] w-full max-w-6xl items-center justify-start overflow-hidden rounded-3xl p-4 sm:p-8">
         <DependencyCruiserCard />
+        <TokenServiceCard />
       </div>
 
       <div className="relative flex items-center justify-center">
