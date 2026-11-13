@@ -3,6 +3,7 @@ import { getTranslations } from 'next-intl/server';
 import {
   AxiomHero,
   AxiomMotherboardSection,
+  AxiomSecuritySection,
   AxiomThesisSection,
 } from '@/features/case-studies/axiom/index';
 
@@ -27,9 +28,11 @@ const AxiomCorePage = () => {
         <AxiomHero />
         <AxiomThesisSection />
         <AxiomMotherboardSection />
+        <AxiomSecuritySection />
       </div>
     </main>
   );
 };
 
 export default AxiomCorePage;
+AxiomCorePage;
