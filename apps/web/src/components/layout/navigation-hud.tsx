@@ -9,6 +9,7 @@ import { usePathname } from 'next/navigation';
 import { useLocale, useTranslations } from 'next-intl';
 import * as React from 'react';
 import { MOTION_EASE } from '@/components/providers/motion-primitives';
+import { ScrambleText } from '@/components/ui';
 import { siteConfig } from '@/config/site';
 
 const PILL =
@@ -95,7 +96,7 @@ const NavLinkItem = ({ href, label, active, onNavigate }: NavLinkItemProps) => (
       active ? 'bg-white/6 text-white' : 'text-zinc-500 hover:bg-white/3 hover:text-white'
     }`}
   >
-    <span className="truncate">{label}</span>
+    <ScrambleText text={label} scrambleChars=".:" duration={0.45} className="truncate" />
     {active && (
       <span
         aria-hidden="true"

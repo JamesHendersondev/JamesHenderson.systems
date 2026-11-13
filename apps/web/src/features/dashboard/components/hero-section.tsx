@@ -3,7 +3,13 @@
 import Image from 'next/image';
 import { useTranslations } from 'next-intl';
 import { Reveal, Stagger, StaggerItem } from '@/components/providers/motion-primitives';
-import { CharacterMorph, HighlightText, ShinyText, StatusBeacon } from '@/components/ui';
+import {
+  CharacterMorph,
+  HighlightText,
+  ScrambleText,
+  ShinyText,
+  StatusBeacon,
+} from '@/components/ui';
 import { siteConfig } from '@/config/site';
 
 const NAME_MORPH_TEXTS = [siteConfig.name];
@@ -26,39 +32,48 @@ const HeroBackground = () => (
   </div>
 );
 
-const HeroCornerTelemetry = () => (
-  <>
-    <Reveal
-      decorative
-      y={0}
-      delay={0.35}
-      className="absolute left-4 top-4 font-mono text-[8px] text-text-dim sm:left-6 sm:top-6 sm:text-[9px]"
-    >
-      [SYS_REF: {siteConfig.systemMetadata.sysRef}]
-    </Reveal>
-    <Reveal
-      decorative
-      y={0}
-      delay={0.45}
-      className="absolute right-4 top-4 flex flex-col items-end gap-0.5 font-mono text-[8px] text-primary-signal sm:right-6 sm:top-6 sm:gap-1 sm:text-[9px]"
-    >
-      <span className="flex items-center gap-1.5">
-        <StatusBeacon variant="primary" size="sm" pulse />
-        [SYS_LOAD: {siteConfig.systemMetadata.sysLoad}]
-      </span>
-      <span>[BUFFER: {siteConfig.systemMetadata.buffer}]</span>
-      <span className="hidden sm:inline">[ENCRYPTION: {siteConfig.systemMetadata.encryption}]</span>
-    </Reveal>
-    <Reveal
-      decorative
-      y={0}
-      delay={0.55}
-      className="absolute bottom-4 right-4 hidden font-mono text-[9px] text-text-dim sm:right-6 lg:block"
-    >
-      [LATENCY: {siteConfig.systemMetadata.latency} {'//'} SCALE: {siteConfig.systemMetadata.scale}]
-    </Reveal>
-  </>
-);
+const HeroCornerTelemetry = () => {
+  const tSite = useTranslations('site');
+
+  return (
+    <>
+      <Reveal
+        decorative
+        y={0}
+        delay={0.35}
+        className="absolute left-4 top-4 font-mono text-[8px] text-text-dim sm:left-6 sm:top-6 sm:text-[9px]"
+      >
+        [SYS_REF: {siteConfig.systemMetadata.sysRef}]
+      </Reveal>
+      <Reveal
+        decorative
+        y={0}
+        delay={0.45}
+        className="absolute right-4 top-4 flex flex-col items-end gap-0.5 font-mono text-[8px] text-primary-signal sm:right-6 sm:top-6 sm:gap-1 sm:text-[9px]"
+      >
+        <span className="flex items-center gap-1.5">
+          <StatusBeacon variant="primary" size="sm" pulse />
+          [SYS_LOAD: {siteConfig.systemMetadata.sysLoad}]
+        </span>
+        <span>
+          [BUFFER: <ScrambleText text={tSite('buffer')} duration={0.4} />]
+        </span>
+        <span className="hidden sm:inline">
+          [ENCRYPTION: {siteConfig.systemMetadata.encryption}]
+        </span>
+      </Reveal>
+      <Reveal
+        decorative
+        y={0}
+        delay={0.55}
+        className="absolute bottom-4 right-4 hidden font-mono text-[9px] text-text-dim sm:right-6 lg:block"
+      >
+        [LATENCY: {siteConfig.systemMetadata.latency} {'//'} SCALE:{' '}
+        {siteConfig.systemMetadata.scale}]
+      </Reveal>
+    </>
+  );
+};
 
 const HeroRuler = () => {
   const ticks = ['000', '080', '160', '240', '320', '400', '480', '560', '640', '720', '800'];
@@ -89,25 +104,30 @@ const HeroRuler = () => {
   );
 };
 
-const HeroMobileHeader = () => (
-  <StaggerItem
-    variant="fade"
-    className="flex flex-col gap-1.5 border-b border-white/10 pb-5 lg:hidden"
-  >
-    <CharacterMorph
-      texts={NAME_MORPH_TEXTS}
-      charDuration={0.4}
-      glass
-      className="font-clash text-xl font-semibold tracking-[0.12em] uppercase sm:text-2xl"
-    />
-    <span className="font-mono text-[10px] font-medium tracking-[0.24em] text-text-muted uppercase sm:text-xs">
-      {siteConfig.role}
-    </span>
-  </StaggerItem>
-);
+const HeroMobileHeader = () => {
+  const tSite = useTranslations('site');
+
+  return (
+    <StaggerItem
+      variant="fade"
+      className="flex flex-col gap-1.5 border-b border-white/10 pb-5 lg:hidden"
+    >
+      <CharacterMorph
+        texts={NAME_MORPH_TEXTS}
+        charDuration={0.4}
+        glass
+        className="font-clash text-xl font-semibold tracking-[0.12em] uppercase sm:text-2xl"
+      />
+      <span className="font-mono text-[10px] font-medium tracking-[0.24em] text-text-muted uppercase sm:text-xs">
+        <ScrambleText text={tSite('role')} duration={0.45} />
+      </span>
+    </StaggerItem>
+  );
+};
 
 export const HeroSection = () => {
   const t = useTranslations('landing.hero');
+  const tSite = useTranslations('site');
   const headline = t.raw('headline') as readonly string[];
   const telemetryLogs = t.raw('telemetry.logs') as readonly string[];
 
@@ -140,7 +160,7 @@ export const HeroSection = () => {
               className="rotate-180 font-clash text-3xl font-bold tracking-wider uppercase [writing-mode:vertical-rl]"
             />
             <span className="rotate-180 font-mono text-sm font-medium tracking-widest text-text-muted uppercase [writing-mode:vertical-rl]">
-              {siteConfig.role}
+              <ScrambleText text={tSite('role')} duration={0.45} />
             </span>
           </div>
         </div>
@@ -165,11 +185,11 @@ export const HeroSection = () => {
                 variant="slide"
                 className="whitespace-nowrap font-extrabold text-text-high"
               >
-                {headline[0]}
+                <ScrambleText text={headline[0] ?? ''} duration={0.5} />
               </StaggerItem>
               <StaggerItem variant="slide" className="whitespace-nowrap font-extralight">
                 <ShinyText color="#9a9aa5" shineColor="#ffffff" speed={3} delay={2.5}>
-                  {headline[1]}
+                  <ScrambleText text={headline[1] ?? ''} duration={0.55} />
                 </ShinyText>
               </StaggerItem>
               <StaggerItem
@@ -177,13 +197,13 @@ export const HeroSection = () => {
                 className="whitespace-nowrap font-extrabold text-text-high"
               >
                 <HighlightText variant="underline" color="#2E5BFF" delay={0.9} duration={0.9}>
-                  {headline[2]}
+                  <ScrambleText text={headline[2] ?? ''} duration={0.6} />
                 </HighlightText>
               </StaggerItem>
             </div>
             <StaggerItem variant="fade">
               <p className="max-w-md font-sans text-xs leading-relaxed text-text-muted sm:text-sm md:max-w-lg">
-                {t('description')}
+                <ScrambleText text={t('description')} duration={0.7} />
               </p>
             </StaggerItem>
           </div>

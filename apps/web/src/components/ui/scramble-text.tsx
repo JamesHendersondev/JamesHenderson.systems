@@ -8,76 +8,99 @@ export interface ScrambleTextProps {
   readonly text: string;
   readonly scrambleChars?: string;
   readonly duration?: number;
+  readonly speed?: number;
   readonly className?: string;
   readonly as?: 'span' | 'p' | 'div' | 'h1' | 'h2' | 'h3';
+  readonly preserveWhitespace?: boolean;
 }
 
-const getRandomChar = (chars: string): string => {
-  const idx = Math.floor(Math.random() * chars.length);
-  return chars[idx] ?? '.';
+const getRandomGlyph = (chars: string): string => {
+  const index = Math.floor(Math.random() * chars.length);
+  return chars[index] ?? '.';
 };
 
 export const ScrambleText = ({
   text,
   scrambleChars = '.:',
-  duration = 0.5,
+  duration = 0.9,
+  speed = 0.04,
   className,
   as: Component = 'span',
+  preserveWhitespace = true,
 }: ScrambleTextProps) => {
   const [displayText, setDisplayText] = React.useState<string>(text);
   const reduceMotion = Boolean(useReducedMotion());
   const rafRef = React.useRef<number | null>(null);
-  const prevTextRef = React.useRef<string>(text);
 
   React.useEffect(() => {
-    if (prevTextRef.current === text) return;
-    prevTextRef.current = text;
-
-    if (reduceMotion) {
+    if (reduceMotion || !text) {
       setDisplayText(text);
       return;
     }
 
     const durationMs = duration * 1000;
+    const speedMs = speed * 1000;
     const startTime = performance.now();
     const targetLength = text.length;
 
-    const animate = (currentTime: number) => {
-      const elapsed = currentTime - startTime;
-      const progress = Math.min(elapsed / durationMs, 1);
+    const revealDelays = Array.from({ length: targetLength }, (_, i) => {
+      const positionRatio = targetLength > 1 ? i / (targetLength - 1) : 0;
+      return 0.15 + durationMs * (0.6 * positionRatio + 0.4 * Math.random());
+    });
 
-      let scrambled = '';
+    let lastFlickerTime = 0;
+    const currentChars = Array.from({ length: targetLength }, (_, i) => {
+      const char = text[i];
+      if (preserveWhitespace && char === ' ') return ' ';
+      return getRandomGlyph(scrambleChars);
+    });
+
+    const tick = (now: number) => {
+      const elapsed = now - startTime;
+      let allSettled = true;
+
+      const shouldFlicker = now - lastFlickerTime >= speedMs;
+      if (shouldFlicker) {
+        lastFlickerTime = now;
+      }
+
       for (let i = 0; i < targetLength; i++) {
-        const char = text[i];
-        if (char === ' ') {
-          scrambled += ' ';
+        const targetChar = text[i] ?? '';
+
+        if (preserveWhitespace && targetChar === ' ') {
+          currentChars[i] = ' ';
           continue;
         }
 
-        const charProgressThreshold = (i + 1) / targetLength;
+        const revealAt = revealDelays[i] ?? durationMs;
 
-        if (progress >= charProgressThreshold) {
-          scrambled += char;
+        if (elapsed >= revealAt) {
+          currentChars[i] = targetChar;
         } else {
-          scrambled += getRandomChar(scrambleChars);
+          allSettled = false;
+          if (shouldFlicker) {
+            currentChars[i] = getRandomGlyph(scrambleChars);
+          }
         }
       }
 
-      setDisplayText(scrambled);
+      setDisplayText(currentChars.join(''));
 
-      if (progress < 1) {
-        rafRef.current = requestAnimationFrame(animate);
+      if (!allSettled && elapsed < durationMs + 200) {
+        rafRef.current = requestAnimationFrame(tick);
+      } else {
+        setDisplayText(text);
       }
     };
 
-    rafRef.current = requestAnimationFrame(animate);
+    rafRef.current = requestAnimationFrame(tick);
 
     return () => {
       if (rafRef.current !== null) {
         cancelAnimationFrame(rafRef.current);
       }
     };
-  }, [text, scrambleChars, duration, reduceMotion]);
+  }, [text, scrambleChars, duration, speed, reduceMotion, preserveWhitespace]);
 
   return (
     <Component aria-label={text} className={cn('inline-block whitespace-pre-wrap', className)}>

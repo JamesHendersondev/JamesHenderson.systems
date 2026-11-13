@@ -10,8 +10,9 @@ const isDev = isNode && process.env.NODE_ENV === 'development';
 
 const testStream = {
   write: (msg: string) => {
-    // biome-ignore lint/suspicious/noConsole: Required for Vitest test capture
-    console.log(msg.trim());
+    if (typeof process !== 'undefined' && process.stdout?.write) {
+      process.stdout.write(msg);
+    }
   },
 };
 

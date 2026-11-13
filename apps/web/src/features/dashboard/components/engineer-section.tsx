@@ -42,21 +42,25 @@ const TextSection = ({ subtitle, title, text }: SystemArchitectLogType) => (
   </StaggerItem>
 );
 
-const HeadshotCard = () => (
-  <StaggerItem
-    variant="rise"
-    className="relative aspect-4/5 w-full overflow-hidden rounded-2xl border border-white/10 bg-black shadow-[inset_0px_1px_0px_0px_rgba(255,255,255,0.15)]"
-  >
-    <Image
-      src="/images/james.webp"
-      alt={`${siteConfig.name} - ${siteConfig.role}`}
-      fill
-      sizes="(min-width: 1024px) 35vw, 90vw"
-      priority
-      className="object-cover object-top"
-    />
-  </StaggerItem>
-);
+const HeadshotCard = () => {
+  const tSite = useTranslations('site');
+
+  return (
+    <StaggerItem
+      variant="rise"
+      className="relative aspect-4/5 w-full overflow-hidden rounded-2xl border border-white/10 bg-black shadow-[inset_0px_1px_0px_0px_rgba(255,255,255,0.15)]"
+    >
+      <Image
+        src="/images/james.webp"
+        alt={`${siteConfig.name} - ${tSite('role')}`}
+        fill
+        sizes="(min-width: 1024px) 35vw, 90vw"
+        priority
+        className="object-cover object-top"
+      />
+    </StaggerItem>
+  );
+};
 
 interface ResourceRowProps {
   readonly label: string;
@@ -82,40 +86,44 @@ const ResourceRow = ({ label, href, statusText, showArrow = true }: ResourceRowP
   </a>
 );
 
-const ResourceConnectivityCard = () => (
-  <StaggerItem
-    variant="rise"
-    className="flex flex-col justify-between gap-6 rounded-2xl border border-white/10 bg-black p-5 sm:p-6 font-mono shadow-[inset_0px_1px_0px_0px_rgba(255,255,255,0.15)]"
-  >
-    <div className="flex items-center justify-between text-xs">
-      <span className="text-primary-signal">[SYSTEM_RESOURCE_CONNECTIVITY]</span>
-      <span className="text-text-dim">NODE_LOC: {siteConfig.location.split('//')[0]?.trim()}</span>
-    </div>
+const ResourceConnectivityCard = () => {
+  const tSite = useTranslations('site');
 
-    <div className="flex flex-col gap-5">
-      <ResourceRow
-        label="01 // GITHUB_NODE_INTERFACE"
-        href={siteConfig.links.github}
-        statusText="ACTIVE"
-      />
-      <ResourceRow
-        label="02 // LINKEDIN_NODE_INTERFACE"
-        href={siteConfig.links.linkedin}
-        statusText="ACTIVE"
-      />
-      <ResourceRow
-        label="03 // DATA_PAYLOAD_EXTRACT"
-        href={siteConfig.links.resume}
-        statusText="RESUME.PDF"
-        showArrow={false}
-      />
-    </div>
+  return (
+    <StaggerItem
+      variant="rise"
+      className="flex flex-col justify-between gap-6 rounded-2xl border border-white/10 bg-black p-5 sm:p-6 font-mono shadow-[inset_0px_1px_0px_0px_rgba(255,255,255,0.15)]"
+    >
+      <div className="flex items-center justify-between text-xs">
+        <span className="text-primary-signal">[SYSTEM_RESOURCE_CONNECTIVITY]</span>
+        <span className="text-text-dim">NODE_LOC: {tSite('location').split('//')[0]?.trim()}</span>
+      </div>
 
-    <span className="text-[10px] text-text-dim">
-      SHA256_HASH_AUTH: 8f9a2e1d4c7b8a3f9e2d1c7b8a3f9e2
-    </span>
-  </StaggerItem>
-);
+      <div className="flex flex-col gap-5">
+        <ResourceRow
+          label="01 // GITHUB_NODE_INTERFACE"
+          href={siteConfig.links.github}
+          statusText="ACTIVE"
+        />
+        <ResourceRow
+          label="02 // LINKEDIN_NODE_INTERFACE"
+          href={siteConfig.links.linkedin}
+          statusText="ACTIVE"
+        />
+        <ResourceRow
+          label="03 // DATA_PAYLOAD_EXTRACT"
+          href={siteConfig.links.resume}
+          statusText="RESUME.PDF"
+          showArrow={false}
+        />
+      </div>
+
+      <span className="text-[10px] text-text-dim">
+        SHA256_HASH_AUTH: 8f9a2e1d4c7b8a3f9e2d1c7b8a3f9e2
+      </span>
+    </StaggerItem>
+  );
+};
 
 export const EngineerSection = () => {
   const t = useTranslations('landing.engineer');

@@ -3,6 +3,7 @@
 import type * as React from 'react';
 import { StaggerItem } from '@/components/providers/motion-primitives';
 import { cn } from './cn';
+import { ScrambleText } from './scramble-text';
 
 type SectionHeaderAlign = 'left' | 'center' | 'right';
 
@@ -48,7 +49,7 @@ export const SectionHeader = ({
             titleClassName,
           )}
         >
-          {title}
+          <ScrambleText text={title} duration={0.5} />
         </h2>
       </StaggerItem>
       {subtitle && (
@@ -59,7 +60,7 @@ export const SectionHeader = ({
               subtitleClassName,
             )}
           >
-            {subtitle}
+            <ScrambleText text={subtitle} duration={0.55} />
           </span>
         </StaggerItem>
       )}
