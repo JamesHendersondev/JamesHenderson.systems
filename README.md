@@ -61,15 +61,15 @@ The platform operates as an edge-native monorepo orchestrated via **Turborepo** 
 
 Every local commit and automated pipeline must pass a strict 7-layer automated verification cascade:
 
-| Layer                  | Engine         | Responsibility                              | Target Baseline |
-| :--------------------- | :------------- | :------------------------------------------ | :-------------- |
-| **1. Unit Tests**      | **Vitest**     | Contract boundary schemas & DTO test suites | < 500ms         |
-| **2. Formatting**      | **Biome 2**    | Code style, import sorting, lint invariants | < 50ms          |
-| **3. AST & Cycles**    | **Oxlint**     | Import graph cycles, Rust-speed AST rules   | < 15ms          |
-| **4. Monorepo Sanity** | **Sherif**     | Workspace catalog drift, version uniformity | < 10ms          |
-| **5. Package Exports** | **Publint**    | Validates `package.json` export contracts   | < 50ms          |
-| **6. Dead Code**       | **Knip**       | Zombie files, unused exports & dependencies | < 2.0s          |
-| **7. Secret Shield**   | **Secretlint** | Blocks leaked API keys, tokens, credentials | < 25ms          |
+| Layer                  | Engine           | Responsibility                                 | Target Baseline |
+| :--------------------- | :--------------- | :--------------------------------------------- | :-------------- |
+| **1. Type Soundness**  | **TypeScript 7** | Full strict compilation (Zero `any` tolerance) | Full Turbo      |
+| **2. Unit Tests**      | **Vitest**       | Contract boundary schemas & DTO test suites    | < 500ms         |
+| **3. Formatting**      | **Biome 2**      | Code style, import sorting, lint invariants    | < 50ms          |
+| **4. AST & Cycles**    | **Oxlint**       | Import graph cycles, Rust-speed AST rules      | < 15ms          |
+| **5. Monorepo Sanity** | **Sherif**       | Workspace catalog drift, version uniformity    | < 10ms          |
+| **6. Dead Code**       | **Knip**         | Zombie files, unused exports & dependencies    | < 2.0s          |
+| **7. Secret Shield**   | **Secretlint**   | Blocks leaked API keys, tokens, credentials    | < 25ms          |
 
 ---
 
@@ -78,7 +78,7 @@ Every local commit and automated pipeline must pass a strict 7-layer automated v
 ### Prerequisites
 
 - Node.js >= 22.0.0
-- pnpm >= 12.8.0
+- pnpm >= 12.18.0
 
 ### Getting Started
 
