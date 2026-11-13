@@ -15,7 +15,6 @@ const CornerBrackets = () => (
   </div>
 );
 
-// ── NEW IN THIS CHUNK ──────────────────────────────
 const StackAlignmentBadge = () => (
   <div className="relative z-10 flex flex-col gap-2 rounded-2xl border border-white/10 bg-black/95 p-4 sm:p-5 font-mono text-xs text-white shadow-[0_0_24px_rgba(0,0,0,0.8)] sm:self-end">
     <div className="flex items-center gap-2 border-b border-white/5 pb-2">
@@ -30,7 +29,6 @@ const StackAlignmentBadge = () => (
     </div>
   </div>
 );
-// ── END NEW IN THIS CHUNK ──────────────────────────
 
 export const AxiomHero = () => {
   return (
@@ -44,9 +42,8 @@ export const AxiomHero = () => {
         className="pointer-events-none absolute left-6 top-16 hidden font-mono text-xs font-semibold tracking-wider text-zinc-500 uppercase lg:block"
       >
         <span className="rotate-180 [writing-mode:vertical-rl]">
-          {
-            '[ PROJECT_ID: AXIOM_CORE ] // [ CLASS: IDaaS_EDGE_NATIVE ] // [ AUTH_LEVEL: HIGH_PRIVILEGE ]'
-          }
+          [ PROJECT_ID: AXIOM_CORE ] // [ CLASS: IDaaS_EDGE_NATIVE ] // [ AUTH_LEVEL: HIGH_PRIVILEGE
+          ]
         </span>
       </div>
 
