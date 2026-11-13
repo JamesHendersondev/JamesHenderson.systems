@@ -71,6 +71,22 @@ const TokenServiceCard = () => (
   </div>
 );
 
+const FloatingAuditBadge = () => {
+  const t = useTranslations('axiom.security');
+  const lines = t.raw('auditLines') as readonly string[];
+
+  return (
+    <div className="relative z-20 -mt-6 rounded-xl border border-white/10 bg-black/90 p-4 font-mono text-xs text-white shadow-[0_0_24px_rgba(0,0,0,0.9)] backdrop-blur-md lg:absolute lg:right-48 lg:top-12 lg:mt-0">
+      <div className="mb-2 font-bold text-primary-signal uppercase">[ {t('auditTitle')} ]</div>
+      <div className="flex flex-col gap-1 text-[11px] text-zinc-300">
+        {lines.map((line) => (
+          <span key={line}>&gt; {line}</span>
+        ))}
+      </div>
+    </div>
+  );
+};
+
 export const AxiomSecuritySection = () => {
   const t = useTranslations('axiom.security');
 
@@ -80,9 +96,10 @@ export const AxiomSecuritySection = () => {
       aria-label="Axiom Cryptographic Security Boundary"
       className="relative flex w-full flex-col gap-12 pt-8"
     >
-      <div className="relative mx-auto flex min-h-[580px] w-full max-w-6xl items-center justify-start overflow-hidden rounded-3xl p-4 sm:p-8">
+      <div className="relative mx-auto flex min-h-145 w-full max-w-6xl flex-col items-start justify-center rounded-3xl p-4 sm:p-8 lg:flex-row lg:items-center lg:justify-start">
         <DependencyCruiserCard />
         <TokenServiceCard />
+        <FloatingAuditBadge />
       </div>
 
       <div className="relative flex items-center justify-center">
