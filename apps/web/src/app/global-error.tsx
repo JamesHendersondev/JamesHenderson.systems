@@ -9,7 +9,7 @@ interface GlobalErrorProps {
 
 const handleHardReload = () => {
   if (typeof window !== 'undefined') {
-    window.location.href = '/';
+    window.location.reload();
   }
 };
 
