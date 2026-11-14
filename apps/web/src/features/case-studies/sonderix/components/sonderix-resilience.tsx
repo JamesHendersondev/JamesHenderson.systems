@@ -1,7 +1,7 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import { AnimatedBorder } from '@/components/ui';
+import { AnimatedBorder, StatusBeacon } from '@/components/ui';
 
 const SingleflightPanel = () => {
   const t = useTranslations('sonderix.resilience');
@@ -71,6 +71,20 @@ const CircuitBreakerPanel = () => {
   );
 };
 
+const StartupHygieneBar = () => {
+  const t = useTranslations('sonderix.resilience');
+
+  return (
+    <div className="flex flex-col items-start justify-between gap-3 rounded-xl border border-white/10 bg-black px-5 py-4 font-mono text-xs sm:flex-row sm:items-center">
+      <div className="flex items-center gap-2.5 text-primary-signal">
+        <StatusBeacon variant="primary" size="sm" pulse />
+        <span className="font-semibold">{t('hygieneWarm')}</span>
+      </div>
+      <span className="text-[11px] text-zinc-400">{t('hygienePurge')}</span>
+    </div>
+  );
+};
+
 export const SonderixResilienceSection = () => {
   const t = useTranslations('sonderix.resilience');
 
@@ -94,6 +108,8 @@ export const SonderixResilienceSection = () => {
         <SingleflightPanel />
         <CircuitBreakerPanel />
       </div>
+
+      <StartupHygieneBar />
     </section>
   );
 };
