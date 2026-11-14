@@ -7,7 +7,7 @@ import { cn } from './cn';
 type SectionHeaderAlign = 'left' | 'center' | 'right';
 
 export interface SectionHeaderProps {
-  readonly title: string;
+  readonly title: React.ReactNode;
   readonly subtitle?: string;
   readonly status?: React.ReactNode;
   readonly align?: SectionHeaderAlign;

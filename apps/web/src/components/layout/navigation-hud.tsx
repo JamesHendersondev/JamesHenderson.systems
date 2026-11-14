@@ -1,3 +1,4 @@
+// filepath: apps/web/src/components/layout/navigation-hud.tsx
 'use client';
 
 import { Check, ChevronDown } from 'lucide-react';
@@ -52,9 +53,9 @@ interface NavLinkItemProps {
 
 const isNavLinkActive = (href: string, pathname: string): boolean => {
   if (href === '#biometric-overview') return pathname === '/';
+  if (href === '/about') return pathname === '/about' || pathname.startsWith('/about/');
+  if (href === '/contact') return pathname === '/contact' || pathname.startsWith('/contact/');
   if (href === '/archive') return pathname === '/archive' || pathname.startsWith('/archive/');
-  if (href === '#proof-of-build')
-    return pathname.includes('/axiom') || pathname.includes('/sonderix');
   if (href === '/') return pathname === '/';
   if (href.startsWith('#')) return false;
   return pathname === href || pathname.startsWith(`${href}/`);
@@ -73,7 +74,7 @@ const NavLinkItem = ({ href, label, active, onNavigate }: NavLinkItemProps) => (
     href={href}
     aria-current={active ? 'page' : undefined}
     onClick={onNavigate}
-    className={`relative flex min-w-20 items-center justify-center rounded-xl px-2 py-2 text-center font-mono text-[11px] font-extrabold uppercase tracking-tight transition-colors duration-200 sm:min-w-22 md:min-w-26 md:text-sm ${
+    className={`relative flex min-w-20 items-center justify-center rounded-xl px-2.5 py-2 text-center font-mono text-[11px] font-extrabold uppercase tracking-tight transition-colors duration-200 sm:min-w-22 md:min-w-24 md:text-xs ${
       active ? 'bg-white/6 text-white' : 'text-zinc-500 hover:bg-white/3 hover:text-white'
     }`}
   >
@@ -227,14 +228,14 @@ export const NavigationHud = () => {
       active: isNavLinkActive('#biometric-overview', pathname),
     },
     {
-      href: getNavHref('#arsenal-matrix', pathname),
-      label: t('arsenal'),
-      active: isNavLinkActive('#arsenal-matrix', pathname),
+      href: '/about',
+      label: t('about'),
+      active: isNavLinkActive('/about', pathname),
     },
     {
-      href: getNavHref('#proof-of-build', pathname),
-      label: t('proof'),
-      active: isNavLinkActive('#proof-of-build', pathname),
+      href: '/contact',
+      label: t('contact'),
+      active: isNavLinkActive('/contact', pathname),
     },
     { href: '/archive', label: t('archive'), active: isNavLinkActive('/archive', pathname) },
   ];
@@ -249,15 +250,15 @@ export const NavigationHud = () => {
           <Link
             href="/"
             aria-label={`${siteConfig.name} Home`}
-            className={`${PILL} flex h-11 w-24 items-center justify-center px-4 hover:border-primary-signal/40 md:order-1 md:h-14 md:w-32`}
+            className={`${PILL} flex h-11 w-24 items-center justify-center px-3 hover:border-primary-signal/40 md:order-1 md:h-14 md:w-32`}
           >
             <Image
               src="/logo.svg"
-              width={80}
-              height={24}
+              width={96}
+              height={26}
               alt="James logo"
               priority
-              style={{ width: 'auto', height: 'auto' }}
+              className="h-5 w-auto max-w-full object-contain md:h-6"
             />
           </Link>
 

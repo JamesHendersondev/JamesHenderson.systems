@@ -1,4 +1,5 @@
 import type enAbout from '../../messages/en/about.json';
+import type enArchive from '../../messages/en/archive.json';
 import type enAxiom from '../../messages/en/axiom.json';
 import type enContact from '../../messages/en/contact.json';
 import type enFooter from '../../messages/en/footer.json';
@@ -16,6 +17,7 @@ type Messages = {
   sonderix: typeof enSonderix;
   about: typeof enAbout;
   contact: typeof enContact;
+  archive: typeof enArchive;
 };
 
 declare module 'next-intl' {
