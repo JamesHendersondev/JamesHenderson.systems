@@ -4,20 +4,6 @@ import { useTranslations } from 'next-intl';
 import { Stagger, StaggerItem } from '@/components/providers/motion-primitives';
 import { AnimatedBorder } from '@/components/ui';
 
-const renderBoldText = (text: string) => {
-  return text.split(/(<bold>[\s\S]*?<\/bold>)/g).map((part) => {
-    if (part.startsWith('<bold>') && part.endsWith('</bold>')) {
-      const content = part.slice(6, -7);
-      return (
-        <strong key={`bold-${content}`} className="font-extrabold text-white">
-          {content}
-        </strong>
-      );
-    }
-    return part;
-  });
-};
-
 const MigrationFlow = () => {
   const t = useTranslations('axiom.thesis.migration');
 
@@ -120,7 +106,9 @@ export const AxiomThesisSection = () => {
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center lg:gap-12">
           <StaggerItem variant="rise" className="flex flex-col gap-5 lg:col-span-7">
             <p className="font-sans text-base leading-relaxed text-zinc-300 sm:text-lg">
-              {renderBoldText(t('intro.p1'))}
+              {t.rich('intro.p1', {
+                bold: (chunks) => <strong className="font-extrabold text-white">{chunks}</strong>,
+              })}
             </p>
             <p className="font-sans text-sm leading-relaxed text-zinc-400 sm:text-base">
               {t('intro.p2')}
