@@ -2,6 +2,7 @@
 
 import Image from 'next/image';
 import { useTranslations } from 'next-intl';
+import { StatusBeacon } from '@/components/ui';
 
 const BlueprintGrid = () => (
   <div
@@ -36,6 +37,25 @@ const FoundationStackCard = () => {
         <span>&gt; {t('framework')}</span>
         <span>&gt; {t('orm')}</span>
         <span>&gt; {t('data')}</span>
+      </div>
+    </div>
+  );
+};
+
+const SystemIntegrityCard = () => {
+  const t = useTranslations('sonderix.hero');
+
+  return (
+    <div className="relative z-10 flex flex-col gap-2 rounded-2xl border border-white/10 bg-black/95 p-5 font-mono text-xs text-white shadow-2xl sm:p-6 lg:absolute lg:bottom-16 lg:right-12 lg:w-72">
+      <div className="flex items-center justify-between border-b border-white/5 pb-2">
+        <span className="font-bold text-status-success uppercase">[ {t('systemIntegrity')} ]</span>
+        <StatusBeacon variant="success" size="sm" pulse />
+      </div>
+      <div className="flex flex-col gap-1.5 pt-1 text-[11px] text-zinc-300">
+        <span>&gt; {t('testRunner')}</span>
+        <span>&gt; {t('coverage')}</span>
+        <span>&gt; {t('ciCd')}</span>
+        <span>&gt; {t('logs')}</span>
       </div>
     </div>
   );
@@ -87,7 +107,10 @@ export const SonderixHero = () => {
         </div>
       </div>
 
-      <FoundationStackCard />
+      <div className="flex flex-col gap-6 lg:contents">
+        <FoundationStackCard />
+        <SystemIntegrityCard />
+      </div>
     </section>
   );
 };
