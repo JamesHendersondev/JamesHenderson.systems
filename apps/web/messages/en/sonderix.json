@@ -1,0 +1,20 @@
+{
+  "meta": {
+    "title": "Sonderix Core Case Study | Enterprise Monolith Architecture",
+    "description": "Production-ready modular backend architecture built with Node.js, Express, Prisma, and Transactional Outbox pattern."
+  },
+  "hero": {
+    "ref": "REF: 1440_960_SONDERIX_V1",
+    "title": "SONDERIX_V1",
+    "foundationStack": "FOUNDATION_STACK",
+    "runtime": "RUNTIME: NODE_V22_LTS",
+    "framework": "FRAMEWORK: EXPRESS_V5",
+    "orm": "ORM: PRISMA_V7",
+    "data": "DATA: POSTGRES_V16",
+    "systemIntegrity": "SYSTEM_INTEGRITY",
+    "testRunner": "TEST_RUNNER: VITEST",
+    "coverage": "COVERAGE: 85%_MANDATE",
+    "ciCd": "CI_CD: GITHUB_ACTIONS",
+    "logs": "LOGS: PINO_STRUCTURED"
+  }
+}
