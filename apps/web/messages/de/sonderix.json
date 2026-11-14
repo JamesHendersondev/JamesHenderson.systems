@@ -69,5 +69,69 @@
     "latency": "LATENZ: 12ms",
     "syncLabel": "SYNC:",
     "syncStatus": "VERIFIZIERT"
+  },
+  "security": {
+    "eyebrow": "04 // TIEFENVERTEIDIGUNG",
+    "title": "ADAPTIVE SICHERHEIT & ROTATION",
+    "description": "Hybride zustandsbehaftete Authentifizierung kombiniert kurzlebige RS256-Zugriffstoken mit rotierenden HttpOnly-Cookies, 10s-Kulanzfenstern, GeoIP-Anomalieerkennung und zweistufiger Kontosperrung.",
+    "rotationTitle": "REFRESH_TOKEN_ROTATION",
+    "rotationBadge": "KULANZFENSTER: 10S",
+    "step1Label": "01 // HASH_PRÜFUNG",
+    "step1Val": "HMAC-SHA256 + PEPPER",
+    "step2Label": "02 // NEBENLÄUFIGKEIT",
+    "step2Val": "previousTokenGraceUntil (10s)",
+    "step3Label": "03 // REPLAY_SPERRE",
+    "step3Val": "SITZUNGSFAMILIE_UNGÜLTIG",
+    "adaptiveTitle": "GEOIP_&_SPERRESKALATION",
+    "adaptiveBadge": "GEOIP_LITE // 5_SITZUNGEN",
+    "geoLabel": "LANDESWECHSEL",
+    "geoVal": "LÖST ADAPTIVE_OTP AUS",
+    "lock1Label": "STUFE_1 (5 FEHLER)",
+    "lock1Val": "TEMP_LOCKED (10 MIN)",
+    "lock2Label": "STUFE_2 (ESKALATION)",
+    "lock2Val": "GESPERRT + ERZWUNGENES passwordReset JWT",
+    "jwksLabel": "JWKS_ENDPUNKT: /auth/.well-known/jwks.json",
+    "jwksMeta": "ALG: RS256 // NUTZUNG: sig // FORMAT: JWK"
+  },
+  "resilience": {
+    "eyebrow": "05 // FEHLERTOLERANZ",
+    "title": "STAMPEDE-SCHUTZ & BREAKER",
+    "description": "Cache-Misses unter hoher Last werden durch In-Flight-Koaleszenz auf eine einzige Datenbankabfrage gebündelt, während ein 3-Zustands-Circuit-Breaker bei Redis-Ausfall sauber auf PostgreSQL zurückfällt.",
+    "sfTitle": "SINGLEFLIGHT_KOALESZENZ",
+    "sfBadge": "CacheService.getOrSet()",
+    "sfIngress": "100 PARALLELE MISSES",
+    "sfMap": "inflightRequests Map<key, Promise>",
+    "sfDb": "1 POSTGRES_ABFRAGE -> GETEILTES_ERGEBNIS",
+    "cbTitle": "REDIS_CIRCUIT_BREAKER",
+    "cbBadge": "SCHWELLE: 5_FEHLER // 10S",
+    "cbClosed": "GESCHLOSSEN (NORMAL)",
+    "cbOpen": "OFFEN (SCHNELL-FEHLER -> DB)",
+    "cbHalf": "HALB_OFFEN (SONDE)",
+    "hygieneWarm": "START_AUFWÄRMUNG: warmSessionCache() [1000er CURSOR]",
+    "hygienePurge": "SICHERE_BEREINIGUNG: smartPurge() [SCAN 500 + UNLINK]"
+  },
+  "architecture": {
+    "eyebrow": "06 // ENGINEERING_STÄRKE",
+    "title": "HEXAGONALE GRENZEN & QA",
+    "description": "Strikte Domänenisolierung durch tsyringe IoC, OpenTelemetry-Trace-Korrelation in redigierten Pino-Logs und eine dreistufige Vitest-Verifizierungspyramide vor jedem Commit.",
+    "hexTitle": "HEXAGONALE_SCHICHTEN",
+    "hexBadge": "TSYRINGE_IOC",
+    "hexLayers": [
+      "01 // TRANSPORT: Express Controller + Zod",
+      "02 // ANWENDUNG: Reine Domänen-Services",
+      "03 // INFRASTRUKTUR: Prisma + Redis + BullMQ"
+    ],
+    "hexAdr": "ADRS: 001-HEXAGONAL // 002-OUTBOX // 003-AUTH",
+    "obsTitle": "OTEL_&_REDIGIERUNG",
+    "obsBadge": "PROMETHEUS /metrics",
+    "obsRedact": "12 REDACT_PFADE -> [REDACTED]",
+    "obsMetrics": "POOL: db_pool_connections_active + bullmq_queue",
+    "qaTitle": "TEST_PYRAMIDE",
+    "qaBadge": "ABDECKUNG: 85%_ZIEL",
+    "qaSuites": [
+      "UNIT: crypto, jwt, circuit-breaker, cache",
+      "INTEGRATION: cache-outbox, rate-limit-loop, audit",
+      "E2E: validateResponse() SCHEMA_MAP Prüfungen"
+    ]
   }
 }
