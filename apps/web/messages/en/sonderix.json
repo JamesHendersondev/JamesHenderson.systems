@@ -16,5 +16,54 @@
     "coverage": "COVERAGE: 85%_MANDATE",
     "ciCd": "CI_CD: GITHUB_ACTIONS",
     "logs": "LOGS: PINO_STRUCTURED"
+  },
+  "capabilities": {
+    "eyebrow": "02 // SYSTEM_CAPABILITIES",
+    "titleLine1": "THE",
+    "titleLine2": "ENTERPRISE",
+    "titleLine3": "MONOLITH",
+    "description": "Sonderix is a production-ready, modular backend built to power high-stakes SaaS applications. Before moving to the Edge, I needed to master the fundamentals of a resilient, stateful architecture. It handles hardened authentication, subscription billing orchestration, and transactional integrity without breaking a sweat.",
+    "cards": {
+      "auth": {
+        "title": "SECURE_AUTH",
+        "items": [
+          "JWT + Stateful",
+          "Sessions",
+          "Double-Submit CSRF",
+          "TOTP 2FA"
+        ]
+      },
+      "stripe": {
+        "title": "STRIPE_ENGINE",
+        "items": ["Webhook reconciliation", "Tiered RBAC", "Proration"]
+      },
+      "redis": {
+        "title": "REDIS_OUTBOX",
+        "items": ["Transactional Outbox pattern", "Cache invalidation workers"]
+      },
+      "telemetry": {
+        "title": "SYSTEM_TELEMETRY",
+        "items": [
+          "OpenTelemetry Tracing",
+          "Prometheus Metrics",
+          "Pino Structured Logging"
+        ]
+      }
+    }
+  },
+  "outbox": {
+    "eyebrow": "03 // RESILIENCE_PROTOCOL",
+    "title": "THE ATOMIC OUTBOX",
+    "description": "Distributed systems fail at the network layer. Sonderix eliminates the 'Dual-Write' problem by linking Database transactions and Cache invalidation into a single atomic operation. If the DB commit succeeds, the Invalidation Event is guaranteed to fire.",
+    "bus1": "BUS_01: POSTGRES_TX",
+    "bus2": "BUS_02: REDIS_INVALIDATION",
+    "txInit": "TX_INIT",
+    "eventLogged": "EVENT_LOGGED",
+    "cachePurged": "CACHE_PURGED",
+    "liveTelemetry": "LIVE_TELEMETRY",
+    "outboxId": "ID: 0xOUTBOX_77",
+    "latency": "LATENCY: 12ms",
+    "syncLabel": "SYNC:",
+    "syncStatus": "VERIFIED"
   }
 }
