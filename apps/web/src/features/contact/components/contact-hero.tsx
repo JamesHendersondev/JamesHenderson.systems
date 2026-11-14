@@ -1,5 +1,5 @@
 import { Stagger, StaggerItem } from '@/components/providers/motion-primitives';
-import { SectionHeader } from '@/components/ui';
+import { SectionHeader, StatusBeacon } from '@/components/ui';
 
 const BlueprintGrid = () => (
   <div
@@ -25,6 +25,42 @@ const TelemetryRow = ({ label, value, isSuccess = false }: TelemetryRowProps) =>
     >
       [ {value} ]
     </span>
+  </div>
+);
+
+const SignalOscilloscope = () => (
+  <div className="relative flex h-32 w-full flex-col justify-between rounded-2xl border border-white/10 bg-black/80 p-4 font-mono shadow-inner">
+    <div className="flex items-center justify-between text-[10px] text-text-dim">
+      <span>FREQ: 142.8MHZ</span>
+      <span className="flex items-center gap-1.5 text-primary-signal">
+        <StatusBeacon variant="primary" size="sm" pulse />
+        CARRIER_SIGNAL: LOCKED
+      </span>
+    </div>
+
+    <div className="relative flex h-14 w-full items-center justify-center overflow-hidden">
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 400 60"
+        preserveAspectRatio="none"
+        className="h-full w-full"
+      >
+        <path
+          d="M0 30 Q50 5 100 30 T200 30 T300 30 T400 30"
+          fill="none"
+          stroke="#2E5BFF"
+          strokeWidth="1.5"
+          opacity="0.8"
+        />
+        <circle cx="200" cy="30" r="4" fill="#2E5BFF" className="animate-ping" />
+        <circle cx="200" cy="30" r="3" fill="#FFFFFF" />
+      </svg>
+    </div>
+
+    <div className="flex justify-between text-[9px] text-text-dim">
+      <span>GAIN: +12DB</span>
+      <span>SAMPLING: 96KHZ</span>
+    </div>
   </div>
 );
 
@@ -60,6 +96,10 @@ export const ContactHero = () => {
               <TelemetryRow label="STACK_ALIGNMENT" value="100%" />
               <TelemetryRow label="NODE_STATUS" value="ONLINE" isSuccess />
             </div>
+          </StaggerItem>
+
+          <StaggerItem variant="rise" className="lg:col-span-5">
+            <SignalOscilloscope />
           </StaggerItem>
         </div>
       </Stagger>
