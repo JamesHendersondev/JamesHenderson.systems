@@ -2,7 +2,7 @@
 
 import { useTranslations } from 'next-intl';
 import { Stagger, StaggerItem } from '@/components/providers/motion-primitives';
-import { SectionHeader } from '@/components/ui';
+import { AnimatedBorder, SectionHeader } from '@/components/ui';
 
 export const AboutSpark = () => {
   const t = useTranslations('about.spark');
@@ -26,6 +26,23 @@ export const AboutSpark = () => {
             <span className="font-mono text-xs font-bold text-status-success">
               {t('coreTrait')}
             </span>
+          </StaggerItem>
+
+          <StaggerItem variant="rise" className="lg:col-span-5">
+            <AnimatedBorder
+              duration={5}
+              color="#2E5BFF"
+              className="w-full"
+              contentClassName="p-6 flex flex-col gap-4 font-mono text-xs"
+            >
+              <span className="font-bold text-white border-b border-white/10 pb-2">
+                {t('attributesTitle')}
+              </span>
+              <span className="text-primary-signal font-semibold">{t('attr1')}</span>
+              <span className="text-primary-signal font-semibold">{t('attr2')}</span>
+              <span className="text-primary-signal font-semibold">{t('attr3')}</span>
+              <span className="text-primary-signal font-semibold">{t('attr4')}</span>
+            </AnimatedBorder>
           </StaggerItem>
         </div>
       </Stagger>
