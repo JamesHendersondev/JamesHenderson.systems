@@ -1,0 +1,27 @@
+{
+  "meta": {
+    "title": "System Logs Directory | Incident Post-Mortems",
+    "description": "Production incidents, architecture post-mortems, and edge runtime diagnostics."
+  },
+  "header": {
+    "title": "SYSTEM_LOGS_DIRECTORY",
+    "subtitle": "[ REPOSITORY: PRODUCTION_INCIDENTS_&_POST_MORTEMS ]",
+    "searchPlaceholder": ">_ SEARCH_SYSTEM_LOGS (HEX_ID, TITLE, SEVERITY)...",
+    "totalRecords": "TOTAL_RECORDS:",
+    "filterLatency": "FILTER_LATENCY:"
+  },
+  "table": {
+    "noLogs": "[ 0_MATCHING_SYSTEM_LOGS_FOUND ]",
+    "noLogsDesc": "No records match the current query filter. Try refining the search parameters.",
+    "severity": "SEVERITY:",
+    "readPostMortem": "[ READ_POST_MORTEM ]"
+  },
+  "reader": {
+    "archiveDirectory": "[ ARCHIVE_DIRECTORY ]",
+    "date": "DATE:",
+    "severity": "SEVERITY:",
+    "status": "STATUS: RESOLVED_&_VERIFIED",
+    "summary": "[ EXECUTIVE_SUMMARY ]",
+    "return": "[ RETURN_TO_DIRECTORY ]"
+  }
+}
