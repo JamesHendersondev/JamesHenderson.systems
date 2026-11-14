@@ -26,7 +26,12 @@
     "cards": {
       "auth": {
         "title": "SECURE_AUTH",
-        "items": ["JWT + Stateful", "Sessions", "Double-Submit CSRF", "TOTP 2FA"]
+        "items": [
+          "JWT + Stateful",
+          "Sessions",
+          "Double-Submit CSRF",
+          "TOTP 2FA"
+        ]
       },
       "stripe": {
         "title": "STRIPE_ENGINE",
@@ -38,7 +43,11 @@
       },
       "telemetry": {
         "title": "SYSTEM_TELEMETRY",
-        "items": ["OpenTelemetry Tracing", "Prometheus Metrics", "Pino Structured Logging"]
+        "items": [
+          "OpenTelemetry Tracing",
+          "Prometheus Metrics",
+          "Pino Structured Logging"
+        ]
       }
     }
   },
@@ -120,5 +129,31 @@
       "INTEGRATION: cache-outbox, rate-limit-loop, audit",
       "E2E: validateResponse() SCHEMA_MAP assertions"
     ]
+  },
+  "idempotency": {
+    "header": {
+      "title": "FINANCIAL_GATEWAY",
+      "subtitle": "[ IDEMPOTENCY_MUTEX // 4-TIER_RATE_LIMITER ]"
+    },
+    "mutex": {
+      "tag": "DISTRIBUTED_MUTEX // 24-HOUR_TTL",
+      "title": "ATOMIC_IDEMPOTENCY_ENGINE",
+      "headerLabel": "IDEMPOTENCY-KEY: UUID_V4_HEADER",
+      "firstReq": "REQ_01: 201 CREATED (PERSISTED)",
+      "retryReq": "REQ_02 (RETRY): 200 OK (X-CACHE: HIT)",
+      "guarantee": "ZERO_DOUBLE_CHARGE_GUARANTEE"
+    },
+    "ratelimit": {
+      "tag": "SLIDING_WINDOW_LOG // TOKEN_BUCKET",
+      "title": "4-TIER_RATE_LIMITING_MATRIX",
+      "tier1": "GLOBAL_TIER: 1000 REQ / 15M",
+      "tier2": "IDENTITY_TIER: 100 REQ / 15M",
+      "tier3": "AUTH_TIER: 10 REQ / 15M",
+      "tier4": "SENSITIVE_ACTION_TIER: 5 REQ / 15M"
+    },
+    "webhook": {
+      "label": "STRIPE_WEBHOOK_HMAC_VALIDATION",
+      "meta": "SIG: t=timestamp,v1=signature // RETRY_BACKOFF_EXPONENTIAL"
+    }
   }
 }

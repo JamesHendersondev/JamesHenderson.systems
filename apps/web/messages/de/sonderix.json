@@ -26,11 +26,20 @@
     "cards": {
       "auth": {
         "title": "SICHERE_AUTH",
-        "items": ["JWT + Zustandsvoll", "Sitzungen", "Double-Submit CSRF", "TOTP 2FA"]
+        "items": [
+          "JWT + Zustandsvoll",
+          "Sitzungen",
+          "Double-Submit CSRF",
+          "TOTP 2FA"
+        ]
       },
       "stripe": {
         "title": "STRIPE_ENGINE",
-        "items": ["Webhook-Abgleich", "Abgestuftes RBAC", "Anteilige Abrechnung"]
+        "items": [
+          "Webhook-Abgleich",
+          "Abgestuftes RBAC",
+          "Anteilige Abrechnung"
+        ]
       },
       "redis": {
         "title": "REDIS_OUTBOX",
@@ -38,7 +47,11 @@
       },
       "telemetry": {
         "title": "SYSTEM_TELEMETRIE",
-        "items": ["OpenTelemetry Tracing", "Prometheus Metriken", "Pino Strukturierte Logs"]
+        "items": [
+          "OpenTelemetry Tracing",
+          "Prometheus Metriken",
+          "Pino Strukturierte Logs"
+        ]
       }
     }
   },
@@ -120,5 +133,31 @@
       "INTEGRATION: cache-outbox, rate-limit-loop, audit",
       "E2E: validateResponse() SCHEMA_MAP Prüfungen"
     ]
+  },
+  "idempotency": {
+    "header": {
+      "title": "FINANZ_GATEWAY",
+      "subtitle": "[ IDEMPOTENZ_MUTEX // 4-STUFIGER_RATE_LIMITER ]"
+    },
+    "mutex": {
+      "tag": "VERTEILTER_MUTEX // 24-STUNDEN_TTL",
+      "title": "ATOMARE_IDEMPOTENZ_ENGINE",
+      "headerLabel": "IDEMPOTENCY-KEY: UUID_V4_HEADER",
+      "firstReq": "ANFRAGE_01: 201 ERSTELLT (PERSISTIERT)",
+      "retryReq": "ANFRAGE_02 (ERNEUT): 200 OK (X-CACHE: TREFFER)",
+      "guarantee": "GARANTIE_GEGEN_DOPPELABRECHNUNG"
+    },
+    "ratelimit": {
+      "tag": "GLEITFENSTER_PROTOKOLL // TOKEN_BUCKET",
+      "title": "4-STUFIGE_RATE_LIMITING_MATRIX",
+      "tier1": "GLOBAL_STUFE: 1000 ANFRAGEN / 15M",
+      "tier2": "IDENTITÄTS_STUFE: 100 ANFRAGEN / 15M",
+      "tier3": "AUTH_STUFE: 10 ANFRAGEN / 15M",
+      "tier4": "SENSIBEL_STUFE: 5 ANFRAGEN / 15M"
+    },
+    "webhook": {
+      "label": "STRIPE_WEBHOOK_HMAC_VALIDIERUNG",
+      "meta": "SIG: t=zeitstempel,v1=signatur // EXPONENTIELLER_BACKOFF"
+    }
   }
 }
