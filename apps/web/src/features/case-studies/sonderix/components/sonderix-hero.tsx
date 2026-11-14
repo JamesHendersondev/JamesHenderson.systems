@@ -1,4 +1,3 @@
-// filepath: apps/web/src/features/case-studies/sonderix/components/sonderix-hero.tsx
 'use client';
 
 import * as m from 'motion/react-m';
@@ -31,23 +30,23 @@ const FoundationStackCard = () => {
   const t = useTranslations('sonderix.hero');
 
   return (
-    <StaggerItem variant="rise" className="w-full lg:w-auto">
-      <m.div
-        whileHover={{ y: -4 }}
-        transition={{ duration: 0.25, ease: MOTION_EASE }}
-        className="relative z-10 flex flex-col gap-2 rounded-2xl border border-white/10 bg-black/95 p-5 font-mono text-xs text-white shadow-2xl backdrop-blur-md sm:p-6 lg:absolute lg:bottom-16 lg:left-12 lg:w-72"
-      >
-        <span className="border-b border-white/5 pb-2 font-bold text-primary-signal uppercase">
-          [ {t('foundationStack')} ]
-        </span>
-        <div className="flex flex-col gap-1.5 pt-1 text-[11px] text-zinc-300">
-          <span>&gt; {t('runtime')}</span>
-          <span>&gt; {t('framework')}</span>
-          <span>&gt; {t('orm')}</span>
-          <span>&gt; {t('data')}</span>
-        </div>
-      </m.div>
-    </StaggerItem>
+    <m.div
+      initial={{ opacity: 0, y: 18 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.6, delay: 0.15, ease: MOTION_EASE }}
+      whileHover={{ y: -4 }}
+      className="relative z-20 flex flex-col gap-2 rounded-2xl border border-white/10 bg-black/95 p-5 font-mono text-xs text-white shadow-2xl backdrop-blur-md sm:p-6 lg:absolute lg:bottom-16 lg:left-12 lg:w-72"
+    >
+      <span className="border-b border-white/5 pb-2 font-bold text-primary-signal uppercase">
+        [ {t('foundationStack')} ]
+      </span>
+      <div className="flex flex-col gap-1.5 pt-1 text-[11px] text-zinc-300">
+        <span>&gt; {t('runtime')}</span>
+        <span>&gt; {t('framework')}</span>
+        <span>&gt; {t('orm')}</span>
+        <span>&gt; {t('data')}</span>
+      </div>
+    </m.div>
   );
 };
 
@@ -55,26 +54,24 @@ const SystemIntegrityCard = () => {
   const t = useTranslations('sonderix.hero');
 
   return (
-    <StaggerItem variant="rise" className="w-full lg:w-auto">
-      <m.div
-        whileHover={{ y: -4 }}
-        transition={{ duration: 0.25, ease: MOTION_EASE }}
-        className="relative z-10 flex flex-col gap-2 rounded-2xl border border-white/10 bg-black/95 p-5 font-mono text-xs text-white shadow-2xl backdrop-blur-md sm:p-6 lg:absolute lg:bottom-16 lg:right-12 lg:w-72"
-      >
-        <div className="flex items-center justify-between border-b border-white/5 pb-2">
-          <span className="font-bold text-status-success uppercase">
-            [ {t('systemIntegrity')} ]
-          </span>
-          <StatusBeacon variant="success" size="sm" pulse />
-        </div>
-        <div className="flex flex-col gap-1.5 pt-1 text-[11px] text-zinc-300">
-          <span>&gt; {t('testRunner')}</span>
-          <span>&gt; {t('coverage')}</span>
-          <span>&gt; {t('ciCd')}</span>
-          <span>&gt; {t('logs')}</span>
-        </div>
-      </m.div>
-    </StaggerItem>
+    <m.div
+      initial={{ opacity: 0, y: 18 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.6, delay: 0.15, ease: MOTION_EASE }}
+      whileHover={{ y: -4 }}
+      className="relative z-20 flex flex-col gap-2 rounded-2xl border border-white/10 bg-black/95 p-5 font-mono text-xs text-white shadow-2xl backdrop-blur-md sm:p-6 lg:absolute lg:bottom-16 lg:right-12 lg:w-72"
+    >
+      <div className="flex items-center justify-between border-b border-white/5 pb-2">
+        <span className="font-bold text-status-success uppercase">[ {t('systemIntegrity')} ]</span>
+        <StatusBeacon variant="success" size="sm" pulse />
+      </div>
+      <div className="flex flex-col gap-1.5 pt-1 text-[11px] text-zinc-300">
+        <span>&gt; {t('testRunner')}</span>
+        <span>&gt; {t('coverage')}</span>
+        <span>&gt; {t('ciCd')}</span>
+        <span>&gt; {t('logs')}</span>
+      </div>
+    </m.div>
   );
 };
 
@@ -136,10 +133,10 @@ export const SonderixHero = () => {
         </m.div>
       </div>
 
-      <Stagger trigger="view" className="flex flex-col gap-6 lg:contents">
+      <div className="flex flex-col gap-6 lg:contents">
         <FoundationStackCard />
         <SystemIntegrityCard />
-      </Stagger>
+      </div>
     </section>
   );
 };
