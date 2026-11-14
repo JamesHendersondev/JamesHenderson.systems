@@ -1,6 +1,7 @@
 'use client';
 
 import type { SystemLog } from '@acme/contracts';
+import { useTranslations } from 'next-intl';
 import { Stagger, StaggerItem } from '@/components/providers/motion-primitives';
 import { AnimatedBorder, Button, StatusBeacon } from '@/components/ui';
 import { Link } from '@/i18n/navigation';
@@ -10,6 +11,8 @@ interface SystemLogReaderProps {
 }
 
 export const SystemLogReader = ({ log }: SystemLogReaderProps) => {
+  const t = useTranslations('archive.reader');
+
   return (
     <article
       id="system-log-reader"
@@ -20,7 +23,7 @@ export const SystemLogReader = ({ log }: SystemLogReaderProps) => {
         <StaggerItem variant="fade">
           <div className="flex items-center gap-2 font-mono text-xs text-zinc-500">
             <Link href="/archive" className="hover:text-primary-signal">
-              [ ARCHIVE_DIRECTORY ]
+              {t('archiveDirectory')}
             </Link>
             <span>&gt;</span>
             <span className="text-primary-signal font-bold">[ {log.hexId} ]</span>
@@ -33,13 +36,17 @@ export const SystemLogReader = ({ log }: SystemLogReaderProps) => {
               {log.title}
             </h1>
             <div className="flex flex-wrap items-center gap-3 font-mono text-xs text-zinc-400 border-b border-white/10 pb-4 sm:pb-6">
-              <span>DATE: {new Date(log.publishedAt).toUTCString()}</span>
+              <span>
+                {t('date')} {new Date(log.publishedAt).toUTCString()}
+              </span>
               <span>{'//'}</span>
-              <span>SEVERITY: {log.severityScore}</span>
+              <span>
+                {t('severity')} {log.severityScore}
+              </span>
               <span>{'//'}</span>
               <span className="flex items-center gap-1.5 text-status-success font-semibold">
                 <StatusBeacon variant="success" size="sm" pulse />
-                STATUS: RESOLVED_&_VERIFIED
+                {t('status')}
               </span>
             </div>
           </div>
@@ -47,7 +54,7 @@ export const SystemLogReader = ({ log }: SystemLogReaderProps) => {
 
         <StaggerItem variant="rise">
           <div className="rounded-2xl border border-primary-signal/30 bg-primary-signal/5 p-4 sm:p-6 font-mono text-xs leading-relaxed text-zinc-300">
-            <span className="font-bold text-primary-signal uppercase">[ EXECUTIVE_SUMMARY ]</span>
+            <span className="font-bold text-primary-signal uppercase">{t('summary')}</span>
             <p className="mt-2 font-sans text-sm text-zinc-200">{log.summary}</p>
           </div>
         </StaggerItem>
@@ -69,7 +76,7 @@ export const SystemLogReader = ({ log }: SystemLogReaderProps) => {
 
         <StaggerItem variant="fade" className="pt-2">
           <Button variant="secondary" size="md" asChild>
-            <Link href="/archive">[ RETURN_TO_DIRECTORY ]</Link>
+            <Link href="/archive">{t('return')}</Link>
           </Button>
         </StaggerItem>
       </Stagger>

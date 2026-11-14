@@ -1,6 +1,7 @@
 'use client';
 
 import type { SystemLog } from '@acme/contracts';
+import { useTranslations } from 'next-intl';
 import { Stagger, StaggerItem } from '@/components/providers/motion-primitives';
 import { AnimatedBorder } from '@/components/ui';
 import { Link } from '@/i18n/navigation';
@@ -17,13 +18,13 @@ const getSeverityStyle = (score: string) => {
 };
 
 export const ArchiveTable = ({ logs }: ArchiveTableProps) => {
+  const t = useTranslations('archive.table');
+
   if (logs.length === 0) {
     return (
       <div className="flex w-full flex-col items-center justify-center rounded-2xl border border-white/10 bg-black p-12 text-center font-mono">
-        <span className="text-status-warning">[ 0_MATCHING_SYSTEM_LOGS_FOUND ]</span>
-        <p className="mt-2 text-xs text-zinc-500">
-          No records match the current query filter. Try refining the search parameters.
-        </p>
+        <span className="text-status-warning">{t('noLogs')}</span>
+        <p className="mt-2 text-xs text-zinc-500">{t('noLogsDesc')}</p>
       </div>
     );
   }
@@ -55,7 +56,7 @@ export const ArchiveTable = ({ logs }: ArchiveTableProps) => {
                       log.severityScore,
                     )}`}
                   >
-                    SEVERITY: {log.severityScore}
+                    {t('severity')} {log.severityScore}
                   </span>
                 </div>
 
@@ -69,7 +70,7 @@ export const ArchiveTable = ({ logs }: ArchiveTableProps) => {
                 </div>
 
                 <div className="flex items-center justify-between border-t border-white/5 pt-3 font-mono text-[11px] text-zinc-500 group-hover:text-zinc-300">
-                  <span>[ READ_POST_MORTEM ]</span>
+                  <span>{t('readPostMortem')}</span>
                   <span className="transition-transform group-hover:translate-x-1">→</span>
                 </div>
               </AnimatedBorder>
