@@ -1,9 +1,9 @@
 'use client';
 
-import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 import { Stagger, StaggerItem } from '@/components/providers/motion-primitives';
 import { siteConfig } from '@/config/site';
+import { Link, usePathname } from '@/i18n/routing';
 
 const sectionTitle =
   'text-xs font-semibold uppercase tracking-wider text-primary-signal md:text-sm';
@@ -15,8 +15,16 @@ interface FooterNode {
   readonly isLast?: boolean;
 }
 
+const getFooterHref = (href: string, pathname: string): string => {
+  if (href.startsWith('#') && pathname !== '/') {
+    return `/${href}`;
+  }
+  return href;
+};
+
 export const Footer = () => {
   const t = useTranslations('footer');
+  const pathname = usePathname();
   const nodes = t.raw('nodes') as readonly FooterNode[];
 
   return (
@@ -33,7 +41,7 @@ export const Footer = () => {
               {nodes.map((node) => (
                 <Link
                   key={node.id}
-                  href={node.href}
+                  href={getFooterHref(node.href, pathname)}
                   className="group relative flex min-h-11 w-full items-center pl-8 text-xs uppercase tracking-wider text-text-muted transition-colors hover:text-text-high focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary-signal md:min-h-9 md:text-sm"
                 >
                   <span
