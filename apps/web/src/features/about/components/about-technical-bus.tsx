@@ -28,6 +28,45 @@ export const AboutTechnicalBus = () => {
               <span className="text-zinc-400">Node.js (V8) {'//'} WebSockets</span>
             </AnimatedBorder>
           </StaggerItem>
+
+          <StaggerItem variant="rise">
+            <AnimatedBorder
+              duration={5}
+              color="#ffffff"
+              className="h-full"
+              contentClassName="p-6 font-mono text-xs flex flex-col gap-3"
+            >
+              <span className="font-bold text-primary-signal">{t('bus2')}</span>
+              <span className="text-white">Hexagonal Architecture {'//'} Outbox Pattern</span>
+              <span className="text-zinc-400">Domain-Driven Design {'//'} DI Containers</span>
+            </AnimatedBorder>
+          </StaggerItem>
+
+          <StaggerItem variant="rise">
+            <AnimatedBorder
+              duration={5}
+              color="#2E5BFF"
+              className="h-full"
+              contentClassName="p-6 font-mono text-xs flex flex-col gap-3"
+            >
+              <span className="font-bold text-primary-signal">{t('bus3')}</span>
+              <span className="text-white">PASETO v4 (Ed25519) {'//'} ClickHouse</span>
+              <span className="text-zinc-400">Argon2id (WASM) {'//'} Drizzle ORM</span>
+            </AnimatedBorder>
+          </StaggerItem>
+
+          <StaggerItem variant="rise">
+            <AnimatedBorder
+              duration={5}
+              color="#10B981"
+              className="h-full"
+              contentClassName="p-6 font-mono text-xs flex flex-col gap-3"
+            >
+              <span className="font-bold text-status-success">{t('bus4')}</span>
+              <span className="text-white">OpenTelemetry {'//'} Docker Containerization</span>
+              <span className="text-zinc-400">CI/CD Quality Gates {'//'} Cloudflare Workers</span>
+            </AnimatedBorder>
+          </StaggerItem>
         </div>
       </Stagger>
     </section>
