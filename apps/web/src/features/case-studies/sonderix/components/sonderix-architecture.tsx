@@ -21,7 +21,7 @@ const HexagonalPanel = () => {
           <span className="font-bold text-white uppercase tracking-wider">
             {'//'} {t('hexTitle')}
           </span>
-          <span className="rounded bg-primary-signal/15 px-2.5 py-1 text-[10px] font-bold text-primary-signal border border-primary-signal/30">
+          <span className="rounded-md border border-primary-signal/40 bg-primary-signal/15 px-2.5 py-1 text-[10px] font-bold text-primary-signal">
             {t('hexBadge')}
           </span>
         </div>
@@ -62,26 +62,24 @@ const ObservabilityPanel = () => {
           <span className="font-bold text-white uppercase tracking-wider">
             {'//'} {t('obsTitle')}
           </span>
-          <span className="rounded bg-white/5 px-2.5 py-1 text-[10px] font-bold text-status-success border border-status-success/30">
+          <span className="rounded-md border border-status-success/40 bg-status-success/15 px-2.5 py-1 text-[10px] font-bold text-status-success">
             {t('obsBadge')}
           </span>
         </div>
 
-        <m.pre
-          whileHover={{ scale: 1.01 }}
-          transition={{ duration: 0.15, ease: MOTION_EASE }}
-          className="overflow-x-auto rounded-xl border border-white/5 bg-white/2 p-3.5 text-[10px] leading-relaxed text-zinc-300 shadow-inner"
-        >
-          {`{
-  "traceId": "4bf92f3577b34da6a3ce929d",
+        <div className="overflow-hidden rounded-xl border border-white/5 bg-white/2 p-3 text-[10px] leading-relaxed text-zinc-300">
+          <pre className="font-mono whitespace-pre-wrap break-all">
+            {`{
+  "traceId": "4bf92f3577b34da6",
   "spanId": "00f067aa0ba902b7",
-  "req.headers.authorization": "[REDACTED]",
-  "req.body.password": "[REDACTED]"
+  "auth": "[REDACTED]",
+  "password": "[REDACTED]"
 }`}
-        </m.pre>
+          </pre>
+        </div>
 
         <div className="flex flex-col gap-1 border-t border-white/5 pt-3 text-[10px] text-zinc-400">
-          <span className="text-primary-signal font-semibold">{t('obsRedact')}</span>
+          <span className="font-semibold text-primary-signal">{t('obsRedact')}</span>
           <span>{t('obsMetrics')}</span>
         </div>
       </AnimatedBorder>
@@ -105,7 +103,7 @@ const VerificationPyramidPanel = () => {
           <span className="font-bold text-white uppercase tracking-wider">
             {'//'} {t('qaTitle')}
           </span>
-          <span className="rounded bg-status-success/15 px-2.5 py-1 text-[10px] font-bold text-status-success border border-status-success/30">
+          <span className="rounded-md border border-status-success/40 bg-status-success/15 px-2.5 py-1 text-[10px] font-bold text-status-success">
             {t('qaBadge')}
           </span>
         </div>
@@ -148,7 +146,7 @@ export const SonderixArchitectureSection = () => {
           <span className="font-mono text-xs font-semibold text-primary-signal uppercase tracking-widest">
             [ {t('eyebrow')} ]
           </span>
-          <h2 className="font-clash text-4xl font-bold text-white uppercase sm:text-5xl">
+          <h2 className="font-clash text-4xl font-bold leading-tight text-white uppercase sm:text-5xl">
             {t('title')}
           </h2>
           <p className="font-sans text-sm leading-relaxed text-zinc-400 sm:text-base">

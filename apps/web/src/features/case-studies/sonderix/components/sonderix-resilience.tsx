@@ -5,8 +5,9 @@ import { useTranslations } from 'next-intl';
 import { MOTION_EASE, Stagger, StaggerItem } from '@/components/providers/motion-primitives';
 import { AnimatedBorder, StatusBeacon } from '@/components/ui';
 
-const SingleflightPanel = () => {
+const SingleflightMultiplexer = () => {
   const t = useTranslations('sonderix.resilience');
+  const sfMapText = t.raw('sfMap') as string;
 
   return (
     <StaggerItem variant="rise" className="flex-1">
@@ -20,57 +21,49 @@ const SingleflightPanel = () => {
           <span className="font-bold text-white uppercase tracking-wider">
             {'//'} {t('sfTitle')}
           </span>
-          <span className="rounded bg-primary-signal/15 px-2.5 py-1 text-[10px] font-bold text-primary-signal border border-primary-signal/30">
+          <span className="rounded-md border border-primary-signal/40 bg-primary-signal/15 px-2.5 py-1 text-[10px] font-bold text-primary-signal">
             {t('sfBadge')}
           </span>
         </div>
 
-        <div className="flex flex-col items-center gap-3 text-center">
-          <m.div
-            whileHover={{ scale: 1.01 }}
-            transition={{ duration: 0.15, ease: MOTION_EASE }}
-            className="flex w-full items-center justify-between rounded-xl border border-white/10 bg-white/2 p-3.5 text-zinc-300"
-          >
-            <span>INGRESS_TRAFFIC</span>
+        <div className="flex flex-col gap-3">
+          <div className="flex items-center justify-between rounded-xl border border-white/10 bg-white/2 p-3.5 text-zinc-300">
+            <span className="text-[10px] text-zinc-400 uppercase">PARALLEL_INGRESS</span>
             <span className="font-bold text-white">{t('sfIngress')}</span>
-          </m.div>
-
-          <div aria-hidden="true" className="flex h-5 items-center">
-            <span className="text-primary-signal">↓</span>
           </div>
 
           <m.div
             whileHover={{ scale: 1.01 }}
             transition={{ duration: 0.15, ease: MOTION_EASE }}
-            className="flex w-full items-center justify-between rounded-xl border border-primary-signal/50 bg-primary-signal/10 p-3.5 font-semibold text-white shadow-[0_0_20px_rgba(46,91,255,0.2)]"
+            className="flex flex-col gap-2 rounded-xl border border-primary-signal/60 bg-primary-signal/10 p-4 shadow-[0_0_24px_rgba(46,91,255,0.2)]"
           >
-            <span>COALESCING_MUTEX</span>
-            <span className="text-primary-signal font-bold">{t('sfMap')}</span>
+            <div className="flex items-center justify-between">
+              <span className="text-[10px] font-bold text-primary-signal uppercase">
+                COALESCING_MUTEX_MAP
+              </span>
+              <StatusBeacon variant="primary" size="sm" pulse />
+            </div>
+            <span className="font-mono text-xs font-bold text-white">{sfMapText}</span>
+            <span className="text-[10px] text-zinc-400">
+              99 CALLERS SUBSCRIBE TO FLIGHT PROMISE
+            </span>
           </m.div>
 
-          <div aria-hidden="true" className="flex h-5 items-center">
-            <span className="text-status-success">↓</span>
-          </div>
-
-          <m.div
-            whileHover={{ scale: 1.01 }}
-            transition={{ duration: 0.15, ease: MOTION_EASE }}
-            className="flex w-full items-center justify-between rounded-xl border border-status-success/40 bg-status-success/10 p-3.5 font-bold text-status-success shadow-[0_0_15px_rgba(16,185,129,0.15)]"
-          >
-            <span>RESOLVED_READ</span>
+          <div className="flex items-center justify-between rounded-xl border border-status-success/40 bg-status-success/10 p-3.5 font-bold text-status-success shadow-[0_0_15px_rgba(16,185,129,0.15)]">
+            <span className="text-[10px] uppercase">DISPATCHED_READ</span>
             <span>{t('sfDb')}</span>
-          </m.div>
+          </div>
         </div>
 
-        <span className="text-[10px] text-zinc-500 border-t border-white/5 pt-3">
-          GUARANTEE: ZERO_CACHE_STAMPEDE_DURING_SPIKES
+        <span className="border-t border-white/5 pt-3 text-[10px] text-zinc-500">
+          {'SAVINGS: 99% DATABASE PRESSURE REDUCTION // ZERO CACHE STAMPEDE'}
         </span>
       </AnimatedBorder>
     </StaggerItem>
   );
 };
 
-const CircuitBreakerPanel = () => {
+const CircuitBreakerModule = () => {
   const t = useTranslations('sonderix.resilience');
 
   return (
@@ -85,12 +78,12 @@ const CircuitBreakerPanel = () => {
           <span className="font-bold text-white uppercase tracking-wider">
             {'//'} {t('cbTitle')}
           </span>
-          <span className="rounded bg-white/5 px-2.5 py-1 text-[10px] text-zinc-400 border border-white/10">
+          <span className="rounded-md border border-white/10 bg-white/5 px-2.5 py-1 text-[10px] text-zinc-300">
             {t('cbBadge')}
           </span>
         </div>
 
-        <div className="flex flex-col gap-3">
+        <div className="grid grid-cols-1 gap-2.5">
           <m.div
             whileHover={{ x: 4 }}
             transition={{ duration: 0.15, ease: MOTION_EASE }}
@@ -128,8 +121,8 @@ const CircuitBreakerPanel = () => {
           </m.div>
         </div>
 
-        <span className="text-[10px] text-zinc-500 border-t border-white/5 pt-3">
-          FALLBACK_STRATEGY: GRACEFUL_DEGRADATION_DIRECT_TO_POSTGRES
+        <span className="border-t border-white/5 pt-3 text-[10px] text-zinc-500">
+          FALLBACK_STRATEGY: SEAMLESS RECOVERY DIRECT TO REPLICA POSTGRES
         </span>
       </AnimatedBorder>
     </StaggerItem>
@@ -146,7 +139,7 @@ const StartupHygieneBar = () => {
           <StatusBeacon variant="primary" size="sm" pulse />
           <span className="font-semibold text-white uppercase">{t('hygieneWarm')}</span>
         </div>
-        <span className="text-[11px] text-zinc-400 font-medium">{t('hygienePurge')}</span>
+        <span className="text-[11px] font-medium text-zinc-400">{t('hygienePurge')}</span>
       </div>
     </StaggerItem>
   );
@@ -175,8 +168,8 @@ export const SonderixResilienceSection = () => {
         </StaggerItem>
 
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-          <SingleflightPanel />
-          <CircuitBreakerPanel />
+          <SingleflightMultiplexer />
+          <CircuitBreakerModule />
         </div>
 
         <StartupHygieneBar />
