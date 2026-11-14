@@ -1,7 +1,7 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import { AnimatedBorder } from '@/components/ui';
+import { AnimatedBorder, StatusBeacon } from '@/components/ui';
 
 const HexagonalPanel = () => {
   const t = useTranslations('sonderix.architecture');
@@ -32,6 +32,70 @@ const HexagonalPanel = () => {
   );
 };
 
+const ObservabilityPanel = () => {
+  const t = useTranslations('sonderix.architecture');
+
+  return (
+    <AnimatedBorder
+      duration={5}
+      color="#ffffff"
+      className="w-full"
+      contentClassName="flex h-full flex-col justify-between gap-4 rounded-2xl border border-white/10 bg-black p-6 font-mono text-xs"
+    >
+      <div className="flex items-center justify-between border-b border-white/10 pb-3">
+        <span className="font-bold text-white uppercase">
+          {'//'} {t('obsTitle')}
+        </span>
+        <span className="text-[10px] text-status-success">{t('obsBadge')}</span>
+      </div>
+      <pre className="overflow-x-auto rounded border border-white/5 bg-white/2 p-3 text-[10px] leading-relaxed text-zinc-300">
+        {`{
+  "traceId": "4bf92f3577b34da6a3ce929d",
+  "spanId": "00f067aa0ba902b7",
+  "req.headers.authorization": "[REDACTED]",
+  "req.body.password": "[REDACTED]"
+}`}
+      </pre>
+      <div className="flex flex-col gap-1 pt-2 text-[10px] text-zinc-400">
+        <span className="text-primary-signal">{t('obsRedact')}</span>
+        <span>{t('obsMetrics')}</span>
+      </div>
+    </AnimatedBorder>
+  );
+};
+
+const VerificationPyramidPanel = () => {
+  const t = useTranslations('sonderix.architecture');
+  const suites = t.raw('qaSuites') as readonly string[];
+
+  return (
+    <AnimatedBorder
+      duration={5}
+      color="#10B981"
+      className="w-full"
+      contentClassName="flex h-full flex-col justify-between gap-4 rounded-2xl border border-white/10 bg-black p-6 font-mono text-xs"
+    >
+      <div className="flex items-center justify-between border-b border-white/10 pb-3">
+        <span className="font-bold text-white uppercase">
+          {'//'} {t('qaTitle')}
+        </span>
+        <span className="text-[10px] font-bold text-status-success">{t('qaBadge')}</span>
+      </div>
+      <div className="flex flex-col gap-2 text-zinc-300">
+        {suites.map((suite) => (
+          <div key={suite} className="rounded border border-white/5 bg-white/2 px-3 py-2">
+            {suite}
+          </div>
+        ))}
+      </div>
+      <div className="flex items-center gap-2 pt-2 text-[10px] text-status-success">
+        <StatusBeacon variant="success" size="sm" pulse />
+        <span>CI_GATE: ESLINT + KNIP + VITEST PASSING</span>
+      </div>
+    </AnimatedBorder>
+  );
+};
+
 export const SonderixArchitectureSection = () => {
   const t = useTranslations('sonderix.architecture');
 
@@ -53,6 +117,8 @@ export const SonderixArchitectureSection = () => {
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
         <HexagonalPanel />
+        <ObservabilityPanel />
+        <VerificationPyramidPanel />
       </div>
     </section>
   );
