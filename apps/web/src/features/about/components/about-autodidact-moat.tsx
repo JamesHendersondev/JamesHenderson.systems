@@ -64,7 +64,7 @@ export const AboutAutodidactMoat = () => {
                   <circle cx="360" cy="30" r="4" fill="#10B981" />
                 </svg>
               </div>
-              <div className="flex items-center justify-between text-[10px] text-zinc-500">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-[10px] text-zinc-500">
                 <span>{t('chartAcademic')}</span>
                 <span className="text-primary-signal">{t('chartVector')}</span>
               </div>

@@ -94,7 +94,7 @@ export const ContactForm = () => {
           className="w-full"
           contentClassName="relative flex flex-col gap-8 rounded-3xl border border-white/10 bg-black p-6 sm:p-10 lg:p-12 shadow-2xl"
         >
-          <div className="flex items-center justify-between border-b border-white/10 pb-4 font-mono text-xs">
+          <div className="flex flex-col items-start justify-between gap-2 border-b border-white/10 pb-4 font-mono text-xs sm:flex-row sm:items-center">
             <span className="font-bold text-white uppercase tracking-wider">
               {'//'} HANDSHAKE_TRANSMISSION_BAY
             </span>
@@ -132,7 +132,7 @@ export const ContactForm = () => {
                 disabled={isSecured || isSubmitting}
                 placeholder={t('form.payloadPlaceholder')}
                 onChange={(e) => setEncryptedPayload(e.target.value)}
-                className="w-full resize-none rounded-lg border border-white/10 bg-black px-3.5 py-3 text-sm text-text-high transition-colors focus:outline-none focus:ring-1 focus:ring-primary-signal disabled:cursor-not-allowed disabled:opacity-40"
+                className="w-full resize-none rounded-lg border bg-black px-3.5 py-3 text-sm text-text-high transition-colors focus:border-primary-signal focus:outline-none focus:ring-1 focus:ring-primary-signal disabled:cursor-not-allowed disabled:opacity-40"
               />
             </div>
           </div>
