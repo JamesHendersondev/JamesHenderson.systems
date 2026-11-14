@@ -1,0 +1,125 @@
+{
+  "meta": {
+    "title": "Über James Armstrong | Systemarchitekt & Full-Stack-Ingenieur",
+    "description": "Autodidaktisches Systems-Engineering-Dossier, verifizierte Lerngeschwindigkeit und Resilienzprotokolle."
+  },
+  "hero": {
+    "subjectId": "[ SUBJECT_ID: JAMES_ARMSTRONG ] [ STATUS: VERIFIZIERTER_INGENIEUR ]",
+    "title": "BIOMETRIC_OVERVIEW",
+    "thesis": "Ich bin ein autodidaktischer Full-Stack-Systemingenieur, spezialisiert auf hochperformante verteilte Architekturen. Meinen nicht-traditionellen Bildungsweg betrachte ich als meinen größten strategischen Vorteil: Er schuf ein 'Autodidaktisches Moat' – die bewiesene Fähigkeit, unter extremem Druck verlässliche Systeme zu liefern.",
+    "missionTag": "[ LOG_EINTRAG: 01_AKTUELLE_MISSION ]",
+    "missionText": "Ich bin ein Entwickler, der davon angetrieben wird, ungelöste Probleme anzugehen. Nach der disziplinierten Überwindung persönlicher Herausforderungen schrecke ich weder vor komplexer Architektur noch vor unbekannten Codebasen zurück. Ich suche ein wachstumsstarkes Remote-Engineering-Team, bei dem ich sofort Mehrwert stiften kann.",
+    "techThesisTag": "[ LOG_EINTRAG: 02_TECHNISCHE_THESE ]",
+    "techThesisText": "Axiom ist das Resultat meiner Forschung zu verteilten Systemen und Edge Computing. Ich habe dieses Edge-Native IDaaS bewusst architektonisch anspruchsvoll konzipiert, um meine Fähigkeit zu beweisen, fehlertolerante und sichere Systeme vom Datenbankschema bis zur Edge zu entwickeln.",
+    "reticleFocus": "[ FOKUS: VERTEILTE_SYSTEME ]",
+    "reticleVocal": "[ SPRACHVERSCHLÜSSELUNG: STUTTER_BYPASS_AKTIV ]",
+    "reticleNeural": "[ NEURALE_LAST: OPTIMIERT ]"
+  },
+  "milestoneSpine": {
+    "header": {
+      "title": "ENTWICKLUNGS_EVOLUTION",
+      "subtitle": "[ MEILENSTEIN_STRANG // CHRONOLOGISCHE_SYNTHESE ]"
+    },
+    "entry1Tag": "EINTRAG_01: [ 2012 // DER_FUNKE ]",
+    "entry1Status": "[ STATUS: INITIAL_BOOT ]",
+    "entry1Title": "HARDWARE-OBSESSION IN KLASSE 6",
+    "entry1Desc": "Erste Hardware-Erfahrungen. Neugier auf Kernel-Ebene über einen Mini-Laptop geweckt. Vom reinen Nutzer zum System-Auditor gewechselt. Fundamentale Gewohnheit des selbstständigen Zerlegens etabliert.",
+    "entry2Tag": "EINTRAG_02: DER_MARKT",
+    "entry2Status": "[ STATUS: EINNAHMENSTROM_AKTIV ]",
+    "entry2Title": "KOMMERZIELLE AUSDAUER IN KLASSE 8",
+    "entry2Desc": "Erste kommerzielle Ausführung. Eigenständig Adobe After Effects gelernt, um den Fiverr-Intro-Markt zu bedienen. Bewiesen, dass technische Eigeninitiative der primäre Hebel für Marktwert ist.",
+    "entry3Tag": "EINTRAG_03: DER_KERN",
+    "entry3Status": "[ STATUS: ARCHITEKTUR_NEUFASSUNG ]",
+    "entry3Title": "SONDERIX: MODULARER MONOLITH",
+    "entry3Desc": "Visuelle Ebene gegen Backend-Kern getauscht. Modularen Monolithen mit hexagonaler Architektur und Dependency Injection gebaut. Echte fehlertolerante Geschäftslogik konstruiert.",
+    "milestoneTag": "[ MEILENSTEIN: AXIOM_DEPLOYMENT ]",
+    "milestoneStatus": "[ STATUS: SYSTEM_REIFE_V1 ]",
+    "milestoneTitle": "AXIOM: DIE TECHNISCHE THESE",
+    "milestoneDesc": "An die Edge migriert. PASETO v4, WASM-optimiertes Argon2id und ClickHouse-Ingestion implementiert. Beweis für architektonisch rigorose Systeme auf globalem Niveau."
+  },
+  "spark": {
+    "header": {
+      "title": "DER_FUNKE",
+      "subtitle": "[ URSPRUNGS_KNOTEN: 01_HARDWARE_ZERLEGUNG ]"
+    },
+    "p1": "Mein Weg in die Technologie wurde nicht durch akademische Strukturen vorgegeben. Er entstand aus der Reibung zwischen einem Mini-Laptop in der 6. Klasse und unbändiger Neugier. Während andere spielten, schraubte ich die Maschine auf, um die Mechanik zu verstehen.",
+    "p2": "In der 8. Klasse wurde aus Neugier kommerzielle Entschlossenheit. Ich lernte Adobe After Effects, um Video-Intros auf Fiverr zu verkaufen. Diese erste Produktionsumgebung zeigte mir: Das Internet belohnt Initiative und Disziplin mehr als formale Zeugnisse.",
+    "coreTrait": "[ KERN_EIGENSCHAFT: VERIFIZIERT ]",
+    "attributesTitle": "[ SUBJEKT_ATTRIBUTE ]",
+    "attr1": "NEUGIER_INDEX: 98%",
+    "attr2": "AUTODIDAKT_STUFE: ELITE",
+    "attr3": "MARKT_VALIDIERUNG: VERIFIZIERT",
+    "attr4": "STUTTER_PROTOKOLL: BYPASS_AKTIV"
+  },
+  "moat": {
+    "header": {
+      "title": "AUTODIDAKTISCHES_MOAT",
+      "subtitle": "[ STRATEGISCHER_VORTEIL // PHILOSOPHIE_LOG ]"
+    },
+    "p1": "Ich habe den Klassenraum gegen die Codebasis getauscht. Während formale Ausbildung linear verläuft, entstand mein Fundament durch rasanten Wissensaufbau und unermüdliches Ausprobieren.",
+    "p2": "Dieses 'Autodidaktische Moat' ist meine bewiesene Fähigkeit, komplexe Systeme unter Druck zu durchdringen, neue Paradigmen eigenständig zu meistern und präzise umzusetzen.",
+    "p3": "Ich lerne nicht bloß Werkzeuge. Ich beherrsche die zugrundeliegenden Gesetzmäßigkeiten des Stacks.",
+    "tag1": "[ ANPASSUNG: 99.9% ]",
+    "tag2": "[ AUTONOMIE: MAXIMUM ]",
+    "tag3": "[ DRUCK_TOLERANZ: HOCH ]",
+    "chartY": "SYSTEM_KOMPLEXITÄT",
+    "chartX": "INVESTIERTE_ZEIT",
+    "chartAcademic": "[ AKADEMISCHE_LERKURVE ]",
+    "chartVector": "[ AUTODIDAKTISCHER_VEKTOR ]",
+    "chartStatus": "[ STATUS: ELITE_KOMPETENZ_ERREICHT ]"
+  },
+  "recovery": {
+    "header": {
+      "title": "RECOVERY_PROTOKOLL",
+      "subtitle": "STATUS: STUTTER_BYPASS_ERFOLGREICH"
+    },
+    "log1": "[ 0.00ms ] INITIATING_DIAGNOSTIC: HUMAN_COMMUNICATION_INTERFACE",
+    "log2": "[ 0.12ms ] DETECTING_IMPEDIMENT: SEVERE_STUTTER_DETECTION (BLOCK_LEVEL: HIGH)",
+    "log3": "[ 0.45ms ] ANALYZING_ROOT_CAUSE: NEURAL_LATENCY // SPEECH_PATHWAY_FRICTION",
+    "log4": "[ 1.02ms ] EXECUTING_RECOVERY_STRATEGY: EXPOSURE_THERAPY_PROTOCOL",
+    "log5": "[ 2.34ms ] ACTION: FORCED_GLOBAL_COMMUNICATION (ONLINE_FOREIGN_NODES)",
+    "log6": "[ 4.89ms ] MONITORING_RECOVERY: DISCIPLINE_OVER_FEAR_LOGIC_APPLIED",
+    "log7": "[ 5.00ms ] STATUS: IMPEDIMENT_DISMANTLED. OWNERSHIP_ESTABLISHED.",
+    "description": "Ich übernahm volle Verantwortung für eine persönliche Hürde und überwand sie mit eiserner Disziplin. Genau diesen Ansatz wende ich heute auf verteilte Systeme an: Ich meide keine scheinbar unmöglichen Bugs, sondern analysiere sie, bis sie gelöst sind."
+  },
+  "technicalBus": {
+    "header": {
+      "title": "SYSTEM_BUS_MATRIX",
+      "subtitle": "[ HARDWARE_TOPOLOGIE // FULL_STACK_SYNAPSE ]"
+    },
+    "bus1": "[ BUS_KNOTEN: 1 ]",
+    "bus2": "[ BUS_KNOTEN: 2 ]",
+    "bus3": "[ BUS_KNOTEN: 3 ]",
+    "bus4": "[ BUS_KNOTEN: 4 ]"
+  },
+  "coursework": {
+    "header": {
+      "title": "TEMPORAL_CALIBRATION",
+      "subtitle": "[ LERNGESCHWINDIGKEIT: 1.5 JAHRE ]"
+    },
+    "description": "Nachweis schneller Systemaneignung. Übergang von Grundlagen zur Edge-Native-Architektur in unter 18 Monaten. Über 10.000 Stunden eigenständige Entwicklungsarbeit.",
+    "node1": {
+      "tag": "KNOTEN: 1",
+      "title": "PROFESSIONAL_PRACTICE_&_CAPSTONE",
+      "issued": "JULI_2023",
+      "id": "[ ID: JIHC8TEJBV ]",
+      "status": "ARCHITEKTUR_VALIDIERUNG"
+    },
+    "node2": {
+      "tag": "KNOTEN: 2",
+      "title": "WEB_DEVELOPMENT_FULL_STACK",
+      "issued": "MAI_2023",
+      "id1": "[ ID: CEoLjjuSUw ]",
+      "id2": "[ ID: FsnzDHzpr9 ]",
+      "status": "FULL_STACK_INITIIERT"
+    },
+    "node3": {
+      "tag": "KNOTEN: 3",
+      "title": "PYTHON_PROG_&_WEB_DESIGN",
+      "issued": "MAI_2023",
+      "id1": "[ ID: ltEgU7eqYG ]",
+      "id2": "[ ID: NM9fzzZ6zc ]",
+      "status": "LOGISCHE_BASIS_ETABLIERT"
+    }
+  }
+}
