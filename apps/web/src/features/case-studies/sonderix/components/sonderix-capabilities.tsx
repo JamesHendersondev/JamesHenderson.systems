@@ -53,6 +53,7 @@ const { doubleCsrfProtection } = doubleCsrf({
 export const SonderixCapabilitiesSection = () => {
   const t = useTranslations('sonderix.capabilities');
   const authItems = t.raw('cards.auth.items') as readonly string[];
+  const stripeItems = t.raw('cards.stripe.items') as readonly string[];
 
   return (
     <section
@@ -100,6 +101,18 @@ export const SonderixCapabilitiesSection = () => {
                 alt="Secure Auth Padlock Cube"
                 fill
                 sizes="160px"
+                className="object-contain"
+              />
+            </div>
+          </CapabilityCard>
+
+          <CapabilityCard title={t('cards.stripe.title')} items={stripeItems}>
+            <div className="relative z-10 mx-auto mt-4 h-36 w-full max-w-56">
+              <Image
+                src="/images/case-studies/sonderix/stripe-monitor.png"
+                alt="Stripe Billing Engine Telemetry Monitor"
+                fill
+                sizes="224px"
                 className="object-contain"
               />
             </div>
