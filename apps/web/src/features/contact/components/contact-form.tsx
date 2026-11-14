@@ -1,3 +1,5 @@
+'use client';
+
 import { CreateContactRequestSchema } from '@acme/contracts';
 import { useTranslations } from 'next-intl';
 import * as React from 'react';
@@ -19,9 +21,8 @@ const ProtocolStep = ({ step, title, description }: ProtocolStepProps) => (
 );
 
 export const ContactForm = () => {
-  const t = useTranslations('contact.form');
-  const tSteps = useTranslations('contact');
-  const steps = tSteps.raw('steps') as readonly ProtocolStepProps[];
+  const t = useTranslations('landing.deployment');
+  const steps = t.raw('steps') as readonly ProtocolStepProps[];
 
   const [identifier, setIdentifier] = React.useState<string>('');
   const [returnAddress, setReturnAddress] = React.useState<string>('');
@@ -95,7 +96,7 @@ export const ContactForm = () => {
         >
           <div className="flex items-center justify-between border-b border-white/10 pb-4 font-mono text-xs">
             <span className="font-bold text-white uppercase tracking-wider">
-              {'//'} {t('title')}
+              {'//'} HANDSHAKE_TRANSMISSION_BAY
             </span>
             <span className="flex items-center gap-2 text-primary-signal font-semibold">
               <StatusBeacon variant="primary" size="sm" pulse />[ 1.5S CAPACITIVE LOCK ]
@@ -104,8 +105,8 @@ export const ContactForm = () => {
 
           <div className="flex flex-col gap-6">
             <Input
-              label={t('identifier')}
-              placeholder={t('identifierPlaceholder')}
+              label={t('form.identifier')}
+              placeholder={t('form.identifierPlaceholder')}
               value={identifier}
               disabled={isSecured || isSubmitting}
               error={formErrors.identifier}
@@ -113,8 +114,8 @@ export const ContactForm = () => {
             />
             <Input
               type="email"
-              label={t('returnAddress')}
-              placeholder={t('returnAddressPlaceholder')}
+              label={t('form.returnAddress')}
+              placeholder={t('form.returnAddressPlaceholder')}
               value={returnAddress}
               disabled={isSecured || isSubmitting}
               error={formErrors.returnAddress}
@@ -122,16 +123,16 @@ export const ContactForm = () => {
             />
             <div className="flex flex-col gap-1.5 font-mono text-xs">
               <label htmlFor="encrypted-payload-input" className="text-text-muted">
-                &gt; {t('payload')}:
+                &gt; {t('form.payload')}:
               </label>
               <textarea
                 id="encrypted-payload-input"
                 rows={4}
                 value={encryptedPayload}
                 disabled={isSecured || isSubmitting}
-                placeholder={t('payloadPlaceholder')}
+                placeholder={t('form.payloadPlaceholder')}
                 onChange={(e) => setEncryptedPayload(e.target.value)}
-                className="w-full resize-none rounded-lg border border-white/10 bg-black px-3.5 py-3 text-sm text-text-high placeholder:text-text-dim transition-colors focus:border-primary-signal focus:outline-none focus:ring-1 focus:ring-primary-signal disabled:cursor-not-allowed disabled:opacity-40"
+                className="w-full resize-none rounded-lg border border-white/10 bg-black px-3.5 py-3 text-sm text-text-high transition-colors focus:outline-none focus:ring-1 focus:ring-primary-signal disabled:cursor-not-allowed disabled:opacity-40"
               />
             </div>
           </div>
@@ -143,10 +144,10 @@ export const ContactForm = () => {
             >
               <div className="flex items-center gap-2 font-bold uppercase">
                 <StatusBeacon variant="error" size="sm" pulse />
-                <span>{t('errorTitle')}</span>
+                <span>[ ERROR: TRANSMISSION_FAILED ]</span>
               </div>
               <p className="font-sans text-zinc-300">
-                {t('errorFallback')}{' '}
+                Direct edge transmission timed out. Secure fallback channel:{' '}
                 <a
                   href={`mailto:james@example.com?subject=Transmission%20Fallback:%20${encodeURIComponent(identifier)}&body=${encodeURIComponent(encryptedPayload)}`}
                   className="font-mono text-white underline hover:text-primary-signal"
@@ -164,9 +165,11 @@ export const ContactForm = () => {
             >
               <div className="flex items-center gap-2 font-bold uppercase">
                 <StatusBeacon variant="success" size="sm" pulse />
-                <span>{t('successTitle')}</span>
+                <span>{t('form.buttonSecured')}</span>
               </div>
-              <p className="font-sans text-zinc-300">{t('successDesc')}</p>
+              <p className="font-sans text-zinc-300">
+                Payload encrypted and dispatched to edge ingestion cluster. Transmission verified.
+              </p>
             </div>
           )}
 
@@ -175,13 +178,13 @@ export const ContactForm = () => {
               onComplete={executeTransmission}
               disabled={!isFormValid || isSecured || isSubmitting}
               holdDurationMs={1500}
-              primaryLabel={isSecured ? t('buttonSecured') : t('buttonIdle')}
+              primaryLabel={isSecured ? t('form.buttonSecured') : t('form.button')}
               subLabel={
                 isSecured
-                  ? t('buttonSecuredSub')
+                  ? t('form.buttonSecuredSub')
                   : !isFormValid
-                    ? t('buttonSubInvalid')
-                    : t('buttonSubIdle')
+                    ? '// COMPLETE REQUIRED FIELDS'
+                    : t('form.buttonSub')
               }
             />
           </div>

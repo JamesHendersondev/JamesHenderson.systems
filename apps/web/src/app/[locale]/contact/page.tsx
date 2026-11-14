@@ -1,9 +1,20 @@
+import type { Metadata } from 'next';
+import { getTranslations } from 'next-intl/server';
 import { ContactForm, ContactHero } from '@/features/contact';
 
-export const metadata = {
-  title: 'Deployment Initiation | Secure Contact Handshake',
-  description: 'Establish a secure cryptographic handshake with James Armstrong.',
-};
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: 'site' });
+
+  return {
+    title: `Contact | ${t('title')}`,
+    description: t('description'),
+  };
+}
 
 const ContactPage = () => {
   return (
