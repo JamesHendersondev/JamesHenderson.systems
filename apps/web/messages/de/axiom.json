@@ -1,0 +1,114 @@
+{
+  "meta": {
+    "title": "Axiom Core Fallstudie | Edge-Natives IDaaS",
+    "description": "Kryptografische Edge-Authentifizierungsarchitektur mit PASETO v4 und Cloudflare Workers."
+  },
+  "hero": {
+    "projectId": "PROJEKT_ID: AXIOM_CORE",
+    "class": "KLASSE: IDaaS_EDGE_NATIV",
+    "authLevel": "SICHERHEITSSTUFE: HOHE_BERECHTIGUNG",
+    "ref": "REF: 1440_960_AXIOM_V1",
+    "titleMain": "AXIOM_KERN",
+    "titleSub": "EINSATZ_BRIEFING",
+    "stackAlignment": "STACK_AUSRICHTUNG",
+    "runtime": "LAUFZEIT: HONO_EDGE",
+    "security": "SICHERHEIT: PASETO_V4_ED25519",
+    "db": "DATENBANK: POSTGRES_NEON",
+    "analytics": "ANALYTIK: CLICKHOUSE_SPALTENBASIERT"
+  },
+  "thesis": {
+    "eyebrow": "DIE TECHNISCHE THESE",
+    "headline": "Fähigkeit statt Notwendigkeit",
+    "intro": {
+      "p1": "Das Axiom-Projekt entstand, um eine konkrete Frage zu beantworten: <bold>Was passiert, wenn Standard-Infrastruktur unter Druck gerät?</bold>",
+      "p2": "Mein vorheriges Projekt, Sonderix, war ein modularer Monolith. Es bewies, dass ich eine sichere Enterprise-REST-API entwickeln kann. Doch es warf tiefere Fragen über verteilte Systeme auf: Was passiert mit der Datenkonsistenz bei Verbindungsabbrüchen? Wie validieren globale Systeme Sitzungen ohne Latenznachteil?",
+      "p3": "Um diese Fragen zu beantworten, verließ ich die Sicherheit des Monolithen und ging an die Edge."
+    },
+    "migration": {
+      "monolith": {
+        "tag": "[ ARCHITEKTUR: MODULARER MONOLITH ]",
+        "stack": "Node.js // Express // Prisma"
+      },
+      "edge": {
+        "tag": "[ ARCHITEKTUR: VERTEILTE EDGE ]",
+        "stack": "Cloudflare Workers // Hono // Drizzle"
+      }
+    },
+    "comparisons": {
+      "orm": {
+        "text": "Während Prisma eine unübertroffene Developer Experience (DX) bietet, kollidiert seine C++ Query-Engine mit V8-Isolat-Grenzen. Ich migrierte zu Drizzle ORM, um Rohabfrage-Performance zu maximieren und das 128MB Speicherlimit einzuhalten. Ich habe DX bewusst geopfert, um Ausführungsgeschwindigkeit zu priorisieren.",
+        "badge1": "DX: Prisma > Drizzle",
+        "badge2": "Performance: Drizzle > Prisma"
+      },
+      "crypto": {
+        "text": "JWTs sind flexibel, aber diese Flexibilität ist eine Schwachstelle. Sie erfordern Konfigurationsaufwand gegen 'alg: none'-Angriffe. Ich wählte PASETO v4 (Public), weil es durch sein Design sicher ist. Es erzwingt moderne Ed25519-Kryptografie und eliminiert Angriffsvektoren vollständig.",
+        "jwtTag": "[ VERALTET: JWT_STANDARD ]",
+        "pasetoTag": "[ MODERN: PASETO_V4_PUBLIC ]",
+        "status": "SICHERE_VERSION_GESPERRT_ED25519"
+      }
+    },
+    "manifesto": {
+      "quote": "Bei diesem Projekt geht es nicht um Notwendigkeit. Es geht um Fähigkeit.",
+      "p1": "Ich weiß, dass eine typische SaaS-Anwendung kein WASM-optimiertes Argon2id an der Edge oder ein eigenes Key-Management mit Ed25519 benötigt. Viele dieser Implementierungen sind für den Standardfall bewusst überdimensioniert.",
+      "p2": "Aber Axiom wurde nicht gebaut, um Standard zu sein. Es ist eine technische These. Ich habe diese Muster von Grund auf entworfen, um meine Fähigkeit zu beweisen, mich in komplexe Paradigmen einzuarbeiten und auf Senior-Niveau abzuliefern. Es ist der physische Beweis meiner technischen Bandbreite."
+    }
+  },
+  "motherboard": {
+    "header": {
+      "title": "SYSTEM_MOTHERBOARD",
+      "subtitle": "[ ARCHITEKTUR: VERTEILTE_EDGE_TOPOLOGIE // SPEZ: 2026_V8 ]"
+    },
+    "ingress": {
+      "tag": "PORT_01 // INGRESS_GATEWAY",
+      "title": "ANYCAST EDGE GATEWAY",
+      "desc": "Globales Anycast-Routing über mehr als 330 Cloudflare-Edge-Knoten. TLS 1.3-Terminierung und DDoS-Schutz in unter 2ms."
+    },
+    "isolate": {
+      "tag": "CORE_02 // ISOLAT_AUSFÜHRUNG",
+      "title": "HONO_V8_ISOLAT_KAMMER",
+      "desc": "Ausführungsumgebung ohne Kaltstarts. Erzwingt strikte 128MB RAM-Grenzen und validiert PASETO-Token ohne Node.js-Laufzeitbindungen."
+    },
+    "redis": {
+      "tag": "BUS_03A // EVENT_STROM",
+      "title": "REDIS_EPHEMERAL",
+      "desc": "Transaktions-Outbox-Broker mit Latenzen unter einer Millisekunde über Upstash Redis Streams."
+    },
+    "postgres": {
+      "tag": "BUS_03B // RELATIONALER_SPEICHER",
+      "title": "POSTGRES_CORE",
+      "desc": "Neon Serverless PostgreSQL über Drizzle ORM HTTP-Pooling mit ACID-Transaktionen."
+    },
+    "analytics": {
+      "tag": "DRAIN_04 // BEOBACHTBARKEIT",
+      "title": "CLICKHOUSE_ANALYTIK_SENKE",
+      "desc": "Asynchrone spaltenbasierte Log-Senke zur Erfassung hochkardinaler Sicherheitsereignisse."
+    }
+  },
+  "security": {
+    "header": {
+      "title": "SICHERHEITSDURCHSETZUNG",
+      "subtitle": "[ V8_ISOLAT_WAND // KRYPTOGRAFISCHE_GRENZE ]"
+    },
+    "boundaryTag": "SICHERHEITSGRENZE: V8_ISOLAT_WAND",
+    "auditTitle": "AUDIT_PROTOKOLL: SICHERHEITSDURCHSETZUNG",
+    "auditLines": [
+      "Ed25519 Signatur-Verifizierung",
+      "PASETO v4 Zustandslose Nutzlast",
+      "Atomare Uhrentoleranz: 1m"
+    ]
+  },
+  "telemetry": {
+    "header": {
+      "title": "LIVE_EDGE_TELEMETRIE",
+      "subtitle": "[ DATENSTROM: ECHTZEIT_BEOBACHTBARKEIT // QUELLE: CLICKHOUSE ]"
+    },
+    "latency": "GLOBALE_LATENZ_HERZSCHLAG",
+    "velocity": "DATENAUFNAHME_GESCHWINDIGKEIT",
+    "batchSize": "STAPELGRÖSSE: 1000_ZEILEN",
+    "flushInt": "FLUSH_INTERVALL: 5000MS",
+    "memory": "SPEICHER_FUSSABDRUCK",
+    "proxyStream": "ZERO-BYTE PROXING STREAM EFFIZIENZ",
+    "heapDelta": "HEAP_DELTA: <30MB",
+    "compliance": "SICHERHEITS_COMPLIANCE_PROTOKOLL"
+  }
+}
