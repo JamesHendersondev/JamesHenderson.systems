@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import { useTranslations } from 'next-intl';
 
 const BlueprintGrid = () => (
@@ -7,6 +8,19 @@ const BlueprintGrid = () => (
     aria-hidden="true"
     className="pointer-events-none absolute inset-0 z-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.05)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.05)_1px,transparent_1px)] bg-[size:48px_48px] [mask-image:radial-gradient(ellipse_at_center,black_45%,transparent_90%)]"
   />
+);
+
+const CornerBrackets = () => (
+  <div aria-hidden="true" className="pointer-events-none absolute inset-0 select-none">
+    <div className="absolute left-0 top-0 h-6 w-1 bg-white" />
+    <div className="absolute left-0 top-0 h-1 w-6 bg-white" />
+    <div className="absolute right-0 top-0 h-6 w-1 bg-white" />
+    <div className="absolute right-0 top-0 h-1 w-6 bg-white" />
+    <div className="absolute bottom-0 left-0 h-6 w-1 bg-white" />
+    <div className="absolute bottom-0 left-0 h-1 w-6 bg-white" />
+    <div className="absolute bottom-0 right-0 h-6 w-1 bg-white" />
+    <div className="absolute bottom-0 right-0 h-1 w-6 bg-white" />
+  </div>
 );
 
 export const SonderixHero = () => {
@@ -39,6 +53,20 @@ export const SonderixHero = () => {
             className="pointer-events-none absolute inset-0 z-20 opacity-40 mix-blend-multiply [background-image:radial-gradient(#000_1px,transparent_1px)] [background-size:3px_3px]"
           />
         </h1>
+      </div>
+
+      <div className="relative z-10 flex w-full items-center justify-center py-6 lg:py-10">
+        <div className="relative aspect-square w-72 p-4 sm:w-88 lg:w-96">
+          <CornerBrackets />
+          <Image
+            src="/images/case-studies/sonderix/sonderix-node-cube.png"
+            alt="Sonderix Core Modular Monolith Hardware Engine"
+            fill
+            sizes="(max-width: 768px) 288px, 384px"
+            priority
+            className="object-contain p-2"
+          />
+        </div>
       </div>
     </section>
   );
