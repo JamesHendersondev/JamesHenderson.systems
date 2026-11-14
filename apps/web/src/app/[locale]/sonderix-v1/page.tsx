@@ -31,10 +31,10 @@ const SonderixPage = () => {
         <SonderixHero />
         <SonderixCapabilitiesSection />
         <SonderixOutboxSection />
+        <SonderixIdempotencySection />
         <SonderixSecuritySection />
         <SonderixResilienceSection />
         <SonderixArchitectureSection />
-        <SonderixIdempotencySection />
       </div>
     </main>
   );

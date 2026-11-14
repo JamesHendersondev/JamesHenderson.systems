@@ -26,12 +26,7 @@
     "cards": {
       "auth": {
         "title": "SECURE_AUTH",
-        "items": [
-          "JWT + Stateful",
-          "Sessions",
-          "Double-Submit CSRF",
-          "TOTP 2FA"
-        ]
+        "items": ["JWT + Stateful", "Sessions", "Double-Submit CSRF", "TOTP 2FA"]
       },
       "stripe": {
         "title": "STRIPE_ENGINE",
@@ -43,11 +38,7 @@
       },
       "telemetry": {
         "title": "SYSTEM_TELEMETRY",
-        "items": [
-          "OpenTelemetry Tracing",
-          "Prometheus Metrics",
-          "Pino Structured Logging"
-        ]
+        "items": ["OpenTelemetry Tracing", "Prometheus Metrics", "Pino Structured Logging"]
       }
     }
   },

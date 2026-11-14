@@ -31,8 +31,8 @@ const AxiomCorePage = () => {
         <AxiomThesisSection />
         <AxiomMotherboardSection />
         <AxiomSecuritySection />
-        <AxiomTelemetrySection />
         <AxiomActiveDefenseSection />
+        <AxiomTelemetrySection />
       </div>
     </main>
   );

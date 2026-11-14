@@ -26,20 +26,11 @@
     "cards": {
       "auth": {
         "title": "SICHERE_AUTH",
-        "items": [
-          "JWT + Zustandsvoll",
-          "Sitzungen",
-          "Double-Submit CSRF",
-          "TOTP 2FA"
-        ]
+        "items": ["JWT + Zustandsvoll", "Sitzungen", "Double-Submit CSRF", "TOTP 2FA"]
       },
       "stripe": {
         "title": "STRIPE_ENGINE",
-        "items": [
-          "Webhook-Abgleich",
-          "Abgestuftes RBAC",
-          "Anteilige Abrechnung"
-        ]
+        "items": ["Webhook-Abgleich", "Abgestuftes RBAC", "Anteilige Abrechnung"]
       },
       "redis": {
         "title": "REDIS_OUTBOX",
@@ -47,11 +38,7 @@
       },
       "telemetry": {
         "title": "SYSTEM_TELEMETRIE",
-        "items": [
-          "OpenTelemetry Tracing",
-          "Prometheus Metriken",
-          "Pino Strukturierte Logs"
-        ]
+        "items": ["OpenTelemetry Tracing", "Prometheus Metriken", "Pino Strukturierte Logs"]
       }
     }
   },
