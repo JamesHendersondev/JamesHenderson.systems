@@ -1,7 +1,9 @@
 'use client';
 
+import * as m from 'motion/react-m';
+import Image from 'next/image';
 import { useTranslations } from 'next-intl';
-import { Stagger, StaggerItem } from '@/components/providers/motion-primitives';
+import { MOTION_EASE, Stagger, StaggerItem } from '@/components/providers/motion-primitives';
 import { StatusBeacon } from '@/components/ui';
 
 const BlueprintGrid = () => (
@@ -42,6 +44,39 @@ const NarrativeLogs = () => {
   );
 };
 
+const BiometricHeadshotFrame = () => {
+  const t = useTranslations('about.hero');
+
+  return (
+    <StaggerItem variant="rise" className="relative flex justify-center lg:col-span-5">
+      <m.div
+        whileHover={{ scale: 1.02 }}
+        transition={{ duration: 0.2, ease: MOTION_EASE }}
+        className="relative aspect-3/4 w-full max-w-sm overflow-hidden rounded-3xl border border-white/10 bg-black shadow-2xl"
+      >
+        <Image
+          src="/images/james.webp"
+          alt="James Armstrong - Systems Architect"
+          fill
+          sizes="(max-width: 768px) 320px, 400px"
+          priority
+          className="object-cover object-top filter grayscale contrast-125"
+        />
+        <div className="pointer-events-none absolute inset-0 rounded-3xl border border-primary-signal/40" />
+        <div className="absolute left-3 top-3 rounded bg-black/80 px-2 py-1 font-mono text-[9px] text-white backdrop-blur-xs">
+          {t('reticleFocus')}
+        </div>
+        <div className="absolute right-3 top-8 rounded bg-black/80 px-2 py-1 font-mono text-[8px] text-white backdrop-blur-xs">
+          {t('reticleVocal')}
+        </div>
+        <div className="absolute bottom-4 left-3 rounded bg-black/80 px-2 py-1 font-mono text-[9px] text-white backdrop-blur-xs">
+          {t('reticleNeural')}
+        </div>
+      </m.div>
+    </StaggerItem>
+  );
+};
+
 export const AboutHero = () => {
   const t = useTranslations('about.hero');
 
@@ -70,6 +105,7 @@ export const AboutHero = () => {
 
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center">
           <NarrativeLogs />
+          <BiometricHeadshotFrame />
         </div>
       </Stagger>
     </section>
