@@ -3,7 +3,7 @@
 import type { SystemLog } from '@acme/contracts';
 import { Stagger, StaggerItem } from '@/components/providers/motion-primitives';
 import { AnimatedBorder, Button, StatusBeacon } from '@/components/ui';
-import { Link } from '@/i18n/routing';
+import { Link } from '@/i18n/navigation';
 
 interface SystemLogReaderProps {
   readonly log: SystemLog;

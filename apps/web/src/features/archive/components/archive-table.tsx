@@ -3,7 +3,7 @@
 import type { SystemLog } from '@acme/contracts';
 import { Stagger, StaggerItem } from '@/components/providers/motion-primitives';
 import { AnimatedBorder } from '@/components/ui';
-import { Link } from '@/i18n/routing';
+import { Link } from '@/i18n/navigation';
 
 interface ArchiveTableProps {
   readonly logs: readonly SystemLog[];

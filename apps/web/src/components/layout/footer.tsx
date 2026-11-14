@@ -3,7 +3,7 @@
 import { useTranslations } from 'next-intl';
 import { Stagger, StaggerItem } from '@/components/providers/motion-primitives';
 import { siteConfig } from '@/config/site';
-import { Link, usePathname } from '@/i18n/routing';
+import { Link, usePathname } from '@/i18n/navigation';
 
 const sectionTitle =
   'text-xs font-semibold uppercase tracking-wider text-primary-signal md:text-sm';
