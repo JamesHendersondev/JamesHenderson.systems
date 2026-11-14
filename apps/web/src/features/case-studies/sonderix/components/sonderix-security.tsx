@@ -19,6 +19,21 @@ const RotationStatePanel = () => {
         </span>
         <span className="text-[10px] font-bold text-primary-signal">{t('rotationBadge')}</span>
       </div>
+
+      <div className="flex flex-col gap-3">
+        <div className="flex items-center justify-between rounded-lg border border-white/5 bg-white/2 p-3">
+          <span className="text-zinc-400">{t('step1Label')}</span>
+          <span className="font-semibold text-white">{t('step1Val')}</span>
+        </div>
+        <div className="flex items-center justify-between rounded-lg border border-primary-signal/40 bg-primary-signal/10 p-3">
+          <span className="text-primary-signal">{t('step2Label')}</span>
+          <span className="font-semibold text-white">{t('step2Val')}</span>
+        </div>
+        <div className="flex items-center justify-between rounded-lg border border-status-error/30 bg-status-error/5 p-3">
+          <span className="text-status-error">{t('step3Label')}</span>
+          <span className="font-semibold text-white">{t('step3Val')}</span>
+        </div>
+      </div>
     </AnimatedBorder>
   );
 };
