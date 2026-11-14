@@ -55,6 +55,7 @@ export const SonderixCapabilitiesSection = () => {
   const authItems = t.raw('cards.auth.items') as readonly string[];
   const stripeItems = t.raw('cards.stripe.items') as readonly string[];
   const redisItems = t.raw('cards.redis.items') as readonly string[];
+  const telemetryItems = t.raw('cards.telemetry.items') as readonly string[];
 
   return (
     <section
@@ -126,6 +127,18 @@ export const SonderixCapabilitiesSection = () => {
                 alt="Redis Transactional Outbox Circuit Chip"
                 fill
                 sizes="240px"
+                className="object-contain"
+              />
+            </div>
+          </CapabilityCard>
+
+          <CapabilityCard title={t('cards.telemetry.title')} items={telemetryItems}>
+            <div className="relative z-10 mx-auto mt-4 h-36 w-full max-w-48">
+              <Image
+                src="/images/case-studies/sonderix/telemetry-unit.png"
+                alt="OpenTelemetry System Logging Unit"
+                fill
+                sizes="192px"
                 className="object-contain"
               />
             </div>
