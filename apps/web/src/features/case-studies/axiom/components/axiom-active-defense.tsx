@@ -1,8 +1,96 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import { Stagger } from '@/components/providers/motion-primitives';
-import { SectionHeader } from '@/components/ui';
+import { Stagger, StaggerItem } from '@/components/providers/motion-primitives';
+import { AnimatedBorder, SectionHeader, StatusBeacon } from '@/components/ui';
+
+// (HaversineVelocityModule unchanged from Chunk 1.2)
+const HaversineVelocityModule = () => {
+  const t = useTranslations('axiom.defense');
+
+  return (
+    <StaggerItem variant="rise" className="flex-1">
+      <AnimatedBorder
+        duration={5}
+        color="#2E5BFF"
+        className="w-full h-full"
+        contentClassName="flex h-full flex-col justify-between gap-6 rounded-2xl border border-white/10 bg-black p-6 sm:p-8 font-mono text-xs shadow-2xl"
+      >
+        <div className="flex items-center justify-between border-b border-white/10 pb-3">
+          <span className="font-bold text-white uppercase tracking-wider">
+            {'//'} {t('travel.title')}
+          </span>
+          <span className="rounded bg-primary-signal/15 px-2.5 py-1 text-[10px] font-bold text-primary-signal border border-primary-signal/30">
+            {t('travel.tag')}
+          </span>
+        </div>
+        <div className="flex flex-col gap-3">
+          <div className="flex items-center justify-between rounded-xl border border-white/5 bg-white/2 p-3.5">
+            <span className="text-zinc-300">{t('travel.origin')}</span>
+            <span className="text-zinc-400">{'->'}</span>
+            <span className="text-status-warning font-bold">{t('travel.dest')}</span>
+          </div>
+          <div className="flex flex-col gap-2 rounded-xl border border-status-error/40 bg-status-error/5 p-4 shadow-[0_0_20px_rgba(239,68,68,0.15)]">
+            <div className="flex items-center justify-between">
+              <span className="text-[10px] text-zinc-400">{t('travel.delta')}</span>
+              <StatusBeacon variant="error" size="sm" pulse />
+            </div>
+            <span className="font-clash text-2xl font-extrabold text-status-error tracking-wider">
+              {t('travel.velocity')}
+            </span>
+            <span className="text-[10px] text-status-error font-semibold">
+              {t('travel.threshold')}
+            </span>
+          </div>
+        </div>
+        <span className="border-t border-white/5 pt-3 text-[10px] text-status-success font-semibold">
+          {t('travel.status')}
+        </span>
+      </AnimatedBorder>
+    </StaggerItem>
+  );
+};
+
+const HibpBreachScannerModule = () => {
+  const t = useTranslations('axiom.defense');
+
+  return (
+    <StaggerItem variant="rise" className="flex-1">
+      <AnimatedBorder
+        duration={5}
+        color="#ffffff"
+        className="w-full h-full"
+        contentClassName="flex h-full flex-col justify-between gap-6 rounded-2xl border border-white/10 bg-black p-6 sm:p-8 font-mono text-xs shadow-2xl"
+      >
+        <div className="flex items-center justify-between border-b border-white/10 pb-3">
+          <span className="font-bold text-white uppercase tracking-wider">
+            {'//'} {t('breach.title')}
+          </span>
+          <span className="rounded bg-white/5 px-2.5 py-1 text-[10px] text-zinc-300 border border-white/10">
+            {t('breach.tag')}
+          </span>
+        </div>
+        <div className="flex flex-col gap-3">
+          <div className="flex flex-col gap-1 rounded-xl border border-primary-signal/40 bg-primary-signal/10 p-3.5">
+            <span className="text-[10px] text-primary-signal">{t('breach.prefixLabel')}</span>
+            <span className="font-bold text-white tracking-widest">{t('breach.prefixVal')}</span>
+          </div>
+          <div className="flex flex-col gap-1 rounded-xl border border-white/5 bg-white/2 p-3.5">
+            <span className="text-[10px] text-zinc-400">{t('breach.suffixLabel')}</span>
+            <span className="text-zinc-200">{t('breach.suffixVal')}</span>
+          </div>
+          <div className="flex items-center justify-between rounded-xl border border-white/5 bg-black/60 p-3 text-[10px] text-zinc-400">
+            <span>{t('breach.dbScan')}</span>
+            <StatusBeacon variant="success" size="sm" />
+          </div>
+        </div>
+        <span className="border-t border-white/5 pt-3 text-[10px] text-status-success font-semibold">
+          {t('breach.status')}
+        </span>
+      </AnimatedBorder>
+    </StaggerItem>
+  );
+};
 
 export const AxiomActiveDefenseSection = () => {
   const t = useTranslations('axiom.defense');
@@ -15,7 +103,10 @@ export const AxiomActiveDefenseSection = () => {
     >
       <Stagger trigger="view" className="flex flex-col gap-10">
         <SectionHeader title={t('header.title')} subtitle={t('header.subtitle')} />
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-2" />
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+          <HaversineVelocityModule />
+          <HibpBreachScannerModule />
+        </div>
       </Stagger>
     </section>
   );
