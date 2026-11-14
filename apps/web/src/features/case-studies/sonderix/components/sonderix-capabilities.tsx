@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import { useTranslations } from 'next-intl';
 import type * as React from 'react';
 
@@ -30,6 +31,23 @@ const CapabilityCard = ({ title, items, highlighted = false, children }: Capabil
     </div>
     {children}
   </div>
+);
+
+const CsrfCodeBackdrop = () => (
+  <pre
+    aria-hidden="true"
+    className="pointer-events-none absolute right-2 bottom-2 z-0 select-none font-mono text-[7px] leading-tight text-zinc-600 opacity-50"
+  >
+    {`import { doubleCsrf } from 'csrf-csrf';
+const { doubleCsrfProtection } = doubleCsrf({
+  getSecret: () => env.REFRESH_TOKEN_PEPPER,
+  cookieName: '_csrf',
+  cookieOptions: {
+    httpOnly: true,
+    sameSite: env.COOKIE_SAMESITE,
+  },
+});`}
+  </pre>
 );
 
 export const SonderixCapabilitiesSection = () => {
@@ -74,7 +92,18 @@ export const SonderixCapabilitiesSection = () => {
         </div>
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-7">
-          <CapabilityCard title={t('cards.auth.title')} items={authItems} highlighted />
+          <CapabilityCard title={t('cards.auth.title')} items={authItems} highlighted>
+            <CsrfCodeBackdrop />
+            <div className="relative z-10 ml-auto mt-4 size-36 sm:size-40">
+              <Image
+                src="/images/case-studies/sonderix/auth-cube.png"
+                alt="Secure Auth Padlock Cube"
+                fill
+                sizes="160px"
+                className="object-contain"
+              />
+            </div>
+          </CapabilityCard>
         </div>
       </div>
     </section>
