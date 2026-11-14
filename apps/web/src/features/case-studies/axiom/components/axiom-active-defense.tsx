@@ -4,7 +4,6 @@ import { useTranslations } from 'next-intl';
 import { Stagger, StaggerItem } from '@/components/providers/motion-primitives';
 import { AnimatedBorder, SectionHeader, StatusBeacon } from '@/components/ui';
 
-// (HaversineVelocityModule unchanged from Chunk 1.2)
 const HaversineVelocityModule = () => {
   const t = useTranslations('axiom.defense');
 
@@ -92,6 +91,22 @@ const HibpBreachScannerModule = () => {
   );
 };
 
+const SlidingWindowLockoutBar = () => {
+  const t = useTranslations('axiom.defense');
+
+  return (
+    <StaggerItem variant="fade">
+      <div className="flex flex-col items-start justify-between gap-3 rounded-2xl border border-white/10 bg-black p-5 font-mono text-xs sm:flex-row sm:items-center sm:px-6">
+        <div className="flex items-center gap-2.5 text-status-warning">
+          <StatusBeacon variant="warning" size="sm" pulse />
+          <span className="font-semibold text-white uppercase">{t('lockout.label')}</span>
+        </div>
+        <span className="text-[11px] font-medium text-zinc-400">{t('lockout.detail')}</span>
+      </div>
+    </StaggerItem>
+  );
+};
+
 export const AxiomActiveDefenseSection = () => {
   const t = useTranslations('axiom.defense');
 
@@ -107,6 +122,7 @@ export const AxiomActiveDefenseSection = () => {
           <HaversineVelocityModule />
           <HibpBreachScannerModule />
         </div>
+        <SlidingWindowLockoutBar />
       </Stagger>
     </section>
   );
