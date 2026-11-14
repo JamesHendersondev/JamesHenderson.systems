@@ -75,7 +75,7 @@ export default async function RootLayout({ children, params }: RootLayoutProps) 
   }
 
   const [messages, tSite] = await Promise.all([
-    getMessages(),
+    getMessages({ locale }),
     getTranslations({ locale, namespace: 'site' }),
   ]);
 
