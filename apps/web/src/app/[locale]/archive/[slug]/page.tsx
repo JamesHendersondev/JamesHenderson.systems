@@ -10,17 +10,19 @@ interface SystemLogPageProps {
   }>;
 }
 
-export function generateStaticParams() {
+export const generateStaticParams = () => {
   const params: { locale: string; slug: string }[] = [];
+
   for (const locale of routing.locales) {
     for (const log of getSystemLogs(locale)) {
       params.push({ locale, slug: log.slug });
     }
   }
-  return params;
-}
 
-export async function generateMetadata({ params }: SystemLogPageProps): Promise<Metadata> {
+  return params;
+};
+
+export const generateMetadata = async ({ params }: SystemLogPageProps): Promise<Metadata> => {
   const { locale, slug } = await params;
   const log = getSystemLogs(locale).find((item) => item.slug === slug);
 
@@ -34,9 +36,9 @@ export async function generateMetadata({ params }: SystemLogPageProps): Promise<
     title: `${log.hexId} // ${log.title}`,
     description: log.summary,
   };
-}
+};
 
-export default async function SystemLogPage({ params }: SystemLogPageProps) {
+const SystemLogPage = async ({ params }: SystemLogPageProps) => {
   const { locale, slug } = await params;
   const log = getSystemLogs(locale).find((item) => item.slug === slug);
 
@@ -51,4 +53,6 @@ export default async function SystemLogPage({ params }: SystemLogPageProps) {
       </div>
     </main>
   );
-}
+};
+
+export default SystemLogPage;

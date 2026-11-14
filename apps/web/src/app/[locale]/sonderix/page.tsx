@@ -10,19 +10,19 @@ import {
   SonderixSecuritySection,
 } from '@/features/case-studies/sonderix/index';
 
-export async function generateMetadata({
+export const generateMetadata = async ({
   params,
 }: {
   params: Promise<{ locale: string }>;
-}): Promise<Metadata> {
+}): Promise<Metadata> => {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: 'sonderix.meta' });
+  const t = await getTranslations({ locale, namespace: 'axiom.meta' });
 
   return {
     title: t('title'),
     description: t('description'),
   };
-}
+};
 
 const SonderixPage = () => {
   return (

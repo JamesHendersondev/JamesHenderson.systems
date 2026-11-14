@@ -3,7 +3,7 @@
 import '@/styles/globals.css';
 import Link from 'next/link';
 
-export default function NotFound() {
+const NotFound = () => {
   return (
     <html lang="en" className="dark">
       <body className="flex min-h-screen flex-col items-center justify-center bg-black px-4 py-16 text-center font-mono text-white antialiased selection:bg-primary-signal selection:text-white">
@@ -34,4 +34,6 @@ export default function NotFound() {
       </body>
     </html>
   );
-}
+};
+
+export default NotFound;

@@ -31,16 +31,17 @@ const clashGrotesk = localFont({
   display: 'swap',
 });
 
-function isValidLocale(locale: string): locale is (typeof routing.locales)[number] {
+const isValidLocale = (locale: string): locale is (typeof routing.locales)[number] => {
   return routing.locales.includes(locale as (typeof routing.locales)[number]);
-}
+};
 
-export async function generateMetadata({
+export const generateMetadata = async ({
   params,
 }: {
   params: Promise<{ locale: string }>;
-}): Promise<Metadata> {
+}): Promise<Metadata> => {
   const { locale } = await params;
+
   if (!isValidLocale(locale)) {
     notFound();
   }
@@ -55,7 +56,7 @@ export async function generateMetadata({
     description: t('description'),
     metadataBase: new URL(siteConfig.url),
   };
-}
+};
 
 export const viewport: Viewport = {
   themeColor: '#000000',
@@ -67,7 +68,7 @@ interface RootLayoutProps {
   readonly params: Promise<{ locale: string }>;
 }
 
-export default async function RootLayout({ children, params }: RootLayoutProps) {
+const RootLayout = async ({ children, params }: RootLayoutProps) => {
   const { locale } = await params;
 
   if (!isValidLocale(locale)) {
@@ -131,4 +132,6 @@ export default async function RootLayout({ children, params }: RootLayoutProps) 
       </body>
     </html>
   );
-}
+};
+
+export default RootLayout;

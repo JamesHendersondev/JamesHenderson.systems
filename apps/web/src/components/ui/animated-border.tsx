@@ -4,7 +4,7 @@ import { useReducedMotion } from 'motion/react';
 import { type ComponentProps, type Ref, useEffect, useMemo, useRef, useState } from 'react';
 import { cn } from './cn';
 
-function useInView<T extends Element>(options?: IntersectionObserverInit) {
+const useInView = <T extends Element>(options?: IntersectionObserverInit) => {
   const ref = useRef<T>(null);
   const [inView, setInView] = useState(false);
 
@@ -22,16 +22,16 @@ function useInView<T extends Element>(options?: IntersectionObserverInit) {
   }, [options]);
 
   return [ref, inView] as const;
-}
+};
 
-function mergeRefs<T>(...refs: (Ref<T> | undefined)[]) {
+const mergeRefs = <T,>(...refs: (Ref<T> | undefined)[]) => {
   return (node: T | null) => {
     for (const ref of refs) {
       if (typeof ref === 'function') ref(node);
       else if (ref) ref.current = node;
     }
   };
-}
+};
 
 export interface AnimatedBorderProps extends ComponentProps<'div'> {
   duration?: number;

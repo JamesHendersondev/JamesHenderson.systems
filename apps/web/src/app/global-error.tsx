@@ -13,7 +13,7 @@ const handleHardReload = () => {
   }
 };
 
-export default function GlobalError({ error, reset }: GlobalErrorProps) {
+const GlobalError = ({ error, reset }: GlobalErrorProps) => {
   React.useEffect(() => {
     // biome-ignore lint/suspicious/noConsole: Root kernel panic error logging
     console.error('[ROOT_KERNEL_PANIC]:', {
@@ -66,4 +66,6 @@ export default function GlobalError({ error, reset }: GlobalErrorProps) {
       </body>
     </html>
   );
-}
+};
+
+export default GlobalError;

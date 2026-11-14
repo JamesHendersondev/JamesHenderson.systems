@@ -1,21 +1,19 @@
 import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
 import { ContactForm, ContactHero } from '@/features/contact';
-
-export async function generateMetadata({
+export const generateMetadata = async ({
   params,
 }: {
   params: Promise<{ locale: string }>;
-}): Promise<Metadata> {
+}): Promise<Metadata> => {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: 'site' });
+  const t = await getTranslations({ locale, namespace: 'axiom.meta' });
 
   return {
-    title: `Contact | ${t('title')}`,
+    title: t('title'),
     description: t('description'),
   };
-}
-
+};
 const ContactPage = () => {
   return (
     <main className="relative flex min-h-dvh w-full flex-col items-center bg-black px-4 pt-24 pb-20 text-white sm:pt-28 md:pt-32 lg:px-8">

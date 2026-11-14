@@ -2,11 +2,11 @@ import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
 import { ArchiveDirectoryView, getSystemLogs } from '@/features/archive';
 
-export async function generateMetadata({
+export const generateMetadata = async ({
   params,
 }: {
   params: Promise<{ locale: string }>;
-}): Promise<Metadata> {
+}): Promise<Metadata> => {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'archive.meta' });
 
@@ -14,13 +14,9 @@ export async function generateMetadata({
     title: t('title'),
     description: t('description'),
   };
-}
+};
 
-export default async function ArchiveDirectoryPage({
-  params,
-}: {
-  params: Promise<{ locale: string }>;
-}) {
+const ArchiveDirectoryPage = async ({ params }: { params: Promise<{ locale: string }> }) => {
   const { locale } = await params;
   const logs = getSystemLogs(locale);
 
@@ -31,4 +27,6 @@ export default async function ArchiveDirectoryPage({
       </div>
     </main>
   );
-}
+};
+
+export default ArchiveDirectoryPage;
