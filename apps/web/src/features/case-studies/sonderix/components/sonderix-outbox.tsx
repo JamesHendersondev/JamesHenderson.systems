@@ -1,6 +1,7 @@
 'use client';
 
 import Image from 'next/image';
+
 import { useTranslations } from 'next-intl';
 
 const OutboxSchemaWatermark = () => (
@@ -15,6 +16,25 @@ const OutboxSchemaWatermark = () => (
 }`}
   </pre>
 );
+
+const Bus01PostgresTrack = () => {
+  const t = useTranslations('sonderix.outbox');
+
+  return (
+    <div className="relative flex flex-col gap-2">
+      <div className="flex items-center justify-between text-[10px] text-zinc-400">
+        <span className="flex items-center gap-1.5 text-white">
+          <span className="size-2 rounded-full bg-zinc-300" />[ {t('txInit')} ]
+        </span>
+        <span className="text-zinc-500">[ {t('bus1')} ]</span>
+        <span className="flex items-center gap-1.5 text-white">
+          <span className="size-2 rounded-full bg-primary-signal" />[ {t('eventLogged')} ]
+        </span>
+      </div>
+      <div className="h-px w-full bg-white/20" />
+    </div>
+  );
+};
 
 export const SonderixOutboxSection = () => {
   const t = useTranslations('sonderix.outbox');
@@ -45,8 +65,9 @@ export const SonderixOutboxSection = () => {
             className="object-contain"
           />
         </div>
-        <div className="relative flex w-full flex-1 flex-col gap-6 font-mono">
+        <div className="relative flex w-full flex-1 flex-col gap-8 font-mono lg:pl-4">
           <OutboxSchemaWatermark />
+          <Bus01PostgresTrack />
         </div>
       </div>
     </section>
