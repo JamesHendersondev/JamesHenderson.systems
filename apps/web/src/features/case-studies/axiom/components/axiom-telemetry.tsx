@@ -9,9 +9,9 @@ const LatencyHeartbeatCard = () => {
 
   return (
     <StaggerItem variant="rise" className="flex-1">
-      <div className="relative flex min-h-64 flex-col justify-between overflow-hidden rounded-2xl border border-white/10 bg-black p-6">
+      <div className="relative flex min-h-56 sm:min-h-64 flex-col justify-between overflow-hidden rounded-2xl border border-white/10 bg-black p-4 sm:p-6">
         <span className="font-mono text-xs font-bold text-white uppercase">[ {t('latency')} ]</span>
-        <span className="font-clash text-6xl font-extrabold tracking-tight text-white sm:text-7xl">
+        <span className="font-clash text-5xl font-extrabold tracking-tight text-white sm:text-7xl">
           18.4MS
         </span>
 
@@ -54,7 +54,7 @@ const IngestionVelocityCard = () => {
 
   return (
     <StaggerItem variant="rise" className="flex-1">
-      <div className="flex h-full flex-col justify-between gap-4 rounded-2xl border border-white/10 bg-black p-6 font-mono text-xs">
+      <div className="flex h-full flex-col justify-between gap-4 rounded-2xl border border-white/10 bg-black p-4 sm:p-6 font-mono text-xs">
         <span className="font-bold text-white uppercase">[ {t('velocity')} ]</span>
         <div className="flex flex-col gap-2.5">
           {barWidths.map((w, i) => (
@@ -80,13 +80,13 @@ const MemoryFootprintCard = () => {
 
   return (
     <StaggerItem variant="rise" className="flex-1">
-      <div className="flex h-full flex-col justify-between items-center gap-4 rounded-2xl border border-white/10 bg-black p-6 font-mono">
+      <div className="flex h-full flex-col justify-between items-center gap-4 rounded-2xl border border-white/10 bg-black p-4 sm:p-6 font-mono">
         <div className="flex w-full flex-col gap-1">
           <span className="text-xs font-bold text-white uppercase">[ {t('memory')} ]</span>
           <span className="text-[10px] text-primary-signal">{t('proxyStream')}</span>
         </div>
 
-        <div className="relative flex size-32 items-center justify-center">
+        <div className="relative flex size-28 sm:size-32 items-center justify-center">
           <svg aria-hidden="true" viewBox="0 0 100 100" className="size-full -rotate-90">
             <circle cx="50" cy="50" r="42" fill="none" stroke="#27272A" strokeWidth="6" />
             <circle
@@ -102,7 +102,7 @@ const MemoryFootprintCard = () => {
             />
           </svg>
           <div className="absolute flex flex-col items-center">
-            <span className="font-clash text-3xl font-extrabold text-white">14%</span>
+            <span className="font-clash text-2xl sm:text-3xl font-extrabold text-white">14%</span>
             <span className="text-[10px] text-zinc-500">used</span>
           </div>
         </div>
@@ -118,9 +118,9 @@ const SecurityComplianceCard = () => {
 
   return (
     <StaggerItem variant="rise" className="flex-1">
-      <div className="flex h-full flex-col justify-between gap-4 rounded-2xl border border-white/10 bg-black p-6 font-mono text-xs leading-relaxed">
+      <div className="flex h-full flex-col justify-between gap-4 rounded-2xl border border-white/10 bg-black p-4 sm:p-6 font-mono text-xs leading-relaxed">
         <span className="font-bold text-white uppercase">[ {t('compliance')} ]</span>
-        <div className="flex flex-col gap-3 py-2 text-[11px]">
+        <div className="flex flex-col gap-2.5 sm:gap-3 py-1 sm:py-2 text-[11px]">
           <div className="flex flex-wrap items-baseline gap-2">
             <span className="font-bold text-status-success">[ 08:15:17 ]</span>
             <span className="text-zinc-300">&gt; KMS_ROTATION_SUCCESSFUL</span>
@@ -149,9 +149,9 @@ export const AxiomTelemetrySection = () => {
     <section
       id="axiom-telemetry"
       aria-label="Axiom Live Edge Telemetry Dashboard"
-      className="relative flex w-full flex-col gap-8 pt-8"
+      className="relative flex w-full flex-col gap-6 sm:gap-8 pt-4 sm:pt-8"
     >
-      <Stagger trigger="view" className="flex flex-col gap-8">
+      <Stagger trigger="view" className="flex flex-col gap-6 sm:gap-8">
         <SectionHeader title={t('header.title')} subtitle={t('header.subtitle')} />
 
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
