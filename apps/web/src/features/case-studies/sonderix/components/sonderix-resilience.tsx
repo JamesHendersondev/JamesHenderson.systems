@@ -19,6 +19,54 @@ const SingleflightPanel = () => {
         </span>
         <span className="text-[10px] font-bold text-primary-signal">{t('sfBadge')}</span>
       </div>
+
+      <div className="flex flex-col items-center gap-2 text-center">
+        <div className="w-full rounded-lg border border-white/10 bg-white/2 p-3 text-zinc-300">
+          {t('sfIngress')}
+        </div>
+        <span className="text-primary-signal">↓</span>
+        <div className="w-full rounded-lg border border-primary-signal/50 bg-primary-signal/10 p-3 font-semibold text-white">
+          {t('sfMap')}
+        </div>
+        <span className="text-status-success">↓</span>
+        <div className="w-full rounded-lg border border-status-success/40 bg-status-success/10 p-3 font-bold text-status-success">
+          {t('sfDb')}
+        </div>
+      </div>
+    </AnimatedBorder>
+  );
+};
+
+const CircuitBreakerPanel = () => {
+  const t = useTranslations('sonderix.resilience');
+
+  return (
+    <AnimatedBorder
+      duration={5}
+      color="#ffffff"
+      className="w-full"
+      contentClassName="flex flex-col justify-between gap-5 rounded-2xl border border-white/10 bg-black p-6 font-mono text-xs"
+    >
+      <div className="flex items-center justify-between border-b border-white/10 pb-3">
+        <span className="font-bold text-white uppercase">
+          {'//'} {t('cbTitle')}
+        </span>
+        <span className="text-[10px] text-zinc-400">{t('cbBadge')}</span>
+      </div>
+      <div className="flex flex-col gap-3">
+        <div className="flex items-center justify-between rounded-lg border border-status-success/40 bg-status-success/10 p-3 font-bold text-status-success">
+          <span>STATE_01</span>
+          <span>[ {t('cbClosed')} ]</span>
+        </div>
+        <div className="flex items-center justify-between rounded-lg border border-status-error/40 bg-status-error/10 p-3 font-bold text-status-error">
+          <span>STATE_02</span>
+          <span>[ {t('cbOpen')} ]</span>
+        </div>
+        <div className="flex items-center justify-between rounded-lg border border-status-warning/40 bg-status-warning/10 p-3 font-bold text-status-warning">
+          <span>STATE_03</span>
+          <span>[ {t('cbHalf')} ]</span>
+        </div>
+      </div>
     </AnimatedBorder>
   );
 };
@@ -44,6 +92,7 @@ export const SonderixResilienceSection = () => {
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         <SingleflightPanel />
+        <CircuitBreakerPanel />
       </div>
     </section>
   );
