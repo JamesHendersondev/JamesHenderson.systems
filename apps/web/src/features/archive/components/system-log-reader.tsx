@@ -14,9 +14,9 @@ export const SystemLogReader = ({ log }: SystemLogReaderProps) => {
     <article
       id="system-log-reader"
       aria-label={`System Incident Post-Mortem ${log.hexId}`}
-      className="relative flex w-full flex-col gap-10"
+      className="relative flex w-full flex-col gap-8 sm:gap-10"
     >
-      <Stagger trigger="mount" className="flex flex-col gap-8">
+      <Stagger trigger="mount" className="flex flex-col gap-6 sm:gap-8">
         <StaggerItem variant="fade">
           <div className="flex items-center gap-2 font-mono text-xs text-zinc-500">
             <Link href="/archive" className="hover:text-primary-signal">
@@ -29,10 +29,10 @@ export const SystemLogReader = ({ log }: SystemLogReaderProps) => {
 
         <StaggerItem variant="slide">
           <div className="flex flex-col gap-4">
-            <h1 className="font-clash text-3xl font-extrabold uppercase tracking-tight text-white sm:text-5xl lg:text-6xl">
+            <h1 className="font-clash text-[clamp(1.5rem,5.5vw,3.5rem)] font-extrabold uppercase tracking-tight text-white leading-tight break-all sm:wrap-break-word">
               {log.title}
             </h1>
-            <div className="flex flex-wrap items-center gap-4 font-mono text-xs text-zinc-400 border-b border-white/10 pb-6">
+            <div className="flex flex-wrap items-center gap-3 font-mono text-xs text-zinc-400 border-b border-white/10 pb-4 sm:pb-6">
               <span>DATE: {new Date(log.publishedAt).toUTCString()}</span>
               <span>{'//'}</span>
               <span>SEVERITY: {log.severityScore}</span>
@@ -46,7 +46,7 @@ export const SystemLogReader = ({ log }: SystemLogReaderProps) => {
         </StaggerItem>
 
         <StaggerItem variant="rise">
-          <div className="rounded-2xl border border-primary-signal/30 bg-primary-signal/5 p-6 font-mono text-xs leading-relaxed text-zinc-300">
+          <div className="rounded-2xl border border-primary-signal/30 bg-primary-signal/5 p-5 sm:p-6 font-mono text-xs leading-relaxed text-zinc-300">
             <span className="font-bold text-primary-signal uppercase">[ EXECUTIVE_SUMMARY ]</span>
             <p className="mt-2 font-sans text-sm text-zinc-200">{log.summary}</p>
           </div>
@@ -57,15 +57,17 @@ export const SystemLogReader = ({ log }: SystemLogReaderProps) => {
             duration={6}
             color="#ffffff"
             className="w-full"
-            contentClassName="rounded-3xl border border-white/10 bg-black p-6 sm:p-10 font-mono text-xs leading-relaxed text-zinc-300 shadow-2xl"
+            contentClassName="rounded-3xl border border-white/10 bg-black p-5 sm:p-8 lg:p-10 font-mono text-xs leading-relaxed text-zinc-300 shadow-2xl overflow-hidden"
           >
-            <div className="flex flex-col gap-6 whitespace-pre-wrap font-mono text-xs leading-6 text-zinc-300">
-              {log.contentMdx}
+            <div className="flex flex-col gap-6 font-mono text-xs leading-6 text-zinc-300 overflow-x-auto">
+              <pre className="whitespace-pre-wrap font-mono text-xs leading-6 text-zinc-300 wrap-break-word">
+                {log.contentMdx}
+              </pre>
             </div>
           </AnimatedBorder>
         </StaggerItem>
 
-        <StaggerItem variant="fade" className="pt-4">
+        <StaggerItem variant="fade" className="pt-2">
           <Button variant="secondary" size="md" asChild>
             <Link href="/archive">[ RETURN_TO_DIRECTORY ]</Link>
           </Button>
