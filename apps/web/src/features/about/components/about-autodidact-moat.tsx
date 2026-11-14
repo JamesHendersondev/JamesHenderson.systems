@@ -2,7 +2,7 @@
 
 import { useTranslations } from 'next-intl';
 import { Stagger, StaggerItem } from '@/components/providers/motion-primitives';
-import { SectionHeader } from '@/components/ui';
+import { AnimatedBorder, SectionHeader, StatusBeacon } from '@/components/ui';
 
 export const AboutAutodidactMoat = () => {
   const t = useTranslations('about.moat');
@@ -25,6 +25,50 @@ export const AboutAutodidactMoat = () => {
               <span>{t('tag2')}</span>
               <span>{t('tag3')}</span>
             </div>
+          </StaggerItem>
+
+          <StaggerItem variant="rise" className="lg:col-span-6">
+            <AnimatedBorder
+              duration={5}
+              color="#2E5BFF"
+              className="w-full"
+              contentClassName="p-6 flex flex-col gap-4 font-mono text-xs"
+            >
+              <div className="flex items-center justify-between text-[11px] text-status-success font-semibold">
+                <span>{t('chartStatus')}</span>
+                <StatusBeacon variant="success" size="sm" pulse />
+              </div>
+              <div className="relative h-48 w-full rounded-xl border border-white/10 bg-black/80 p-2 flex items-center justify-center">
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 400 150"
+                  className="size-full overflow-visible"
+                >
+                  <line x1="20" y1="130" x2="380" y2="130" stroke="#27272A" strokeWidth="1" />
+                  <line x1="20" y1="20" x2="20" y2="130" stroke="#27272A" strokeWidth="1" />
+                  <line
+                    x1="20"
+                    y1="130"
+                    x2="360"
+                    y2="30"
+                    stroke="#52525B"
+                    strokeDasharray="4 4"
+                    strokeWidth="1.5"
+                  />
+                  <path
+                    d="M 20 130 Q 240 125 360 30"
+                    fill="none"
+                    stroke="#2E5BFF"
+                    strokeWidth="2.5"
+                  />
+                  <circle cx="360" cy="30" r="4" fill="#10B981" />
+                </svg>
+              </div>
+              <div className="flex items-center justify-between text-[10px] text-zinc-500">
+                <span>{t('chartAcademic')}</span>
+                <span className="text-primary-signal">{t('chartVector')}</span>
+              </div>
+            </AnimatedBorder>
           </StaggerItem>
         </div>
       </Stagger>
