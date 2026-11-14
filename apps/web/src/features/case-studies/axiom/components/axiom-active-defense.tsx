@@ -16,7 +16,7 @@ const HaversineVelocityModule = () => {
         contentClassName="flex h-full flex-col justify-between gap-6 rounded-2xl border border-white/10 bg-black p-4 sm:p-8 font-mono text-xs shadow-2xl"
       >
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-white/10 pb-3">
-          <span className="font-bold text-white uppercase tracking-wider text-xs sm:text-sm break-words [overflow-wrap:anywhere]">
+          <span className="font-bold text-white uppercase tracking-wider text-xs sm:text-sm wrap-anywhere">
             {'//'} {t('travel.title')}
           </span>
           <span className="rounded bg-primary-signal/15 px-2.5 py-1 text-[10px] font-bold text-primary-signal border border-primary-signal/30 self-start sm:self-auto">
@@ -64,7 +64,7 @@ const HibpBreachScannerModule = () => {
         contentClassName="flex h-full flex-col justify-between gap-6 rounded-2xl border border-white/10 bg-black p-4 sm:p-8 font-mono text-xs shadow-2xl"
       >
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-white/10 pb-3">
-          <span className="font-bold text-white uppercase tracking-wider text-xs sm:text-sm break-words [overflow-wrap:anywhere]">
+          <span className="font-bold text-white uppercase tracking-wider text-xs sm:text-sm wrap-anywhere">
             {'//'} {t('breach.title')}
           </span>
           <span className="rounded bg-white/5 px-2.5 py-1 text-[10px] text-zinc-300 border border-white/10 self-start sm:self-auto">

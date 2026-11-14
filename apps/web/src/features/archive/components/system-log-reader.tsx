@@ -29,7 +29,7 @@ export const SystemLogReader = ({ log }: SystemLogReaderProps) => {
 
         <StaggerItem variant="slide">
           <div className="flex flex-col gap-4">
-            <h1 className="font-clash text-[clamp(1.5rem,5.5vw,3.5rem)] font-extrabold uppercase tracking-tight text-white leading-tight break-words [overflow-wrap:anywhere]">
+            <h1 className="font-clash text-[clamp(1.5rem,5.5vw,3.5rem)] font-extrabold uppercase tracking-tight text-white leading-tight wrap-anywhere">
               {log.title}
             </h1>
             <div className="flex flex-wrap items-center gap-3 font-mono text-xs text-zinc-400 border-b border-white/10 pb-4 sm:pb-6">

@@ -25,7 +25,7 @@ export const ArchiveHeader = ({
           align="left"
           title="SYSTEM_LOGS_DIRECTORY"
           subtitle="[ REPOSITORY: PRODUCTION_INCIDENTS_&_POST_MORTEMS ]"
-          subtitleClassName="text-primary-signal font-mono text-[11px] sm:text-sm tracking-wider break-words [overflow-wrap:anywhere]"
+          subtitleClassName="text-primary-signal font-mono text-[11px] sm:text-sm tracking-wider wrap-anywhere"
         />
 
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-center">

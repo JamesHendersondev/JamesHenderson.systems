@@ -102,7 +102,7 @@ export const SonderixHero = () => {
         className="relative z-10 flex w-full flex-col items-center pt-8 text-center sm:pt-12"
       >
         <StaggerItem variant="slide">
-          <h1 className="relative inline-block font-clash text-[clamp(2.5rem,11vw,5rem)] font-extrabold uppercase tracking-tight text-white select-none leading-none sm:text-7xl lg:text-[140px] break-words [overflow-wrap:anywhere]">
+          <h1 className="relative inline-block font-clash text-[clamp(2.5rem,11vw,5rem)] font-extrabold uppercase tracking-tight text-white select-none leading-none sm:text-7xl lg:text-[140px] wrap-anywhere">
             <span className="relative z-10 drop-shadow-[0_2px_12px_rgba(255,255,255,0.15)]">
               {t('title')}
             </span>

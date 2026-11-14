@@ -59,7 +59,7 @@ export const AboutHero = () => {
         </StaggerItem>
 
         <StaggerItem variant="slide">
-          <h1 className="font-clash text-[clamp(2rem,8.5vw,5rem)] font-extrabold uppercase tracking-tight text-primary-signal leading-tight sm:leading-none drop-shadow-[0_0_35px_rgba(46,91,255,0.35)] break-words [overflow-wrap:anywhere]">
+          <h1 className="font-clash text-[clamp(2rem,8.5vw,5rem)] font-extrabold uppercase tracking-tight text-primary-signal leading-tight sm:leading-none drop-shadow-[0_0_35px_rgba(46,91,255,0.35)] wrap-anywhere">
             {t('title')}
           </h1>
         </StaggerItem>

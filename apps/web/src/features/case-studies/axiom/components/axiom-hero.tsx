@@ -112,7 +112,7 @@ export * from './webhooks';
 
       <Stagger trigger="mount" className="relative z-10 flex flex-col gap-1 pt-8 sm:pt-16">
         <StaggerItem variant="slide">
-          <h1 className="flex flex-col font-clash text-[clamp(2.1rem,9vw,3.5rem)] font-extrabold uppercase tracking-tight text-white leading-tight sm:text-7xl lg:text-[110px] lg:leading-none break-words [overflow-wrap:anywhere]">
+          <h1 className="flex flex-col font-clash text-[clamp(2.1rem,9vw,3.5rem)] font-extrabold uppercase tracking-tight text-white leading-tight sm:text-7xl lg:text-[110px] lg:leading-none wrap-anywhere">
             <span className="drop-shadow-[0_2px_12px_rgba(255,255,255,0.15)]">
               {t('titleMain')}
             </span>

@@ -101,7 +101,7 @@ export const AxiomThesisSection = () => {
           <span className="font-mono text-xs font-bold tracking-[0.2em] text-zinc-500 uppercase">
             {t('eyebrow')}
           </span>
-          <h2 className="font-serif text-[clamp(2.1rem,8.5vw,4.5rem)] font-normal italic tracking-tight text-white leading-tight sm:text-7xl lg:text-8xl break-words [overflow-wrap:anywhere]">
+          <h2 className="font-serif text-[clamp(2.1rem,8.5vw,4.5rem)] font-normal italic tracking-tight text-white leading-tight sm:text-7xl lg:text-8xl wrap-anywhere">
             {t('headline')}
           </h2>
         </StaggerItem>
@@ -132,7 +132,7 @@ export const AxiomThesisSection = () => {
           variant="rise"
           className="flex flex-col items-center gap-6 rounded-3xl border border-white/10 bg-black p-6 text-center sm:p-12 lg:p-16"
         >
-          <h3 className="max-w-4xl font-serif text-2xl sm:text-5xl lg:text-6xl font-normal italic tracking-tight text-white leading-tight break-words [overflow-wrap:anywhere]">
+          <h3 className="max-w-4xl font-serif text-2xl sm:text-5xl lg:text-6xl font-normal italic tracking-tight text-white leading-tight wrap-anywhere">
             &ldquo;{t('manifesto.quote')}&rdquo;
           </h3>
 

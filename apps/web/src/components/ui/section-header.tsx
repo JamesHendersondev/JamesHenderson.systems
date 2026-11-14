@@ -46,7 +46,7 @@ export const SectionHeader = ({
       <StaggerItem variant="slide">
         <h2
           className={cn(
-            'font-clash text-[clamp(1.75rem,7.2vw,2.5rem)] font-extrabold uppercase leading-tight tracking-tight text-text-high sm:text-6xl sm:leading-none xl:text-7xl break-words [overflow-wrap:anywhere]',
+            'font-clash text-[clamp(1.75rem,7.2vw,2.5rem)] font-extrabold uppercase leading-tight tracking-tight text-text-high sm:text-6xl sm:leading-none xl:text-7xl wrap-anywhere',
             titleClassName,
           )}
         >
@@ -57,7 +57,7 @@ export const SectionHeader = ({
         <StaggerItem variant="fade">
           <span
             className={cn(
-              'font-mono text-xs sm:text-sm font-medium tracking-tight text-primary-signal uppercase break-words [overflow-wrap:anywhere]',
+              'font-mono text-xs sm:text-sm font-medium tracking-tight text-primary-signal uppercase wrap-anywhere',
               subtitleClassName,
             )}
           >

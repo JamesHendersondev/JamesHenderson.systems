@@ -33,7 +33,7 @@ export const AxiomMotherboardSection = () => {
                 <span className="font-bold text-primary-signal uppercase">{t('ingress.tag')}</span>
                 <StatusBeacon variant="success" size="sm" pulse />
               </div>
-              <h4 className="font-clash text-lg sm:text-2xl font-bold uppercase text-white break-words [overflow-wrap:anywhere]">
+              <h4 className="font-clash text-lg sm:text-2xl font-bold uppercase text-white wrap-anywhere">
                 {t('ingress.title')}
               </h4>
               <p className="font-sans text-xs leading-relaxed text-zinc-400">{t('ingress.desc')}</p>
@@ -53,7 +53,7 @@ export const AxiomMotherboardSection = () => {
                   {'[ MAX_MEMORY: 128MB // ZERO_COLD_START ]'}
                 </span>
               </div>
-              <h4 className="font-clash text-lg sm:text-3xl font-extrabold uppercase text-white break-words [overflow-wrap:anywhere]">
+              <h4 className="font-clash text-lg sm:text-3xl font-extrabold uppercase text-white wrap-anywhere">
                 {t('isolate.title')}
               </h4>
               <p className="font-sans text-xs leading-relaxed text-zinc-300 sm:text-sm">
@@ -83,7 +83,7 @@ export const AxiomMotherboardSection = () => {
                   <span className="font-bold text-sky-400 uppercase">{t('redis.tag')}</span>
                   <StatusBeacon variant="primary" size="sm" />
                 </div>
-                <h4 className="font-clash text-lg sm:text-xl font-bold uppercase text-white break-words [overflow-wrap:anywhere]">
+                <h4 className="font-clash text-lg sm:text-xl font-bold uppercase text-white wrap-anywhere">
                   {t('redis.title')}
                 </h4>
                 <p className="font-sans text-xs leading-relaxed text-zinc-400">{t('redis.desc')}</p>
@@ -101,7 +101,7 @@ export const AxiomMotherboardSection = () => {
                   </span>
                   <StatusBeacon variant="success" size="sm" pulse />
                 </div>
-                <h4 className="font-clash text-lg sm:text-xl font-bold uppercase text-white break-words [overflow-wrap:anywhere]">
+                <h4 className="font-clash text-lg sm:text-xl font-bold uppercase text-white wrap-anywhere">
                   {t('postgres.title')}
                 </h4>
                 <p className="font-sans text-xs leading-relaxed text-zinc-400">
@@ -131,7 +131,7 @@ export const AxiomMotherboardSection = () => {
                 </span>
                 <StatusBeacon variant="primary" size="sm" />
               </div>
-              <h4 className="font-clash text-lg sm:text-2xl font-bold uppercase text-white break-words [overflow-wrap:anywhere]">
+              <h4 className="font-clash text-lg sm:text-2xl font-bold uppercase text-white wrap-anywhere">
                 {t('analytics.title')}
               </h4>
               <p className="max-w-md font-sans text-xs leading-relaxed text-zinc-400">

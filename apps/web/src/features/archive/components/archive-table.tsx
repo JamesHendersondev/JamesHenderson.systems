@@ -60,7 +60,7 @@ export const ArchiveTable = ({ logs }: ArchiveTableProps) => {
                 </div>
 
                 <div className="flex flex-col gap-2">
-                  <h3 className="font-clash text-lg sm:text-2xl font-bold uppercase tracking-tight text-white transition-colors group-hover:text-primary-signal break-words [overflow-wrap:anywhere]">
+                  <h3 className="font-clash text-lg sm:text-2xl font-bold uppercase tracking-tight text-white transition-colors group-hover:text-primary-signal wrap-anywhere">
                     {log.title}
                   </h3>
                   <p className="font-sans text-xs leading-relaxed text-zinc-400 sm:text-sm">
