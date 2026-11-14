@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
-import { SonderixHero } from '@/features/case-studies/sonderix/components/sonderix-hero';
+import { SonderixHero } from '@/features/case-studies/sonderix/index';
 
 export async function generateMetadata({
   params,
