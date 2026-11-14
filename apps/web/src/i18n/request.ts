@@ -10,12 +10,13 @@ export default getRequestConfig(async ({ requestLocale }) => {
 
   const activeLocale = locale as 'en' | 'de';
 
-  const [site, navbar, footer, landing, axiom] = await Promise.all([
+  const [site, navbar, footer, landing, axiom, sonderix] = await Promise.all([
     import(`../../messages/${activeLocale}/site.json`).then((m) => m.default),
     import(`../../messages/${activeLocale}/navbar.json`).then((m) => m.default),
     import(`../../messages/${activeLocale}/footer.json`).then((m) => m.default),
     import(`../../messages/${activeLocale}/landing.json`).then((m) => m.default),
     import(`../../messages/${activeLocale}/axiom.json`).then((m) => m.default),
+    import(`../../messages/${activeLocale}/sonderix.json`).then((m) => m.default),
   ]);
 
   return {
@@ -26,6 +27,7 @@ export default getRequestConfig(async ({ requestLocale }) => {
       footer,
       landing,
       axiom,
+      sonderix,
     },
   };
 });
