@@ -110,5 +110,35 @@
     "proxyStream": "ZERO-BYTE PROXING STREAM EFFICENCY",
     "heapDelta": "HEAP_DELTA: <30MB",
     "compliance": "SECURITY_COMPLIANCE_LOG"
+  },
+  "defense": {
+    "header": {
+      "title": "ACTIVE_DEFENSE",
+      "subtitle": "[ VELOCITY_ENGINE // THREAT_NEUTRALIZATION ]"
+    },
+    "travel": {
+      "tag": "HAVERSINE_VELOCITY // PHYSICAL_LAYER",
+      "title": "IMPOSSIBLE_TRAVEL_CALCULUS",
+      "origin": "ORIGIN: COLOMBO (CMB)",
+      "dest": "ANOMALY: FRANKFURT (FRA)",
+      "delta": "DELTA_T: 4.2 MIN // DISTANCE: 8,420 KM",
+      "velocity": "VELOCITY: 120,285 KM/H",
+      "threshold": "[ THRESHOLD: >1000 KM/H -> TRIPPED ]",
+      "status": "ALERT_TRIGGERED // OUTBOX_DISPATCHED"
+    },
+    "breach": {
+      "tag": "k-ANONYMITY // CREDENTIAL_INTELLIGENCE",
+      "title": "HIBP_SHA1_PREFIX_SCANNER",
+      "prefixLabel": "TRANSMITTED_PREFIX (5 HEX CHARS):",
+      "prefixVal": "E22E9 (SHA-1 PREFIX)",
+      "suffixLabel": "LOCAL_MEMORY_MATCHING (35 CHARS):",
+      "suffixVal": "35 CHARS EVALUATED IN MEMORY",
+      "dbScan": "12+ BILLION LEAKED PASSWORDS SCANNED",
+      "status": "ZERO_PLAINTEXT_LEAKAGE"
+    },
+    "lockout": {
+      "label": "BRUTE_FORCE_SLIDING_WINDOW",
+      "detail": "REDIS_LUA_LOCKOUT // 5 FAILS IN 10M -> 30M COOL DOWN"
+    }
   }
 }

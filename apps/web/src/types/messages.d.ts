@@ -3,6 +3,7 @@ import type enFooter from '../../messages/en/footer.json';
 import type enLanding from '../../messages/en/landing.json';
 import type enNavbar from '../../messages/en/navbar.json';
 import type enSite from '../../messages/en/site.json';
+import type enSonderix from '../../messages/en/sonderix.json';
 
 type Messages = {
   site: typeof enSite;
@@ -10,6 +11,7 @@ type Messages = {
   footer: typeof enFooter;
   landing: typeof enLanding;
   axiom: typeof enAxiom;
+  sonderix: typeof enSonderix;
 };
 
 declare module 'next-intl' {

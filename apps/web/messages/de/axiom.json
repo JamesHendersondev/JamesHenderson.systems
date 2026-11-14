@@ -110,5 +110,35 @@
     "proxyStream": "ZERO-BYTE PROXING STREAM EFFIZIENZ",
     "heapDelta": "HEAP_DELTA: <30MB",
     "compliance": "SICHERHEITS_COMPLIANCE_PROTOKOLL"
+  },
+  "defense": {
+    "header": {
+      "title": "AKTIVE_VERTEIDIGUNG",
+      "subtitle": "[ GESCHWINDIGKEITS_ENGINE // BEDROHUNGSABWEHR ]"
+    },
+    "travel": {
+      "tag": "HAVERSINE_GESCHWINDIGKEIT // PHYSIKALISCHE_SCHICHT",
+      "title": "UNMÖGLICHE_REISE_BERECHNUNG",
+      "origin": "URSPRUNG: COLOMBO (CMB)",
+      "dest": "ANOMALIE: FRANKFURT (FRA)",
+      "delta": "DELTA_T: 4.2 MIN // DISTANZ: 8.420 KM",
+      "velocity": "GESCHWINDIGKEIT: 120.285 KM/H",
+      "threshold": "[ SCHWELLE: >1000 KM/H -> AUSGELÖST ]",
+      "status": "ALARM_AUSGELÖST // OUTBOX_GESENDET"
+    },
+    "breach": {
+      "tag": "k-ANONYMITÄT // CREDENTIAL_INTELLIGENZ",
+      "title": "HIBP_SHA1_PRÄFIX_SCANNER",
+      "prefixLabel": "ÜBERTRAGENER_PRÄFIX (5 HEX-ZEICHEN):",
+      "prefixVal": "E22E9 (SHA-1 PRÄFIX)",
+      "suffixLabel": "LOKALER_SPEICHERABGLEICH (35 ZEICHEN):",
+      "suffixVal": "35 ZEICHEN IM ARBEITSSPEICHER GEPRÜFT",
+      "dbScan": "12+ MILLIARDEN GELEAKTE PASSWÖRTER GEPRÜFT",
+      "status": "NULL_KLARTEXT_LECKAGE"
+    },
+    "lockout": {
+      "label": "BRUTE_FORCE_GLEITFENSTER",
+      "detail": "REDIS_LUA_SPERRE // 5 FEHLER IN 10M -> 30M ABKÜHLUNG"
+    }
   }
 }
