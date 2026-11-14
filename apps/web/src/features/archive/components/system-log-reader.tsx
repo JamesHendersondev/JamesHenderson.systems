@@ -1,0 +1,76 @@
+'use client';
+
+import type { SystemLog } from '@acme/contracts';
+import Link from 'next/link';
+import { Stagger, StaggerItem } from '@/components/providers/motion-primitives';
+import { AnimatedBorder, Button, StatusBeacon } from '@/components/ui';
+
+interface SystemLogReaderProps {
+  readonly log: SystemLog;
+}
+
+export const SystemLogReader = ({ log }: SystemLogReaderProps) => {
+  return (
+    <article
+      id="system-log-reader"
+      aria-label={`System Incident Post-Mortem ${log.hexId}`}
+      className="relative flex w-full flex-col gap-10"
+    >
+      <Stagger trigger="mount" className="flex flex-col gap-8">
+        <StaggerItem variant="fade">
+          <div className="flex items-center gap-2 font-mono text-xs text-zinc-500">
+            <Link href="/archive" className="hover:text-primary-signal">
+              [ ARCHIVE_DIRECTORY ]
+            </Link>
+            <span>&gt;</span>
+            <span className="text-primary-signal font-bold">[ {log.hexId} ]</span>
+          </div>
+        </StaggerItem>
+
+        <StaggerItem variant="slide">
+          <div className="flex flex-col gap-4">
+            <h1 className="font-clash text-3xl font-extrabold uppercase tracking-tight text-white sm:text-5xl lg:text-6xl">
+              {log.title}
+            </h1>
+            <div className="flex flex-wrap items-center gap-4 font-mono text-xs text-zinc-400 border-b border-white/10 pb-6">
+              <span>DATE: {new Date(log.publishedAt).toUTCString()}</span>
+              <span>{'//'}</span>
+              <span>SEVERITY: {log.severityScore}</span>
+              <span>{'//'}</span>
+              <span className="flex items-center gap-1.5 text-status-success font-semibold">
+                <StatusBeacon variant="success" size="sm" pulse />
+                STATUS: RESOLVED_&_VERIFIED
+              </span>
+            </div>
+          </div>
+        </StaggerItem>
+
+        <StaggerItem variant="rise">
+          <div className="rounded-2xl border border-primary-signal/30 bg-primary-signal/5 p-6 font-mono text-xs leading-relaxed text-zinc-300">
+            <span className="font-bold text-primary-signal uppercase">[ EXECUTIVE_SUMMARY ]</span>
+            <p className="mt-2 font-sans text-sm text-zinc-200">{log.summary}</p>
+          </div>
+        </StaggerItem>
+
+        <StaggerItem variant="rise">
+          <AnimatedBorder
+            duration={6}
+            color="#ffffff"
+            className="w-full"
+            contentClassName="rounded-3xl border border-white/10 bg-black p-6 sm:p-10 font-mono text-xs leading-relaxed text-zinc-300 shadow-2xl"
+          >
+            <div className="flex flex-col gap-6 whitespace-pre-wrap font-mono text-xs leading-6 text-zinc-300">
+              {log.contentMdx}
+            </div>
+          </AnimatedBorder>
+        </StaggerItem>
+
+        <StaggerItem variant="fade" className="pt-4">
+          <Button variant="secondary" size="md" asChild>
+            <Link href="/archive">[ RETURN_TO_DIRECTORY ]</Link>
+          </Button>
+        </StaggerItem>
+      </Stagger>
+    </article>
+  );
+};

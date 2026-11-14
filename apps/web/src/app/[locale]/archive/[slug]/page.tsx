@@ -1,0 +1,54 @@
+import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
+import { SYSTEM_LOGS_DATA, SystemLogReader } from '@/features/archive';
+import { routing } from '@/i18n/routing';
+
+interface SystemLogPageProps {
+  readonly params: Promise<{
+    locale: string;
+    slug: string;
+  }>;
+}
+
+export function generateStaticParams() {
+  const params: { locale: string; slug: string }[] = [];
+  for (const locale of routing.locales) {
+    for (const log of SYSTEM_LOGS_DATA) {
+      params.push({ locale, slug: log.slug });
+    }
+  }
+  return params;
+}
+
+export async function generateMetadata({ params }: SystemLogPageProps): Promise<Metadata> {
+  const { slug } = await params;
+  const log = SYSTEM_LOGS_DATA.find((item) => item.slug === slug);
+
+  if (!log) {
+    return {
+      title: 'Log Not Found',
+    };
+  }
+
+  return {
+    title: `${log.hexId} // ${log.title}`,
+    description: log.summary,
+  };
+}
+
+export default async function SystemLogPage({ params }: SystemLogPageProps) {
+  const { slug } = await params;
+  const log = SYSTEM_LOGS_DATA.find((item) => item.slug === slug);
+
+  if (!log) {
+    notFound();
+  }
+
+  return (
+    <main className="relative flex min-h-dvh w-full flex-col items-center bg-black px-4 pt-24 pb-20 text-white sm:pt-28 md:pt-32 lg:px-8">
+      <div className="mx-auto flex w-full max-w-5xl flex-col">
+        <SystemLogReader log={log} />
+      </div>
+    </main>
+  );
+}
