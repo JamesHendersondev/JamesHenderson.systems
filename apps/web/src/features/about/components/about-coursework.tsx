@@ -31,6 +31,44 @@ export const AboutCoursework = () => {
               <span className="text-status-success text-[10px]">{t('node1.status')}</span>
             </AnimatedBorder>
           </StaggerItem>
+
+          <StaggerItem variant="rise">
+            <AnimatedBorder
+              duration={5}
+              color="#ffffff"
+              className="h-full"
+              contentClassName="p-6 font-mono text-xs flex flex-col justify-between gap-4"
+            >
+              <div>
+                <span className="text-zinc-500">{t('node2.tag')}</span>
+                <h4 className="font-bold text-white uppercase mt-1">{t('node2.title')}</h4>
+              </div>
+              <div className="flex flex-col gap-1 text-primary-signal font-bold">
+                <span>{t('node2.id1')}</span>
+                <span>{t('node2.id2')}</span>
+              </div>
+              <span className="text-status-success text-[10px]">{t('node2.status')}</span>
+            </AnimatedBorder>
+          </StaggerItem>
+
+          <StaggerItem variant="rise">
+            <AnimatedBorder
+              duration={5}
+              color="#10B981"
+              className="h-full"
+              contentClassName="p-6 font-mono text-xs flex flex-col justify-between gap-4"
+            >
+              <div>
+                <span className="text-zinc-500">{t('node3.tag')}</span>
+                <h4 className="font-bold text-white uppercase mt-1">{t('node3.title')}</h4>
+              </div>
+              <div className="flex flex-col gap-1 text-primary-signal font-bold">
+                <span>{t('node3.id1')}</span>
+                <span>{t('node3.id2')}</span>
+              </div>
+              <span className="text-status-success text-[10px]">{t('node3.status')}</span>
+            </AnimatedBorder>
+          </StaggerItem>
         </div>
       </Stagger>
     </section>
