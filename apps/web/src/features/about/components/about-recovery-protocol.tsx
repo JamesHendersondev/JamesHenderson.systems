@@ -24,7 +24,17 @@ export const AboutRecoveryProtocol = () => {
             <span className="text-zinc-500">{t('log1')}</span>
             <span className="text-zinc-500">{t('log2')}</span>
             <span className="text-zinc-500">{t('log3')}</span>
+            <span className="text-zinc-500">{t('log4')}</span>
+            <span className="text-zinc-500">{t('log5')}</span>
+            <span className="text-zinc-400">{t('log6')}</span>
+            <span className="text-status-success font-semibold pt-1">{t('log7')}</span>
           </div>
+        </StaggerItem>
+
+        <StaggerItem variant="fade">
+          <p className="font-sans text-sm leading-relaxed text-zinc-300 sm:text-base">
+            {t('description')}
+          </p>
         </StaggerItem>
       </Stagger>
     </section>
