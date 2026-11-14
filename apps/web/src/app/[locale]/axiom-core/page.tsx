@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
 import {
+  AxiomActiveDefenseSection,
   AxiomHero,
   AxiomMotherboardSection,
   AxiomSecuritySection,
@@ -31,6 +32,7 @@ const AxiomCorePage = () => {
         <AxiomMotherboardSection />
         <AxiomSecuritySection />
         <AxiomTelemetrySection />
+        <AxiomActiveDefenseSection />
       </div>
     </main>
   );
