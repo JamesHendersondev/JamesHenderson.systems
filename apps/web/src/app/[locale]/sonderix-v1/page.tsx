@@ -1,6 +1,10 @@
 import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
-import { SonderixCapabilitiesSection, SonderixHero } from '@/features/case-studies/sonderix/index';
+import {
+  SonderixCapabilitiesSection,
+  SonderixHero,
+  SonderixOutboxSection,
+} from '@/features/case-studies/sonderix/index';
 
 export async function generateMetadata({
   params,
@@ -22,6 +26,7 @@ const SonderixPage = () => {
       <div className="mx-auto flex w-full max-w-7xl flex-col gap-16">
         <SonderixHero />
         <SonderixCapabilitiesSection />
+        <SonderixOutboxSection />
       </div>
     </main>
   );
