@@ -1,16 +1,19 @@
 'use client';
 
+import * as m from 'motion/react-m';
 import { useTranslations } from 'next-intl';
-import { Stagger } from '@/components/providers/motion-primitives';
+import { MOTION_EASE, Stagger, StaggerItem } from '@/components/providers/motion-primitives';
 import { SectionHeader } from '@/components/ui';
 
 const DependencyCruiserCard = () => (
-  <div
+  <m.div
+    whileHover={{ rotate: 1, scale: 1.01 }}
+    transition={{ duration: 0.2, ease: MOTION_EASE }}
     aria-hidden="true"
     className="pointer-events-none absolute right-4 top-4 z-0 hidden w-full max-w-2xl select-none rotate-3 rounded-2xl border border-white/5 bg-zinc-950/80 p-6 font-mono text-[10px] leading-relaxed text-zinc-500 shadow-2xl backdrop-blur-sm lg:block"
   >
     <div className="mb-4 flex items-center justify-between border-b border-white/5 pb-2 text-zinc-600">
-      <span className="text-primary-signal">dependency-cruiser.js</span>
+      <span className="text-primary-signal font-semibold">dependency-cruiser.js</span>
       <span>[ SEVERITY: ERROR ]</span>
     </div>
     <pre className="font-mono text-[11px] leading-5 text-zinc-400">
@@ -34,43 +37,51 @@ const DependencyCruiserCard = () => (
 
 // [ ENFORCING ARCHITECTURE GATES: PASS ]`}
     </pre>
-  </div>
+  </m.div>
 );
 
 const TokenServiceCard = () => (
-  <div className="relative z-10 w-full max-w-xl rounded-2xl border border-white/10 bg-black/95 p-5 sm:p-7 font-mono text-xs shadow-2xl">
-    <div className="mb-4 flex items-center justify-between border-b border-white/10 pb-3">
-      <span className="font-semibold text-primary-signal">token.service.ts</span>
-      <span className="text-[10px] text-zinc-500">[ ED25519_PUBLIC ]</span>
-    </div>
+  <StaggerItem variant="rise" className="relative z-10 w-full max-w-xl">
+    <m.div
+      whileHover={{ y: -4 }}
+      transition={{ duration: 0.2, ease: MOTION_EASE }}
+      className="w-full rounded-2xl border border-white/10 bg-black/95 p-5 sm:p-7 font-mono text-xs shadow-2xl"
+    >
+      <div className="mb-4 flex items-center justify-between border-b border-white/10 pb-3">
+        <span className="font-semibold text-primary-signal">token.service.ts</span>
+        <span className="text-[10px] text-zinc-500">[ ED25519_PUBLIC ]</span>
+      </div>
 
-    <pre className="overflow-x-auto text-[11px] leading-relaxed text-zinc-300">
-      <span className="text-zinc-500">
-        {`/**
+      <pre className="overflow-x-auto text-[11px] leading-relaxed text-zinc-300">
+        <span className="text-zinc-500">
+          {`/**
  * AXIOM_CRYPTO_CORE // TOKEN_VERIFICATION
  * PROTOCOL: PASETO_V4_PUBLIC (Ed25519)
  */`}
-      </span>
-      {'\n'}
-      <span className="text-primary-signal">async verifyToken</span>
-      {'(token: string): '}
-      <span className="text-sky-400">{'Promise<UserPayload>'}</span>
-      {" {\n  const parts = token.split('.');\n"}
-      {'  if (parts.length !== 4) {\n    '}
-      <span className="text-status-error">{"throw new BaseError('Invalid Token Structure');"}</span>
-      {'\n  }\n\n  const footer = parts[3];\n  const decoded = '}
-      <span className="text-primary-signal">new TextDecoder</span>
-      {
-        '().decode(base64url.decode(footer));\n  const parsed = JSON.parse(decoded);\n\n  const payload = await '
-      }
-      <span className="text-sky-400">V4.verify</span>
-      {
-        '(token, publicKey, {\n    issuer: this.issuer,\n    audience: this.audience,\n    clockTolerance: '
-      }
-      <span className="text-status-success">"'1m'"</span>
-      {',\n  });\n  return payload as UserPayload;\n}'}
-    </pre>
-  </div>
+        </span>
+        {'\n'}
+        <span className="text-primary-signal">async verifyToken</span>
+        {'(token: string): '}
+        <span className="text-sky-400">{'Promise<UserPayload>'}</span>
+        {" {\n  const parts = token.split('.');\n"}
+        {'  if (parts.length !== 4) {\n    '}
+        <span className="text-status-error">
+          {"throw new BaseError('Invalid Token Structure');"}
+        </span>
+        {'\n  }\n\n  const footer = parts[3];\n  const decoded = '}
+        <span className="text-primary-signal">new TextDecoder</span>
+        {
+          '().decode(base64url.decode(footer));\n  const parsed = JSON.parse(decoded);\n\n  const payload = await '
+        }
+        <span className="text-sky-400">V4.verify</span>
+        {
+          '(token, publicKey, {\n    issuer: this.issuer,\n    audience: this.audience,\n    clockTolerance: '
+        }
+        <span className="text-status-success">"'1m'"</span>
+        {',\n  });\n  return payload as UserPayload;\n}'}
+      </pre>
+    </m.div>
+  </StaggerItem>
 );
 
 const FloatingAuditBadge = () => {
@@ -78,14 +89,23 @@ const FloatingAuditBadge = () => {
   const lines = t.raw('auditLines') as readonly string[];
 
   return (
-    <div className="relative z-20 -mt-6 rounded-xl border border-white/10 bg-black/90 p-4 font-mono text-xs text-white shadow-[0_0_24px_rgba(0,0,0,0.9)] backdrop-blur-md lg:absolute lg:right-48 lg:top-12 lg:mt-0">
-      <div className="mb-2 font-bold text-primary-signal uppercase">[ {t('auditTitle')} ]</div>
-      <div className="flex flex-col gap-1 text-[11px] text-zinc-300">
-        {lines.map((line) => (
-          <span key={line}>&gt; {line}</span>
-        ))}
-      </div>
-    </div>
+    <StaggerItem
+      variant="fade"
+      className="relative z-20 -mt-6 lg:absolute lg:right-48 lg:top-12 lg:mt-0"
+    >
+      <m.div
+        whileHover={{ scale: 1.02 }}
+        transition={{ duration: 0.2, ease: MOTION_EASE }}
+        className="rounded-xl border border-white/10 bg-black/90 p-4 font-mono text-xs text-white shadow-[0_0_24px_rgba(0,0,0,0.9)] backdrop-blur-md"
+      >
+        <div className="mb-2 font-bold text-primary-signal uppercase">[ {t('auditTitle')} ]</div>
+        <div className="flex flex-col gap-1 text-[11px] text-zinc-300">
+          {lines.map((line) => (
+            <span key={line}>&gt; {line}</span>
+          ))}
+        </div>
+      </m.div>
+    </StaggerItem>
   );
 };
 
