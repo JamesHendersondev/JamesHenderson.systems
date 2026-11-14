@@ -114,7 +114,7 @@ const TieredRateLimiterMatrix = () => {
           </m.div>
         </div>
         <span className="border-t border-white/5 pt-3 text-[10px] text-zinc-500">
-          {' HEADERS: RateLimit-Limit // RateLimit-Remaining // Retry-After'}
+          {'HEADERS: RateLimit-Limit // RateLimit-Remaining // Retry-After'}
         </span>
       </AnimatedBorder>
     </StaggerItem>
