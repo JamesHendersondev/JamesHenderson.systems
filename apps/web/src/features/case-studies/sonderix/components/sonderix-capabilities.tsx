@@ -54,6 +54,7 @@ export const SonderixCapabilitiesSection = () => {
   const t = useTranslations('sonderix.capabilities');
   const authItems = t.raw('cards.auth.items') as readonly string[];
   const stripeItems = t.raw('cards.stripe.items') as readonly string[];
+  const redisItems = t.raw('cards.redis.items') as readonly string[];
 
   return (
     <section
@@ -113,6 +114,18 @@ export const SonderixCapabilitiesSection = () => {
                 alt="Stripe Billing Engine Telemetry Monitor"
                 fill
                 sizes="224px"
+                className="object-contain"
+              />
+            </div>
+          </CapabilityCard>
+
+          <CapabilityCard title={t('cards.redis.title')} items={redisItems}>
+            <div className="relative z-10 mx-auto mt-4 h-40 w-full max-w-60">
+              <Image
+                src="/images/case-studies/sonderix/redis-chip.png"
+                alt="Redis Transactional Outbox Circuit Chip"
+                fill
+                sizes="240px"
                 className="object-contain"
               />
             </div>
