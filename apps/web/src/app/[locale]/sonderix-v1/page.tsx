@@ -1,9 +1,12 @@
 import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
 import {
+  SonderixArchitectureSection,
   SonderixCapabilitiesSection,
   SonderixHero,
   SonderixOutboxSection,
+  SonderixResilienceSection,
+  SonderixSecuritySection,
 } from '@/features/case-studies/sonderix/index';
 
 export async function generateMetadata({
@@ -27,6 +30,9 @@ const SonderixPage = () => {
         <SonderixHero />
         <SonderixCapabilitiesSection />
         <SonderixOutboxSection />
+        <SonderixSecuritySection />
+        <SonderixResilienceSection />
+        <SonderixArchitectureSection />
       </div>
     </main>
   );

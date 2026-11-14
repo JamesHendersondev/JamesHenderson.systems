@@ -1,0 +1,22 @@
+'use client';
+
+import { useTranslations } from 'next-intl';
+
+export const SonderixResilienceSection = () => {
+  const t = useTranslations('sonderix.resilience');
+
+  return (
+    <section
+      id="sonderix-resilience"
+      aria-label="Sonderix Cache Stampede Defense and Circuit Breaker"
+      className="relative flex w-full flex-col gap-10 rounded-3xl border border-white/10 bg-black p-6 sm:p-10 lg:p-16"
+    >
+      <div className="flex max-w-2xl flex-col gap-4">
+        <span className="font-mono text-xs text-primary-signal uppercase">[ {t('eyebrow')} ]</span>
+        <h2 className="font-clash text-4xl font-bold text-white uppercase sm:text-5xl">
+          {t('title')}
+        </h2>
+      </div>
+    </section>
+  );
+};
