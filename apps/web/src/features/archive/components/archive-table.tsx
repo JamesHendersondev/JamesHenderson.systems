@@ -1,9 +1,9 @@
 'use client';
 
 import type { SystemLog } from '@acme/contracts';
-import Link from 'next/link';
 import { Stagger, StaggerItem } from '@/components/providers/motion-primitives';
 import { AnimatedBorder } from '@/components/ui';
+import { Link } from '@/i18n/routing';
 
 interface ArchiveTableProps {
   readonly logs: readonly SystemLog[];
@@ -41,7 +41,7 @@ export const ArchiveTable = ({ logs }: ArchiveTableProps) => {
                 duration={4}
                 color="#2E5BFF"
                 className="w-full"
-                contentClassName="flex flex-col justify-between gap-4 rounded-2xl border border-white/10 bg-black p-5 sm:p-6 transition-all group-hover:border-primary-signal/50"
+                contentClassName="flex flex-col justify-between gap-4 rounded-2xl border border-white/10 bg-black p-4 sm:p-6 transition-all group-hover:border-primary-signal/50"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/5 pb-3 font-mono text-xs">
                   <div className="flex items-center gap-3">
@@ -60,7 +60,7 @@ export const ArchiveTable = ({ logs }: ArchiveTableProps) => {
                 </div>
 
                 <div className="flex flex-col gap-2">
-                  <h3 className="font-clash text-xl font-bold uppercase tracking-tight text-white transition-colors group-hover:text-primary-signal sm:text-2xl break-all sm:wrap-break-word">
+                  <h3 className="font-clash text-lg sm:text-2xl font-bold uppercase tracking-tight text-white transition-colors group-hover:text-primary-signal break-words [overflow-wrap:anywhere]">
                     {log.title}
                   </h3>
                   <p className="font-sans text-xs leading-relaxed text-zinc-400 sm:text-sm">

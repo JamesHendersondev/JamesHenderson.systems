@@ -18,14 +18,14 @@ export const ArchiveHeader = ({
     <section
       id="archive-header"
       aria-label="System Logs Directory Header and Search Engine"
-      className="relative flex w-full flex-col gap-8 rounded-3xl border border-white/10 bg-black p-6 sm:p-10 lg:p-12 shadow-2xl"
+      className="relative flex w-full flex-col gap-6 rounded-3xl border border-white/10 bg-black p-4 sm:p-10 lg:p-12 shadow-2xl"
     >
       <Stagger trigger="mount" className="flex flex-col gap-6">
         <SectionHeader
           align="left"
           title="SYSTEM_LOGS_DIRECTORY"
           subtitle="[ REPOSITORY: PRODUCTION_INCIDENTS_&_POST_MORTEMS ]"
-          subtitleClassName="text-primary-signal font-mono tracking-wider"
+          subtitleClassName="text-primary-signal font-mono text-[11px] sm:text-sm tracking-wider break-words [overflow-wrap:anywhere]"
         />
 
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-center">
@@ -36,7 +36,7 @@ export const ArchiveHeader = ({
                 value={searchQuery}
                 placeholder=">_ SEARCH_SYSTEM_LOGS (HEX_ID, TITLE, SEVERITY)..."
                 onChange={(e) => onSearchChange(e.target.value)}
-                className="h-12 w-full rounded-xl border bg-black/80 px-4 font-mono text-sm placeholder:text-text-dim transition-colors focus:border-primary-signal focus:outline-none focus:ring-1 focus:ring-primary-signal"
+                className="h-12 w-full rounded-xl border bg-black/80 px-4 font-mono text-xs sm:text-sm placeholder:text-[11px] sm:placeholder:text-sm placeholder:text-text-dim transition-colors focus:border-primary-signal focus:outline-none focus:ring-1 focus:ring-primary-signal"
               />
               {searchQuery && (
                 <button
