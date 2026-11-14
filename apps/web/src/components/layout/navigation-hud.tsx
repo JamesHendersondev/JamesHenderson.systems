@@ -252,7 +252,7 @@ export const NavigationHud = () => {
             className={`${PILL} flex h-11 w-24 items-center justify-center px-3 hover:border-primary-signal/40 md:order-1 md:h-14 md:w-32`}
           >
             <Image
-              src="/logo.svg"
+              src="/logo.png"
               width={96}
               height={26}
               alt="James logo"
