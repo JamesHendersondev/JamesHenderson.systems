@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { SYSTEM_LOGS_DATA, SystemLogReader } from '@/features/archive';
+import { getSystemLogs, SystemLogReader } from '@/features/archive';
 import { routing } from '@/i18n/routing';
 
 interface SystemLogPageProps {
@@ -13,7 +13,7 @@ interface SystemLogPageProps {
 export function generateStaticParams() {
   const params: { locale: string; slug: string }[] = [];
   for (const locale of routing.locales) {
-    for (const log of SYSTEM_LOGS_DATA) {
+    for (const log of getSystemLogs(locale)) {
       params.push({ locale, slug: log.slug });
     }
   }
@@ -21,8 +21,8 @@ export function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: SystemLogPageProps): Promise<Metadata> {
-  const { slug } = await params;
-  const log = SYSTEM_LOGS_DATA.find((item) => item.slug === slug);
+  const { locale, slug } = await params;
+  const log = getSystemLogs(locale).find((item) => item.slug === slug);
 
   if (!log) {
     return {
@@ -37,8 +37,8 @@ export async function generateMetadata({ params }: SystemLogPageProps): Promise<
 }
 
 export default async function SystemLogPage({ params }: SystemLogPageProps) {
-  const { slug } = await params;
-  const log = SYSTEM_LOGS_DATA.find((item) => item.slug === slug);
+  const { locale, slug } = await params;
+  const log = getSystemLogs(locale).find((item) => item.slug === slug);
 
   if (!log) {
     notFound();

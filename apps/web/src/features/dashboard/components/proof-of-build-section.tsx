@@ -98,29 +98,11 @@ const COMMIT_GEN_ITEM: ProjectItem = {
 
 const PROJECTS: readonly ProjectItem[] = [AXIOM_ITEM, SONDERIX_ITEM, COMMIT_GEN_ITEM];
 
-const getStaggerClasses = (
-  index: number,
-): { readonly cardWidth: string; readonly offset: string; readonly lineWidth: string } => {
-  if (index === 0) {
-    return {
-      cardWidth: 'lg:w-[92%] xl:w-[86%]',
-      offset: 'lg:ml-0',
-      lineWidth: 'w-24 xl:w-28',
-    };
-  }
-  if (index === 1) {
-    return {
-      cardWidth: 'lg:w-[92%] xl:w-[86%]',
-      offset: 'lg:ml-[4%] xl:ml-[7%]',
-      lineWidth: 'w-36 xl:w-48',
-    };
-  }
-  return {
-    cardWidth: 'lg:w-[92%] xl:w-[86%]',
-    offset: 'lg:ml-[8%] xl:ml-[14%]',
-    lineWidth: 'w-48 xl:w-64',
-  };
-};
+const STAGGER_CONFIG = [
+  { offset: 'lg:ml-0', lineWidth: 'w-24 xl:w-28' },
+  { offset: 'lg:ml-[4%] xl:ml-[7%]', lineWidth: 'w-36 xl:w-48' },
+  { offset: 'lg:ml-[8%] xl:ml-[14%]', lineWidth: 'w-48 xl:w-64' },
+] as const;
 
 const BackgroundCodeWatermark = () => (
   <div
@@ -232,13 +214,12 @@ const CardHeaderRow = ({
         [ PROJECT_ID: {id} ]
       </span>
       {caseStudyHref && (
-        <Link
-          href={caseStudyHref}
-          className="inline-flex items-center gap-1 font-mono text-[10px] font-bold text-primary-signal transition-colors hover:text-white"
-        >
+        <span className="inline-flex items-center gap-1 font-mono text-[10px] font-bold text-primary-signal transition-colors group-hover:text-white">
           <span>[ VIEW_CASE_STUDY ]</span>
-          <span>↗</span>
-        </Link>
+          <span className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+            ↗
+          </span>
+        </span>
       )}
     </div>
 
@@ -247,23 +228,15 @@ const CardHeaderRow = ({
       target="_blank"
       rel="noopener noreferrer"
       aria-label="View Project Source Code on GitHub"
-      className="flex size-8 items-center justify-center rounded-lg border border-border-subtle bg-black text-text-muted transition-all duration-150 hover:scale-110 hover:border-primary-signal hover:text-white active:scale-95"
+      className="relative z-20 flex size-8 items-center justify-center rounded-lg border border-border-subtle bg-black text-text-muted transition-all duration-150 hover:scale-110 hover:border-primary-signal hover:text-white active:scale-95"
     >
       <Image src="/icon/Github.svg" width={18} height={18} alt="GitHub icon" priority />
     </a>
   </div>
 );
 
-const CardVisual = ({
-  src,
-  alt,
-  href,
-}: {
-  readonly src: string;
-  readonly alt: string;
-  readonly href?: string;
-}) => {
-  const content = (
+const CardVisual = ({ src, alt }: { readonly src: string; readonly alt: string }) => (
+  <div className="relative flex w-full items-center justify-center overflow-hidden py-4 lg:w-[48%] lg:py-0">
     <div className="relative aspect-4/3 w-full max-w-85 sm:max-w-105">
       <Image
         src={src}
@@ -274,44 +247,39 @@ const CardVisual = ({
         priority
       />
     </div>
-  );
-
-  return (
-    <div className="relative flex w-full items-center justify-center overflow-hidden py-4 lg:w-[48%] lg:py-0">
-      {href ? (
-        <Link href={href} className="group block focus-visible:outline-none">
-          {content}
-        </Link>
-      ) : (
-        content
-      )}
-    </div>
-  );
-};
+  </div>
+);
 
 const ProjectCard = ({
   project,
-  cardWidth,
   offsetClass,
 }: {
   readonly project: ProjectItem;
-  readonly cardWidth: string;
   readonly offsetClass: string;
 }) => (
   <StaggerItem
     variant="rise"
-    className={`flex w-full min-w-0 transition-transform ${cardWidth} ${offsetClass}`}
+    className={`flex w-full min-w-0 transition-transform lg:w-[92%] xl:w-[86%] ${offsetClass}`}
   >
     <m.article
       whileHover={{ y: -4 }}
       transition={{ duration: 0.25, ease: MOTION_EASE }}
-      className="flex w-full min-w-0"
+      className="group relative flex w-full min-w-0 cursor-pointer"
     >
+      {/* Stretched-link overlay: makes 100% of the entire card surface clickable */}
+      {project.caseStudyHref && (
+        <Link
+          href={project.caseStudyHref}
+          aria-label={`Open ${project.title} Case Study`}
+          className="absolute inset-0 z-10 rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-signal"
+        />
+      )}
+
       <AnimatedBorder
         duration={4}
         color="#ffffff"
         className="w-full"
-        contentClassName="relative flex flex-col justify-between gap-6 overflow-hidden rounded-2xl border border-white/10 bg-black p-5 sm:p-8 xl:p-10 lg:flex-row lg:items-center shadow-[inset_0px_1px_0px_0px_rgba(255,255,255,0.1)]"
+        contentClassName="relative flex flex-col justify-between gap-6 overflow-hidden rounded-2xl border border-white/10 bg-black p-5 sm:p-8 xl:p-10 lg:flex-row lg:items-center shadow-[inset_0px_1px_0px_0px_rgba(255,255,255,0.1)] transition-colors group-hover:border-primary-signal/40"
       >
         <div className="flex w-full flex-col justify-between gap-5 lg:w-[52%]">
           <CardHeaderRow
@@ -319,23 +287,16 @@ const ProjectCard = ({
             githubUrl={project.githubUrl}
             caseStudyHref={project.caseStudyHref}
           />
-          {project.caseStudyHref ? (
-            <Link
-              href={project.caseStudyHref}
-              className="group/title inline-flex items-center gap-2 text-text-high transition-colors hover:text-primary-signal"
-            >
-              <h3 className="font-clash text-3xl font-bold tracking-wide uppercase sm:text-4xl md:text-5xl">
-                {project.title}
-              </h3>
-              <span className="text-primary-signal text-2xl transition-transform group-hover/title:translate-x-1 group-hover/title:-translate-y-0.5">
-                ↗
-              </span>
-            </Link>
-          ) : (
-            <h3 className="font-clash text-3xl font-bold tracking-wide text-text-high uppercase sm:text-4xl md:text-5xl">
+          <div className="inline-flex items-center gap-2 text-text-high transition-colors group-hover:text-primary-signal">
+            <h3 className="font-clash text-3xl font-bold tracking-wide uppercase sm:text-4xl md:text-5xl">
               {project.title}
             </h3>
-          )}
+            {project.caseStudyHref && (
+              <span className="text-primary-signal text-2xl transition-transform group-hover:translate-x-1 group-hover:-translate-y-0.5">
+                ↗
+              </span>
+            )}
+          </div>
           <div className="flex flex-col gap-4">
             {project.logs.map((log) => (
               <LogBlock key={log.tag} entry={log} />
@@ -343,7 +304,7 @@ const ProjectCard = ({
           </div>
           <CapabilitiesGroup capabilities={project.capabilities} />
         </div>
-        <CardVisual src={project.imageSrc} alt={project.imageAlt} href={project.caseStudyHref} />
+        <CardVisual src={project.imageSrc} alt={project.imageAlt} />
       </AnimatedBorder>
     </m.article>
   </StaggerItem>
@@ -381,13 +342,13 @@ const SectorRail = () => (
   >
     <div className="absolute bottom-12 left-2.5 top-12 w-px bg-primary-signal/30 shadow-[0_0_8px_rgba(46,91,255,0.3)]" />
     {PROJECTS.map((project, index) => {
-      const { lineWidth } = getStaggerClasses(index);
+      const config = STAGGER_CONFIG[index] ?? STAGGER_CONFIG[0];
       return (
         <SectorRailItem
           key={project.id}
           sectorId={project.sectorId}
           sectorAddr={project.sectorAddr}
-          lineWidth={lineWidth}
+          lineWidth={config.lineWidth}
         />
       );
     })}
@@ -415,15 +376,8 @@ export const ProofOfBuildSection = () => {
           <SectorRail />
           <div className="flex flex-col gap-8">
             {PROJECTS.map((project, index) => {
-              const { cardWidth, offset } = getStaggerClasses(index);
-              return (
-                <ProjectCard
-                  key={project.id}
-                  project={project}
-                  cardWidth={cardWidth}
-                  offsetClass={offset}
-                />
-              );
+              const config = STAGGER_CONFIG[index] ?? STAGGER_CONFIG[0];
+              return <ProjectCard key={project.id} project={project} offsetClass={config.offset} />;
             })}
           </div>
         </div>

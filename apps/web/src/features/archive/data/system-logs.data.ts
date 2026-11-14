@@ -291,5 +291,3 @@ await redis.bf.add('dpop:nonces', jti);
 export const getSystemLogs = (locale: string): readonly SystemLog[] => {
   return locale === 'de' ? DE_LOGS : EN_LOGS;
 };
-
-export const SYSTEM_LOGS_DATA = EN_LOGS;
