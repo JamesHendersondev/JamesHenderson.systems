@@ -4,12 +4,11 @@ import { Check, ChevronDown } from 'lucide-react';
 import { AnimatePresence, type Variants } from 'motion/react';
 import * as m from 'motion/react-m';
 import Image from 'next/image';
-import Link from 'next/link';
-import { usePathname } from 'next/navigation';
 import { useLocale, useTranslations } from 'next-intl';
 import * as React from 'react';
 import { MOTION_EASE } from '@/components/providers/motion-primitives';
 import { siteConfig } from '@/config/site';
+import { Link, usePathname } from '@/i18n/routing';
 
 const PILL =
   'rounded-2xl border border-white/5 bg-black/95 transition-colors duration-200 hover:border-white/10';
@@ -51,39 +50,22 @@ interface NavLinkItemProps {
   readonly onNavigate: () => void;
 }
 
-const isOverviewLink = (href: string): boolean =>
-  href === '#biometric-overview' || href === '/#biometric-overview';
-
-const isArchiveLink = (href: string): boolean => href === '/archive' || href === '/archive/';
-
-const isProofOfBuildLink = (href: string): boolean =>
-  href === '#proof-of-build' || href === '/#proof-of-build';
-
-const isHashLink = (href: string): boolean => href.startsWith('#') || href.startsWith('/#');
-
-const isArchivePath = (pathname: string): boolean =>
-  pathname === '/archive' ||
-  pathname.startsWith('/archive/') ||
-  pathname === '/de/archive' ||
-  pathname.startsWith('/de/archive/');
-
-const isProjectPath = (pathname: string): boolean =>
-  pathname.includes('/axiom-core') || pathname.includes('/sonderix-v1');
-
-const matchesRoute = (href: string, pathname: string): boolean => {
-  const normalizedHref = href.length > 1 ? href.replace(/\/+$/, '') : href;
-  const normalizedPath = pathname.replace(/^\/de/, '') || '/';
-  return normalizedPath === normalizedHref || normalizedPath.startsWith(`${normalizedHref}/`);
+const isNavLinkActive = (href: string, pathname: string): boolean => {
+  if (href === '#biometric-overview') return pathname === '/';
+  if (href === '/archive') return pathname === '/archive' || pathname.startsWith('/archive/');
+  if (href === '#proof-of-build')
+    return pathname.includes('/axiom') || pathname.includes('/sonderix');
+  if (href === '/') return pathname === '/';
+  if (href.startsWith('#')) return false;
+  return pathname === href || pathname.startsWith(`${href}/`);
 };
 
-const isNavLinkActive = (href: string, pathname: string): boolean => {
-  const normalizedPath = pathname.replace(/^\/de/, '') || '/';
-  if (isOverviewLink(href)) return normalizedPath === '/';
-  if (isArchiveLink(href)) return isArchivePath(pathname);
-  if (isProofOfBuildLink(href)) return isProjectPath(pathname);
-  if (href === '/') return normalizedPath === '/';
-  if (isHashLink(href)) return false;
-  return matchesRoute(href, pathname);
+const getNavHref = (target: string, currentPath: string): string => {
+  if (!target.startsWith('#')) return target;
+  if (currentPath !== '/') {
+    return `/${target}`;
+  }
+  return target;
 };
 
 const NavLinkItem = ({ href, label, active, onNavigate }: NavLinkItemProps) => (
@@ -111,10 +93,6 @@ const LanguageDropdown = () => {
   const locale = useLocale();
   const t = useTranslations('navbar');
   const pathname = usePathname();
-
-  const cleanPath = pathname.replace(/^\/de/, '') || '/';
-  const enHref = cleanPath;
-  const deHref = `/de${cleanPath === '/' ? '' : cleanPath}`;
 
   React.useEffect(() => {
     if (!isOpen) return;
@@ -169,7 +147,8 @@ const LanguageDropdown = () => {
             className="absolute right-0 top-full z-50 mt-2 flex w-48 flex-col gap-1 rounded-2xl border border-white/10 bg-black/95 p-1.5 shadow-2xl backdrop-blur-2xl"
           >
             <Link
-              href={enHref}
+              href={pathname}
+              locale="en"
               onClick={() => setIsOpen(false)}
               className={`flex items-center justify-between rounded-xl px-3 py-2 text-xs font-mono whitespace-nowrap transition-colors ${
                 locale === 'en'
@@ -185,7 +164,8 @@ const LanguageDropdown = () => {
             </Link>
 
             <Link
-              href={deHref}
+              href={pathname}
+              locale="de"
               onClick={() => setIsOpen(false)}
               className={`flex items-center justify-between rounded-xl px-3 py-2 text-xs font-mono whitespace-nowrap transition-colors ${
                 locale === 'de'
@@ -242,17 +222,17 @@ export const NavigationHud = () => {
 
   const navLinks = [
     {
-      href: '#biometric-overview',
+      href: getNavHref('#biometric-overview', pathname),
       label: t('command'),
       active: isNavLinkActive('#biometric-overview', pathname),
     },
     {
-      href: '#arsenal-matrix',
+      href: getNavHref('#arsenal-matrix', pathname),
       label: t('arsenal'),
       active: isNavLinkActive('#arsenal-matrix', pathname),
     },
     {
-      href: '#proof-of-build',
+      href: getNavHref('#proof-of-build', pathname),
       label: t('proof'),
       active: isNavLinkActive('#proof-of-build', pathname),
     },
