@@ -1,11 +1,40 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
+import type * as React from 'react';
 
 const STACK_CHIPS = ['Express', 'PostgreSQL', 'Redis', 'Stripe', 'Prisma'] as const;
 
+interface CapabilityCardProps {
+  readonly title: string;
+  readonly items: readonly string[];
+  readonly highlighted?: boolean;
+  readonly children?: React.ReactNode;
+}
+
+const CapabilityCard = ({ title, items, highlighted = false, children }: CapabilityCardProps) => (
+  <div
+    className={`relative flex min-h-72 flex-col justify-between overflow-hidden rounded-xl border bg-black p-6 shadow-[inset_0px_1px_4px_rgba(255,255,255,0.08)] ${
+      highlighted ? 'border-primary-signal' : 'border-white/10'
+    }`}
+  >
+    <div className="relative z-10 flex flex-col gap-4">
+      <span className="font-mono text-xs font-semibold text-white uppercase">
+        {'//'} {title}
+      </span>
+      <ul className="flex flex-col gap-1 font-sans text-xs text-zinc-300">
+        {items.map((item) => (
+          <li key={item}>• {item}</li>
+        ))}
+      </ul>
+    </div>
+    {children}
+  </div>
+);
+
 export const SonderixCapabilitiesSection = () => {
   const t = useTranslations('sonderix.capabilities');
+  const authItems = t.raw('cards.auth.items') as readonly string[];
 
   return (
     <section
@@ -42,6 +71,10 @@ export const SonderixCapabilitiesSection = () => {
               </span>
             ))}
           </div>
+        </div>
+
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-7">
+          <CapabilityCard title={t('cards.auth.title')} items={authItems} highlighted />
         </div>
       </div>
     </section>
