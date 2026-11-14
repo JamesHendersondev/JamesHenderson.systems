@@ -4,6 +4,7 @@ import {
   SonderixArchitectureSection,
   SonderixCapabilitiesSection,
   SonderixHero,
+  SonderixIdempotencySection,
   SonderixOutboxSection,
   SonderixResilienceSection,
   SonderixSecuritySection,
@@ -33,6 +34,7 @@ const SonderixPage = () => {
         <SonderixSecuritySection />
         <SonderixResilienceSection />
         <SonderixArchitectureSection />
+        <SonderixIdempotencySection />
       </div>
     </main>
   );
