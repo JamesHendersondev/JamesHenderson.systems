@@ -23,6 +23,24 @@ const CornerBrackets = () => (
   </div>
 );
 
+const FoundationStackCard = () => {
+  const t = useTranslations('sonderix.hero');
+
+  return (
+    <div className="relative z-10 flex flex-col gap-2 rounded-2xl border border-white/10 bg-black/95 p-5 font-mono text-xs text-white shadow-2xl sm:p-6 lg:absolute lg:bottom-16 lg:left-12 lg:w-72">
+      <span className="border-b border-white/5 pb-2 font-bold text-primary-signal uppercase">
+        [ {t('foundationStack')} ]
+      </span>
+      <div className="flex flex-col gap-1.5 pt-1 text-[11px] text-zinc-300">
+        <span>&gt; {t('runtime')}</span>
+        <span>&gt; {t('framework')}</span>
+        <span>&gt; {t('orm')}</span>
+        <span>&gt; {t('data')}</span>
+      </div>
+    </div>
+  );
+};
+
 export const SonderixHero = () => {
   const t = useTranslations('sonderix.hero');
 
@@ -68,6 +86,8 @@ export const SonderixHero = () => {
           />
         </div>
       </div>
+
+      <FoundationStackCard />
     </section>
   );
 };
