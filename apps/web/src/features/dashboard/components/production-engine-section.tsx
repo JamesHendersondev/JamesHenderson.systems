@@ -134,19 +134,14 @@ const Step01Stage = () => (
   </div>
 );
 
-const CircuitConnector = ({ align = 'left' }: { readonly align?: 'left' | 'right' }) => (
+const CircuitConnector = () => (
   <div
     aria-hidden="true"
-    className={`relative flex h-14 w-full items-center px-4 sm:px-12 lg:px-24 ${
-      align === 'right' ? 'justify-end' : 'justify-start'
-    }`}
+    className="relative my-2 flex h-14 w-full flex-col items-center justify-center select-none"
   >
-    <div className="relative flex items-center">
-      <div className="h-px w-20 bg-primary-signal/50 shadow-[0_0_8px_rgba(46,91,255,0.4)] sm:w-36" />
-      <div className="size-2 rounded-full bg-primary-signal shadow-[0_0_8px_#2E5BFF]" />
-      <div className="h-10 w-px bg-primary-signal/30" />
-      <div className="size-1.5 rounded-full bg-status-success shadow-[0_0_6px_#10B981]" />
-    </div>
+    <div className="h-full w-px bg-primary-signal/50 shadow-[0_0_8px_rgba(46,91,255,0.4)]" />
+    <div className="absolute size-2 rounded-full bg-primary-signal shadow-[0_0_10px_#2E5BFF]" />
+    <div className="absolute size-1 rounded-full bg-white animate-ping" />
   </div>
 );
 
@@ -408,14 +403,14 @@ export const ProductionEngineSection = () => {
     <section
       id="production-engine"
       aria-label="Design to Edge Production Pipeline"
-      className="relative flex w-full flex-col gap-10"
+      className="relative flex w-full flex-col gap-8"
     >
-      <Stagger trigger="view" className="flex flex-col gap-8">
+      <Stagger trigger="view" className="flex flex-col gap-6">
         <SectionHeader title={t('title')} subtitle={t('subtitle')} status={<HeaderStatus />} />
         <Step01Stage />
-        <CircuitConnector align="left" />
+        <CircuitConnector />
         <Step02Card />
-        <CircuitConnector align="right" />
+        <CircuitConnector />
         <Step03Stage />
       </Stagger>
     </section>

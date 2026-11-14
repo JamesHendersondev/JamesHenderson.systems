@@ -1,4 +1,3 @@
-// filepath: apps/web/src/components/layout/navigation-hud.tsx
 'use client';
 
 import { Check, ChevronDown } from 'lucide-react';

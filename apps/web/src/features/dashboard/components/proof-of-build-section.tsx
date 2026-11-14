@@ -6,6 +6,7 @@ import { useTranslations } from 'next-intl';
 import { MOTION_EASE, Stagger, StaggerItem } from '@/components/providers/motion-primitives';
 import { AnimatedBorder, SectionHeader, StatusBeacon } from '@/components/ui';
 import { siteConfig } from '@/config/site';
+import { Link } from '@/i18n/navigation';
 
 interface ProjectLogEntry {
   readonly tag: string;
@@ -18,6 +19,7 @@ interface ProjectItem {
   readonly sectorAddr: string;
   readonly title: string;
   readonly githubUrl: string;
+  readonly caseStudyHref?: string;
   readonly imageSrc: string;
   readonly imageAlt: string;
   readonly logs: readonly ProjectLogEntry[];
@@ -30,6 +32,7 @@ const AXIOM_ITEM: ProjectItem = {
   sectorAddr: '0xAXIOM_CORE',
   title: siteConfig.projects.axiomAuth.name,
   githubUrl: siteConfig.projects.axiomAuth.github,
+  caseStudyHref: '/axiom',
   imageSrc: '/images/proof-of-build/AxiomAuth.png',
   imageAlt: 'Axiom Auth PASETO v4 isolate telemetry chamber',
   logs: [
@@ -53,6 +56,7 @@ const SONDERIX_ITEM: ProjectItem = {
   sectorAddr: '0xSONDERIX_SUB',
   title: siteConfig.projects.sonderixCore.name,
   githubUrl: siteConfig.projects.sonderixCore.github,
+  caseStudyHref: '/sonderix',
   imageSrc: '/images/proof-of-build/SonderixCore.png',
   imageAlt: 'Sonderix Core hexagonal billing engine model',
   logs: [
@@ -213,11 +217,31 @@ const CapabilitiesGroup = ({ capabilities }: { readonly capabilities: readonly s
   </div>
 );
 
-const CardHeaderRow = ({ id, githubUrl }: { readonly id: string; readonly githubUrl: string }) => (
+const CardHeaderRow = ({
+  id,
+  githubUrl,
+  caseStudyHref,
+}: {
+  readonly id: string;
+  readonly githubUrl: string;
+  readonly caseStudyHref?: string;
+}) => (
   <div className="flex items-center justify-between">
-    <span className="font-mono text-[10px] font-bold text-text-high uppercase sm:text-xs">
-      [ PROJECT_ID: {id} ]
-    </span>
+    <div className="flex items-center gap-3">
+      <span className="font-mono text-[10px] font-bold text-text-high uppercase sm:text-xs">
+        [ PROJECT_ID: {id} ]
+      </span>
+      {caseStudyHref && (
+        <Link
+          href={caseStudyHref}
+          className="inline-flex items-center gap-1 font-mono text-[10px] font-bold text-primary-signal transition-colors hover:text-white"
+        >
+          <span>[ VIEW_CASE_STUDY ]</span>
+          <span>↗</span>
+        </Link>
+      )}
+    </div>
+
     <a
       href={githubUrl}
       target="_blank"
@@ -230,20 +254,40 @@ const CardHeaderRow = ({ id, githubUrl }: { readonly id: string; readonly github
   </div>
 );
 
-const CardVisual = ({ src, alt }: { readonly src: string; readonly alt: string }) => (
-  <div className="relative flex w-full items-center justify-center overflow-hidden py-4 lg:w-[48%] lg:py-0">
+const CardVisual = ({
+  src,
+  alt,
+  href,
+}: {
+  readonly src: string;
+  readonly alt: string;
+  readonly href?: string;
+}) => {
+  const content = (
     <div className="relative aspect-4/3 w-full max-w-85 sm:max-w-105">
       <Image
         src={src}
         alt={alt}
         fill
         sizes="(min-width: 1024px) 45vw, 90vw"
-        className="object-contain object-center"
+        className="object-contain object-center transition-transform duration-300 group-hover:scale-102"
         priority
       />
     </div>
-  </div>
-);
+  );
+
+  return (
+    <div className="relative flex w-full items-center justify-center overflow-hidden py-4 lg:w-[48%] lg:py-0">
+      {href ? (
+        <Link href={href} className="group block focus-visible:outline-none">
+          {content}
+        </Link>
+      ) : (
+        content
+      )}
+    </div>
+  );
+};
 
 const ProjectCard = ({
   project,
@@ -270,10 +314,28 @@ const ProjectCard = ({
         contentClassName="relative flex flex-col justify-between gap-6 overflow-hidden rounded-2xl border border-white/10 bg-black p-5 sm:p-8 xl:p-10 lg:flex-row lg:items-center shadow-[inset_0px_1px_0px_0px_rgba(255,255,255,0.1)]"
       >
         <div className="flex w-full flex-col justify-between gap-5 lg:w-[52%]">
-          <CardHeaderRow id={project.id} githubUrl={project.githubUrl} />
-          <h3 className="font-clash text-3xl font-bold tracking-wide text-text-high uppercase sm:text-4xl md:text-5xl">
-            {project.title}
-          </h3>
+          <CardHeaderRow
+            id={project.id}
+            githubUrl={project.githubUrl}
+            caseStudyHref={project.caseStudyHref}
+          />
+          {project.caseStudyHref ? (
+            <Link
+              href={project.caseStudyHref}
+              className="group/title inline-flex items-center gap-2 text-text-high transition-colors hover:text-primary-signal"
+            >
+              <h3 className="font-clash text-3xl font-bold tracking-wide uppercase sm:text-4xl md:text-5xl">
+                {project.title}
+              </h3>
+              <span className="text-primary-signal text-2xl transition-transform group-hover/title:translate-x-1 group-hover/title:-translate-y-0.5">
+                ↗
+              </span>
+            </Link>
+          ) : (
+            <h3 className="font-clash text-3xl font-bold tracking-wide text-text-high uppercase sm:text-4xl md:text-5xl">
+              {project.title}
+            </h3>
+          )}
           <div className="flex flex-col gap-4">
             {project.logs.map((log) => (
               <LogBlock key={log.tag} entry={log} />
@@ -281,7 +343,7 @@ const ProjectCard = ({
           </div>
           <CapabilitiesGroup capabilities={project.capabilities} />
         </div>
-        <CardVisual src={project.imageSrc} alt={project.imageAlt} />
+        <CardVisual src={project.imageSrc} alt={project.imageAlt} href={project.caseStudyHref} />
       </AnimatedBorder>
     </m.article>
   </StaggerItem>
