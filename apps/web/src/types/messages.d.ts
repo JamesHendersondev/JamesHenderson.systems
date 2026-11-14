@@ -1,5 +1,6 @@
 import type enAbout from '../../messages/en/about.json';
 import type enAxiom from '../../messages/en/axiom.json';
+import type enContact from '../../messages/en/contact.json';
 import type enFooter from '../../messages/en/footer.json';
 import type enLanding from '../../messages/en/landing.json';
 import type enNavbar from '../../messages/en/navbar.json';
@@ -14,6 +15,7 @@ type Messages = {
   axiom: typeof enAxiom;
   sonderix: typeof enSonderix;
   about: typeof enAbout;
+  contact: typeof enContact;
 };
 
 declare module 'next-intl' {
