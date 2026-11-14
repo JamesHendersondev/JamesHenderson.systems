@@ -1,7 +1,6 @@
 'use client';
 
 import Image from 'next/image';
-
 import { useTranslations } from 'next-intl';
 
 const OutboxSchemaWatermark = () => (
@@ -32,6 +31,52 @@ const Bus01PostgresTrack = () => {
         </span>
       </div>
       <div className="h-px w-full bg-white/20" />
+    </div>
+  );
+};
+
+const CHEVRON_STREAM = Array.from({ length: 16 }, (_, idx) => `c-${idx}`);
+
+const Bus02RedisTrack = () => {
+  const t = useTranslations('sonderix.outbox');
+
+  return (
+    <div className="relative flex flex-col gap-2">
+      <div className="relative flex h-6 items-center">
+        <div className="h-px w-full bg-primary-signal shadow-[0_0_8px_#2E5BFF]" />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 flex items-center justify-between px-4 text-xs text-status-success/60 select-none"
+        >
+          {CHEVRON_STREAM.map((id) => (
+            <span key={id}>&gt;</span>
+          ))}
+        </div>
+      </div>
+      <div className="flex items-center justify-between text-[10px]">
+        <span className="text-zinc-500">[ {t('bus2')} ]</span>
+        <span className="flex items-center gap-1.5 text-white">
+          <span className="size-2 rounded-full bg-status-success" />[ {t('cachePurged')} ]
+        </span>
+      </div>
+    </div>
+  );
+};
+
+const OutboxTelemetryCard = () => {
+  const t = useTranslations('sonderix.outbox');
+
+  return (
+    <div className="mt-2 self-end rounded-lg border border-primary-signal bg-black/80 px-5 py-3 font-mono text-[11px] leading-relaxed text-white backdrop-blur-md">
+      <div className="text-zinc-400">
+        {'//'} {t('liveTelemetry')}
+      </div>
+      <div>[ {t('outboxId')} ]</div>
+      <div>[ {t('latency')} ]</div>
+      <div>
+        [ {t('syncLabel')} <span className="font-bold text-status-success">{t('syncStatus')}</span>{' '}
+        ]
+      </div>
     </div>
   );
 };
@@ -68,6 +113,8 @@ export const SonderixOutboxSection = () => {
         <div className="relative flex w-full flex-1 flex-col gap-8 font-mono lg:pl-4">
           <OutboxSchemaWatermark />
           <Bus01PostgresTrack />
+          <Bus02RedisTrack />
+          <OutboxTelemetryCard />
         </div>
       </div>
     </section>
