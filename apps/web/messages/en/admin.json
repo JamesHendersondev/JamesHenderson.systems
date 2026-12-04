@@ -1,0 +1,24 @@
+{
+  "meta": {
+    "title": "Command Terminal // Operator Console",
+    "description": "Restricted access operator terminal for James.systems."
+  },
+  "header": {
+    "title": "OPERATOR_COMMAND_TERMINAL",
+    "subtitle": "[ LEVEL_01_RESTRICTED_ACCESS // PROTOCOL: ZERO_TRUST ]",
+    "callsign": "OPERATOR: JAMES_ARMSTRONG",
+    "status": "STATUS: AUTHENTICATED_SESSION",
+    "nodeLoc": "NODE: CLOUDFLARE_EDGE_LHR"
+  },
+  "overview": {
+    "systemStateTitle": "[ SYSTEM_INTEGRITY_READOUT ]",
+    "dbStatus": "DATABASE: NEON_POSTGRES_UP",
+    "edgeStatus": "RUNTIME: HONO_V8_ISOLATE",
+    "redisStatus": "RATE_LIMITER: UPSTASH_ACTIVE",
+    "stats": {
+      "leadsLabel": "CONTACT_SUBMISSIONS",
+      "p95Label": "API_P95_LATENCY",
+      "uptimeLabel": "GLOBAL_UPTIME"
+    }
+  }
+}

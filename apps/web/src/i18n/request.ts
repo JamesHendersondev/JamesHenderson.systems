@@ -6,7 +6,7 @@ export default getRequestConfig(async ({ requestLocale }) => {
   const requested = await requestLocale;
   const locale = hasLocale(routing.locales, requested) ? requested : routing.defaultLocale;
 
-  const [site, navbar, footer, landing, axiom, sonderix, about, contact, archive] =
+  const [site, navbar, footer, landing, axiom, sonderix, about, contact, archive, admin] =
     await Promise.all([
       import(`../../messages/${locale}/site.json`).then((m) => m.default),
       import(`../../messages/${locale}/navbar.json`).then((m) => m.default),
@@ -17,6 +17,7 @@ export default getRequestConfig(async ({ requestLocale }) => {
       import(`../../messages/${locale}/about.json`).then((m) => m.default),
       import(`../../messages/${locale}/contact.json`).then((m) => m.default),
       import(`../../messages/${locale}/archive.json`).then((m) => m.default),
+      import(`../../messages/${locale}/admin.json`).then((m) => m.default),
     ]);
 
   return {
@@ -31,6 +32,7 @@ export default getRequestConfig(async ({ requestLocale }) => {
       about,
       contact,
       archive,
+      admin,
     },
   };
 });

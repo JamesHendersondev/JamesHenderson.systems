@@ -1,0 +1,24 @@
+{
+  "meta": {
+    "title": "Kommando-Terminal // Operator-Konsole",
+    "description": "Zugriffsgeschütztes Operator-Terminal für James.systems."
+  },
+  "header": {
+    "title": "OPERATOR_KOMMANDO_TERMINAL",
+    "subtitle": "[ STUFE_01_ZUGANGSBESCHRÄNKT // PROTOKOLL: ZERO_TRUST ]",
+    "callsign": "OPERATOR: JAMES_ARMSTRONG",
+    "status": "STATUS: AUTHENTIFIZIERTE_SITZUNG",
+    "nodeLoc": "KNOTEN: CLOUDFLARE_EDGE_LHR"
+  },
+  "overview": {
+    "systemStateTitle": "[ SYSTEM_INTEGRITÄTS_ANZEIGE ]",
+    "dbStatus": "DATENBANK: NEON_POSTGRES_AKTIV",
+    "edgeStatus": "LAUFZEIT: HONO_V8_ISOLAT",
+    "redisStatus": "RATE_LIMITER: UPSTASH_AKTIV",
+    "stats": {
+      "leadsLabel": "KONTAKT_ÜBERMITTLUNGEN",
+      "p95Label": "API_P95_LATENZ",
+      "uptimeLabel": "GLOBALE_VERFÜGBARKEIT"
+    }
+  }
+}

@@ -1,4 +1,5 @@
 import type enAbout from '../../messages/en/about.json';
+import type enAdmin from '../../messages/en/admin.json';
 import type enArchive from '../../messages/en/archive.json';
 import type enAxiom from '../../messages/en/axiom.json';
 import type enContact from '../../messages/en/contact.json';
@@ -18,6 +19,7 @@ type Messages = {
   about: typeof enAbout;
   contact: typeof enContact;
   archive: typeof enArchive;
+  admin: typeof enAdmin;
 };
 
 declare module 'next-intl' {
