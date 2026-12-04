@@ -16,7 +16,7 @@ export const generateMetadata = async ({
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> => {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: 'axiom.meta' });
+  const t = await getTranslations({ locale, namespace: 'sonderix.meta' });
 
   return {
     title: t('title'),
