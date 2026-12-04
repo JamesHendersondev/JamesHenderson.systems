@@ -1,10 +1,11 @@
 import { CreateContactRequestSchema } from '@acme/contracts';
 import type { DbClient } from '@acme/db';
-import { createDbClient } from '@acme/db';
+import { contactSubmissions, createDbClient } from '@acme/db';
 import { parseOrProblem, toProblemDetails } from '@acme/utils';
 import { sql } from 'drizzle-orm';
 import { Hono } from 'hono';
 import { cors } from 'hono/cors';
+import { ALLOWED_ORIGINS } from './config/cors';
 
 export interface AppBindings {
   DATABASE_URL?: string;
@@ -20,12 +21,16 @@ export type AppContext = {
   Variables: AppVariables;
 };
 
-const ALLOWED_ORIGINS: readonly string[] = [
-  'https://jamesarmstrong.dev',
-  'https://www.jamesarmstrong.dev',
-  'http://localhost:3000',
-  'http://127.0.0.1:3000',
-];
+const AXIOM_SALT = 'AXIOM_SALT_2026';
+
+const hashClientIp = async (clientIp: string): Promise<string> => {
+  const encoder = new TextEncoder();
+  const data = encoder.encode(`${clientIp}${AXIOM_SALT}`);
+  const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+  return Array.from(new Uint8Array(hashBuffer))
+    .map((b) => b.toString(16).padStart(2, '0'))
+    .join('');
+};
 
 let cachedDb: DbClient | null = null;
 let cachedDbUrl: string | null = null;
@@ -108,12 +113,33 @@ app.post('/v1/contact', async (c) => {
       return c.json(result.problem, 422);
     }
 
+    const clientIp =
+      c.req.header('cf-connecting-ip') ?? c.req.header('x-forwarded-for') ?? '127.0.0.1';
+    const userAgent = c.req.header('user-agent') ?? 'unknown';
+    const ipAddressHash = await hashClientIp(clientIp);
+
+    const db = c.get('db');
+    const [inserted] = await db
+      .insert(contactSubmissions)
+      .values({
+        identifier: result.data.identifier,
+        returnAddress: result.data.returnAddress,
+        encryptedPayload: result.data.encryptedPayload,
+        ipAddressHash,
+        userAgent,
+      })
+      .returning();
+
+    if (!inserted) {
+      return c.json({ error: 'Failed to record contact transmission.' }, 500);
+    }
+
     return c.json(
       {
         success: true,
         status: 'HANDSHAKE_SECURED',
-        submissionId: crypto.randomUUID(),
-        timestamp: new Date().toISOString(),
+        submissionId: inserted.id,
+        timestamp: inserted.createdAt.toISOString(),
       },
       201,
     );
