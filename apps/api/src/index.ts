@@ -1,15 +1,19 @@
 import { CreateContactRequestSchema } from '@acme/contracts';
 import type { DbClient } from '@acme/db';
 import { contactSubmissions, createDbClient } from '@acme/db';
-import { parseOrProblem, toProblemDetails } from '@acme/utils';
+import { AppError, parseOrProblem, toProblemDetails } from '@acme/utils';
 import { sql } from 'drizzle-orm';
 import { Hono } from 'hono';
 import { cors } from 'hono/cors';
 import { ALLOWED_ORIGINS } from './config/cors';
+import { RATE_LIMIT_CONFIG } from './config/rate-limit';
+import { checkRateLimit } from './services/rate-limiter';
 
 export interface AppBindings {
   DATABASE_URL?: string;
   NODE_ENV?: string;
+  UPSTASH_REDIS_REST_URL?: string;
+  UPSTASH_REDIS_REST_TOKEN?: string;
 }
 
 export interface AppVariables {
@@ -117,6 +121,31 @@ app.post('/v1/contact', async (c) => {
       c.req.header('cf-connecting-ip') ?? c.req.header('x-forwarded-for') ?? '127.0.0.1';
     const userAgent = c.req.header('user-agent') ?? 'unknown';
     const ipAddressHash = await hashClientIp(clientIp);
+
+    const rateLimit = await checkRateLimit(
+      `contact:${ipAddressHash}`,
+      RATE_LIMIT_CONFIG.contact,
+      c.env,
+    );
+
+    c.header('RateLimit-Limit', String(rateLimit.limit));
+    c.header('RateLimit-Remaining', String(Math.max(0, rateLimit.remaining)));
+    c.header('RateLimit-Reset', String(rateLimit.resetInSeconds));
+
+    if (!rateLimit.allowed) {
+      c.header('Retry-After', String(rateLimit.resetInSeconds));
+      return c.json(
+        toProblemDetails(
+          new AppError(
+            429,
+            'RATE_LIMIT_EXCEEDED',
+            `Too many contact requests. Limit is ${rateLimit.limit} per 15 minutes.`,
+          ),
+          '/v1/contact',
+        ),
+        429,
+      );
+    }
 
     const db = c.get('db');
     const [inserted] = await db
