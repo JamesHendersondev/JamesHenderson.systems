@@ -2,6 +2,7 @@ import '@/styles/globals.css';
 
 import type { Metadata, Viewport } from 'next';
 import localFont from 'next/font/local';
+import { headers } from 'next/headers';
 import { notFound } from 'next/navigation';
 import { NextIntlClientProvider } from 'next-intl';
 import { getMessages, getTranslations } from 'next-intl/server';
@@ -75,6 +76,9 @@ const RootLayout = async ({ children, params }: RootLayoutProps) => {
     notFound();
   }
 
+  const headersList = await headers();
+  const nonce = headersList.get('x-nonce') ?? undefined;
+
   const [messages, tSite] = await Promise.all([
     getMessages({ locale }),
     getTranslations({ locale, namespace: 'site' }),
@@ -118,7 +122,9 @@ const RootLayout = async ({ children, params }: RootLayoutProps) => {
         suppressHydrationWarning
         className="flex min-h-screen flex-col bg-black font-sans text-text-high antialiased selection:bg-primary-signal selection:text-white"
       >
-        <script type="application/ld+json">{JSON.stringify(structuredData)}</script>
+        <script type="application/ld+json" nonce={nonce}>
+          {JSON.stringify(structuredData)}
+        </script>
         <WebVitals />
         <NextIntlClientProvider locale={locale} messages={messages}>
           <SmoothScroll>
