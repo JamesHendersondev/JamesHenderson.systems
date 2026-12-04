@@ -96,11 +96,40 @@ const COMMIT_GEN_ITEM: ProjectItem = {
   capabilities: ['OLLAMA', 'GEMINI', 'COMMANDER', 'ZOD'],
 };
 
-const PROJECTS: readonly ProjectItem[] = [AXIOM_ITEM, SONDERIX_ITEM, COMMIT_GEN_ITEM];
+const JAMES_SYSTEMS_ITEM: ProjectItem = {
+  id: siteConfig.projects.jamesSystems.id,
+  sectorId: '04',
+  sectorAddr: '0xSYS_CORE_V1',
+  title: siteConfig.projects.jamesSystems.name,
+  githubUrl: siteConfig.projects.jamesSystems.github,
+  imageSrc: '/images/hero-circuit-bg.webp',
+  imageAlt: 'James.systems edge architecture and design substrate',
+  logs: [
+    {
+      tag: '[ LOG_ENTRY: TEMPLATE_ENTROPY ]',
+      content:
+        'Generic portfolio templates rely on bloated client frameworks and slow TTFB, masking weak engineering foundations.',
+    },
+    {
+      tag: '[ LOG_ENTRY: SUBSTRATE_SYNTHESIS ]',
+      content:
+        'Next.js 16 + Tailwind v4 + Hono Edge Worker + Drizzle Neon PostgreSQL. Zero CLS, sub-15ms TTFB, and verified 7-layer quality gates.',
+    },
+  ],
+  capabilities: ['NEXTJS_16', 'TAILWIND_V4', 'HONO_EDGE', 'DRIZZLE_ORM'],
+};
+
+const PROJECTS: readonly ProjectItem[] = [
+  AXIOM_ITEM,
+  SONDERIX_ITEM,
+  COMMIT_GEN_ITEM,
+  JAMES_SYSTEMS_ITEM,
+];
 
 const STAGGER_CONFIG = [
   { offset: 'lg:ml-0', lineWidth: 'w-24 xl:w-28' },
-  { offset: 'lg:ml-[4%] xl:ml-[7%]', lineWidth: 'w-36 xl:w-48' },
+  { offset: 'lg:ml-[3%] xl:ml-[5%]', lineWidth: 'w-32 xl:w-40' },
+  { offset: 'lg:ml-[6%] xl:ml-[10%]', lineWidth: 'w-40 xl:w-52' },
   { offset: 'lg:ml-[8%] xl:ml-[14%]', lineWidth: 'w-48 xl:w-64' },
 ] as const;
 
@@ -166,7 +195,7 @@ const HeaderProbe = () => (
   >
     <span className="text-base font-bold sm:text-lg">SYSTEM_PROBE: ACTIVE</span>
     <div className="flex flex-col gap-0.5 text-[10px] text-text-dim sm:text-xs">
-      <span>[ RECORDS_FOUND: 03 ]</span>
+      <span>[ RECORDS_FOUND: 04 ]</span>
       <span>[ RESOLUTION: STABLE ]</span>
       <span>[ LATENCY: 0.002MS ]</span>
     </div>
@@ -213,7 +242,7 @@ const CardHeaderRow = ({
       <span className="font-mono text-[10px] font-bold text-text-high uppercase sm:text-xs">
         [ PROJECT_ID: {id} ]
       </span>
-      {caseStudyHref && (
+      {caseStudyHref && caseStudyHref !== '#' && (
         <span className="inline-flex items-center gap-1 font-mono text-[10px] font-bold text-primary-signal transition-colors group-hover:text-white">
           <span>[ VIEW_CASE_STUDY ]</span>
           <span className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
@@ -266,8 +295,7 @@ const ProjectCard = ({
       transition={{ duration: 0.25, ease: MOTION_EASE }}
       className="group relative flex w-full min-w-0 cursor-pointer"
     >
-      {/* Stretched-link overlay: makes 100% of the entire card surface clickable */}
-      {project.caseStudyHref && (
+      {project.caseStudyHref && project.caseStudyHref !== '#' && (
         <Link
           href={project.caseStudyHref}
           aria-label={`Open ${project.title} Case Study`}
@@ -291,7 +319,7 @@ const ProjectCard = ({
             <h3 className="font-clash text-3xl font-bold tracking-wide uppercase sm:text-4xl md:text-5xl">
               {project.title}
             </h3>
-            {project.caseStudyHref && (
+            {project.caseStudyHref && project.caseStudyHref !== '#' && (
               <span className="text-primary-signal text-2xl transition-transform group-hover:translate-x-1 group-hover:-translate-y-0.5">
                 ↗
               </span>

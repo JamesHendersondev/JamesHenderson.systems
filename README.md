@@ -1,6 +1,6 @@
 # James.systems
 
-> Edge-native systems platform and live telemetry dashboard engineered for verified full-stack architecture, high-density telemetry streaming, and secure contact handshake transmission.
+> Edge-native systems platform and live telemetry dashboard engineered for verified full-stack architecture, high-density telemetry streaming, cryptographic PASETO v4 authorization, and secure contact handshake transmission.
 
 ---
 
@@ -12,22 +12,26 @@ The platform operates as an edge-native monorepo orchestrated via **Turborepo** 
 [ Client Browser ]
        │
        ▼
-[ Cloudflare Global Edge Network (CDN / WAF / DNS) ]
+[ Cloudflare Global Edge Network (Anycast CDN / WAF / DNS) ]
        │
-       ├──► Web Application (RSC / SSR) ──► [ Next.js App Router ]
+       ├──► Web Application (RSC / SSR) ──► [ Next.js App Router (Cloudflare Pages) ]
        │
-       └──► Edge API Router (/api/v1/*)  ──► [ Cloudflare Workers (Hono Router) ]
+       └──► Edge API Router (/v1/*)      ──► [ Cloudflare Workers (Hono Router) ]
                                                    │
                                                    ├──► [ Neon Postgres (Drizzle ORM) ]
-                                                   └──► [ Transactional Services ]
+                                                   ├──► [ Upstash Redis (Rate Limiter) ]
+                                                   └──► [ Telegram Bot Notification Dispatcher ]
 ```
 
 ### Core Technologies
 
-- **Frontend Application:** Next.js App Router, React 19, Tailwind CSS v4 Oxide engine, fluid clamp typography.
-- **Edge API & Routing:** Hono v4 deployed to Cloudflare Workers isolates.
+- **Frontend Application:** Next.js App Router, React 19, Tailwind CSS v4 Oxide engine, fluid clamp typography, Lenis smooth scroll, Motion LazyMotion.
+- **Edge API & Routing:** Hono v4 deployed to Cloudflare Workers V8 isolates with `nodejs_compat`.
+- **Security & Authorization:** PASETO v4 (`v4.public`) Ed25519 asymmetric signature verification, Content Security Policy Level 3 with cryptographic per-request nonces.
 - **Persistence Layer:** Neon Serverless PostgreSQL with Drizzle ORM and transactional schema migrations.
-- **Contracts & Validation:** Shared Zod schemas strictly implementing boundary validation across clients and servers.
+- **Rate Limiting:** Distributed sliding-window token bucket limiter over Upstash Redis REST pipeline with in-memory fallback.
+- **Notifications:** Asynchronous Telegram Bot API alert dispatcher with markdown escaping.
+- **Contracts & Validation:** Shared Zod schemas strictly implementing boundary validation across clients and servers with RFC 9457 Problem Details.
 - **Monorepo Engine:** Turborepo 2 with strict non-hoisted pnpm workspaces and centralized version catalogs.
 - **Type Soundness:** TypeScript 7 with native CLI compilation, `noUncheckedIndexedAccess`, and strict null checks.
 - **Typography:** Clash Grotesk (display), Geist Sans (body prose), and JetBrains Mono (telemetry/code).
@@ -41,11 +45,12 @@ The platform operates as an edge-native monorepo orchestrated via **Turborepo** 
 ├── apps/
 │   ├── web/        # Next.js App Router (RSC, Tailwind v4, Clash/Geist/Mono typography)
 │   └── api/        # Edge API runtime (Cloudflare Workers / Hono router)
-└── packages/
-    ├── contracts/  # Shared boundary schemas & API contracts (Zod + Vitest)
-    ├── db/         # Drizzle ORM schemas, SQL migrations & Neon Postgres client
-    ├── tsconfig/   # Centralized TypeScript compiler presets
-    └── utils/      # Shared environment validation, logging & RFC 9457 errors
+├── packages/
+│   ├── contracts/  # Shared boundary schemas & API contracts (Zod + Vitest)
+│   ├── db/         # Drizzle ORM schemas, SQL migrations & Neon Postgres client
+│   ├── tsconfig/   # Centralized TypeScript compiler presets
+│   └── utils/      # Shared environment validation, logging & RFC 9457 errors
+└── e2e/            # Playwright end-to-end test suite and accessibility audits
 ```
 
 ### Package Boundary Rules
@@ -57,23 +62,32 @@ The platform operates as an edge-native monorepo orchestrated via **Turborepo** 
 
 ---
 
-## 3. The 7-Layer Quality Gate
+## 3. Flagship Engineering Proofs
 
-Every local commit and automated pipeline must pass a strict 7-layer automated verification cascade:
-
-| Layer                  | Engine           | Responsibility                                 | Target Baseline |
-| :--------------------- | :--------------- | :--------------------------------------------- | :-------------- |
-| **1. Type Soundness**  | **TypeScript 7** | Full strict compilation (Zero `any` tolerance) | Full Turbo      |
-| **2. Unit Tests**      | **Vitest**       | Contract boundary schemas & DTO test suites    | < 500ms         |
-| **3. Formatting**      | **Biome 2**      | Code style, import sorting, lint invariants    | < 50ms          |
-| **4. AST & Cycles**    | **Oxlint**       | Import graph cycles, Rust-speed AST rules      | < 15ms          |
-| **5. Monorepo Sanity** | **Sherif**       | Workspace catalog drift, version uniformity    | < 10ms          |
-| **6. Dead Code**       | **Knip**         | Zombie files, unused exports & dependencies    | < 2.0s          |
-| **7. Secret Shield**   | **Secretlint**   | Blocks leaked API keys, tokens, credentials    | < 25ms          |
+1. **Axiom Core (`/axiom`):** Edge-native identity and access management system implementing PASETO v4 Ed25519 cryptographic tokens, DPoP sender-constrained verification, and ClickHouse audit ingestion.
+2. **Sonderix Core (`/sonderix`):** Enterprise modular monolith implementing hexagonal architecture, transactional outbox cache invalidation, and Stripe billing lifecycle orchestration.
+3. **AI Commit Gen (`ai-commit-gen`):** Custom developer CLI utility analyzing semantic git diffs with local LLMs to generate Conventional Commits.
+4. **James.systems (`/`):** Tactical-cyberpunk engineering substrate built on Next.js 16, Tailwind v4, Hono, and Neon Postgres, proving 100/100 Core Web Vitals and zero-CLS typography.
 
 ---
 
-## 4. Development Workflow
+## 4. The 7-Layer Quality Gate
+
+Every local commit and automated pipeline must pass a strict 7-layer automated verification cascade:
+
+| Layer                        | Engine           | Responsibility                                 | Target Baseline |
+| :--------------------------- | :--------------- | :--------------------------------------------- | :-------------- |
+| **1. Type Soundness**        | **TypeScript 7** | Full strict compilation (Zero `any` tolerance) | Full Turbo      |
+| **2. Unit & Contract Tests** | **Vitest**       | Contract boundary schemas & DTO test suites    | < 500ms         |
+| **3. Formatting**            | **Biome 2**      | Code style, import sorting, lint invariants    | < 50ms          |
+| **4. AST & Cycles**          | **Oxlint**       | Import graph cycles, Rust-speed AST rules      | < 15ms          |
+| **5. Monorepo Sanity**       | **Sherif**       | Workspace catalog drift, version uniformity    | < 10ms          |
+| **6. Dead Code**             | **Knip**         | Zombie files, unused exports & dependencies    | < 2.0s          |
+| **7. Secret Shield**         | **Secretlint**   | Blocks leaked API keys, tokens, credentials    | < 25ms          |
+
+---
+
+## 5. Development Workflow
 
 ### Prerequisites
 

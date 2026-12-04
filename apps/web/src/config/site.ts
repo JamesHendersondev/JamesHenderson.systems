@@ -2,7 +2,7 @@ export const siteConfig = {
   name: 'James Armstrong',
   coordinates: '6.9271° N, 79.8612° E',
   timezoneLabel: 'CMB_UTC+05:30',
-  url: 'https://jamesarmstrong.dev',
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? 'https://james-systems.pages.dev',
   links: {
     github: 'https://github.com/james',
     linkedin: 'https://linkedin.com/in/james',
@@ -14,19 +14,25 @@ export const siteConfig = {
       id: 'AX-01',
       name: 'AXIOM_AUTH',
       github: 'https://github.com/james/axiom-auth',
-      caseStudyHref: '/axiom-core',
+      caseStudyHref: '/axiom',
     },
     sonderixCore: {
       id: 'SX-01',
       name: 'SONDERIX_CORE',
       github: 'https://github.com/james/sonderix-core',
-      caseStudyHref: '/sonderix-v1',
+      caseStudyHref: '/sonderix',
     },
     aiCommitGen: {
       id: 'CG-01',
       name: 'AI_COMMIT_GEN',
       github: 'https://github.com/james/ai-commit-gen',
       caseStudyHref: 'https://github.com/james/ai-commit-gen',
+    },
+    jamesSystems: {
+      id: 'JS-01',
+      name: 'JAMES_SYSTEMS',
+      github: 'https://github.com/JamesHendersondev/JamesHenderson.systems',
+      caseStudyHref: '#',
     },
   },
   systemEndpoints: [

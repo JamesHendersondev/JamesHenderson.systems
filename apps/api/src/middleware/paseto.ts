@@ -2,8 +2,6 @@ import { AppError, toProblemDetails } from '@acme/utils';
 import type { MiddlewareHandler } from 'hono';
 import type { AppContext, PasetoPayload } from '../types';
 
-export type { PasetoPayload };
-
 const le64 = (n: number): Uint8Array => {
   const buf = new Uint8Array(8);
   let val = BigInt(n);

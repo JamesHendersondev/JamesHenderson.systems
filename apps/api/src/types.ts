@@ -10,7 +10,7 @@ export interface PasetoPayload {
   readonly [key: string]: unknown;
 }
 
-export interface AppBindings {
+interface AppBindings {
   DATABASE_URL?: string;
   NODE_ENV?: string;
   UPSTASH_REDIS_REST_URL?: string;
@@ -21,7 +21,7 @@ export interface AppBindings {
   [key: string]: string | undefined;
 }
 
-export interface AppVariables {
+interface AppVariables {
   db: DbClient;
   auth: PasetoPayload;
   correlationId: string;
