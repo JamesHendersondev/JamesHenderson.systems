@@ -1,5 +1,8 @@
+import { CreateContactRequestSchema } from '@acme/contracts';
 import type { DbClient } from '@acme/db';
 import { createDbClient } from '@acme/db';
+import { parseOrProblem, toProblemDetails } from '@acme/utils';
+import { sql } from 'drizzle-orm';
 import { Hono } from 'hono';
 import { cors } from 'hono/cors';
 
@@ -62,6 +65,61 @@ app.use('*', async (c, next) => {
   }
   c.set('db', getOrCreateDb(databaseUrl));
   await next();
+});
+
+app.get('/health/live', (c) => {
+  return c.json({ status: 'UP' }, 200);
+});
+
+app.get('/health/ready', async (c) => {
+  const db = c.get('db');
+  try {
+    await db.execute(sql`SELECT 1`);
+    return c.json(
+      {
+        status: 'READY',
+        checks: {
+          database: 'UP',
+          edge: 'UP',
+        },
+      },
+      200,
+    );
+  } catch {
+    return c.json(
+      {
+        status: 'DEGRADED',
+        checks: {
+          database: 'DOWN',
+          edge: 'UP',
+        },
+      },
+      503,
+    );
+  }
+});
+
+app.post('/v1/contact', async (c) => {
+  try {
+    const rawBody = await c.req.json();
+    const result = parseOrProblem(CreateContactRequestSchema, rawBody, '/v1/contact');
+
+    if (!result.success) {
+      return c.json(result.problem, 422);
+    }
+
+    return c.json(
+      {
+        success: true,
+        status: 'HANDSHAKE_SECURED',
+        submissionId: crypto.randomUUID(),
+        timestamp: new Date().toISOString(),
+      },
+      201,
+    );
+  } catch (err) {
+    return c.json(toProblemDetails(err, '/v1/contact'), 400);
+  }
 });
 
 export default app;
