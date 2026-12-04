@@ -1,12 +1,12 @@
 export const siteConfig = {
-  name: 'James Armstrong',
+  name: 'James Henderson',
   coordinates: '6.9271° N, 79.8612° E',
   timezoneLabel: 'CMB_UTC+05:30',
   url: process.env.NEXT_PUBLIC_SITE_URL ?? 'https://james-systems.pages.dev',
   links: {
     github: 'https://github.com/james',
     linkedin: 'https://linkedin.com/in/james',
-    resume: '/James_Armstrong_Resume.pdf',
+    resume: '/James_Henderson_Resume.pdf',
     repoSource: 'https://github.com/james/v1',
   },
   projects: {

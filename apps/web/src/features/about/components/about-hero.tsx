@@ -23,7 +23,7 @@ const BiometricHeadshotFrame = () => {
       >
         <Image
           src="/images/james.webp"
-          alt="James Armstrong - Systems Architect"
+          alt="James Henderson - Systems Architect"
           fill
           sizes="(max-width: 768px) 320px, 400px"
           priority
