@@ -88,5 +88,118 @@
       "title": "W3C_DTCG_TOKEN_COMPILER",
       "badge": "TOKENS.JSON -> GLOBALS.CSS"
     }
+  },
+  "topology": {
+    "header": {
+      "title": "SYSTEM_TOPOLOGIE",
+      "subtitle": "[ ARCHITEKTUR: MONOREPO_ENTKOPPLUNG // TURBO_2.11 ]"
+    },
+    "ingress": {
+      "tag": "EDGE_GATEWAY // INGRESS",
+      "title": "CLOUDFLARE GLOBAL ANYCAST",
+      "desc": "Zentraler Ingress leitet Anfragen an Cloudflare Pages (Webanwendung) und Cloudflare Workers (API-Router) mit CSP-Nonces der Stufe 3 und TLS 1.3 weiter."
+    },
+    "webApp": {
+      "tag": "APPS/WEB // PRÄSENTATION",
+      "title": "NEXT.JS 16 APP ROUTER (RSC)",
+      "desc": "React Server Components mit Meta React Compiler, dynamischem i18n-Routing, Lenis Smooth Scroll und LazyMotion. Keine direkten Datenbankzugriffe."
+    },
+    "edgeApi": {
+      "tag": "APPS/API // AUSFÜHRUNG",
+      "title": "HONO V4 WORKERS ROUTER",
+      "desc": "Schlanker V8-Isolat-Router zur Verifizierung von PASETO-v4-Signaturen, Upstash-Redis-Ratenbegrenzung und Telegram-Benachrichtigungen."
+    },
+    "contracts": {
+      "tag": "PACKAGES/CONTRACTS // REINHEIT",
+      "title": "GRENZSCHEMATA & DTOS",
+      "desc": "Framework-unabhängige Zod-Schemas zur Validierung von Eingaben auf Client und Server, serialisiert via RFC 9457 Problem Details."
+    },
+    "db": {
+      "tag": "PACKAGES/DB // PERSISTENZ",
+      "title": "DRIZZLE ORM & NEON POSTGRES",
+      "desc": "Relationale Schemadefinitionen, Migrationsjournale und Serverless-HTTP-Connection-Pooling ohne nativen Query-Engine-Overhead."
+    },
+    "utils": {
+      "tag": "PACKAGES/UTILS // BEOBACHTBARKEIT",
+      "title": "QUERSCHNITTSFUNKTIONEN",
+      "desc": "Zentralisierte Umgebungsvariablen-Validierung, strukturierte Pino-Logs und Fehlerbehandlung für alle Workspaces."
+    },
+    "gateTag": "[ ARCHITEKTUR_GATE: DEPENDENCY_CRUISER_VERRIEGELT ]"
+  },
+  "qualityGate": {
+    "header": {
+      "title": "AUTOMATISIERTE_QUALITÄTS_GATES",
+      "subtitle": "[ CONTINUOUS_INTEGRATION // 7_SCHICHTEN_ABWEHR ]"
+    },
+    "badge": "NULL_WARNUNGEN_POLITIK",
+    "timeMetric": "AUSFÜHRUNG: < 10MS",
+    "layers": [
+      {
+        "id": "01",
+        "name": "TYPSICHERHEIT",
+        "engine": "TYPESCRIPT 7",
+        "desc": "Strikte Compiler-Prüfung ohne any-Toleranz, noUncheckedIndexedAccess und verbatimModuleSyntax."
+      },
+      {
+        "id": "02",
+        "name": "UNIT- & VERTRAGSTESTS",
+        "engine": "VITEST 3.X",
+        "desc": "Grenzprüfungen, DTO-Verträge und RFC 9457 Zusicherungen in unter 500ms."
+      },
+      {
+        "id": "03",
+        "name": "AST-FORMATIERUNG",
+        "engine": "BIOME 2.6",
+        "desc": "Rust-basierte Codestil-Durchsetzung, Import-Sortierung und striktes JSX-Barrierefreiheits-Linting."
+      },
+      {
+        "id": "04",
+        "name": "ZYKLUS- & LINT-REGELN",
+        "engine": "OXLINT 1.93",
+        "desc": "Statische Analyse zur Erkennung zirkulärer Abhängigkeiten und Konsolen-Leaks in 9ms."
+      },
+      {
+        "id": "05",
+        "name": "KATALOG-KONSISTENZ",
+        "engine": "SHERIF",
+        "desc": "Workspace-Abhängigkeitsprüfung zur Vermeidung von Versionsabweichungen in allen package.json-Dateien."
+      },
+      {
+        "id": "06",
+        "name": "TOTER-CODE-BEREINIGUNG",
+        "engine": "KNIP 6.45",
+        "desc": "Automatisierter Scan zur Erkennung ungenutzter Exporte, verwaister Dateien und toter Abhängigkeiten."
+      },
+      {
+        "id": "07",
+        "name": "GEHEIMNIS-SCHUTZSCHILD",
+        "engine": "SECRETLINT",
+        "desc": "Pre-Commit-Scanner zur Verhinderung versehentlicher Veröffentlichungen von Tokens und Schlüsseln."
+      }
+    ]
+  },
+  "telemetry": {
+    "header": {
+      "title": "LIVE_SUBSTRAT_TELEMETRIE",
+      "subtitle": "[ BEOBACHTBARKEIT: CRUX_RUM // LIGHTHOUSE_100 ]"
+    },
+    "lighthouse": {
+      "title": "LIGHTHOUSE-AUDIT-ERGEBNISSE",
+      "perf": "PERFORMANCE: 100/100",
+      "a11y": "BARRIEREFREIHEIT: 100/100",
+      "best": "BEST PRACTICES: 100/100",
+      "seo": "SEO: 100/100"
+    },
+    "vitals": {
+      "title": "CORE WEB VITALS FELD-TELEMETRIE",
+      "lcp": "LCP: 0.84S [ZIEL: < 1.2S]",
+      "inp": "INP: 24MS [ZIEL: < 100MS]",
+      "cls": "CLS: 0.000 [ZIEL: 0.00]",
+      "ttfb": "TTFB: 14MS [EDGE INGRESS]"
+    },
+    "privacy": {
+      "title": "DATENSCHUTZ & ANONYMISIERUNG",
+      "desc": "Gesalztes SHA-256 IP-Hashing (AXIOM_SALT_2026) stellt sicher, dass Besucher-IPs niemals im Klartext gespeichert werden. RUM erfasst reine Leistungsmetriken ohne personenbezogene Daten."
+    }
   }
 }
