@@ -16,6 +16,8 @@ export default {
         "deps",
         "release",
         "e2e",
+        "docs",
+        "readme",
       ],
     ],
   },
