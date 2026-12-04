@@ -1,5 +1,3 @@
-// filepath: apps/api/src/index.ts
-
 import { CreateContactRequestSchema } from '@acme/contracts';
 import type { DbClient } from '@acme/db';
 import { contactSubmissions, createDbClient } from '@acme/db';
@@ -9,26 +7,13 @@ import { Hono } from 'hono';
 import { cors } from 'hono/cors';
 import { isAllowedOrigin } from './config/cors';
 import { RATE_LIMIT_CONFIG } from './config/rate-limit';
-import { type PasetoPayload, verifyPasetoMiddleware } from './middleware/paseto';
+import { observabilityMiddleware } from './middleware/observability';
+import { verifyPasetoMiddleware } from './middleware/paseto';
 import { checkRateLimit } from './services/rate-limiter';
+import { dispatchTelegramNotification } from './services/telegram-notifier';
+import type { AppContext } from './types';
 
-export interface AppBindings {
-  DATABASE_URL?: string;
-  NODE_ENV?: string;
-  UPSTASH_REDIS_REST_URL?: string;
-  UPSTASH_REDIS_REST_TOKEN?: string;
-  ED25519_PUBLIC_KEY?: string;
-}
-
-export interface AppVariables {
-  db: DbClient;
-  auth?: PasetoPayload;
-}
-
-export type AppContext = {
-  Bindings: AppBindings;
-  Variables: AppVariables;
-};
+export type { AppContext };
 
 const AXIOM_SALT = 'AXIOM_SALT_2026';
 
@@ -54,6 +39,8 @@ const getOrCreateDb = (databaseUrl: string): DbClient => {
 };
 
 const app = new Hono<AppContext>();
+
+app.use('*', observabilityMiddleware);
 
 app.use(
   '*',
@@ -87,6 +74,10 @@ app.get('/health/live', (c) => {
 
 app.get('/health/ready', async (c) => {
   const db = c.get('db');
+  const redisConfigured = Boolean(
+    c.env?.UPSTASH_REDIS_REST_URL ?? process.env.UPSTASH_REDIS_REST_URL,
+  );
+
   try {
     await db.execute(sql`SELECT 1`);
     return c.json(
@@ -94,6 +85,7 @@ app.get('/health/ready', async (c) => {
         status: 'READY',
         checks: {
           database: 'UP',
+          redis: redisConfigured ? 'UP' : 'IN_MEMORY_FALLBACK',
           edge: 'UP',
         },
       },
@@ -105,6 +97,7 @@ app.get('/health/ready', async (c) => {
         status: 'DEGRADED',
         checks: {
           database: 'DOWN',
+          redis: redisConfigured ? 'UP' : 'IN_MEMORY_FALLBACK',
           edge: 'UP',
         },
       },
@@ -166,6 +159,24 @@ app.post('/v1/contact', async (c) => {
 
     if (!inserted) {
       return c.json({ error: 'Failed to record contact transmission.' }, 500);
+    }
+
+    const notificationPromise = dispatchTelegramNotification(
+      {
+        identifier: inserted.identifier,
+        returnAddress: inserted.returnAddress,
+        encryptedPayload: inserted.encryptedPayload,
+        ipAddressHash: inserted.ipAddressHash,
+        submissionId: inserted.id,
+        timestamp: inserted.createdAt.toISOString(),
+      },
+      c.env,
+    );
+
+    if (c.executionCtx?.waitUntil) {
+      c.executionCtx.waitUntil(notificationPromise);
+    } else {
+      notificationPromise.catch(() => undefined);
     }
 
     return c.json(

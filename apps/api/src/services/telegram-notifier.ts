@@ -1,4 +1,4 @@
-import { getTelegramConfig } from '../config/notifications';
+import { getTelegramConfig, type TelegramEnv } from '../config/notifications';
 
 export interface ContactNotificationPayload {
   readonly identifier: string;
@@ -15,7 +15,7 @@ const escapeMarkdown = (text: string): string => {
 
 export const dispatchTelegramNotification = async (
   payload: ContactNotificationPayload,
-  env?: Record<string, string | undefined>,
+  env?: TelegramEnv,
 ): Promise<boolean> => {
   const { botToken, chatId } = getTelegramConfig(env);
 

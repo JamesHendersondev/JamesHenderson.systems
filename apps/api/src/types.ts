@@ -18,6 +18,7 @@ export interface AppBindings {
   ED25519_PUBLIC_KEY?: string;
   TELEGRAM_BOT_TOKEN?: string;
   TELEGRAM_CHAT_ID?: string;
+  [key: string]: string | undefined;
 }
 
 export interface AppVariables {

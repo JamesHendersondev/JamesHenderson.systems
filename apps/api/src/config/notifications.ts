@@ -1,3 +1,9 @@
+export interface TelegramEnv {
+  readonly TELEGRAM_BOT_TOKEN?: string;
+  readonly TELEGRAM_CHAT_ID?: string;
+  readonly [key: string]: string | undefined;
+}
+
 export interface TelegramConfig {
   readonly botToken?: string;
   readonly chatId?: string;
