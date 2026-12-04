@@ -32,7 +32,7 @@ export const siteConfig = {
       id: 'JS-01',
       name: 'JAMES_SYSTEMS',
       github: 'https://github.com/JamesHendersondev/JamesHenderson.systems',
-      caseStudyHref: '#',
+      caseStudyHref: '/substrate',
     },
   },
   systemEndpoints: [

@@ -8,6 +8,7 @@ import type enLanding from '../../messages/en/landing.json';
 import type enNavbar from '../../messages/en/navbar.json';
 import type enSite from '../../messages/en/site.json';
 import type enSonderix from '../../messages/en/sonderix.json';
+import type enSubstrate from '../../messages/en/substrate.json';
 
 type Messages = {
   site: typeof enSite;
@@ -20,6 +21,7 @@ type Messages = {
   contact: typeof enContact;
   archive: typeof enArchive;
   admin: typeof enAdmin;
+  substrate: typeof enSubstrate;
 };
 
 declare module 'next-intl' {
