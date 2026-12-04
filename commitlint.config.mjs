@@ -5,7 +5,18 @@ export default {
     "scope-enum": [
       2,
       "always",
-      ["web", "api", "ui", "contracts", "db", "config", "utils", "deps", "release"],
+      [
+        "web",
+        "api",
+        "ui",
+        "contracts",
+        "db",
+        "config",
+        "utils",
+        "deps",
+        "release",
+        "e2e",
+      ],
     ],
   },
 };

@@ -1,6 +1,11 @@
 {
   "$schema": "https://unpkg.com/knip@6/schema.json",
-  "ignoreDependencies": ["@acme/tsconfig", "@secretlint/secretlint-rule-preset-recommend"],
+  "ignoreDependencies": [
+    "@acme/tsconfig",
+    "@secretlint/secretlint-rule-preset-recommend",
+    "@playwright/test"
+  ],
+  "entry": ["playwright.config.ts", "e2e/**/*.spec.ts"],
   "workspaces": {
     "apps/web": {
       "entry": [
