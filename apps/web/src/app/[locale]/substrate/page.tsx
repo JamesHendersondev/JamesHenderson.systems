@@ -3,7 +3,10 @@ import { getTranslations } from 'next-intl/server';
 import {
   SubstrateDesignSystem,
   SubstrateHero,
+  SubstrateQualityGate,
+  SubstrateTelemetry,
   SubstrateThesis,
+  SubstrateTopology,
 } from '@/features/case-studies/substrate';
 
 export const generateMetadata = async ({
@@ -27,6 +30,9 @@ const SubstratePage = () => {
         <SubstrateHero />
         <SubstrateThesis />
         <SubstrateDesignSystem />
+        <SubstrateTopology />
+        <SubstrateQualityGate />
+        <SubstrateTelemetry />
       </div>
     </main>
   );
