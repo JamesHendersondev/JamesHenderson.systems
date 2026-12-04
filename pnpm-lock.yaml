@@ -241,9 +241,15 @@ importers:
       '@acme/contracts':
         specifier: workspace:*
         version: link:../../packages/contracts
+      '@acme/db':
+        specifier: workspace:*
+        version: link:../../packages/db
       '@acme/utils':
         specifier: workspace:*
         version: link:../../packages/utils
+      drizzle-orm:
+        specifier: 'catalog:'
+        version: 0.45.4(@cloudflare/workers-types@4.20260702.1)(@neondatabase/serverless@1.2.0)
       hono:
         specifier: ^4.13.18
         version: 4.13.18
