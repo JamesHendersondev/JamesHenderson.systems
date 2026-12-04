@@ -1,3 +1,5 @@
+// filepath: apps/api/src/index.ts
+
 import { CreateContactRequestSchema } from '@acme/contracts';
 import type { DbClient } from '@acme/db';
 import { contactSubmissions, createDbClient } from '@acme/db';
@@ -5,8 +7,9 @@ import { AppError, parseOrProblem, toProblemDetails } from '@acme/utils';
 import { sql } from 'drizzle-orm';
 import { Hono } from 'hono';
 import { cors } from 'hono/cors';
-import { ALLOWED_ORIGINS } from './config/cors';
+import { isAllowedOrigin } from './config/cors';
 import { RATE_LIMIT_CONFIG } from './config/rate-limit';
+import { type PasetoPayload, verifyPasetoMiddleware } from './middleware/paseto';
 import { checkRateLimit } from './services/rate-limiter';
 
 export interface AppBindings {
@@ -14,10 +17,12 @@ export interface AppBindings {
   NODE_ENV?: string;
   UPSTASH_REDIS_REST_URL?: string;
   UPSTASH_REDIS_REST_TOKEN?: string;
+  ED25519_PUBLIC_KEY?: string;
 }
 
 export interface AppVariables {
   db: DbClient;
+  auth?: PasetoPayload;
 }
 
 export type AppContext = {
@@ -54,8 +59,8 @@ app.use(
   '*',
   cors({
     origin: (origin) => {
-      if (!origin || ALLOWED_ORIGINS.includes(origin)) {
-        return origin || 'https://jamesarmstrong.dev';
+      if (!origin || isAllowedOrigin(origin)) {
+        return origin || '*';
       }
       return null;
     },
@@ -175,6 +180,21 @@ app.post('/v1/contact', async (c) => {
   } catch (err) {
     return c.json(toProblemDetails(err, '/v1/contact'), 400);
   }
+});
+
+app.use('/v1/admin/*', verifyPasetoMiddleware);
+
+app.get('/v1/admin/overview', (c) => {
+  const auth = c.get('auth');
+  return c.json(
+    {
+      status: 'AUTHENTICATED',
+      operator: auth?.sub ?? 'anonymous_operator',
+      role: auth?.role ?? 'OPERATOR',
+      timestamp: new Date().toISOString(),
+    },
+    200,
+  );
 });
 
 export default app;
