@@ -20,5 +20,18 @@
       "p95Label": "API_P95_LATENZ",
       "uptimeLabel": "GLOBALE_VERFÜGBARKEIT"
     }
+  },
+  "leads": {
+    "title": "LEAD_HANDSHAKE_CRM",
+    "subtitle": "[ SENKE: NEON_POSTGRES_KONTAKT_ÜBERMITTLUNGEN ]",
+    "searchPlaceholder": ">_ LEADS_DURCHSUCHEN (NAME, E-MAIL, NACHRICHT)...",
+    "colCallsign": "RUFZEICHEN / IDENTIFIKATOR",
+    "colEmail": "RÜCKADRESSE",
+    "colDate": "EMPFANGEN_AM",
+    "colStatus": "INTEGRITÄTSSTATUS",
+    "colAction": "NACHRICHT_PRÜFEN",
+    "noLeads": "[ 0_KONTAKT_EINTRÄGE_ERFASST ]",
+    "modalTitle": "ÜBERMITTELTE_NUTZLAST_ANZEIGE",
+    "close": "[ SCHLIESSEN ]"
   }
 }

@@ -20,5 +20,18 @@
       "p95Label": "API_P95_LATENCY",
       "uptimeLabel": "GLOBAL_UPTIME"
     }
+  },
+  "leads": {
+    "title": "LEAD_HANDSHAKE_CRM",
+    "subtitle": "[ SINK: NEON_POSTGRES_CONTACT_SUBMISSIONS ]",
+    "searchPlaceholder": ">_ SEARCH_LEADS (NAME, EMAIL, PAYLOAD)...",
+    "colCallsign": "CALLSIGN / IDENTIFIER",
+    "colEmail": "RETURN_ADDRESS",
+    "colDate": "RECEIVED_AT",
+    "colStatus": "INTEGRITY_STATUS",
+    "colAction": "INSPECT_PAYLOAD",
+    "noLeads": "[ 0_CONTACT_SUBMISSIONS_RECORDED ]",
+    "modalTitle": "TRANSMITTED_PAYLOAD_VIEWER",
+    "close": "[ DISMISS ]"
   }
 }
