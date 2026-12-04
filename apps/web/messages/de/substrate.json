@@ -15,5 +15,78 @@
     "styling": "STYLING: TAILWIND_V4_DTCG",
     "edge": "EDGE: HONO_CLOUDFLARE",
     "db": "PERSISTENZ: NEON_POSTGRES"
+  },
+  "thesis": {
+    "eyebrow": "DIE ARCHITEKTONISCHE THESE",
+    "headline": "Das Substrat als Beweis",
+    "intro": {
+      "p1": "Das Portfolio eines Systemingenieurs sollte keine statische Broschüre oder Fremdvorlage sein: <bold>es muss ein betriebsbereites System sein.</bold>",
+      "p2": "Die meisten Entwickler-Websites basieren auf Drag-and-Drop-Baukästen oder überladenen Client-Vorlagen, die Performance-Probleme hinter Ladeanimationen und Layout-Sprüngen verbergen. Sie beweisen Formatierungsfähigkeit, keine Software-Engineering-Kompetenz.",
+      "p3": "James.systems wurde von Grund auf als Testfeld für moderne Edge-Architektur konzipiert und beweist, dass sub-15ms TTFB, 0.00 CLS und strikte kryptografische Sicherheit gleichzeitig in einer Benutzeroberfläche existieren können."
+    },
+    "migration": {
+      "template": {
+        "tag": "[ ARCHITEKTUR: GENERISCHE PORTFOLIO-VORLAGE ]",
+        "stack": "Framer // Webflow // Client-Hydrierungs-Ballast"
+      },
+      "substrate": {
+        "tag": "[ ARCHITEKTUR: EDGE-NATIVES SUBSTRAT ]",
+        "stack": "Next.js 16 RSC // Tailwind v4 // Hono Edge // Neon"
+      }
+    },
+    "comparisons": {
+      "rsc": {
+        "text": "Client-gerenderte Apps liefern Megabytes an JavaScript aus, nur um Text darzustellen. James.systems erzwingt Server Components mit dem React Compiler: Interaktivität bleibt auf Blatt-Knoten beschränkt, während HTML ohne JS-Ballast direkt von Edge-Knoten gestreamt wird.",
+        "badge1": "Client-Hydrierung: Schwer & Fragil",
+        "badge2": "RSC Edge Streaming: Sofort & Rein"
+      },
+      "tokens": {
+        "text": "Ad-hoc-Farbcodes und CSS-in-JS-Bibliotheken führen zu Stil-Entropie und Ruckeln. Das Substrat kompiliert W3C DTCG-Designtokens direkt in die native @theme CSS-Engine von Tailwind v4 für statisches, subpixelgenaues Styling ohne Laufzeit-Overhead.",
+        "legacyTag": "[ VERALTET: LAUFZEIT CSS-IN-JS ]",
+        "modernTag": "[ MODERN: W3C DTCG + TAILWIND V4 ]",
+        "status": "NULL_LAUFZEIT_OVERHEAD_VERIFIZIERT"
+      }
+    },
+    "manifesto": {
+      "quote": "Wenn ein Ingenieur seine eigene Plattform nicht optimieren kann, kann man ihm keine Unternehmenssysteme anvertrauen.",
+      "p1": "Jede Zeile dieser Codebasis ist wohlüberlegt. Der 4px-Raster, die AMOLED-Schwarz-Balance, das 7-Schichten-Qualitätsgate und die PASETO-v4-Authentifizierung sind keine Spielereien – sie sind der direkte Beweis meiner Engineering-Standards.",
+      "p2": "Diese Seite beansprucht Kompetenz nicht durch Adjektive. Sie beweist sie durch Architektur, Latenz und Quellcode."
+    }
+  },
+  "designSystem": {
+    "header": {
+      "title": "DESIGN_SYSTEM_ENGINE",
+      "subtitle": "[ W3C_DTCG_SPEZ // 4PX_RASTER_KADENZ // NULL_LAUFZEIT_CSS ]"
+    },
+    "cards": {
+      "grid": {
+        "tag": "KADENZ_01 // RÄUMLICHE_GEOMETRIE",
+        "title": "4PX BASISLINIEN-ARITHMETIK",
+        "desc": "Alle Abstände und Layout-Grenzen folgen strikt einem 4px-Raster. Eliminiert beliebige Pixel-Abweichungen und garantiert harmonischen vertikalen Rhythmus auf allen Bildschirmen.",
+        "metric": "TOLERANZ: 0.00PX"
+      },
+      "color": {
+        "tag": "PALETTE_02 // AMOLED_SCHWARZ",
+        "title": "60-30-10 KONTRAST-BALANCE",
+        "desc": "Reiner #000000 Hintergrund mit erhöhten #0F0F12 Oberflächen und 1px #27272A Kanten. Verhindert verwaschene Grautöne und OLED-Schmieren bei vollständiger WCAG 2.2 AAA Kontraststufe.",
+        "metric": "CANVAS: #000000 (AMOLED)"
+      },
+      "typography": {
+        "tag": "SKALIERUNG_03 // FLUID_KALKÜL",
+        "title": "NULL-CLS TYPOGRAFIE",
+        "desc": "Kontinuierliche Viewport-Clamp-Skalierung mit Capsize-Fallback-Metriken. Verhindert Layout-Verschiebungen (CLS = 0.00) zwischen Webfont-Laden und Erstdarstellung.",
+        "metric": "CLS: 0.000 // 100/100"
+      },
+      "states": {
+        "tag": "PROTOKOLL_04 // INTERAKTIVE_TIEFE",
+        "title": "12-ZUSTÄNDE KOMPONENTEN-MATRIX",
+        "desc": "Jede interaktive Komponente definiert alle 12 Betriebszustände von Default über Loading bis Offline, mit strikter Unterstützung für reduzierte Bewegung.",
+        "metric": "A11Y: WCAG_2.2_AA_BESTANDEN"
+      }
+    },
+    "terminal": {
+      "title": "W3C_DTCG_TOKEN_COMPILER",
+      "badge": "TOKENS.JSON -> GLOBALS.CSS"
+    }
   }
 }

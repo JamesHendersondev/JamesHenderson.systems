@@ -15,5 +15,78 @@
     "styling": "STYLING: TAILWIND_V4_DTCG",
     "edge": "EDGE: HONO_CLOUDFLARE",
     "db": "PERSISTENCE: NEON_POSTGRES"
+  },
+  "thesis": {
+    "eyebrow": "THE ARCHITECTURAL THESIS",
+    "headline": "The Substrate as Proof",
+    "intro": {
+      "p1": "A systems engineer's portfolio should not be a static brochure or a third-party template: <bold>it must be an operational system.</bold>",
+      "p2": "Most developer websites rely on drag-and-drop website builders or bloated client-side templates that hide performance bottlenecks behind spinners and layout shifts. They demonstrate an ability to format text, not an ability to engineer software.",
+      "p3": "James.systems was built from the ground up as a testbed for modern edge architecture, proving that sub-15ms TTFB, 0.00 CLS, and strict cryptographic security can exist simultaneously in a high-fidelity interface."
+    },
+    "migration": {
+      "template": {
+        "tag": "[ ARCHITECTURE: GENERIC PORTFOLIO TEMPLATE ]",
+        "stack": "Framer // Webflow // Client-Side Hydration Bloat"
+      },
+      "substrate": {
+        "tag": "[ ARCHITECTURE: EDGE-NATIVE SUBSTRATE ]",
+        "stack": "Next.js 16 RSC // Tailwind v4 // Hono Edge // Neon"
+      }
+    },
+    "comparisons": {
+      "rsc": {
+        "text": "Client-rendered web apps ship megabytes of runtime JavaScript just to paint static text. James.systems enforces Server Components by default with Meta's React Compiler, pushing interactivity strictly to isolated leaf nodes while streaming zero-JS HTML directly from edge nodes.",
+        "badge1": "Client Hydration: Heavy & Fragile",
+        "badge2": "RSC Edge Streaming: Instant & Pure"
+      },
+      "tokens": {
+        "text": "Ad-hoc hex codes and runtime CSS-in-JS libraries introduce styling entropy and layout jank. The Substrate compiles W3C DTCG design tokens directly into Tailwind v4's native @theme CSS engine, producing static, sub-pixel accurate styling with zero runtime overhead.",
+        "legacyTag": "[ LEGACY: RUNTIME CSS-IN-JS ]",
+        "modernTag": "[ MODERN: W3C DTCG + TAILWIND V4 ]",
+        "status": "ZERO_RUNTIME_OVERHEAD_VERIFIED"
+      }
+    },
+    "manifesto": {
+      "quote": "If an engineer cannot optimize their own personal platform, they cannot be trusted with enterprise systems.",
+      "p1": "Every line of this codebase is deliberate. The 4px spatial cadence, the AMOLED black contrast balance, the 7-layer verification gate, and the PASETO v4 cryptographic authentication are not gimmicks—they are the direct physical demonstration of my engineering standards.",
+      "p2": "This site does not claim competence through adjectives. It proves it through architecture, latency, and source code."
+    }
+  },
+  "designSystem": {
+    "header": {
+      "title": "DESIGN_SYSTEM_ENGINE",
+      "subtitle": "[ W3C_DTCG_SPEC // 4PX_GRID_CADENCE // ZERO_RUNTIME_CSS ]"
+    },
+    "cards": {
+      "grid": {
+        "tag": "CADENCE_01 // SPATIAL_GEOMETRY",
+        "title": "4PX BASELINE ARITHMETIC",
+        "desc": "All margins, padding, and layout bounds adhere strictly to a 4px baseline grid. Eliminates arbitrary pixel drift and guarantees harmonic vertical rhythm across all viewports.",
+        "metric": "TOLERANCE: 0.00PX"
+      },
+      "color": {
+        "tag": "PALETTE_02 // AMOLED_BLACK",
+        "title": "60-30-10 CONTRAST BALANCE",
+        "desc": "Pure #000000 canvas with elevated #0F0F12 surfaces and 1px #27272A boundaries. Eliminates washed-out gray backdrops and prevents OLED smearing while maintaining WCAG 2.2 AAA contrast.",
+        "metric": "CANVAS: #000000 (AMOLED)"
+      },
+      "typography": {
+        "tag": "SCALE_03 // FLUID_CALCULUS",
+        "title": "ZERO-CLS TYPOGRAPHY",
+        "desc": "Continuous viewport clamp scaling with Capsize fallback font metrics. Eliminates layout shifting completely (CLS = 0.00) between web font load and initial paint.",
+        "metric": "CLS: 0.000 // 100/100"
+      },
+      "states": {
+        "tag": "PROTOCOL_04 // INTERACTIVE_DEPTH",
+        "title": "12-STATE COMPONENT MATRIX",
+        "desc": "Every interactive primitive defines all 12 operational states from Default to Loading, Skeleton, and Offline, with strict vestibular prefers-reduced-motion overrides.",
+        "metric": "A11Y: WCAG_2.2_AA_PASSED"
+      }
+    },
+    "terminal": {
+      "title": "W3C_DTCG_TOKEN_COMPILER",
+      "badge": "TOKENS.JSON -> GLOBALS.CSS"
+    }
   }
 }
