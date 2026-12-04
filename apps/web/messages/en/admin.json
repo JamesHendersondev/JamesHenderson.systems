@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "title": "Command Terminal // Operator Console",
+    "description": "Restricted access operator terminal for James.systems."
+  },
+  "nav": {
+    "overview": "OVERVIEW",
+    "leads": "LEADS_CRM",
+    "telemetry": "TELEMETRY",
+    "security": "SECURITY",
+    "logs": "INCIDENTS"
+  },
+  "header": {
+    "title": "OPERATOR_COMMAND_TERMINAL",
+    "subtitle": "[ LEVEL_01_RESTRICTED_ACCESS // PROTOCOL: ZERO_TRUST ]",
+    "callsign": "OPERATOR: JAMES_ARMSTRONG",
+    "status": "STATUS: AUTHENTICATED_SESSION",
+    "nodeLoc": "NODE: CLOUDFLARE_EDGE_LHR"
+  },
+  "overview": {
+    "systemStateTitle": "[ SYSTEM_INTEGRITY_READOUT ]",
+    "dbStatus": "DATABASE: NEON_POSTGRES_UP",
+    "edgeStatus": "RUNTIME: HONO_V8_ISOLATE",
+    "redisStatus": "RATE_LIMITER: UPSTASH_ACTIVE",
+    "stats": {
+      "leadsLabel": "CONTACT_SUBMISSIONS",
+      "p95Label": "API_P95_LATENCY",
+      "uptimeLabel": "GLOBAL_UPTIME"
+    }
+  },
+  "leads": {
+    "title": "LEAD_HANDSHAKE_CRM",
+    "subtitle": "[ SINK: NEON_POSTGRES_CONTACT_SUBMISSIONS ]",
+    "searchPlaceholder": ">_ SEARCH_LEADS (NAME, EMAIL, PAYLOAD)...",
+    "colCallsign": "CALLSIGN / IDENTIFIER",
+    "colEmail": "RETURN_ADDRESS",
+    "colDate": "RECEIVED_AT",
+    "colStatus": "INTEGRITY_STATUS",
+    "colAction": "INSPECT_PAYLOAD",
+    "noLeads": "[ 0_CONTACT_SUBMISSIONS_RECORDED ]",
+    "modalTitle": "TRANSMITTED_PAYLOAD_VIEWER",
+    "close": "[ DISMISS ]"
+  },
+  "telemetry": {
+    "title": "LIVE_EDGE_TELEMETRY",
+    "subtitle": "[ STREAM: REAL-TIME RUNTIME PERFORMANCE ]",
+    "v8HeapLabel": "V8_HEAP_UTILIZATION",
+    "dbPoolLabel": "CONNECTION_POOL",
+    "lcpFieldLabel": "FIELD_LCP_RUM",
+    "trafficNodesLabel": "ACTIVE_EDGE_NODES"
+  },
+  "security": {
+    "title": "CRYPTOGRAPHIC_AUDIT_LOG",
+    "subtitle": "[ SINK: PASETO_V4_ED25519_ISSUANCE_LEDGER ]",
+    "auditTitle": "RECENT_SECURITY_EVENTS"
+  },
+  "logs": {
+    "title": "INCIDENT_PROBLEM_DETAILS",
+    "subtitle": "[ PROTOCOL: RFC_9457_INGESTION ]",
+    "incidentTitle": "EDGE_RUNTIME_INCIDENT_MONITOR"
+  }
+}

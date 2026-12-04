@@ -8,7 +8,7 @@ import { cors } from 'hono/cors';
 import { isAllowedOrigin } from './config/cors';
 import { RATE_LIMIT_CONFIG } from './config/rate-limit';
 import { observabilityMiddleware } from './middleware/observability';
-import { verifyPasetoMiddleware } from './middleware/paseto';
+import { adminRouter } from './routes/admin';
 import { checkRateLimit } from './services/rate-limiter';
 import { dispatchTelegramNotification } from './services/telegram-notifier';
 import type { AppContext } from './types';
@@ -193,19 +193,6 @@ app.post('/v1/contact', async (c) => {
   }
 });
 
-app.use('/v1/admin/*', verifyPasetoMiddleware);
-
-app.get('/v1/admin/overview', (c) => {
-  const auth = c.get('auth');
-  return c.json(
-    {
-      status: 'AUTHENTICATED',
-      operator: auth?.sub ?? 'anonymous_operator',
-      role: auth?.role ?? 'OPERATOR',
-      timestamp: new Date().toISOString(),
-    },
-    200,
-  );
-});
+app.route('/v1/admin', adminRouter);
 
 export default app;

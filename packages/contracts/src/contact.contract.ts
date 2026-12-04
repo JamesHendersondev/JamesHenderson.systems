@@ -19,3 +19,14 @@ export const ContactResponseSchema = z.object({
 });
 
 export type ContactResponse = z.infer<typeof ContactResponseSchema>;
+
+export interface ContactSubmissionRecord {
+  readonly id: string;
+  readonly identifier: string;
+  readonly returnAddress: string;
+  readonly encryptedPayload: string;
+  readonly ipAddressHash: string;
+  readonly userAgent?: string | null;
+  readonly isVerified: boolean;
+  readonly createdAt: string | Date;
+}
