@@ -1,0 +1,19 @@
+{
+  "meta": {
+    "title": "James.systems Substrate | Edge Architecture & Design System",
+    "description": "Production architecture and design substrate powering James.systems, engineered with Next.js 16, Tailwind v4, Hono, and Neon Postgres."
+  },
+  "hero": {
+    "projectId": "PROJECT_ID: JS-01",
+    "class": "CLASS: EDGE_NATIVE_SUBSTRATE",
+    "spec": "SPEC: 2026_TURBO_CATALOG",
+    "ref": "REF: 1440_960_SUBSTRATE",
+    "titleMain": "JAMES_SYSTEMS",
+    "titleSub": "SUBSTRATE_V1",
+    "stackAlignment": "STACK_ALIGNMENT",
+    "runtime": "FRAMEWORK: NEXT_16_REACT_19",
+    "styling": "STYLING: TAILWIND_V4_DTCG",
+    "edge": "EDGE: HONO_CLOUDFLARE",
+    "db": "PERSISTENCE: NEON_POSTGRES"
+  }
+}
