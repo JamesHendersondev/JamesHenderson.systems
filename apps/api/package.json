@@ -10,6 +10,7 @@
   },
   "dependencies": {
     "@acme/contracts": "workspace:*",
+    "@acme/db": "workspace:*",
     "@acme/utils": "workspace:*",
     "hono": "^4.13.18"
   },

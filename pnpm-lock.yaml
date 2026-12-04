@@ -241,6 +241,9 @@ importers:
       '@acme/contracts':
         specifier: workspace:*
         version: link:../../packages/contracts
+      '@acme/db':
+        specifier: workspace:*
+        version: link:../../packages/db
       '@acme/utils':
         specifier: workspace:*
         version: link:../../packages/utils
