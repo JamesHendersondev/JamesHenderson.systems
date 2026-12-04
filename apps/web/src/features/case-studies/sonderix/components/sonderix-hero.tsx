@@ -35,7 +35,7 @@ const FoundationStackCard = () => {
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.6, delay: 0.15, ease: MOTION_EASE }}
       whileHover={{ y: -4 }}
-      className="relative z-20 flex flex-col gap-2 rounded-2xl border border-white/10 bg-black/95 p-5 font-mono text-xs text-white shadow-2xl backdrop-blur-md sm:p-6 lg:absolute lg:bottom-16 lg:left-12 lg:w-72"
+      className="relative z-20 flex flex-col gap-2 rounded-2xl border border-white/10 bg-black/95 p-4 sm:p-6 font-mono text-xs text-white shadow-2xl backdrop-blur-md lg:absolute lg:bottom-16 lg:left-12 lg:w-72"
     >
       <span className="border-b border-white/5 pb-2 font-bold text-primary-signal uppercase">
         [ {t('foundationStack')} ]
@@ -59,7 +59,7 @@ const SystemIntegrityCard = () => {
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.6, delay: 0.15, ease: MOTION_EASE }}
       whileHover={{ y: -4 }}
-      className="relative z-20 flex flex-col gap-2 rounded-2xl border border-white/10 bg-black/95 p-5 font-mono text-xs text-white shadow-2xl backdrop-blur-md sm:p-6 lg:absolute lg:bottom-16 lg:right-12 lg:w-72"
+      className="relative z-20 flex flex-col gap-2 rounded-2xl border border-white/10 bg-black/95 p-4 sm:p-6 font-mono text-xs text-white shadow-2xl backdrop-blur-md lg:absolute lg:bottom-16 lg:right-12 lg:w-72"
     >
       <div className="flex items-center justify-between border-b border-white/5 pb-2">
         <span className="font-bold text-status-success uppercase">[ {t('systemIntegrity')} ]</span>
@@ -82,11 +82,11 @@ export const SonderixHero = () => {
     <section
       id="sonderix-hero"
       aria-label="Sonderix Core Hero Overview"
-      className="relative flex min-h-220 w-full flex-col justify-between overflow-hidden rounded-3xl border border-white/10 bg-black p-6 sm:p-10 lg:p-16"
+      className="relative flex min-h-180 w-full flex-col justify-between overflow-hidden rounded-3xl border border-white/10 bg-black p-4 sm:p-10 lg:p-16"
     >
       <BlueprintGrid />
 
-      <div className="absolute right-6 top-6 z-10 font-mono text-[10px] text-zinc-500 sm:text-xs">
+      <div className="absolute right-4 top-4 z-10 font-mono text-[10px] text-zinc-500 sm:right-6 sm:top-6 sm:text-xs">
         <span>[ {t('ref')} ]</span>
       </div>
 
@@ -102,7 +102,7 @@ export const SonderixHero = () => {
         className="relative z-10 flex w-full flex-col items-center pt-8 text-center sm:pt-12"
       >
         <StaggerItem variant="slide">
-          <h1 className="relative inline-block font-clash text-5xl font-extrabold uppercase tracking-tight text-white select-none sm:text-7xl lg:text-[140px] lg:leading-none">
+          <h1 className="relative inline-block font-clash text-[clamp(2.5rem,11vw,5rem)] font-extrabold uppercase tracking-tight text-white select-none leading-none sm:text-7xl lg:text-[140px] wrap-anywhere">
             <span className="relative z-10 drop-shadow-[0_2px_12px_rgba(255,255,255,0.15)]">
               {t('title')}
             </span>
@@ -119,21 +119,21 @@ export const SonderixHero = () => {
           initial={{ opacity: 0, scale: 0.94 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.8, ease: MOTION_EASE }}
-          className="relative aspect-square w-72 p-4 sm:w-88 lg:w-96"
+          className="relative aspect-square w-64 p-3 sm:w-88 lg:w-96"
         >
           <CornerBrackets />
           <Image
             src="/images/case-studies/sonderix/sonderix-node-cube.png"
             alt="Sonderix Core Modular Monolith Hardware Engine"
             fill
-            sizes="(max-width: 768px) 288px, 384px"
+            sizes="(max-width: 768px) 256px, 384px"
             priority
             className="object-contain p-2"
           />
         </m.div>
       </div>
 
-      <div className="flex flex-col gap-6 lg:contents">
+      <div className="flex flex-col gap-4 sm:gap-6 lg:contents">
         <FoundationStackCard />
         <SystemIntegrityCard />
       </div>

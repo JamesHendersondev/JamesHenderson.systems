@@ -6,6 +6,7 @@ import { useTranslations } from 'next-intl';
 import { MOTION_EASE, Stagger, StaggerItem } from '@/components/providers/motion-primitives';
 import { AnimatedBorder, SectionHeader, StatusBeacon } from '@/components/ui';
 import { siteConfig } from '@/config/site';
+import { Link } from '@/i18n/navigation';
 
 interface ProjectLogEntry {
   readonly tag: string;
@@ -18,6 +19,7 @@ interface ProjectItem {
   readonly sectorAddr: string;
   readonly title: string;
   readonly githubUrl: string;
+  readonly caseStudyHref?: string;
   readonly imageSrc: string;
   readonly imageAlt: string;
   readonly logs: readonly ProjectLogEntry[];
@@ -30,6 +32,7 @@ const AXIOM_ITEM: ProjectItem = {
   sectorAddr: '0xAXIOM_CORE',
   title: siteConfig.projects.axiomAuth.name,
   githubUrl: siteConfig.projects.axiomAuth.github,
+  caseStudyHref: '/axiom',
   imageSrc: '/images/proof-of-build/AxiomAuth.png',
   imageAlt: 'Axiom Auth PASETO v4 isolate telemetry chamber',
   logs: [
@@ -53,6 +56,7 @@ const SONDERIX_ITEM: ProjectItem = {
   sectorAddr: '0xSONDERIX_SUB',
   title: siteConfig.projects.sonderixCore.name,
   githubUrl: siteConfig.projects.sonderixCore.github,
+  caseStudyHref: '/sonderix',
   imageSrc: '/images/proof-of-build/SonderixCore.png',
   imageAlt: 'Sonderix Core hexagonal billing engine model',
   logs: [
@@ -94,29 +98,11 @@ const COMMIT_GEN_ITEM: ProjectItem = {
 
 const PROJECTS: readonly ProjectItem[] = [AXIOM_ITEM, SONDERIX_ITEM, COMMIT_GEN_ITEM];
 
-const getStaggerClasses = (
-  index: number,
-): { readonly cardWidth: string; readonly offset: string; readonly lineWidth: string } => {
-  if (index === 0) {
-    return {
-      cardWidth: 'lg:w-[92%] xl:w-[86%]',
-      offset: 'lg:ml-0',
-      lineWidth: 'w-24 xl:w-28',
-    };
-  }
-  if (index === 1) {
-    return {
-      cardWidth: 'lg:w-[92%] xl:w-[86%]',
-      offset: 'lg:ml-[4%] xl:ml-[7%]',
-      lineWidth: 'w-36 xl:w-48',
-    };
-  }
-  return {
-    cardWidth: 'lg:w-[92%] xl:w-[86%]',
-    offset: 'lg:ml-[8%] xl:ml-[14%]',
-    lineWidth: 'w-48 xl:w-64',
-  };
-};
+const STAGGER_CONFIG = [
+  { offset: 'lg:ml-0', lineWidth: 'w-24 xl:w-28' },
+  { offset: 'lg:ml-[4%] xl:ml-[7%]', lineWidth: 'w-36 xl:w-48' },
+  { offset: 'lg:ml-[8%] xl:ml-[14%]', lineWidth: 'w-48 xl:w-64' },
+] as const;
 
 const BackgroundCodeWatermark = () => (
   <div
@@ -213,17 +199,36 @@ const CapabilitiesGroup = ({ capabilities }: { readonly capabilities: readonly s
   </div>
 );
 
-const CardHeaderRow = ({ id, githubUrl }: { readonly id: string; readonly githubUrl: string }) => (
+const CardHeaderRow = ({
+  id,
+  githubUrl,
+  caseStudyHref,
+}: {
+  readonly id: string;
+  readonly githubUrl: string;
+  readonly caseStudyHref?: string;
+}) => (
   <div className="flex items-center justify-between">
-    <span className="font-mono text-[10px] font-bold text-text-high uppercase sm:text-xs">
-      [ PROJECT_ID: {id} ]
-    </span>
+    <div className="flex items-center gap-3">
+      <span className="font-mono text-[10px] font-bold text-text-high uppercase sm:text-xs">
+        [ PROJECT_ID: {id} ]
+      </span>
+      {caseStudyHref && (
+        <span className="inline-flex items-center gap-1 font-mono text-[10px] font-bold text-primary-signal transition-colors group-hover:text-white">
+          <span>[ VIEW_CASE_STUDY ]</span>
+          <span className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+            ↗
+          </span>
+        </span>
+      )}
+    </div>
+
     <a
       href={githubUrl}
       target="_blank"
       rel="noopener noreferrer"
       aria-label="View Project Source Code on GitHub"
-      className="flex size-8 items-center justify-center rounded-lg border border-border-subtle bg-black text-text-muted transition-all duration-150 hover:scale-110 hover:border-primary-signal hover:text-white active:scale-95"
+      className="relative z-20 flex size-8 items-center justify-center rounded-lg border border-border-subtle bg-black text-text-muted transition-all duration-150 hover:scale-110 hover:border-primary-signal hover:text-white active:scale-95"
     >
       <Image src="/icon/Github.svg" width={18} height={18} alt="GitHub icon" priority />
     </a>
@@ -238,7 +243,7 @@ const CardVisual = ({ src, alt }: { readonly src: string; readonly alt: string }
         alt={alt}
         fill
         sizes="(min-width: 1024px) 45vw, 90vw"
-        className="object-contain object-center"
+        className="object-contain object-center transition-transform duration-300 group-hover:scale-102"
         priority
       />
     </div>
@@ -247,33 +252,51 @@ const CardVisual = ({ src, alt }: { readonly src: string; readonly alt: string }
 
 const ProjectCard = ({
   project,
-  cardWidth,
   offsetClass,
 }: {
   readonly project: ProjectItem;
-  readonly cardWidth: string;
   readonly offsetClass: string;
 }) => (
   <StaggerItem
     variant="rise"
-    className={`flex w-full min-w-0 transition-transform ${cardWidth} ${offsetClass}`}
+    className={`flex w-full min-w-0 transition-transform lg:w-[92%] xl:w-[86%] ${offsetClass}`}
   >
     <m.article
       whileHover={{ y: -4 }}
       transition={{ duration: 0.25, ease: MOTION_EASE }}
-      className="flex w-full min-w-0"
+      className="group relative flex w-full min-w-0 cursor-pointer"
     >
+      {/* Stretched-link overlay: makes 100% of the entire card surface clickable */}
+      {project.caseStudyHref && (
+        <Link
+          href={project.caseStudyHref}
+          aria-label={`Open ${project.title} Case Study`}
+          className="absolute inset-0 z-10 rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-signal"
+        />
+      )}
+
       <AnimatedBorder
         duration={4}
         color="#ffffff"
         className="w-full"
-        contentClassName="relative flex flex-col justify-between gap-6 overflow-hidden rounded-2xl border border-white/10 bg-black p-5 sm:p-8 xl:p-10 lg:flex-row lg:items-center shadow-[inset_0px_1px_0px_0px_rgba(255,255,255,0.1)]"
+        contentClassName="relative flex flex-col justify-between gap-6 overflow-hidden rounded-2xl border border-white/10 bg-black p-5 sm:p-8 xl:p-10 lg:flex-row lg:items-center shadow-[inset_0px_1px_0px_0px_rgba(255,255,255,0.1)] transition-colors group-hover:border-primary-signal/40"
       >
         <div className="flex w-full flex-col justify-between gap-5 lg:w-[52%]">
-          <CardHeaderRow id={project.id} githubUrl={project.githubUrl} />
-          <h3 className="font-clash text-3xl font-bold tracking-wide text-text-high uppercase sm:text-4xl md:text-5xl">
-            {project.title}
-          </h3>
+          <CardHeaderRow
+            id={project.id}
+            githubUrl={project.githubUrl}
+            caseStudyHref={project.caseStudyHref}
+          />
+          <div className="inline-flex items-center gap-2 text-text-high transition-colors group-hover:text-primary-signal">
+            <h3 className="font-clash text-3xl font-bold tracking-wide uppercase sm:text-4xl md:text-5xl">
+              {project.title}
+            </h3>
+            {project.caseStudyHref && (
+              <span className="text-primary-signal text-2xl transition-transform group-hover:translate-x-1 group-hover:-translate-y-0.5">
+                ↗
+              </span>
+            )}
+          </div>
           <div className="flex flex-col gap-4">
             {project.logs.map((log) => (
               <LogBlock key={log.tag} entry={log} />
@@ -319,13 +342,13 @@ const SectorRail = () => (
   >
     <div className="absolute bottom-12 left-2.5 top-12 w-px bg-primary-signal/30 shadow-[0_0_8px_rgba(46,91,255,0.3)]" />
     {PROJECTS.map((project, index) => {
-      const { lineWidth } = getStaggerClasses(index);
+      const config = STAGGER_CONFIG[index] ?? STAGGER_CONFIG[0];
       return (
         <SectorRailItem
           key={project.id}
           sectorId={project.sectorId}
           sectorAddr={project.sectorAddr}
-          lineWidth={lineWidth}
+          lineWidth={config.lineWidth}
         />
       );
     })}
@@ -353,15 +376,8 @@ export const ProofOfBuildSection = () => {
           <SectorRail />
           <div className="flex flex-col gap-8">
             {PROJECTS.map((project, index) => {
-              const { cardWidth, offset } = getStaggerClasses(index);
-              return (
-                <ProjectCard
-                  key={project.id}
-                  project={project}
-                  cardWidth={cardWidth}
-                  offsetClass={offset}
-                />
-              );
+              const config = STAGGER_CONFIG[index] ?? STAGGER_CONFIG[0];
+              return <ProjectCard key={project.id} project={project} offsetClass={config.offset} />;
             })}
           </div>
         </div>

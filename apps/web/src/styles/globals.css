@@ -41,8 +41,11 @@
   * {
     border-color: var(--color-border-default);
   }
-  html {
+  html,
+  body {
     background-color: #000000;
     color: var(--color-text-high);
+    overflow-x: hidden;
+    max-width: 100vw;
   }
 }

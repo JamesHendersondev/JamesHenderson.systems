@@ -58,7 +58,7 @@ export const AxiomHero = () => {
     <section
       id="axiom-hero"
       aria-label="Axiom Core Mission Brief Hero"
-      className="relative flex min-h-220 w-full flex-col justify-between overflow-hidden rounded-3xl border border-white/10 bg-black p-6 sm:p-10 lg:p-16"
+      className="relative flex min-h-180 w-full flex-col justify-between overflow-hidden rounded-3xl border border-white/10 bg-black p-4 sm:p-10 lg:p-16"
     >
       <BlueprintGrid />
 
@@ -71,7 +71,7 @@ export const AxiomHero = () => {
         </span>
       </div>
 
-      <div className="absolute right-6 top-6 z-10 font-mono text-[10px] text-zinc-600 sm:text-xs">
+      <div className="absolute right-4 top-4 z-10 font-mono text-[10px] text-zinc-600 sm:right-6 sm:top-6 sm:text-xs">
         <span>[ {t('ref')} ]</span>
       </div>
 
@@ -110,9 +110,9 @@ export * from './webhooks';
         [01]
       </div>
 
-      <Stagger trigger="mount" className="relative z-10 flex flex-col gap-1 pt-12 sm:pt-16">
+      <Stagger trigger="mount" className="relative z-10 flex flex-col gap-1 pt-8 sm:pt-16">
         <StaggerItem variant="slide">
-          <h1 className="flex flex-col font-clash text-5xl font-extrabold uppercase tracking-tight text-white sm:text-7xl lg:text-[110px] lg:leading-none">
+          <h1 className="flex flex-col font-clash text-[clamp(2.1rem,9vw,3.5rem)] font-extrabold uppercase tracking-tight text-white leading-tight sm:text-7xl lg:text-[110px] lg:leading-none wrap-anywhere">
             <span className="drop-shadow-[0_2px_12px_rgba(255,255,255,0.15)]">
               {t('titleMain')}
             </span>
@@ -123,19 +123,19 @@ export * from './webhooks';
         </StaggerItem>
       </Stagger>
 
-      <div className="relative z-10 flex w-full items-center justify-center py-8 lg:py-12">
+      <div className="relative z-10 flex w-full items-center justify-center py-6 sm:py-8 lg:py-12">
         <m.div
           initial={{ opacity: 0, scale: 0.94 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.8, ease: MOTION_EASE }}
-          className="relative aspect-square w-72 p-4 sm:w-88 lg:w-96"
+          className="relative aspect-square w-64 p-3 sm:w-88 lg:w-96"
         >
           <CornerBrackets />
           <Image
             src="/images/case-studies/axiom/axiom-node-cube.png"
             alt="Axiom Node v1.0 Cryptographic Edge Hardware Isolate"
             fill
-            sizes="(max-width: 768px) 288px, 384px"
+            sizes="(max-width: 768px) 256px, 384px"
             priority
             className="object-contain p-2"
           />

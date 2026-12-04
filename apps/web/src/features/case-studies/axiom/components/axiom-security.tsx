@@ -45,7 +45,7 @@ const TokenServiceCard = () => (
     <m.div
       whileHover={{ y: -4 }}
       transition={{ duration: 0.2, ease: MOTION_EASE }}
-      className="w-full rounded-2xl border border-white/10 bg-black/95 p-5 sm:p-7 font-mono text-xs shadow-2xl"
+      className="w-full rounded-2xl border border-white/10 bg-black/95 p-4 sm:p-7 font-mono text-xs shadow-2xl"
     >
       <div className="mb-4 flex items-center justify-between border-b border-white/10 pb-3">
         <span className="font-semibold text-primary-signal">token.service.ts</span>
@@ -91,7 +91,7 @@ const FloatingAuditBadge = () => {
   return (
     <StaggerItem
       variant="fade"
-      className="relative z-20 -mt-6 lg:absolute lg:right-48 lg:top-12 lg:mt-0"
+      className="relative z-20 -mt-4 sm:-mt-6 lg:absolute lg:right-48 lg:top-12 lg:mt-0"
     >
       <m.div
         whileHover={{ scale: 1.02 }}
@@ -116,12 +116,12 @@ export const AxiomSecuritySection = () => {
     <section
       id="axiom-security"
       aria-label="Axiom Cryptographic Security Boundary"
-      className="relative flex w-full flex-col gap-12 pt-8"
+      className="relative flex w-full flex-col gap-8 sm:gap-12 pt-4 sm:pt-8"
     >
       <Stagger trigger="view" className="flex flex-col gap-8">
         <SectionHeader title={t('header.title')} subtitle={t('header.subtitle')} />
 
-        <div className="relative mx-auto flex min-h-145 w-full max-w-6xl flex-col items-start justify-center rounded-3xl p-4 sm:p-8 lg:flex-row lg:items-center lg:justify-start">
+        <div className="relative mx-auto flex min-h-120 sm:min-h-145 w-full max-w-6xl flex-col items-start justify-center rounded-3xl p-3 sm:p-8 lg:flex-row lg:items-center lg:justify-start">
           <DependencyCruiserCard />
           <TokenServiceCard />
           <FloatingAuditBadge />
@@ -129,7 +129,7 @@ export const AxiomSecuritySection = () => {
 
         <div className="relative flex items-center justify-center pt-4">
           <div className="h-px w-full bg-[linear-gradient(to_right,transparent,rgba(46,91,255,0.6)_30%,rgba(46,91,255,0.6)_70%,transparent)] shadow-[0_0_12px_rgba(46,91,255,0.4)]" />
-          <span className="absolute bg-black px-4 font-mono text-xs font-semibold tracking-wider text-primary-signal uppercase">
+          <span className="absolute bg-black px-3 sm:px-4 text-center font-mono text-[10px] sm:text-xs font-semibold tracking-wider text-primary-signal uppercase max-w-[90%] break-words">
             [ {t('boundaryTag')} ]
           </span>
         </div>

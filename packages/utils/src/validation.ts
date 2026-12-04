@@ -14,11 +14,11 @@ export interface ParseFailure {
 
 export type ParseResult<T> = ParseSuccess<T> | ParseFailure;
 
-export function parseOrProblem<T>(
+export const parseOrProblem = <T>(
   schema: ZodSchema<T>,
   data: unknown,
   instanceUrl?: string,
-): ParseResult<T> {
+): ParseResult<T> => {
   const result = schema.safeParse(data);
 
   if (!result.success) {
@@ -37,4 +37,4 @@ export function parseOrProblem<T>(
     success: true,
     data: result.data,
   };
-}
+};

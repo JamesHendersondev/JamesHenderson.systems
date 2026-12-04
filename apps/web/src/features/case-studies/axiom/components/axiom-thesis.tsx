@@ -8,8 +8,8 @@ const MigrationFlow = () => {
   const t = useTranslations('axiom.thesis.migration');
 
   return (
-    <div className="flex w-full flex-col items-center justify-center gap-3 rounded-2xl border border-white/10 bg-black/80 p-6 font-mono text-xs sm:p-8">
-      <div className="flex w-full flex-col items-center rounded-xl border border-white/10 bg-white/2 p-4 text-center">
+    <div className="flex w-full flex-col items-center justify-center gap-3 rounded-2xl border border-white/10 bg-black/80 p-5 font-mono text-xs sm:p-8">
+      <div className="flex w-full flex-col items-center rounded-xl border border-white/10 bg-white/2 p-3.5 sm:p-4 text-center">
         <span className="text-[10px] text-zinc-500 uppercase">{t('monolith.tag')}</span>
         <span className="font-bold text-zinc-300">{t('monolith.stack')}</span>
       </div>
@@ -19,7 +19,7 @@ const MigrationFlow = () => {
         <span className="text-base leading-none">↓</span>
       </div>
 
-      <div className="flex w-full flex-col items-center rounded-xl border border-primary-signal/40 bg-primary-signal/10 p-4 text-center shadow-[0_0_20px_rgba(46,91,255,0.2)]">
+      <div className="flex w-full flex-col items-center rounded-xl border border-primary-signal/40 bg-primary-signal/10 p-3.5 sm:p-4 text-center shadow-[0_0_20px_rgba(46,91,255,0.2)]">
         <span className="text-[10px] text-primary-signal uppercase">{t('edge.tag')}</span>
         <span className="font-bold text-white">{t('edge.stack')}</span>
       </div>
@@ -37,13 +37,13 @@ const ComparisonCards = () => {
         duration={5}
         color="#ffffff"
         className="w-full"
-        contentClassName="flex flex-col justify-between gap-6 rounded-2xl border border-white/10 bg-black p-6 sm:p-8"
+        contentClassName="flex flex-col justify-between gap-6 rounded-2xl border border-white/10 bg-black p-5 sm:p-8"
       >
         <p className="font-sans text-sm leading-relaxed text-zinc-300 sm:text-base">
           {tOrm('text')}
         </p>
 
-        <div className="flex flex-wrap items-center gap-3 border-t border-white/5 pt-4 font-mono text-xs">
+        <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 border-t border-white/5 pt-4 font-mono text-xs">
           <span className="rounded border border-white/10 bg-white/5 px-3 py-1 font-semibold text-zinc-300">
             {tOrm('badge1')}
           </span>
@@ -57,7 +57,7 @@ const ComparisonCards = () => {
         duration={5}
         color="#2E5BFF"
         className="w-full"
-        contentClassName="flex flex-col justify-between gap-6 rounded-2xl border border-white/10 bg-black p-6 sm:p-8"
+        contentClassName="flex flex-col justify-between gap-6 rounded-2xl border border-white/10 bg-black p-5 sm:p-8"
       >
         <p className="font-sans text-sm leading-relaxed text-zinc-300 sm:text-base">
           {tCrypto('text')}
@@ -91,20 +91,23 @@ export const AxiomThesisSection = () => {
     <section
       id="axiom-thesis"
       aria-label="Axiom Technical Thesis"
-      className="relative flex w-full flex-col gap-12 pt-8"
+      className="relative flex w-full flex-col gap-8 sm:gap-12 pt-4 sm:pt-8"
     >
-      <Stagger trigger="view" className="flex flex-col gap-12">
-        <StaggerItem variant="fade" className="flex flex-col items-center gap-3 text-center">
+      <Stagger trigger="view" className="flex flex-col gap-8 sm:gap-12">
+        <StaggerItem
+          variant="fade"
+          className="flex flex-col items-center gap-2.5 sm:gap-3 text-center"
+        >
           <span className="font-mono text-xs font-bold tracking-[0.2em] text-zinc-500 uppercase">
             {t('eyebrow')}
           </span>
-          <h2 className="font-serif text-5xl font-normal italic tracking-tight text-white sm:text-7xl lg:text-8xl">
+          <h2 className="font-serif text-[clamp(2.1rem,8.5vw,4.5rem)] font-normal italic tracking-tight text-white leading-tight sm:text-7xl lg:text-8xl wrap-anywhere">
             {t('headline')}
           </h2>
         </StaggerItem>
 
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center lg:gap-12">
-          <StaggerItem variant="rise" className="flex flex-col gap-5 lg:col-span-7">
+          <StaggerItem variant="rise" className="flex flex-col gap-4 sm:gap-5 lg:col-span-7">
             <p className="font-sans text-base leading-relaxed text-zinc-300 sm:text-lg">
               {t.rich('intro.p1', {
                 bold: (chunks) => <strong className="font-extrabold text-white">{chunks}</strong>,
@@ -127,9 +130,9 @@ export const AxiomThesisSection = () => {
 
         <StaggerItem
           variant="rise"
-          className="flex flex-col items-center gap-6 rounded-3xl border border-white/10 bg-black p-8 text-center sm:p-12 lg:p-16"
+          className="flex flex-col items-center gap-6 rounded-3xl border border-white/10 bg-black p-6 text-center sm:p-12 lg:p-16"
         >
-          <h3 className="max-w-4xl font-serif text-3xl font-normal italic tracking-tight text-white sm:text-5xl lg:text-6xl">
+          <h3 className="max-w-4xl font-serif text-2xl sm:text-5xl lg:text-6xl font-normal italic tracking-tight text-white leading-tight wrap-anywhere">
             &ldquo;{t('manifesto.quote')}&rdquo;
           </h3>
 

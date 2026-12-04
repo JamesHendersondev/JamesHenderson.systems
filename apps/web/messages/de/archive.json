@@ -1,0 +1,27 @@
+{
+  "meta": {
+    "title": "Systemprotokoll-Verzeichnis | Vorfall-Analysen",
+    "description": "Produktionsvorfälle, Architektur-Post-Mortems und Edge-Laufzeitdiagnosen."
+  },
+  "header": {
+    "title": "SYSTEMPROTOKOLL_VERZEICHNIS",
+    "subtitle": "[ REPOSITORY: PRODUKTIONS_ZWISCHENFÄLLE_&_POST_MORTEMS ]",
+    "searchPlaceholder": ">_ SYSTEMPROTOKOLLE_SUCHEN (HEX_ID, TITEL, SCHWEREGRAD)...",
+    "totalRecords": "GESAMT_EINTRÄGE:",
+    "filterLatency": "FILTER_LATENZ:"
+  },
+  "table": {
+    "noLogs": "[ 0_PASSENDE_SYSTEMPROTOKOLLE_GEFUNDEN ]",
+    "noLogsDesc": "Keine Einträge stimmen mit der Suche überein. Bitte Suchbegriff anpassen.",
+    "severity": "SCHWEREGRAD:",
+    "readPostMortem": "[ POST_MORTEM_LESEN ]"
+  },
+  "reader": {
+    "archiveDirectory": "[ ARCHIV_VERZEICHNIS ]",
+    "date": "DATUM:",
+    "severity": "SCHWEREGRAD:",
+    "status": "STATUS: GELÖST_&_VERIFIZIERT",
+    "summary": "[ MANAGEMENT_ZUSAMMENFASSUNG ]",
+    "return": "[ ZURÜCK_ZUM_VERZEICHNIS ]"
+  }
+}

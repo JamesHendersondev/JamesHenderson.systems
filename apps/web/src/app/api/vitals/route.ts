@@ -2,7 +2,7 @@ import { WebVitalMetricSchema } from '@acme/contracts';
 import { logger } from '@acme/utils';
 import { NextResponse } from 'next/server';
 
-export async function POST(request: Request) {
+export const POST = async (request: Request) => {
   try {
     const rawBody = await request.json();
     const result = WebVitalMetricSchema.safeParse(rawBody);
@@ -33,4 +33,4 @@ export async function POST(request: Request) {
   } catch {
     return NextResponse.json({ error: 'Invalid JSON payload' }, { status: 400 });
   }
-}
+};

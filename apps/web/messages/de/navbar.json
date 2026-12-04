@@ -1,7 +1,7 @@
 {
   "command": "KOMMANDO",
-  "arsenal": "ARSENAL",
-  "proof": "NACHWEIS",
+  "about": "ÜBER MICH",
+  "contact": "KONTAKT",
   "archive": "ARCHIV",
   "localeEn": "English (EN)",
   "localeDe": "Deutsch (DE)"

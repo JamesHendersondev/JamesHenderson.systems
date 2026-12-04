@@ -1,9 +1,10 @@
 'use client';
 
 import type { SystemLog } from '@acme/contracts';
-import Link from 'next/link';
+import { useTranslations } from 'next-intl';
 import { Stagger, StaggerItem } from '@/components/providers/motion-primitives';
 import { AnimatedBorder } from '@/components/ui';
+import { Link } from '@/i18n/navigation';
 
 interface ArchiveTableProps {
   readonly logs: readonly SystemLog[];
@@ -17,13 +18,13 @@ const getSeverityStyle = (score: string) => {
 };
 
 export const ArchiveTable = ({ logs }: ArchiveTableProps) => {
+  const t = useTranslations('archive.table');
+
   if (logs.length === 0) {
     return (
       <div className="flex w-full flex-col items-center justify-center rounded-2xl border border-white/10 bg-black p-12 text-center font-mono">
-        <span className="text-status-warning">[ 0_MATCHING_SYSTEM_LOGS_FOUND ]</span>
-        <p className="mt-2 text-xs text-zinc-500">
-          No records match the current query filter. Try refining the search parameters.
-        </p>
+        <span className="text-status-warning">{t('noLogs')}</span>
+        <p className="mt-2 text-xs text-zinc-500">{t('noLogsDesc')}</p>
       </div>
     );
   }
@@ -41,7 +42,7 @@ export const ArchiveTable = ({ logs }: ArchiveTableProps) => {
                 duration={4}
                 color="#2E5BFF"
                 className="w-full"
-                contentClassName="flex flex-col justify-between gap-4 rounded-2xl border border-white/10 bg-black p-5 sm:p-6 transition-all group-hover:border-primary-signal/50"
+                contentClassName="flex flex-col justify-between gap-4 rounded-2xl border border-white/10 bg-black p-4 sm:p-6 transition-all group-hover:border-primary-signal/50"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/5 pb-3 font-mono text-xs">
                   <div className="flex items-center gap-3">
@@ -55,12 +56,12 @@ export const ArchiveTable = ({ logs }: ArchiveTableProps) => {
                       log.severityScore,
                     )}`}
                   >
-                    SEVERITY: {log.severityScore}
+                    {t('severity')} {log.severityScore}
                   </span>
                 </div>
 
                 <div className="flex flex-col gap-2">
-                  <h3 className="font-clash text-xl font-bold uppercase tracking-tight text-white transition-colors group-hover:text-primary-signal sm:text-2xl">
+                  <h3 className="font-clash text-lg sm:text-2xl font-bold uppercase tracking-tight text-white transition-colors group-hover:text-primary-signal wrap-anywhere">
                     {log.title}
                   </h3>
                   <p className="font-sans text-xs leading-relaxed text-zinc-400 sm:text-sm">
@@ -69,7 +70,7 @@ export const ArchiveTable = ({ logs }: ArchiveTableProps) => {
                 </div>
 
                 <div className="flex items-center justify-between border-t border-white/5 pt-3 font-mono text-[11px] text-zinc-500 group-hover:text-zinc-300">
-                  <span>[ READ_POST_MORTEM ]</span>
+                  <span>{t('readPostMortem')}</span>
                   <span className="transition-transform group-hover:translate-x-1">→</span>
                 </div>
               </AnimatedBorder>

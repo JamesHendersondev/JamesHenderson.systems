@@ -1,34 +1,29 @@
-'use client';
+import type { Metadata } from 'next';
+import { getTranslations } from 'next-intl/server';
+import { ArchiveDirectoryView, getSystemLogs } from '@/features/archive';
 
-import * as React from 'react';
-import { ArchiveHeader, ArchiveTable, SYSTEM_LOGS_DATA } from '@/features/archive';
+export const generateMetadata = async ({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> => {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: 'archive.meta' });
 
-const ArchiveDirectoryPage = () => {
-  const [searchQuery, setSearchQuery] = React.useState<string>('');
+  return {
+    title: t('title'),
+    description: t('description'),
+  };
+};
 
-  const filteredLogs = React.useMemo(() => {
-    if (!searchQuery.trim()) return SYSTEM_LOGS_DATA;
-
-    const q = searchQuery.toLowerCase();
-    return SYSTEM_LOGS_DATA.filter((log) => {
-      return (
-        log.title.toLowerCase().includes(q) ||
-        log.hexId.toLowerCase().includes(q) ||
-        log.summary.toLowerCase().includes(q) ||
-        log.severityScore.includes(q)
-      );
-    });
-  }, [searchQuery]);
+const ArchiveDirectoryPage = async ({ params }: { params: Promise<{ locale: string }> }) => {
+  const { locale } = await params;
+  const logs = getSystemLogs(locale);
 
   return (
     <main className="relative flex min-h-dvh w-full flex-col items-center bg-black px-4 pt-24 pb-20 text-white sm:pt-28 md:pt-32 lg:px-8">
       <div className="mx-auto flex w-full max-w-7xl flex-col gap-10">
-        <ArchiveHeader
-          searchQuery={searchQuery}
-          onSearchChange={setSearchQuery}
-          totalEntries={SYSTEM_LOGS_DATA.length}
-        />
-        <ArchiveTable logs={filteredLogs} />
+        <ArchiveDirectoryView logs={logs} />
       </div>
     </main>
   );

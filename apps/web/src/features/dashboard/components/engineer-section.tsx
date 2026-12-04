@@ -5,6 +5,7 @@ import { useTranslations } from 'next-intl';
 import { Stagger, StaggerItem } from '@/components/providers/motion-primitives';
 import { SectionHeader } from '@/components/ui';
 import { siteConfig } from '@/config/site';
+import { Link } from '@/i18n/navigation';
 
 interface SystemArchitectLogType {
   readonly subtitle: string;
@@ -138,7 +139,17 @@ export const EngineerSection = () => {
       <Stagger trigger="view" className="flex flex-col gap-10">
         <SectionHeader
           align="center"
-          title={t('header.title')}
+          title={
+            <Link
+              href="/about"
+              className="group inline-flex items-center gap-2 sm:gap-3 transition-colors hover:text-primary-signal"
+            >
+              <span>{t('header.title')}</span>
+              <span className="text-primary-signal text-2xl sm:text-4xl transition-transform group-hover:translate-x-1.5 group-hover:-translate-y-1">
+                ↗
+              </span>
+            </Link>
+          }
           subtitle={t('header.subtitle')}
           subtitleClassName="text-zinc-400 font-mono"
         />

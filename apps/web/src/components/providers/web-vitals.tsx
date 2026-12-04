@@ -2,7 +2,7 @@
 
 import { useReportWebVitals } from 'next/web-vitals';
 
-export function WebVitals() {
+export const WebVitals = () => {
   useReportWebVitals((metric) => {
     const payload = {
       name: metric.name,
@@ -25,4 +25,4 @@ export function WebVitals() {
   });
 
   return null;
-}
+};

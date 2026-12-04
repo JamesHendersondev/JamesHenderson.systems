@@ -7,7 +7,7 @@ import { cn } from './cn';
 type SectionHeaderAlign = 'left' | 'center' | 'right';
 
 export interface SectionHeaderProps {
-  readonly title: string;
+  readonly title: React.ReactNode;
   readonly subtitle?: string;
   readonly status?: React.ReactNode;
   readonly align?: SectionHeaderAlign;
@@ -39,12 +39,14 @@ export const SectionHeader = ({
   subtitleClassName,
   statusClassName,
 }: SectionHeaderProps) => (
-  <header className={cn('z-10 flex flex-col gap-6 pb-8', HEADER_ALIGN[align], className)}>
-    <div className={cn('flex flex-col gap-1', TEXT_ALIGN[align])}>
+  <header
+    className={cn('z-10 flex flex-col gap-4 pb-6 sm:gap-6 sm:pb-8', HEADER_ALIGN[align], className)}
+  >
+    <div className={cn('flex flex-col gap-1.5', TEXT_ALIGN[align])}>
       <StaggerItem variant="slide">
         <h2
           className={cn(
-            'font-clash text-4xl font-extrabold uppercase leading-none text-text-high sm:text-6xl xl:text-7xl',
+            'font-clash text-[clamp(1.75rem,7.2vw,2.5rem)] font-extrabold uppercase leading-tight tracking-tight text-text-high sm:text-6xl sm:leading-none xl:text-7xl wrap-anywhere',
             titleClassName,
           )}
         >
@@ -55,7 +57,7 @@ export const SectionHeader = ({
         <StaggerItem variant="fade">
           <span
             className={cn(
-              'font-mono text-sm font-medium tracking-tight text-primary-signal uppercase',
+              'font-mono text-xs sm:text-sm font-medium tracking-tight text-primary-signal uppercase wrap-anywhere',
               subtitleClassName,
             )}
           >

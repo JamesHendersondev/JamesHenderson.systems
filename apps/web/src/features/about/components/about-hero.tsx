@@ -45,27 +45,27 @@ export const AboutHero = () => {
     <section
       id="about-hero"
       aria-label="Biometric Overview and Professional Mission"
-      className="relative flex min-h-160 w-full flex-col justify-between overflow-hidden rounded-3xl border border-white/10 bg-black p-6 sm:p-10 lg:p-14"
+      className="relative flex min-h-160 w-full flex-col justify-between overflow-hidden rounded-3xl border border-white/10 bg-black p-4 sm:p-10 lg:p-14"
     >
       <BlueprintGrid />
 
       <Stagger trigger="mount" className="relative z-10 flex flex-col gap-6">
         <StaggerItem
           variant="fade"
-          className="flex items-center justify-between font-mono text-xs text-zinc-500"
+          className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 font-mono text-xs text-zinc-500"
         >
           <span>[ SUBJECT_ID: JAMES_ARMSTRONG ] {'//'} [ STATUS: VERIFIED_ENGINEER ]</span>
           <StatusBeacon variant="success" size="sm" pulse />
         </StaggerItem>
 
         <StaggerItem variant="slide">
-          <h1 className="font-clash text-[clamp(2.25rem,6.5vw,6rem)] font-extrabold uppercase tracking-tight text-primary-signal leading-none drop-shadow-[0_0_35px_rgba(46,91,255,0.35)]">
+          <h1 className="font-clash text-[clamp(2rem,8.5vw,5rem)] font-extrabold uppercase tracking-tight text-primary-signal leading-tight sm:leading-none drop-shadow-[0_0_35px_rgba(46,91,255,0.35)] wrap-anywhere">
             {t('title')}
           </h1>
         </StaggerItem>
 
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center">
-          <StaggerItem variant="rise" className="flex flex-col gap-6 lg:col-span-7">
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
+          <StaggerItem variant="rise" className="flex flex-col gap-5 sm:gap-6 lg:col-span-7">
             <p className="font-sans text-base leading-relaxed text-zinc-200 sm:text-lg">
               {t('thesis')}
             </p>

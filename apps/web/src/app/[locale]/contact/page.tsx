@@ -2,19 +2,19 @@ import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
 import { ContactForm, ContactHero } from '@/features/contact';
 
-export async function generateMetadata({
+export const generateMetadata = async ({
   params,
 }: {
   params: Promise<{ locale: string }>;
-}): Promise<Metadata> {
+}): Promise<Metadata> => {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'site' });
 
   return {
-    title: `Contact | ${t('title')}`,
+    title: `Deployment Initiation | ${t('title')}`,
     description: t('description'),
   };
-}
+};
 
 const ContactPage = () => {
   return (
