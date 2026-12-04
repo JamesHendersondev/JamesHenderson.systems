@@ -102,7 +102,8 @@ const JAMES_SYSTEMS_ITEM: ProjectItem = {
   sectorAddr: '0xSYS_CORE_V1',
   title: siteConfig.projects.jamesSystems.name,
   githubUrl: siteConfig.projects.jamesSystems.github,
-  imageSrc: '/images/hero-circuit-bg.webp',
+  caseStudyHref: '/substrate',
+  imageSrc: '/images/case-studies/substrate/substrate-canvas-overview.webp',
   imageAlt: 'James.systems edge architecture and design substrate',
   logs: [
     {

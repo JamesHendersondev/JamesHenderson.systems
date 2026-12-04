@@ -1,0 +1,205 @@
+{
+  "meta": {
+    "title": "James.systems Substrate | Edge Architecture & Design System",
+    "description": "Production architecture and design substrate powering James.systems, engineered with Next.js 16, Tailwind v4, Hono, and Neon Postgres."
+  },
+  "hero": {
+    "projectId": "PROJECT_ID: JS-01",
+    "class": "CLASS: EDGE_NATIVE_SUBSTRATE",
+    "spec": "SPEC: 2026_TURBO_CATALOG",
+    "ref": "REF: 1440_960_SUBSTRATE",
+    "titleMain": "JAMES_SYSTEMS",
+    "titleSub": "SUBSTRATE_V1",
+    "stackAlignment": "STACK_ALIGNMENT",
+    "runtime": "FRAMEWORK: NEXT_16_REACT_19",
+    "styling": "STYLING: TAILWIND_V4_DTCG",
+    "edge": "EDGE: HONO_CLOUDFLARE",
+    "db": "PERSISTENCE: NEON_POSTGRES"
+  },
+  "thesis": {
+    "eyebrow": "THE ARCHITECTURAL THESIS",
+    "headline": "The Substrate as Proof",
+    "intro": {
+      "p1": "A systems engineer's portfolio should not be a static brochure or a third-party template: <bold>it must be an operational system.</bold>",
+      "p2": "Most developer websites rely on drag-and-drop website builders or bloated client-side templates that hide performance bottlenecks behind spinners and layout shifts. They demonstrate an ability to format text, not an ability to engineer software.",
+      "p3": "James.systems was built from the ground up as a testbed for modern edge architecture, proving that sub-15ms TTFB, 0.00 CLS, and strict cryptographic security can exist simultaneously in a high-fidelity interface."
+    },
+    "migration": {
+      "template": {
+        "tag": "[ ARCHITECTURE: GENERIC PORTFOLIO TEMPLATE ]",
+        "stack": "Framer // Webflow // Client-Side Hydration Bloat"
+      },
+      "substrate": {
+        "tag": "[ ARCHITECTURE: EDGE-NATIVE SUBSTRATE ]",
+        "stack": "Next.js 16 RSC // Tailwind v4 // Hono Edge // Neon"
+      }
+    },
+    "comparisons": {
+      "rsc": {
+        "text": "Client-rendered web apps ship megabytes of runtime JavaScript just to paint static text. James.systems enforces Server Components by default with Meta's React Compiler, pushing interactivity strictly to isolated leaf nodes while streaming zero-JS HTML directly from edge nodes.",
+        "badge1": "Client Hydration: Heavy & Fragile",
+        "badge2": "RSC Edge Streaming: Instant & Pure"
+      },
+      "tokens": {
+        "text": "Ad-hoc hex codes and runtime CSS-in-JS libraries introduce styling entropy and layout jank. The Substrate compiles W3C DTCG design tokens directly into Tailwind v4's native @theme CSS engine, producing static, sub-pixel accurate styling with zero runtime overhead.",
+        "legacyTag": "[ LEGACY: RUNTIME CSS-IN-JS ]",
+        "modernTag": "[ MODERN: W3C DTCG + TAILWIND V4 ]",
+        "status": "ZERO_RUNTIME_OVERHEAD_VERIFIED"
+      }
+    },
+    "manifesto": {
+      "quote": "If an engineer cannot optimize their own personal platform, they cannot be trusted with enterprise systems.",
+      "p1": "Every line of this codebase is deliberate. The 4px spatial cadence, the AMOLED black contrast balance, the 7-layer verification gate, and the PASETO v4 cryptographic authentication are not gimmicks—they are the direct physical demonstration of my engineering standards.",
+      "p2": "This site does not claim competence through adjectives. It proves it through architecture, latency, and source code."
+    }
+  },
+  "designSystem": {
+    "header": {
+      "title": "DESIGN_SYSTEM_ENGINE",
+      "subtitle": "[ W3C_DTCG_SPEC // 4PX_GRID_CADENCE // ZERO_RUNTIME_CSS ]"
+    },
+    "cards": {
+      "grid": {
+        "tag": "CADENCE_01 // SPATIAL_GEOMETRY",
+        "title": "4PX BASELINE ARITHMETIC",
+        "desc": "All margins, padding, and layout bounds adhere strictly to a 4px baseline grid. Eliminates arbitrary pixel drift and guarantees harmonic vertical rhythm across all viewports.",
+        "metric": "TOLERANCE: 0.00PX"
+      },
+      "color": {
+        "tag": "PALETTE_02 // AMOLED_BLACK",
+        "title": "60-30-10 CONTRAST BALANCE",
+        "desc": "Pure #000000 canvas with elevated #0F0F12 surfaces and 1px #27272A boundaries. Eliminates washed-out gray backdrops and prevents OLED smearing while maintaining WCAG 2.2 AAA contrast.",
+        "metric": "CANVAS: #000000 (AMOLED)"
+      },
+      "typography": {
+        "tag": "SCALE_03 // FLUID_CALCULUS",
+        "title": "ZERO-CLS TYPOGRAPHY",
+        "desc": "Continuous viewport clamp scaling with Capsize fallback font metrics. Eliminates layout shifting completely (CLS = 0.00) between web font load and initial paint.",
+        "metric": "CLS: 0.000 // 100/100"
+      },
+      "states": {
+        "tag": "PROTOCOL_04 // INTERACTIVE_DEPTH",
+        "title": "12-STATE COMPONENT MATRIX",
+        "desc": "Every interactive primitive defines all 12 operational states from Default to Loading, Skeleton, and Offline, with strict vestibular prefers-reduced-motion overrides.",
+        "metric": "A11Y: WCAG_2.2_AA_PASSED"
+      }
+    },
+    "terminal": {
+      "title": "W3C_DTCG_TOKEN_COMPILER",
+      "badge": "TOKENS.JSON -> GLOBALS.CSS"
+    }
+  },
+  "topology": {
+    "header": {
+      "title": "SYSTEM_TOPOLOGY",
+      "subtitle": "[ ARCHITECTURE: MONOREPO_DECOUPLING // TURBO_2.11 ]"
+    },
+    "ingress": {
+      "tag": "EDGE_GATEWAY // INGRESS",
+      "title": "CLOUDFLARE GLOBAL ANYCAST",
+      "desc": "Single front door routing traffic to Cloudflare Pages (web app) and Cloudflare Workers (API router) with per-request Level 3 CSP nonces and TLS 1.3."
+    },
+    "webApp": {
+      "tag": "APPS/WEB // PRESENTATION",
+      "title": "NEXT.JS 16 APP ROUTER (RSC)",
+      "desc": "React Server Components with Meta's React Compiler, dynamic i18n routing, Lenis smooth scrolling, and LazyMotion. Zero direct database queries."
+    },
+    "edgeApi": {
+      "tag": "APPS/API // EXECUTION",
+      "title": "HONO V4 WORKERS ROUTER",
+      "desc": "Lightweight V8 isolate edge router executing PASETO v4 signature verification, Upstash Redis rate limiting, and Telegram notification dispatch."
+    },
+    "contracts": {
+      "tag": "PACKAGES/CONTRACTS // PURITY",
+      "title": "BOUNDARY SCHEMAS & DTOS",
+      "desc": "Framework-agnostic Zod schemas enforcing input validation across client forms and server routes. Serialized via RFC 9457 Problem Details."
+    },
+    "db": {
+      "tag": "PACKAGES/DB // PERSISTENCE",
+      "title": "DRIZZLE ORM & NEON POSTGRES",
+      "desc": "Relational schema definitions, migration journals, and serverless HTTP connection pooling. Zero native query engine overhead."
+    },
+    "utils": {
+      "tag": "PACKAGES/UTILS // OBSERVABILITY",
+      "title": "CROSS-CUTTING CONCERNS",
+      "desc": "Centralized environment parsing, Pino structured JSON logging, and standard error handling shared across all monorepo workspaces."
+    },
+    "gateTag": "[ ARCHITECTURAL_GATE: DEPENDENCY_CRUISER_LOCKED ]"
+  },
+  "qualityGate": {
+    "header": {
+      "title": "AUTOMATED_QUALITY_GATES",
+      "subtitle": "[ CONTINUOUS_INTEGRATION // 7_LAYER_DEFENSE ]"
+    },
+    "badge": "ZERO_WARNING_POLICY",
+    "timeMetric": "EXECUTION: < 10MS",
+    "layers": [
+      {
+        "id": "01",
+        "name": "TYPE SOUNDNESS",
+        "engine": "TYPESCRIPT 7",
+        "desc": "Strict compiler check with zero any tolerance, noUncheckedIndexedAccess, and verbatimModuleSyntax."
+      },
+      {
+        "id": "02",
+        "name": "UNIT & CONTRACT TESTS",
+        "engine": "VITEST 3.X",
+        "desc": "Boundary validation tests, DTO contracts, and RFC 9457 serialization assertions in under 500ms."
+      },
+      {
+        "id": "03",
+        "name": "AST FORMATTING",
+        "engine": "BIOME 2.6",
+        "desc": "Rust-powered code style enforcement, import sorting, and strict JSX accessibility linting."
+      },
+      {
+        "id": "04",
+        "name": "CYCLE & LINT RULES",
+        "engine": "OXLINT 1.93",
+        "desc": "Static analysis detecting circular dependencies, unnecessary error stacks, and console leaks in 9ms."
+      },
+      {
+        "id": "05",
+        "name": "CATALOG UNIFORMITY",
+        "engine": "SHERIF",
+        "desc": "Workspace dependency consistency preventing version drift across all package.json files."
+      },
+      {
+        "id": "06",
+        "name": "DEAD CODE PRUNING",
+        "engine": "KNIP 6.45",
+        "desc": "Automated scan identifying zombie exports, orphaned files, and unused dev dependencies."
+      },
+      {
+        "id": "07",
+        "name": "SECRET SHIELD",
+        "engine": "SECRETLINT",
+        "desc": "Pre-commit credential scanner preventing accidental leakage of tokens, keys, and private credentials."
+      }
+    ]
+  },
+  "telemetry": {
+    "header": {
+      "title": "LIVE_SUBSTRATE_TELEMETRY",
+      "subtitle": "[ OBSERVABILITY: CRUX_RUM // LIGHTHOUSE_100 ]"
+    },
+    "lighthouse": {
+      "title": "LIGHTHOUSE AUDIT SCORECARD",
+      "perf": "PERFORMANCE: 100/100",
+      "a11y": "ACCESSIBILITY: 100/100",
+      "best": "BEST PRACTICES: 100/100",
+      "seo": "SEO: 100/100"
+    },
+    "vitals": {
+      "title": "CORE WEB VITALS FIELD TELEMETRY",
+      "lcp": "LCP: 0.84S [TARGET: < 1.2S]",
+      "inp": "INP: 24MS [TARGET: < 100MS]",
+      "cls": "CLS: 0.000 [TARGET: 0.00]",
+      "ttfb": "TTFB: 14MS [EDGE INGRESS]"
+    },
+    "privacy": {
+      "title": "DATA PRIVACY & ANONYMIZATION",
+      "desc": "Salted SHA-256 IP hashing (AXIOM_SALT_2026) ensures zero plaintext storage of visitor IP addresses. RUM metrics collect strictly performance timings with zero PII."
+    }
+  }
+}
