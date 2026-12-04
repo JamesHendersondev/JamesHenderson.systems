@@ -3,6 +3,13 @@
     "title": "Command Terminal // Operator Console",
     "description": "Restricted access operator terminal for James.systems."
   },
+  "nav": {
+    "overview": "OVERVIEW",
+    "leads": "LEADS_CRM",
+    "telemetry": "TELEMETRY",
+    "security": "SECURITY",
+    "logs": "INCIDENTS"
+  },
   "header": {
     "title": "OPERATOR_COMMAND_TERMINAL",
     "subtitle": "[ LEVEL_01_RESTRICTED_ACCESS // PROTOCOL: ZERO_TRUST ]",
@@ -33,5 +40,23 @@
     "noLeads": "[ 0_CONTACT_SUBMISSIONS_RECORDED ]",
     "modalTitle": "TRANSMITTED_PAYLOAD_VIEWER",
     "close": "[ DISMISS ]"
+  },
+  "telemetry": {
+    "title": "LIVE_EDGE_TELEMETRY",
+    "subtitle": "[ STREAM: REAL-TIME RUNTIME PERFORMANCE ]",
+    "v8HeapLabel": "V8_HEAP_UTILIZATION",
+    "dbPoolLabel": "CONNECTION_POOL",
+    "lcpFieldLabel": "FIELD_LCP_RUM",
+    "trafficNodesLabel": "ACTIVE_EDGE_NODES"
+  },
+  "security": {
+    "title": "CRYPTOGRAPHIC_AUDIT_LOG",
+    "subtitle": "[ SINK: PASETO_V4_ED25519_ISSUANCE_LEDGER ]",
+    "auditTitle": "RECENT_SECURITY_EVENTS"
+  },
+  "logs": {
+    "title": "INCIDENT_PROBLEM_DETAILS",
+    "subtitle": "[ PROTOCOL: RFC_9457_INGESTION ]",
+    "incidentTitle": "EDGE_RUNTIME_INCIDENT_MONITOR"
   }
 }

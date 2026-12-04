@@ -18,6 +18,8 @@ export default {
         "e2e",
         "docs",
         "readme",
+        "admin",
+        "substrate",
       ],
     ],
   },

@@ -3,6 +3,13 @@
     "title": "Kommando-Terminal // Operator-Konsole",
     "description": "Zugriffsgeschütztes Operator-Terminal für James.systems."
   },
+  "nav": {
+    "overview": "ÜBERSICHT",
+    "leads": "LEADS_CRM",
+    "telemetry": "TELEMETRIE",
+    "security": "SICHERHEIT",
+    "logs": "VORFÄLLE"
+  },
   "header": {
     "title": "OPERATOR_KOMMANDO_TERMINAL",
     "subtitle": "[ STUFE_01_ZUGANGSBESCHRÄNKT // PROTOKOLL: ZERO_TRUST ]",
@@ -33,5 +40,23 @@
     "noLeads": "[ 0_KONTAKT_EINTRÄGE_ERFASST ]",
     "modalTitle": "ÜBERMITTELTE_NUTZLAST_ANZEIGE",
     "close": "[ SCHLIESSEN ]"
+  },
+  "telemetry": {
+    "title": "LIVE_EDGE_TELEMETRIE",
+    "subtitle": "[ DATENSTROM: ECHTZEIT-LAUFZEIT-LEISTUNG ]",
+    "v8HeapLabel": "V8_HEAP_AUSLASTUNG",
+    "dbPoolLabel": "VERBINDUNGS_POOL",
+    "lcpFieldLabel": "FELD_LCP_RUM",
+    "trafficNodesLabel": "AKTIVE_EDGE_KNOTEN"
+  },
+  "security": {
+    "title": "KRYPTOGRAFISCHES_AUDIT_LOG",
+    "subtitle": "[ SENKE: PASETO_V4_ED25519_ISSUANCE_LEDGER ]",
+    "auditTitle": "AKTUELLE_SICHERHEITSEREIGNISSE"
+  },
+  "logs": {
+    "title": "VORFALL_PROBLEM_DETAILS",
+    "subtitle": "[ PROTOKOLL: RFC_9457_ERFASSUNG ]",
+    "incidentTitle": "EDGE_LAUFZEIT_VORFALLS_MONITOR"
   }
 }

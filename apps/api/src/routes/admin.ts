@@ -1,6 +1,6 @@
 import { contactSubmissions } from '@acme/db';
 import { AppError, toProblemDetails } from '@acme/utils';
-import { desc } from 'drizzle-orm';
+import { desc, lt } from 'drizzle-orm';
 import { Hono } from 'hono';
 import { RATE_LIMIT_CONFIG } from '../config/rate-limit';
 import { verifyPasetoMiddleware } from '../middleware/paseto';
@@ -83,5 +83,30 @@ adminRouter.get('/leads', async (c) => {
     );
   } catch (err) {
     return c.json(toProblemDetails(err, '/v1/admin/leads'), 500);
+  }
+});
+
+adminRouter.post('/maintenance/rollup', async (c) => {
+  const db = c.get('db');
+  const ninetyDaysAgo = new Date(Date.now() - 90 * 24 * 60 * 60 * 1000);
+
+  try {
+    const purged = await db
+      .delete(contactSubmissions)
+      .where(lt(contactSubmissions.createdAt, ninetyDaysAgo))
+      .returning({ id: contactSubmissions.id });
+
+    return c.json(
+      {
+        success: true,
+        action: 'RETENTION_ROLLUP_EXECUTED',
+        recordsPurged: purged.length,
+        retentionWindowDays: 90,
+        timestamp: new Date().toISOString(),
+      },
+      200,
+    );
+  } catch (err) {
+    return c.json(toProblemDetails(err, '/v1/admin/maintenance/rollup'), 500);
   }
 });
