@@ -55,6 +55,7 @@ const isNavLinkActive = (href: string, pathname: string): boolean => {
   if (href === '/about') return pathname === '/about' || pathname.startsWith('/about/');
   if (href === '/contact') return pathname === '/contact' || pathname.startsWith('/contact/');
   if (href === '/archive') return pathname === '/archive' || pathname.startsWith('/archive/');
+  if (href === '/substrate') return pathname === '/substrate' || pathname.startsWith('/substrate/');
   if (href === '/') return pathname === '/';
   if (href.startsWith('#')) return false;
   return pathname === href || pathname.startsWith(`${href}/`);
@@ -257,6 +258,7 @@ export const NavigationHud = () => {
               height={26}
               alt="James logo"
               priority
+              style={{ width: 'auto' }}
               className="h-5 w-auto max-w-full object-contain md:h-6"
             />
           </Link>

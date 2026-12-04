@@ -14,7 +14,11 @@ export const SubstrateTelemetry = () => {
       className="relative flex w-full flex-col gap-8 sm:gap-10 rounded-3xl border border-white/10 bg-black p-4 sm:p-10 lg:p-16"
     >
       <Stagger trigger="view" className="flex flex-col gap-8 sm:gap-10">
-        <SectionHeader title={t('header.title')} subtitle={t('header.subtitle')} />
+        <SectionHeader
+          title={t('header.title')}
+          titleClassName="text-[clamp(1.2rem,5.4vw,2.5rem)] sm:text-6xl wrap-anywhere"
+          subtitle={t('header.subtitle')}
+        />
 
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
           {/* Lighthouse Scorecard */}

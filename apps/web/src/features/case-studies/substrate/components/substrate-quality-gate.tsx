@@ -23,13 +23,14 @@ export const SubstrateQualityGate = () => {
       className="relative flex w-full flex-col gap-8 sm:gap-10 rounded-3xl border border-white/10 bg-black p-4 sm:p-10 lg:p-16"
     >
       <Stagger trigger="view" className="flex flex-col gap-8 sm:gap-10">
-        <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
+        <div className="flex flex-col gap-4">
           <SectionHeader
             title={t('header.title')}
+            titleClassName="text-[clamp(1.2rem,5.4vw,2.5rem)] sm:text-6xl wrap-anywhere"
             subtitle={t('header.subtitle')}
             className="pb-0 sm:pb-0"
           />
-          <div className="flex items-center gap-3 font-mono text-xs shrink-0 self-start sm:self-auto">
+          <div className="flex flex-wrap items-center gap-3 font-mono text-xs">
             <span className="rounded bg-status-success/15 px-3 py-1 font-bold text-status-success border border-status-success/40">
               {t('badge')}
             </span>

@@ -65,9 +65,12 @@ export const SubstrateTopology = () => {
       className="relative flex w-full flex-col gap-8 sm:gap-10 rounded-3xl border border-white/10 bg-black p-4 sm:p-10 lg:p-16"
     >
       <Stagger trigger="view" className="flex flex-col gap-8 sm:gap-10">
-        <SectionHeader title={t('header.title')} subtitle={t('header.subtitle')} />
+        <SectionHeader
+          title={t('header.title')}
+          titleClassName="text-[clamp(1.2rem,5.4vw,2.5rem)] sm:text-6xl wrap-anywhere"
+          subtitle={t('header.subtitle')}
+        />
 
-        {/* Level 1: Ingress Gateway */}
         <StaggerItem variant="rise" className="w-full max-w-3xl self-center">
           <div className="flex flex-col gap-3 rounded-2xl border border-primary-signal/50 bg-primary-signal/5 p-5 sm:p-7 font-mono text-xs shadow-[0_0_30px_rgba(46,91,255,0.2)]">
             <div className="flex items-center justify-between border-b border-primary-signal/20 pb-3">
@@ -83,17 +86,15 @@ export const SubstrateTopology = () => {
           </div>
         </StaggerItem>
 
-        {/* Bus trace connector */}
         <div aria-hidden="true" className="relative flex flex-col items-center">
           <div className="h-6 w-px bg-primary-signal/60 shadow-[0_0_8px_#2e5bff]" />
-          <div className="h-px w-full max-w-3xl bg-primary-signal/60" />
-          <div className="flex w-full max-w-3xl justify-between px-8 sm:px-24">
+          <div className="hidden lg:block h-px w-full max-w-3xl bg-primary-signal/60" />
+          <div className="hidden lg:flex w-full max-w-3xl justify-between px-8 sm:px-24">
             <div className="h-6 w-px bg-primary-signal/60" />
             <div className="h-6 w-px bg-primary-signal/60" />
           </div>
         </div>
 
-        {/* Level 2: Apps Layer */}
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
           <TopologyNode
             tag={t('webApp.tag')}
@@ -109,18 +110,16 @@ export const SubstrateTopology = () => {
           />
         </div>
 
-        {/* Bus trace connector */}
         <div aria-hidden="true" className="relative flex flex-col items-center">
           <div className="h-6 w-px bg-white/20" />
-          <div className="h-px w-full max-w-4xl bg-white/20" />
-          <div className="flex w-full max-w-4xl justify-between px-6 sm:px-16">
+          <div className="hidden lg:block h-px w-full max-w-4xl bg-white/20" />
+          <div className="hidden lg:flex w-full max-w-4xl justify-between px-6 sm:px-16">
             <div className="h-6 w-px bg-white/20" />
             <div className="h-6 w-px bg-white/20" />
             <div className="h-6 w-px bg-white/20" />
           </div>
         </div>
 
-        {/* Level 3: Packages Layer */}
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
           <TopologyNode
             tag={t('contracts.tag')}
@@ -142,10 +141,9 @@ export const SubstrateTopology = () => {
           />
         </div>
 
-        {/* Bottom Gate Indicator */}
         <StaggerItem variant="fade">
           <div className="flex items-center justify-center pt-2">
-            <span className="font-mono text-xs font-semibold tracking-wider text-status-success uppercase">
+            <span className="font-mono text-xs font-semibold tracking-wider text-status-success uppercase text-center wrap-anywhere">
               {t('gateTag')}
             </span>
           </div>
