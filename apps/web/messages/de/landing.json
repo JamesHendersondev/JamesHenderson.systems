@@ -62,12 +62,12 @@
       {
         "subtitle": "[ LOG_EINTRAG: 05_01_AUTODIDAKTISCHER_VORTEIL ]",
         "title": "DER SYSTEMARCHITEKT",
-        "text": "James:<bold> Autodidaktischer Full-Stack-Systemingenieur</bold>, spezialisiert auf<bold> hochperformante Anwendungen, verteilte Backend-Systeme</bold> und <bold>pixelgenaue Benutzeroberflächen</bold>.\n\nMein Weg in die Technologie wurde nicht durch akademische Strukturen definiert. Bei frühen Rückschlägen übernahm ich die <bold>volle Verantwortung</B> für meine Ausbildung und <bold>tauschte das traditionelle Klassenzimmer gegen die Codebasis</bold>. Meine Expertise entstand durch Beharrlichkeit, rigoroses Ausprobieren und <bold>Tausende Stunden disziplinierten, unabhängigen Lernens.</bold>"
+        "text": "James: <bold>Autodidaktischer Full-Stack-Systemingenieur</bold>, spezialisiert auf <bold>hochperformante Anwendungen, verteilte Backend-Systeme</bold> und <bold>pixelgenaue Benutzeroberflächen</bold>.\n\nMein Weg in die Technologie wurde nicht durch akademische Strukturen definiert. Bei frühen Rückschlägen übernahm ich die <bold>volle Verantwortung</bold> für meine Ausbildung und <bold>tauschte das traditionelle Klassenzimmer gegen die Codebasis</bold>. Meine Expertise entstand durch Beharrlichkeit, rigoroses Ausprobieren und <bold>Tausende Stunden disziplinierten, unabhängigen Lernens.</bold>"
       },
       {
         "subtitle": "[ LOG_EINTRAG: 05_02_URSPRUNG_DES_FUNKENS ]",
         "title": "VOM NUTZER ZUM ENTWICKLER",
-        "text": "Meine Reise begann in der 6. Klasse mit einem Mini-Laptop. Neugier entwickelte sich vom bloßen Benutzen von Software zum <bold>Zerlegen von Hardware</bold>. In der 8. Klasse öffnete ich Geräte, um <bold>die zugrunde liegende Mechanik zu verstehen.</bold>\n\nEin Spiel im FPS Creator zeigte mir, dass ich <bold>digitale Produkte erschaffen</bold> kann, statt sie nur zu konsumieren. Später bewies der Verkauf von Video-Intros, dass das Internet <bold>Fähigkeit, Ausführung und Initiative belohnt</bold>. Ich erkannte früh, dass ich Wert nach meinen eigenen Regeln schaffen konnte."
+        "text": "Meine Reise begann in der 6. Klasse mit einem Mini-Laptop. Neugier entwickelte sich vom bloßen Benutzen von Software zum <bold>Zerlegen von Hardware</bold>. In der 8. Klasse öffnete ich Geräte, um <bold>die zugrunde liegende Mechanik zu verstehen.</bold>\n\nEin eigenes Spiel in FPS Creator zu bauen zeigte mir, dass ich <bold>digitale Produkte erschaffen</bold> kann, statt sie nur zu konsumieren. Später bewies der Verkauf von Video-Intros, dass das Internet <bold>Fähigkeit, Ausführung und Initiative belohnt</bold>. Ich erkannte früh, dass ich Wert nach meinen eigenen Regeln schaffen konnte."
       },
       {
         "subtitle": "[ LOG_EINTRAG: 05_03_KOMPETENZ_METRIKEN ]",
@@ -78,7 +78,7 @@
   },
   "deployment": {
     "header": {
-      "title": "DEPLOYMENT_STARTEN",
+      "title": "DEPLOYMENT_START",
       "subtitle": "[ PROTOKOLL: SICHERER_HANDSHAKE ] [ STATUS: WARTET_AUF_NUTZLAST ]"
     },
     "telemetry": {
@@ -98,7 +98,7 @@
       "payloadPlaceholder": ">_ EINSATZBRIEFING_EINGEBEN...",
       "button": "[ HANDSHAKE_AUSFÜHREN ]",
       "buttonHolding": "NUTZLAST_WIRD_ÜBERTRAGEN...",
-      "buttonSub": "// ZUM AUSFÜHREN HALTEN (1.5S)",
+      "buttonSub": "// ZUM AUSFÜHREN HALTEN (1,5S)",
       "buttonSecured": "[ GESICHERT ] HANDSHAKE_ABGESCHLOSSEN",
       "buttonSecuredSub": "// VERBINDUNG BEIDSEITIG BESTÄTIGT"
     },
@@ -110,7 +110,7 @@
       },
       {
         "step": "02 // LADEN",
-        "title": "FORTSCHRITT (1.5S)",
+        "title": "FORTSCHRITT (1,5S)",
         "description": "Der kapazitive blaue Balken füllt sich auf 100 %"
       },
       {

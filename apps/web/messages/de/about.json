@@ -6,7 +6,7 @@
   "hero": {
     "subjectId": "[ SUBJECT_ID: JAMES_ARMSTRONG ] [ STATUS: VERIFIZIERTER_INGENIEUR ]",
     "title": "BIOMETRIC_OVERVIEW",
-    "thesis": "Ich bin ein autodidaktischer Full-Stack-Systemingenieur, spezialisiert auf hochperformante verteilte Architekturen. Meinen nicht-traditionellen Bildungsweg betrachte ich als meinen größten strategischen Vorteil: Er schuf ein 'Autodidaktisches Moat' – die bewiesene Fähigkeit, unter extremem Druck verlässliche Systeme zu liefern.",
+    "thesis": "Ich bin ein autodidaktischer Full-Stack-Systemingenieur, spezialisiert auf hochperformante verteilte Architekturen. Meinen nicht-traditionellen Bildungsweg betrachte ich als meinen größten strategischen Vorteil: Er schuf einen 'autodidaktischen Moat' – die bewiesene Fähigkeit, unter extremem Druck verlässliche Systeme zu liefern.",
     "missionTag": "[ LOG_EINTRAG: 01_AKTUELLE_MISSION ]",
     "missionText": "Ich bin ein Entwickler, der davon angetrieben wird, ungelöste Probleme anzugehen. Nach der disziplinierten Überwindung persönlicher Herausforderungen schrecke ich weder vor komplexer Architektur noch vor unbekannten Codebasen zurück. Ich suche ein wachstumsstarkes Remote-Engineering-Team, bei dem ich sofort Mehrwert stiften kann.",
     "techThesisTag": "[ LOG_EINTRAG: 02_TECHNISCHE_THESE ]",
@@ -17,7 +17,7 @@
   },
   "milestoneSpine": {
     "header": {
-      "title": "ENTWICKLUNGS_EVOLUTION",
+      "title": "ENTWICKLUNGSEVOLUTION",
       "subtitle": "[ MEILENSTEIN_STRANG // CHRONOLOGISCHE_SYNTHESE ]"
     },
     "entry1Tag": "EINTRAG_01: [ 2012 // DER_FUNKE ]",
@@ -26,8 +26,8 @@
     "entry1Desc": "Erste Hardware-Erfahrungen. Neugier auf Kernel-Ebene über einen Mini-Laptop geweckt. Vom reinen Nutzer zum System-Auditor gewechselt. Fundamentale Gewohnheit des selbstständigen Zerlegens etabliert.",
     "entry2Tag": "EINTRAG_02: DER_MARKT",
     "entry2Status": "[ STATUS: EINNAHMENSTROM_AKTIV ]",
-    "entry2Title": "KOMMERZIELLE AUSDAUER IN KLASSE 8",
-    "entry2Desc": "Erste kommerzielle Ausführung. Eigenständig Adobe After Effects gelernt, um den Fiverr-Intro-Markt zu bedienen. Bewiesen, dass technische Eigeninitiative der primäre Hebel für Marktwert ist.",
+    "entry2Title": "KOMMERZIELLE ENTSCHLOSSENHEIT IN KLASSE 8",
+    "entry2Desc": "Erste kommerzielle Umsetzung. Eigenständig Adobe After Effects gelernt, um den Fiverr-Markt für Intro-Videos zu erobern. Bewiesen, dass technische Eigeninitiative der primäre Hebel für Marktwert ist.",
     "entry3Tag": "EINTRAG_03: DER_KERN",
     "entry3Status": "[ STATUS: ARCHITEKTUR_NEUFASSUNG ]",
     "entry3Title": "SONDERIX: MODULARER MONOLITH",
@@ -35,7 +35,7 @@
     "milestoneTag": "[ MEILENSTEIN: AXIOM_DEPLOYMENT ]",
     "milestoneStatus": "[ STATUS: SYSTEM_REIFE_V1 ]",
     "milestoneTitle": "AXIOM: DIE TECHNISCHE THESE",
-    "milestoneDesc": "An die Edge migriert. PASETO v4, WASM-optimiertes Argon2id und ClickHouse-Ingestion implementiert. Beweis für architektonisch rigorose Systeme auf globalem Niveau."
+    "milestoneDesc": "An die Edge migriert. PASETO v4, WASM-optimiertes Argon2id und ClickHouse-Ingestion implementiert. Beweis für architektonisch rigoroses Software-Design – vom Datenbankschema bis zum globalen Deployment."
   },
   "spark": {
     "header": {
@@ -53,14 +53,14 @@
   },
   "moat": {
     "header": {
-      "title": "AUTODIDAKTISCHES_MOAT",
+      "title": "AUTODIDAKTISCHER_MOAT",
       "subtitle": "[ STRATEGISCHER_VORTEIL // PHILOSOPHIE_LOG ]"
     },
     "p1": "Ich habe den Klassenraum gegen die Codebasis getauscht. Während formale Ausbildung linear verläuft, entstand mein Fundament durch rasanten Wissensaufbau und unermüdliches Ausprobieren.",
-    "p2": "Dieses 'Autodidaktische Moat' ist meine bewiesene Fähigkeit, komplexe Systeme unter Druck zu durchdringen, neue Paradigmen eigenständig zu meistern und präzise umzusetzen.",
+    "p2": "Dieser 'autodidaktische Moat' ist meine bewiesene Fähigkeit, komplexe Systeme unter Druck zu durchdringen, neue Paradigmen eigenständig zu meistern und präzise umzusetzen.",
     "p3": "Ich lerne nicht bloß Werkzeuge. Ich beherrsche die zugrundeliegenden Gesetzmäßigkeiten des Stacks.",
     "tag1": "[ ANPASSUNG: 99.9% ]",
-    "tag2": "[ AUTONOMIE: MAXIMUM ]",
+    "tag2": "[ AUTONOMIE: MAXIMAL ]",
     "tag3": "[ DRUCK_TOLERANZ: HOCH ]",
     "chartY": "SYSTEM_KOMPLEXITÄT",
     "chartX": "INVESTIERTE_ZEIT",
@@ -95,9 +95,9 @@
   "coursework": {
     "header": {
       "title": "TEMPORAL_CALIBRATION",
-      "subtitle": "[ LERNGESCHWINDIGKEIT: 1.5 JAHRE ]"
+      "subtitle": "[ LERNGESCHWINDIGKEIT: 1,5 JAHRE ]"
     },
-    "description": "Nachweis schneller Systemaneignung. Übergang von Grundlagen zur Edge-Native-Architektur in unter 18 Monaten. Über 10.000 Stunden eigenständige Entwicklungsarbeit.",
+    "description": "Nachweis schneller Aneignung komplexer Systeme. Übergang von Grundlagen zur Edge-Native-Architektur in unter 18 Monaten. Über 10.000 Stunden eigenständige Entwicklungsarbeit.",
     "node1": {
       "tag": "KNOTEN: 1",
       "title": "PROFESSIONAL_PRACTICE_&_CAPSTONE",

@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "Axiom Core Fallstudie | Edge-Natives IDaaS",
+    "title": "Axiom-Core-Fallstudie | Edge-Natives IDaaS",
     "description": "Kryptografische Edge-Authentifizierungsarchitektur mit PASETO v4 und Cloudflare Workers."
   },
   "hero": {
@@ -9,7 +9,7 @@
     "authLevel": "SICHERHEITSSTUFE: HOHE_BERECHTIGUNG",
     "ref": "REF: 1440_960_AXIOM_V1",
     "titleMain": "AXIOM_KERN",
-    "titleSub": "EINSATZ_BRIEFING",
+    "titleSub": "EINSATZBRIEFING",
     "stackAlignment": "STACK_AUSRICHTUNG",
     "runtime": "LAUFZEIT: HONO_EDGE",
     "security": "SICHERHEIT: PASETO_V4_ED25519",
@@ -36,12 +36,12 @@
     },
     "comparisons": {
       "orm": {
-        "text": "Während Prisma eine unübertroffene Developer Experience (DX) bietet, kollidiert seine C++ Query-Engine mit V8-Isolat-Grenzen. Ich migrierte zu Drizzle ORM, um Rohabfrage-Performance zu maximieren und das 128MB Speicherlimit einzuhalten. Ich habe DX bewusst geopfert, um Ausführungsgeschwindigkeit zu priorisieren.",
+        "text": "Während Prisma eine unübertroffene Developer Experience (DX) bietet, kollidiert seine C++ Query-Engine mit V8-Isolat-Grenzen. Ich migrierte zu Drizzle ORM, um reine Abfrage-Performance zu maximieren und das 128-MB-Speicherlimit einzuhalten. Ich habe DX bewusst geopfert, um Ausführungsgeschwindigkeit zu priorisieren.",
         "badge1": "DX: Prisma > Drizzle",
         "badge2": "Performance: Drizzle > Prisma"
       },
       "crypto": {
-        "text": "JWTs sind flexibel, aber diese Flexibilität ist eine Schwachstelle. Sie erfordern Konfigurationsaufwand gegen 'alg: none'-Angriffe. Ich wählte PASETO v4 (Public), weil es durch sein Design sicher ist. Es erzwingt moderne Ed25519-Kryptografie und eliminiert Angriffsvektoren vollständig.",
+        "text": "JWTs sind flexibel, aber diese Flexibilität ist eine Schwachstelle. Sie erfordern sorgfältige Konfiguration, um Angriffe wie 'alg: none' zu verhindern. Ich wählte PASETO v4 (Public), weil es durch sein Design sicher ist. Es erzwingt moderne Ed25519-Kryptografie und eliminiert Angriffsvektoren vollständig.",
         "jwtTag": "[ VERALTET: JWT_STANDARD ]",
         "pasetoTag": "[ MODERN: PASETO_V4_PUBLIC ]",
         "status": "SICHERE_VERSION_GESPERRT_ED25519"
@@ -50,7 +50,7 @@
     "manifesto": {
       "quote": "Bei diesem Projekt geht es nicht um Notwendigkeit. Es geht um Fähigkeit.",
       "p1": "Ich weiß, dass eine typische SaaS-Anwendung kein WASM-optimiertes Argon2id an der Edge oder ein eigenes Key-Management mit Ed25519 benötigt. Viele dieser Implementierungen sind für den Standardfall bewusst überdimensioniert.",
-      "p2": "Aber Axiom wurde nicht gebaut, um Standard zu sein. Es ist eine technische These. Ich habe diese Muster von Grund auf entworfen, um meine Fähigkeit zu beweisen, mich in komplexe Paradigmen einzuarbeiten und auf Senior-Niveau abzuliefern. Es ist der physische Beweis meiner technischen Bandbreite."
+      "p2": "Aber Axiom wurde nicht als Standardlösung gebaut. Es ist eine technische These. Ich habe diese Muster von Grund auf entworfen, um meine Fähigkeit zu beweisen, mich in komplexe Paradigmen einzuarbeiten und auf Senior-Niveau abzuliefern. Es ist der greifbare Beweis meiner technischen Bandbreite."
     }
   },
   "motherboard": {
@@ -66,7 +66,7 @@
     "isolate": {
       "tag": "CORE_02 // ISOLAT_AUSFÜHRUNG",
       "title": "HONO_V8_ISOLAT_KAMMER",
-      "desc": "Ausführungsumgebung ohne Kaltstarts. Erzwingt strikte 128MB RAM-Grenzen und validiert PASETO-Token ohne Node.js-Laufzeitbindungen."
+      "desc": "Ausführungsumgebung ohne Kaltstarts. Erzwingt strikte 128-MB-RAM-Grenzen und validiert PASETO-Token ohne Node.js-Laufzeitbindungen."
     },
     "redis": {
       "tag": "BUS_03A // EVENT_STROM",
@@ -81,7 +81,7 @@
     "analytics": {
       "tag": "DRAIN_04 // BEOBACHTBARKEIT",
       "title": "CLICKHOUSE_ANALYTIK_SENKE",
-      "desc": "Asynchrone spaltenbasierte Log-Senke zur Erfassung hochkardinaler Sicherheitsereignisse."
+      "desc": "Asynchrone spaltenbasierte Log-Senke zur Erfassung von Sicherheitsereignissen mit hoher Kardinalität."
     }
   },
   "security": {
@@ -93,8 +93,8 @@
     "auditTitle": "AUDIT_PROTOKOLL: SICHERHEITSDURCHSETZUNG",
     "auditLines": [
       "Ed25519 Signatur-Verifizierung",
-      "PASETO v4 Zustandslose Nutzlast",
-      "Atomare Uhrentoleranz: 1m"
+      "PASETO v4: zustandslose Nutzdaten",
+      "Atomare Uhrentoleranz: 1 min"
     ]
   },
   "telemetry": {
@@ -107,9 +107,9 @@
     "batchSize": "STAPELGRÖSSE: 1000_ZEILEN",
     "flushInt": "FLUSH_INTERVALL: 5000MS",
     "memory": "SPEICHER_FUSSABDRUCK",
-    "proxyStream": "ZERO-BYTE PROXING STREAM EFFIZIENZ",
+    "proxyStream": "EFFIZIENZ: ZERO-BYTE-PROXY-STREAMING",
     "heapDelta": "HEAP_DELTA: <30MB",
-    "compliance": "SICHERHEITS_COMPLIANCE_PROTOKOLL"
+    "compliance": "SICHERHEITS-COMPLIANCE-PROTOKOLL"
   },
   "defense": {
     "header": {
@@ -118,10 +118,10 @@
     },
     "travel": {
       "tag": "HAVERSINE_GESCHWINDIGKEIT // PHYSIKALISCHE_SCHICHT",
-      "title": "UNMÖGLICHE_REISE_BERECHNUNG",
+      "title": "UNMÖGLICHE_REISEN_ERKENNUNG",
       "origin": "URSPRUNG: COLOMBO (CMB)",
       "dest": "ANOMALIE: FRANKFURT (FRA)",
-      "delta": "DELTA_T: 4.2 MIN // DISTANZ: 8.420 KM",
+      "delta": "DELTA_T: 4,2 MIN // DISTANZ: 8.420 KM",
       "velocity": "GESCHWINDIGKEIT: 120.285 KM/H",
       "threshold": "[ SCHWELLE: >1000 KM/H -> AUSGELÖST ]",
       "status": "ALARM_AUSGELÖST // OUTBOX_GESENDET"
@@ -131,14 +131,14 @@
       "title": "HIBP_SHA1_PRÄFIX_SCANNER",
       "prefixLabel": "ÜBERTRAGENER_PRÄFIX (5 HEX-ZEICHEN):",
       "prefixVal": "E22E9 (SHA-1 PRÄFIX)",
-      "suffixLabel": "LOKALER_SPEICHERABGLEICH (35 ZEICHEN):",
+      "suffixLabel": "ARBEITSSPEICHER-ABGLEICH (35 ZEICHEN):",
       "suffixVal": "35 ZEICHEN IM ARBEITSSPEICHER GEPRÜFT",
       "dbScan": "12+ MILLIARDEN GELEAKTE PASSWÖRTER GEPRÜFT",
-      "status": "NULL_KLARTEXT_LECKAGE"
+      "status": "NULL_KLARTEXT_LEAKS"
     },
     "lockout": {
       "label": "BRUTE_FORCE_GLEITFENSTER",
-      "detail": "REDIS_LUA_SPERRE // 5 FEHLER IN 10M -> 30M ABKÜHLUNG"
+      "detail": "REDIS_LUA_SPERRE // 5 FEHLER IN 10M -> 30M SPERRPHASE"
     }
   }
 }

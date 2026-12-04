@@ -45,8 +45,8 @@
     "title": "LIVE_EDGE_TELEMETRIE",
     "subtitle": "[ DATENSTROM: ECHTZEIT-LAUFZEIT-LEISTUNG ]",
     "v8HeapLabel": "V8_HEAP_AUSLASTUNG",
-    "dbPoolLabel": "VERBINDUNGS_POOL",
-    "lcpFieldLabel": "FELD_LCP_RUM",
+    "dbPoolLabel": "VERBINDUNGSPOOL",
+    "lcpFieldLabel": "LCP_FELDDATEN (RUM)",
     "trafficNodesLabel": "AKTIVE_EDGE_KNOTEN"
   },
   "security": {
@@ -55,7 +55,7 @@
     "auditTitle": "AKTUELLE_SICHERHEITSEREIGNISSE"
   },
   "logs": {
-    "title": "VORFALL_PROBLEM_DETAILS",
+    "title": "VORFALLS_PROBLEMDETAILS",
     "subtitle": "[ PROTOKOLL: RFC_9457_ERFASSUNG ]",
     "incidentTitle": "EDGE_LAUFZEIT_VORFALLS_MONITOR"
   }
