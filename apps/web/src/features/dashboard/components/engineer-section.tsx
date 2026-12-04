@@ -68,13 +68,15 @@ interface ResourceRowProps {
   readonly href: string;
   readonly statusText: string;
   readonly showArrow?: boolean;
+  readonly download?: string;
 }
 
-const ResourceRow = ({ label, href, statusText, showArrow = true }: ResourceRowProps) => (
+const ResourceRow = ({ label, href, statusText, showArrow = true, download }: ResourceRowProps) => (
   <a
     href={href}
-    target="_blank"
-    rel="noopener noreferrer"
+    target={download ? undefined : '_blank'}
+    rel={download ? undefined : 'noopener noreferrer'}
+    download={download}
     className="group flex items-center justify-between gap-2 font-mono text-xs transition-colors"
   >
     <span className="truncate text-text-high transition-colors group-hover:text-primary-signal">
@@ -82,7 +84,7 @@ const ResourceRow = ({ label, href, statusText, showArrow = true }: ResourceRowP
     </span>
     <span aria-hidden="true" className="mx-2 h-px flex-1 border-b border-dotted border-zinc-700" />
     <span className="shrink-0 font-bold text-status-success transition-transform group-hover:translate-x-0.5">
-      [ {statusText} ]{showArrow ? ' ↗' : ''}
+      [ {statusText} ]{showArrow ? ' ↗' : ' ↓'}
     </span>
   </a>
 );
@@ -115,6 +117,7 @@ const ResourceConnectivityCard = () => {
           label="03 // DATA_PAYLOAD_EXTRACT"
           href={siteConfig.links.resume}
           statusText="RESUME.PDF"
+          download="James_Armstrong_Resume.pdf"
           showArrow={false}
         />
       </div>

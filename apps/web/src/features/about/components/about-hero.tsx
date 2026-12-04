@@ -1,10 +1,12 @@
 'use client';
 
+import { Download } from 'lucide-react';
 import * as m from 'motion/react-m';
 import Image from 'next/image';
 import { useTranslations } from 'next-intl';
 import { MOTION_EASE, Stagger, StaggerItem } from '@/components/providers/motion-primitives';
 import { StatusBeacon } from '@/components/ui';
+import { siteConfig } from '@/config/site';
 
 const BlueprintGrid = () => (
   <div
@@ -23,7 +25,7 @@ const BiometricHeadshotFrame = () => {
       >
         <Image
           src="/images/james.webp"
-          alt="James Henderson - Systems Architect"
+          alt="James Armstrong - Systems Architect"
           fill
           sizes="(max-width: 768px) 320px, 400px"
           priority
@@ -80,6 +82,23 @@ export const AboutHero = () => {
               <p className="font-sans text-xs leading-relaxed text-zinc-400">
                 {t('techThesisText')}
               </p>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-3 pt-1">
+              <a
+                href={siteConfig.links.resume}
+                download="James_Armstrong_Resume.pdf"
+                className="group inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-primary-signal bg-primary-signal/15 px-5 font-mono text-xs font-bold tracking-wider text-white uppercase transition-all duration-150 hover:bg-primary-signal hover:shadow-[0_0_24px_rgba(46,91,255,0.4)] active:scale-95"
+              >
+                <Download
+                  aria-hidden="true"
+                  className="size-3.5 text-primary-signal group-hover:text-white transition-colors"
+                />
+                <span>[ DOWNLOAD_RESUME ]</span>
+              </a>
+              <span className="font-mono text-[11px] text-zinc-500">
+                {'// PDF DIRECT_STREAM (332KB)'}
+              </span>
             </div>
           </StaggerItem>
 
