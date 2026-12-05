@@ -9,9 +9,11 @@ export const GET = async () => {
   const databaseUrl = process.env.DATABASE_URL;
 
   if (!databaseUrl) {
-    logger.error('DATABASE_URL is not configured in environment variables');
-    return NextResponse.json({ error: 'DATABASE_URL not configured' }, { status: 500 });
+    logger.error('DATABASE_URL is missing in apps/web/.env.local');
+    return NextResponse.json({ error: 'DATABASE_URL not configured in web env' }, { status: 500 });
   }
+
+  const start = Date.now();
 
   try {
     const db = createDbClient(databaseUrl);
@@ -21,9 +23,11 @@ export const GET = async () => {
       .orderBy(desc(contactSubmissions.createdAt))
       .limit(50);
 
-    return NextResponse.json({ leads }, { status: 200 });
+    const queryLatencyMs = Date.now() - start;
+
+    return NextResponse.json({ leads, queryLatencyMs }, { status: 200 });
   } catch (err) {
     logger.error({ err }, '[LEADS API ERROR]');
-    return NextResponse.json({ error: 'Failed to query database' }, { status: 500 });
+    return NextResponse.json({ error: 'Failed to query Neon database' }, { status: 500 });
   }
 };

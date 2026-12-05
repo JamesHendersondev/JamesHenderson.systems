@@ -10,9 +10,6 @@ export const AdminNavTabs = () => {
   const tabs = [
     { href: '/admin', label: t('overview') },
     { href: '/admin/leads', label: t('leads') },
-    { href: '/admin/telemetry', label: t('telemetry') },
-    { href: '/admin/security', label: t('security') },
-    { href: '/admin/logs', label: t('logs') },
   ];
 
   return (
