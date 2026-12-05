@@ -2,12 +2,12 @@
   "rootDirectoryTitle": "[ STAMMVERZEICHNIS ]",
   "serverRoutingTitle": "[ SERVER-ROUTING-KNOTEN ]",
   "systemEndpointsTitle": "[ SYSTEM-ENDPUNKTE ]",
-  "corePowerStateTitle": "[ KERNENERGIESTATUS ]",
+  "corePowerStateTitle": "[ SYSTEMKERN_ENERGIESTATUS ]",
   "dnsResolution": "SICHER // EDGE_HONO",
   "certificate": "SHA256_VERIFIZIERT",
   "gatewayStatus": "AKTIV",
   "systemIntegrity": "NOMINAL_100%",
-  "systemCoreOffline": "[ SYSTEMKERN: BEREITSCHAFTSMODUS ]",
+  "systemCoreOffline": "[ SYSTEMKERN: OFFLINE_STANDBY ]",
   "allEnginesSecured": "ALLE SYSTEME GESICHERT.",
   "nodes": [
     {

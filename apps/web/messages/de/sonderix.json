@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "Sonderix Core Fallstudie | Enterprise-Monolith-Architektur",
+    "title": "Sonderix-Core-Fallstudie | Enterprise-Monolith-Architektur",
     "description": "Produktionsreife modulare Backend-Architektur mit Node.js, Express, Prisma und Transactional-Outbox-Muster."
   },
   "hero": {
@@ -13,7 +13,7 @@
     "data": "DATEN: POSTGRES_V16",
     "systemIntegrity": "SYSTEM_INTEGRITÄT",
     "testRunner": "TEST_RUNNER: VITEST",
-    "coverage": "ABDECKUNG: 85%_VORGABE",
+    "coverage": "ABDECKUNG: 85%_ZIEL",
     "ciCd": "CI_CD: GITHUB_ACTIONS",
     "logs": "LOGS: PINO_STRUKTURIERT"
   },
@@ -94,7 +94,7 @@
     "cbClosed": "GESCHLOSSEN (NORMAL)",
     "cbOpen": "OFFEN (SCHNELL-FEHLER -> DB)",
     "cbHalf": "HALB_OFFEN (SONDE)",
-    "hygieneWarm": "START_AUFWÄRMUNG: warmSessionCache() [1000er CURSOR]",
+    "hygieneWarm": "START_AUFWÄRMUNG: warmSessionCache() [CURSOR: 1000 ZEILEN]",
     "hygienePurge": "SICHERE_BEREINIGUNG: smartPurge() [SCAN 500 + UNLINK]"
   },
   "architecture": {
@@ -130,21 +130,21 @@
       "tag": "VERTEILTER_MUTEX // 24-STUNDEN_TTL",
       "title": "ATOMARE_IDEMPOTENZ_ENGINE",
       "headerLabel": "IDEMPOTENCY-KEY: UUID_V4_HEADER",
-      "firstReq": "ANFRAGE_01: 201 ERSTELLT (PERSISTIERT)",
-      "retryReq": "ANFRAGE_02 (ERNEUT): 200 OK (X-CACHE: TREFFER)",
+      "firstReq": "REQ_01: 201 ERSTELLT (PERSISTIERT)",
+      "retryReq": "REQ_02 (ERNEUT): 200 OK (X-CACHE: TREFFER)",
       "guarantee": "GARANTIE_GEGEN_DOPPELABRECHNUNG"
     },
     "ratelimit": {
       "tag": "GLEITFENSTER_PROTOKOLL // TOKEN_BUCKET",
       "title": "4-STUFIGE_RATE_LIMITING_MATRIX",
-      "tier1": "GLOBAL_STUFE: 1000 ANFRAGEN / 15M",
+      "tier1": "GLOBALE_STUFE: 1000 ANFRAGEN / 15M",
       "tier2": "IDENTITÄTS_STUFE: 100 ANFRAGEN / 15M",
       "tier3": "AUTH_STUFE: 10 ANFRAGEN / 15M",
-      "tier4": "SENSIBEL_STUFE: 5 ANFRAGEN / 15M"
+      "tier4": "SENSIBLE_STUFE: 5 ANFRAGEN / 15M"
     },
     "webhook": {
       "label": "STRIPE_WEBHOOK_HMAC_VALIDIERUNG",
-      "meta": "SIG: t=zeitstempel,v1=signatur // EXPONENTIELLER_BACKOFF"
+      "meta": "SIG: t=timestamp,v1=signature // RETRY_BACKOFF_EXPONENTIAL"
     }
   }
 }

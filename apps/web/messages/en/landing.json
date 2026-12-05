@@ -56,13 +56,13 @@
   "engineer": {
     "header": {
       "title": "THE ENGINEER",
-      "subtitle": "[ CORE_ID: JAMES_ARMSTRONG ] [ SEC_LVL: 01_AUTODIDACT ]"
+      "subtitle": "[ CORE_ID: JAMES_HENDERSON ] [ SEC_LVL: 01_AUTODIDACT ]"
     },
     "logs": [
       {
         "subtitle": "[ LOG_ENTRY: 05_01_AUTODIDACT_MOAT ]",
         "title": "THE SYSTEM ARCHITECT",
-        "text": "James:<bold> A self-taught Full Stack Systems Engineer</bold> specializing in<bold> high-velocity applications, distributed backend systems</bold>, and <bold>pixel-perfect user interfaces</bold>.\n\nMy path into technology was not defined by academic structures. When faced with setbacks early on, I took <bold>extreme ownership</bold> of my education, <bold>trading the traditional classroom for the codebase</bold>. My expertise was earned through persistence, brutal trial and error, and <bold>thousands of hours of disciplined, independent study.</bold>"
+        "text": "James: <bold>A self-taught Full Stack Systems Engineer</bold> specializing in <bold>high-velocity applications, distributed backend systems</bold>, and <bold>pixel-perfect user interfaces</bold>.\n\nMy path into technology was not defined by academic structures. When faced with setbacks early on, I took <bold>extreme ownership</bold> of my education, <bold>trading the traditional classroom for the codebase</bold>. My expertise was earned through persistence, brutal trial and error, and <bold>thousands of hours of disciplined, independent study.</bold>"
       },
       {
         "subtitle": "[ LOG_ENTRY: 05_02_ORIGIN_THE_SPARK ]",
@@ -72,7 +72,7 @@
       {
         "subtitle": "[ LOG_ENTRY: 05_03_COMPETENCY_METRICS ]",
         "title": "WHY I AM A STRATEGIC ASSET",
-        "text": "I bring an <bold>autodidact's moat </bold>to every engineering project. Having overcome significant challenges including <bold>mastering personal communication through pure discipline</bold> I can <bold>break down complex technical trade-offs </bold>for both engineering teams and executive stakeholders.\n\nI view my non-traditional background as undeniable evidence that I can <bold>learn under pressure, adapt without guarantees</bold>, and deliver <bold>elite-level engineering and design output </bold>when the odds are stacked against me."
+        "text": "I bring an <bold>autodidact's moat</bold> to every engineering project. Having overcome significant challenges including <bold>mastering personal communication through pure discipline</bold>, I can <bold>break down complex technical trade-offs</bold> for both engineering teams and executive stakeholders.\n\nI view my non-traditional background as undeniable evidence that I can <bold>learn under pressure, adapt without guarantees</bold>, and deliver <bold>elite-level engineering and design output</bold> when the odds are stacked against me."
       }
     ]
   },

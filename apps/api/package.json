@@ -13,12 +13,12 @@
     "@acme/db": "workspace:*",
     "@acme/utils": "workspace:*",
     "drizzle-orm": "catalog:",
-    "hono": "^4.13.18"
+    "hono": "^4.13.23"
   },
   "devDependencies": {
     "@acme/tsconfig": "workspace:*",
     "@cloudflare/workers-types": "^4.20260702.1",
     "typescript": "catalog:",
-    "wrangler": "^4.0.0"
+    "wrangler": "^4.171.0"
   }
 }

@@ -1,0 +1,66 @@
+{
+  "meta": {
+    "title": "AI Commit Gen Case Study | Local-First Conventional Commit Engine",
+    "description": "Deterministic, air-gapped AI CLI utility engineering semantic Git diffs into Conventional Commits using Ollama and Gemini."
+  },
+  "hero": {
+    "projectId": "PROJECT_ID: CG-01",
+    "class": "CLASS: LOCAL_FIRST_CLI",
+    "spec": "SPEC: 2026_ESM_TSDOWN",
+    "ref": "REF: 1440_960_AICOMMIT_V4",
+    "titleMain": "AI_COMMIT_GEN",
+    "titleSub": "SEMANTIC_DIFF_ENGINE",
+    "stackAlignment": "CLI_ALIGNMENT",
+    "runtime": "RUNTIME: NODE_22_ESM",
+    "models": "INFERENCE: OLLAMA_AIRGAPPED",
+    "cloud": "CLOUD_FALLBACK: GOOGLE_GENAI",
+    "bundler": "BUNDLER: TSDOWN_ESBUILD"
+  },
+  "architecture": {
+    "header": {
+      "title": "AIR_GAPPED_ARCHITECTURE",
+      "subtitle": "[ PRIVACY_MANIFESTO // ZERO_CODE_LEAKAGE ]"
+    },
+    "cards": {
+      "privacy": {
+        "tag": "PILLAR_01 // AIR_GAPPED_LOCAL",
+        "title": "100% PRIVATE OLLAMA INFERENCE",
+        "desc": "By default, operates exclusively in local RAM via localhost:11434. Diffs, variable names, and internal logic never touch external networks.",
+        "metric": "DATA_RETENTION: 0.00%"
+      },
+      "redact": {
+        "tag": "PILLAR_02 // REDACTION_SHIELD",
+        "title": "SECRETS & TOKEN STRIPPER",
+        "desc": "Built-in AST scanner scrubs AWS keys, GitHub tokens, Google API keys, private keys, and env assignments before model submission.",
+        "metric": "LEAK_VECTOR: ZERO"
+      },
+      "budget": {
+        "tag": "PILLAR_03 // TOKEN_BUDGET",
+        "title": "TOKEN-AWARE CONTEXT ASSEMBLY",
+        "desc": "Media files are collapsed into binary tokens, lockfiles capped at 100 lines, and character limits enforced to prevent LLM context exhaustion.",
+        "metric": "BUDGET: 60K_CHARS"
+      }
+    }
+  },
+  "pipeline": {
+    "header": {
+      "title": "DETERMINISTIC_LINTER",
+      "subtitle": "[ CONVENTIONAL_SPEC // NON_RECURSIVE_HOOK ]"
+    },
+    "treeLock": {
+      "tag": "SAFETY // INDEX_INTEGRITY",
+      "title": "WRITE-TREE DRIFT GUARD",
+      "desc": "Computes git.getWriteTree() before generation and verifies hash integrity before committing. Prevents race conditions from background file edits."
+    },
+    "linter": {
+      "tag": "SPEC // CONVENTIONAL_50_72",
+      "title": "STRICT CONVENTIONAL FORMATTER",
+      "desc": "Enforces type(scope): lowercase subject (<= 50 chars), imperative mood, no terminal period, and wraps description lines at 72 characters."
+    },
+    "hook": {
+      "tag": "HOOK // NON_RECURSIVE",
+      "title": "PREPARE-COMMIT-MSG ENGINE",
+      "desc": "Installs clean shell integration bypassing recursive git commit execution on amends or merges."
+    }
+  }
+}

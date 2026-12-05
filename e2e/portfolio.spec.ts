@@ -7,10 +7,10 @@ test.describe('James.systems Production Surface Audits', () => {
 
     const headers = response?.headers();
     expect(headers?.['x-content-type-options']).toBe('nosniff');
-    expect(headers?.['x-frame-options']).toBe('DENY');
+    expect(headers?.['referrer-policy']).toBe('strict-origin-when-cross-origin');
     expect(headers?.['content-security-policy']).toContain("default-src 'self'");
 
-    await expect(page).toHaveTitle(/James Armstrong/i);
+    await expect(page).toHaveTitle(/James Henderson/i);
     await expect(page.locator('#biometric-overview')).toBeVisible();
     await expect(page.locator('#proof-of-build')).toBeVisible();
   });
@@ -19,12 +19,12 @@ test.describe('James.systems Production Surface Audits', () => {
     await page.goto('/');
 
     const downloadPromise = page.waitForEvent('download');
-    const resumeButton = page.locator('a[href="/James_Armstrong_Resume.pdf"]').first();
+    const resumeButton = page.locator('a[href="/James_Henderson_Resume.pdf"]').first();
 
     if (await resumeButton.isVisible()) {
       await resumeButton.click();
       const download = await downloadPromise;
-      expect(download.suggestedFilename()).toBe('James_Armstrong_Resume.pdf');
+      expect(download.suggestedFilename()).toBe('James_Henderson_Resume.pdf');
     }
   });
 

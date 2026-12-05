@@ -13,14 +13,14 @@ allowBuilds:
 
 catalog:
   typescript: "^7.0.2"
-  "@types/node": ^26.6.6
+  "@types/node": ^26.6.11
   zod: ^4.6.7
   drizzle-orm: ^0.45.4
-  "@neondatabase/serverless": "^1.2.0"
+  "@neondatabase/serverless": ^1.2.2
   clsx: "^2.1.1"
-  "tailwind-merge": "^3.7.0"
+  "tailwind-merge": ^3.7.3
   "class-variance-authority": "^0.7.1"
-  "lucide-react": ^1.72.0
+  "lucide-react": ^1.87.0
 
 minimumReleaseAgeExclude:
   - "@secretlint/config-creator@13.0.7"

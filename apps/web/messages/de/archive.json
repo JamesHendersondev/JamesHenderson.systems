@@ -5,9 +5,9 @@
   },
   "header": {
     "title": "SYSTEMPROTOKOLL_VERZEICHNIS",
-    "subtitle": "[ REPOSITORY: PRODUKTIONS_ZWISCHENFÄLLE_&_POST_MORTEMS ]",
+    "subtitle": "[ REPOSITORY: PRODUKTIONSVORFÄLLE_&_POST_MORTEMS ]",
     "searchPlaceholder": ">_ SYSTEMPROTOKOLLE_SUCHEN (HEX_ID, TITEL, SCHWEREGRAD)...",
-    "totalRecords": "GESAMT_EINTRÄGE:",
+    "totalRecords": "GESAMTEINTRÄGE:",
     "filterLatency": "FILTER_LATENZ:"
   },
   "table": {

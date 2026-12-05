@@ -38,8 +38,8 @@ adminRouter.post('/auth/challenge', async (c) => {
       rpId: 'pages.dev',
       user: {
         id: 'operator_james',
-        name: 'James Armstrong',
-        displayName: 'Operator Armstrong',
+        name: 'James Henderson',
+        displayName: 'Operator Henderson',
       },
       timeout: 60000,
     },

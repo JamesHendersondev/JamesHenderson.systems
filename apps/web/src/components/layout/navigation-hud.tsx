@@ -1,6 +1,6 @@
 'use client';
 
-import { Check, ChevronDown } from 'lucide-react';
+import { Check, ChevronDown, Download } from 'lucide-react';
 import { AnimatePresence, type Variants } from 'motion/react';
 import * as m from 'motion/react-m';
 import Image from 'next/image';
@@ -258,14 +258,24 @@ export const NavigationHud = () => {
               height={26}
               alt="James logo"
               priority
-              style={{ width: 'auto' }}
+              style={{ width: 'auto', height: 'auto' }}
               className="h-5 w-auto max-w-full object-contain md:h-6"
             />
           </Link>
 
           <div
-            className={`${PILL} flex h-11 items-center gap-3 px-3 md:order-3 md:h-14 md:gap-4 md:px-4`}
+            className={`${PILL} flex h-11 items-center gap-2.5 px-3 md:order-3 md:h-14 md:gap-3.5 md:px-4`}
           >
+            <a
+              href={siteConfig.links.resume}
+              download="James_Henderson_Resume.pdf"
+              aria-label="Download Resume PDF"
+              className="hidden sm:inline-flex items-center gap-1.5 rounded-xl border border-primary-signal/40 bg-primary-signal/10 px-2.5 py-1.5 font-mono text-[11px] font-bold text-primary-signal uppercase transition-all duration-150 hover:border-primary-signal hover:bg-primary-signal/20 hover:text-white hover:shadow-[0_0_16px_rgba(46,91,255,0.25)] active:scale-95"
+            >
+              <Download aria-hidden="true" className="size-3" />
+              <span>RESUME</span>
+            </a>
+
             <a
               href={siteConfig.links.linkedin}
               target="_blank"
@@ -331,7 +341,7 @@ export const NavigationHud = () => {
               initial="closed"
               animate="open"
               exit="closed"
-              className={`${PILL} flex origin-top items-center gap-1 p-1.5 md:hidden`}
+              className={`${PILL} flex origin-top flex-col items-stretch gap-1 p-2 md:hidden`}
             >
               {navLinks.map((link) => (
                 <m.div key={link.href} variants={MENU_LINK_VARIANTS}>
@@ -343,6 +353,18 @@ export const NavigationHud = () => {
                   />
                 </m.div>
               ))}
+
+              <m.div variants={MENU_LINK_VARIANTS} className="border-t border-white/5 pt-1 mt-0.5">
+                <a
+                  href={siteConfig.links.resume}
+                  download="James_Henderson_Resume.pdf"
+                  onClick={closeMenu}
+                  className="flex items-center justify-center gap-1.5 rounded-xl border border-primary-signal/40 bg-primary-signal/15 px-3 py-2 text-center font-mono text-xs font-bold text-primary-signal uppercase"
+                >
+                  <Download aria-hidden="true" className="size-3.5" />
+                  <span>[ DOWNLOAD_RESUME ]</span>
+                </a>
+              </m.div>
             </m.nav>
           )}
         </AnimatePresence>

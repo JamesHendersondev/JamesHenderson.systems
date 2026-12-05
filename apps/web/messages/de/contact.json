@@ -1,10 +1,10 @@
 {
   "meta": {
     "title": "Deployment Start | Sicherer Kontakt-Handshake",
-    "description": "Etablieren Sie einen sicheren kryptografischen Handshake mit James Armstrong. 1,5s Hold-to-Execute Kontaktübertragung."
+    "description": "Aufbau eines sicheren kryptografischen Handshakes mit James Henderson. 1,5s Hold-to-Execute Kontaktübertragung."
   },
   "hero": {
-    "title": "DEPLOYMENT_STARTEN",
+    "title": "DEPLOYMENT_START",
     "subtitle": "[ PROTOKOLL: SICHERER_HANDSHAKE ] [ STATUS: WARTET_AUF_NUTZLAST ]",
     "terminalHeader": "[ SYSTEM_TELEMETRIE ]",
     "statusOnline": "[ ONLINE ]",
@@ -12,7 +12,7 @@
     "latencyLabel": "Ø_ANTWORTZEIT",
     "alignmentLabel": "STACK_AUSRICHTUNG",
     "nodeStatusLabel": "KNOTEN_STATUS",
-    "carrierFrequency": "FREQUENZ: 142.8MHZ",
+    "carrierFrequency": "FREQUENZ: 142,8 MHZ",
     "carrierLock": "TRÄGERSIGNAL: VERRIEGELT",
     "gain": "VERSTÄRKUNG: +12DB",
     "sampling": "ABTASTUNG: 96KHZ"
@@ -27,12 +27,12 @@
     "payloadPlaceholder": ">_ EINSATZBRIEFING_EINGEBEN...",
     "buttonIdle": "[ HANDSHAKE_AUSFÜHREN ]",
     "buttonHolding": "NUTZLAST_WIRD_ÜBERTRAGEN...",
-    "buttonSubIdle": "// ZUM AUSFÜHREN HALTEN (1.5S)",
+    "buttonSubIdle": "// ZUM AUSFÜHREN HALTEN (1,5S)",
     "buttonSubInvalid": "// PFLICHTFELDER AUSFÜLLEN",
     "buttonSecured": "[ GESICHERT ] HANDSHAKE_ABGESCHLOSSEN",
     "buttonSecuredSub": "// VERBINDUNG BEIDSEITIG BESTÄTIGT",
     "errorTitle": "ÜBERTRAGUNGSFEHLER",
-    "errorFallback": "Direkte Edge-Übertragung fehlgeschlagen. Ausweich-Kanal:",
+    "errorFallback": "Direkte Edge-Übertragung fehlgeschlagen. AUSWEICHKANAL:",
     "successTitle": "HANDSHAKE_GESICHERT",
     "successDesc": "Nutzlast verschlüsselt und an Edge-Cluster übermittelt. Übertragung verifiziert."
   },
@@ -44,7 +44,7 @@
     },
     {
       "step": "02 // LADEN",
-      "title": "FORTSCHRITT (1.5S)",
+      "title": "FORTSCHRITT (1,5S)",
       "description": "Der kapazitive blaue Balken füllt sich auf 100 %"
     },
     {

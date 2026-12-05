@@ -1,5 +1,6 @@
 import type enAbout from '../../messages/en/about.json';
 import type enAdmin from '../../messages/en/admin.json';
+import type enAiCommit from '../../messages/en/ai-commit.json';
 import type enArchive from '../../messages/en/archive.json';
 import type enAxiom from '../../messages/en/axiom.json';
 import type enContact from '../../messages/en/contact.json';
@@ -22,6 +23,7 @@ type Messages = {
   archive: typeof enArchive;
   admin: typeof enAdmin;
   substrate: typeof enSubstrate;
+  aiCommit: typeof enAiCommit;
 };
 
 declare module 'next-intl' {
