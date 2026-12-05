@@ -36,7 +36,7 @@ const nextConfig: NextConfig = {
         destination:
           process.env.NODE_ENV === 'production'
             ? 'https://james-systems-api.workers.dev/v1/:path*'
-            : 'http://localhost:8787/v1/:path*',
+            : 'http://127.0.0.1:8787/v1/:path*',
       },
     ];
   },
@@ -59,7 +59,7 @@ const nextConfig: NextConfig = {
           {
             key: 'Content-Security-Policy',
             value:
-              "default-src 'self' https://*.pages.dev; script-src 'self' 'unsafe-inline' 'unsafe-eval' https:; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data: https:; font-src 'self' data:; connect-src 'self' https: https://*.pages.dev http://localhost:8787; object-src 'none'; base-uri 'self'; form-action 'self';",
+              "default-src 'self' https://*.pages.dev; script-src 'self' 'unsafe-inline' 'unsafe-eval' https:; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data: https:; font-src 'self' data:; connect-src 'self' https: https://*.pages.dev http://127.0.0.1:8787 http://localhost:8787; object-src 'none'; base-uri 'self'; form-action 'self';",
           },
         ],
       },

@@ -27,7 +27,7 @@ export default function proxy(request: NextRequest) {
     "style-src 'self' 'unsafe-inline'",
     "img-src 'self' blob: data: https: https://*.pages.dev",
     "font-src 'self' data:",
-    "connect-src 'self' https: https://*.pages.dev https://*.workers.dev",
+    "connect-src 'self' https: https://*.pages.dev https://*.workers.dev http://localhost:8787",
     "object-src 'none'",
     "base-uri 'self'",
     "form-action 'self'",
@@ -40,5 +40,5 @@ export default function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/((?!api|_next|_vercel|images|fonts|icon|.*\\..*).*)'],
+  matcher: ['/((?!api|v1|_next|_vercel|images|fonts|icon|.*\\..*).*)'],
 };

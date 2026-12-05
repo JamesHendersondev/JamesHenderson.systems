@@ -4,7 +4,7 @@ import { CreateContactRequestSchema } from '@acme/contracts';
 import { useTranslations } from 'next-intl';
 import * as React from 'react';
 import { Stagger } from '@/components/providers/motion-primitives';
-import { AnimatedBorder, HoldButton, Input, StatusBeacon } from '@/components/ui';
+import { AnimatedBorder, Button, Input, StatusBeacon } from '@/components/ui';
 import { siteConfig } from '@/config/site';
 
 interface ProtocolStepProps {
@@ -20,6 +20,62 @@ const ProtocolStep = ({ step, title, description }: ProtocolStepProps) => (
     <span className="font-sans text-[11px] leading-tight text-text-muted">{description}</span>
   </div>
 );
+
+interface StatusBannersProps {
+  readonly submissionError: string | null;
+  readonly isSecured: boolean;
+  readonly identifier: string;
+  readonly encryptedPayload: string;
+}
+
+const SubmissionStatusBanners = ({
+  submissionError,
+  isSecured,
+  identifier,
+  encryptedPayload,
+}: StatusBannersProps) => {
+  if (submissionError) {
+    return (
+      <div
+        role="alert"
+        className="flex flex-col gap-2 rounded-xl border border-status-error/40 bg-status-error/10 p-4 font-mono text-xs text-status-error"
+      >
+        <div className="flex items-center gap-2 font-bold uppercase">
+          <StatusBeacon variant="error" size="sm" pulse />
+          <span>[ ERROR: TRANSMISSION_FAILED ]</span>
+        </div>
+        <p className="font-sans text-zinc-300">
+          Direct edge transmission timed out. Secure fallback channel:{' '}
+          <a
+            href={`mailto:${siteConfig.links.email}?subject=Transmission%20Fallback:%20${encodeURIComponent(identifier)}&body=${encodeURIComponent(encryptedPayload)}`}
+            className="font-mono text-white underline hover:text-primary-signal"
+          >
+            {siteConfig.links.email}
+          </a>
+        </p>
+      </div>
+    );
+  }
+
+  if (isSecured) {
+    return (
+      <div
+        role="status"
+        className="flex flex-col gap-2 rounded-xl border border-status-success/40 bg-status-success/10 p-4 font-mono text-xs text-status-success"
+      >
+        <div className="flex items-center gap-2 font-bold uppercase">
+          <StatusBeacon variant="success" size="sm" pulse />
+          <span>[ SECURED ] HANDSHAKE_MUTUAL_CONNECTION_CONFIRMED</span>
+        </div>
+        <p className="font-sans text-zinc-300">
+          Payload encrypted and dispatched to edge ingestion cluster. Transmission verified.
+        </p>
+      </div>
+    );
+  }
+
+  return null;
+};
 
 export const ContactForm = () => {
   const t = useTranslations('landing.deployment');
@@ -64,6 +120,7 @@ export const ContactForm = () => {
     if (!handleValidation()) return;
     setIsSubmitting(true);
     setSubmissionError(null);
+
     try {
       const response = await fetch('/v1/contact', {
         method: 'POST',
@@ -73,6 +130,7 @@ export const ContactForm = () => {
         },
         body: JSON.stringify({ identifier, returnAddress, encryptedPayload }),
       });
+
       if (!response.ok) throw new Error(`HTTP_${response.status}`);
       setIsSecured(true);
     } catch {
@@ -91,7 +149,7 @@ export const ContactForm = () => {
       <Stagger trigger="view" className="flex flex-col gap-8">
         <AnimatedBorder
           duration={5}
-          color="#2E5BFF"
+          color={submissionError ? '#EF4444' : isSecured ? '#10B981' : '#2E5BFF'}
           className="w-full"
           contentClassName="relative flex flex-col gap-8 rounded-3xl border border-white/10 bg-black p-6 sm:p-10 lg:p-12 shadow-2xl"
         >
@@ -100,7 +158,7 @@ export const ContactForm = () => {
               {'//'} HANDSHAKE_TRANSMISSION_BAY
             </span>
             <span className="flex items-center gap-2 text-primary-signal font-semibold">
-              <StatusBeacon variant="primary" size="sm" pulse />[ 1.5S CAPACITIVE LOCK ]
+              <StatusBeacon variant="primary" size="sm" pulse />[ 1-CLICK DISPATCH ]
             </span>
           </div>
 
@@ -138,56 +196,28 @@ export const ContactForm = () => {
             </div>
           </div>
 
-          {submissionError && (
-            <div
-              role="alert"
-              className="flex flex-col gap-2 rounded-xl border border-status-error/40 bg-status-error/10 p-4 font-mono text-xs text-status-error"
-            >
-              <div className="flex items-center gap-2 font-bold uppercase">
-                <StatusBeacon variant="error" size="sm" pulse />
-                <span>[ ERROR: TRANSMISSION_FAILED ]</span>
-              </div>
-              <p className="font-sans text-zinc-300">
-                Direct edge transmission timed out. Secure fallback channel:{' '}
-                <a
-                  href={`mailto:${siteConfig.links.email}?subject=Transmission%20Fallback:%20${encodeURIComponent(identifier)}&body=${encodeURIComponent(encryptedPayload)}`}
-                  className="font-mono text-white underline hover:text-primary-signal"
-                >
-                  {siteConfig.links.email}
-                </a>
-              </p>
-            </div>
-          )}
-
-          {isSecured && (
-            <div
-              role="status"
-              className="flex flex-col gap-2 rounded-xl border border-status-success/40 bg-status-success/10 p-4 font-mono text-xs text-status-success"
-            >
-              <div className="flex items-center gap-2 font-bold uppercase">
-                <StatusBeacon variant="success" size="sm" pulse />
-                <span>{t('form.buttonSecured')}</span>
-              </div>
-              <p className="font-sans text-zinc-300">
-                Payload encrypted and dispatched to edge ingestion cluster. Transmission verified.
-              </p>
-            </div>
-          )}
+          <SubmissionStatusBanners
+            submissionError={submissionError}
+            isSecured={isSecured}
+            identifier={identifier}
+            encryptedPayload={encryptedPayload}
+          />
 
           <div className="pt-2">
-            <HoldButton
-              onComplete={executeTransmission}
+            <Button
+              type="button"
+              onClick={executeTransmission}
               disabled={!isFormValid || isSecured || isSubmitting}
-              holdDurationMs={1500}
-              primaryLabel={isSecured ? t('form.buttonSecured') : t('form.button')}
-              subLabel={
-                isSecured
-                  ? t('form.buttonSecuredSub')
-                  : !isFormValid
-                    ? '// COMPLETE REQUIRED FIELDS'
-                    : t('form.buttonSub')
-              }
-            />
+              isLoading={isSubmitting}
+              variant={isSecured ? 'secondary' : 'primary'}
+              className="h-14 w-full rounded-xl font-mono text-sm uppercase tracking-wider"
+            >
+              {isSecured
+                ? '[ SECURED ] HANDSHAKE_COMPLETED'
+                : isSubmitting
+                  ? 'TRANSMITTING_PAYLOAD...'
+                  : '[ TRANSMIT_PAYLOAD ]'}
+            </Button>
           </div>
 
           <div className="flex flex-col gap-3 border-t border-white/10 pt-6 lg:flex-row lg:items-center">
