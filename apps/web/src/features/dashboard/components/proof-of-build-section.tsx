@@ -80,6 +80,7 @@ const COMMIT_GEN_ITEM: ProjectItem = {
   sectorAddr: '0xSEMANTIC_REF',
   title: siteConfig.projects.aiCommitGen.name,
   githubUrl: siteConfig.projects.aiCommitGen.github,
+  caseStudyHref: '/ai-commit',
   imageSrc: '/images/proof-of-build/AiCommitGen.png',
   imageAlt: 'AI Commit Gen semantic diff terminal engine',
   logs: [

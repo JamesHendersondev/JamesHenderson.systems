@@ -27,7 +27,7 @@ export const siteConfig = {
       id: 'CG-01',
       name: 'AI_COMMIT_GEN',
       github: 'https://github.com/JamesHendersondev/ai-commit-generator',
-      caseStudyHref: 'https://github.com/JamesHendersondev/ai-commit-generator',
+      aseStudyHref: '/ai-commit',
     },
     jamesSystems: {
       id: 'JS-01',
