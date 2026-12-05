@@ -10,6 +10,7 @@ export const AdminOverview = () => {
   const [passkey, setPasskey] = React.useState<string>('');
   const [isAuthenticated, setIsAuthenticated] = React.useState<boolean>(false);
   const [authError, setAuthError] = React.useState<boolean>(false);
+  const [isLoading, setIsLoading] = React.useState<boolean>(false);
 
   React.useEffect(() => {
     const session = sessionStorage.getItem('operator_authenticated');
@@ -18,14 +19,28 @@ export const AdminOverview = () => {
     }
   }, []);
 
-  const handleAuth = (e: React.FormEvent) => {
+  const handleAuth = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (passkey.trim() === 'james_operator_2026' || passkey.trim().length >= 8) {
-      sessionStorage.setItem('operator_authenticated', 'true');
-      setIsAuthenticated(true);
-      setAuthError(false);
-    } else {
+    setIsLoading(true);
+    setAuthError(false);
+
+    try {
+      const response = await fetch('/api/admin/auth', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ passkey }),
+      });
+
+      if (response.ok) {
+        sessionStorage.setItem('operator_authenticated', 'true');
+        setIsAuthenticated(true);
+      } else {
+        setAuthError(true);
+      }
+    } catch {
       setAuthError(true);
+    } finally {
+      setIsLoading(false);
     }
   };
 
@@ -47,17 +62,18 @@ export const AdminOverview = () => {
           </div>
 
           <p className="font-sans text-xs text-text-muted leading-relaxed">
-            Restricted edge terminal. Enter the operator clearance key to access session telemetry
-            and lead records.
+            Restricted edge terminal. Enter the operator clearance key defined in your environment
+            to access session telemetry and lead records.
           </p>
 
           <form onSubmit={handleAuth} className="flex flex-col gap-4">
             <input
               type="password"
               value={passkey}
+              disabled={isLoading}
               placeholder=">_ ENTER_OPERATOR_PASSKEY..."
               onChange={(e) => setPasskey(e.target.value)}
-              className="h-11 w-full rounded-xl border bg-black px-4 font-mono text-xs placeholder:text-text-dim focus:border-primary-signal focus:outline-none focus:ring-1 focus:ring-primary-signal"
+              className="h-11 w-full rounded-xl border bg-black px-4 font-mono text-xs placeholder:text-text-dim focus:border-primary-signal focus:outline-none focus:ring-1 focus:ring-primary-signal disabled:opacity-50"
             />
 
             {authError && (
@@ -66,7 +82,7 @@ export const AdminOverview = () => {
               </span>
             )}
 
-            <Button variant="primary" size="md" className="w-full">
+            <Button variant="primary" size="md" className="w-full" isLoading={isLoading}>
               [ AUTHENTICATE_SESSION ]
             </Button>
           </form>
