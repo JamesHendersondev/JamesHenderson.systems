@@ -123,7 +123,7 @@ const ResourceConnectivityCard = () => {
       </div>
 
       <span className="text-[10px] text-text-dim">
-        SHA256_HASH_AUTH: 8f9a2e1d4c7b8a3f9e2d1c7b8a3f9e2
+        SHA256_HASH_AUTH: 007c9d8388204f30cf3c98925dc5c29d602f17a6ca92e7db9ca5d860f6333739
       </span>
     </StaggerItem>
   );
