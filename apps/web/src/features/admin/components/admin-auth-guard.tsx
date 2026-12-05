@@ -49,7 +49,8 @@ export const AdminAuthGuard = ({ children }: AdminAuthGuardProps) => {
     }
   };
 
-  const handleLogout = () => {
+  const handleLogout = async () => {
+    await fetch('/api/admin/auth', { method: 'DELETE' }).catch(() => undefined);
     sessionStorage.removeItem('operator_authenticated');
     setIsAuthenticated(false);
     setPasskey('');
