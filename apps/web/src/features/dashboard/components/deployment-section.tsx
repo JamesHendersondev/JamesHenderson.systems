@@ -1,9 +1,11 @@
 'use client';
 
+import { CreateContactRequestSchema } from '@acme/contracts';
 import { useTranslations } from 'next-intl';
 import * as React from 'react';
 import { Stagger, StaggerItem } from '@/components/providers/motion-primitives';
-import { HoldButton, SectionHeader } from '@/components/ui';
+import { Button, Input, SectionHeader, StatusBeacon } from '@/components/ui';
+import { siteConfig } from '@/config/site';
 
 interface TelemetryRowProps {
   readonly label: string;
@@ -56,57 +58,123 @@ const SignalOscilloscope = () => (
   </div>
 );
 
-interface TerminalInputProps {
-  readonly label: string;
-  readonly placeholder: string;
-  readonly isTextarea?: boolean;
+interface StatusBannersProps {
+  readonly submissionError: string | null;
+  readonly isSecured: boolean;
+  readonly identifier: string;
+  readonly encryptedPayload: string;
 }
 
-const TerminalInput = ({ label, placeholder, isTextarea = false }: TerminalInputProps) => {
-  const inputId = React.useId();
+const SubmissionStatusBanners = ({
+  submissionError,
+  isSecured,
+  identifier,
+  encryptedPayload,
+}: StatusBannersProps) => {
+  if (submissionError) {
+    return (
+      <div
+        role="alert"
+        className="flex flex-col gap-2 rounded-xl border border-status-error/40 bg-status-error/10 p-4 font-mono text-xs text-status-error"
+      >
+        <div className="flex items-center gap-2 font-bold uppercase">
+          <StatusBeacon variant="error" size="sm" pulse />
+          <span>[ ERROR: TRANSMISSION_FAILED ]</span>
+        </div>
+        <p className="font-sans text-zinc-300">
+          Direct edge transmission timed out. Secure fallback channel:{' '}
+          <a
+            href={`mailto:${siteConfig.links.email}?subject=Transmission%20Fallback:%20${encodeURIComponent(identifier)}&body=${encodeURIComponent(encryptedPayload)}`}
+            className="font-mono text-white underline hover:text-primary-signal"
+          >
+            {siteConfig.links.email}
+          </a>
+        </p>
+      </div>
+    );
+  }
 
-  return (
-    <div className="flex flex-col gap-2 font-mono text-xs">
-      <label htmlFor={inputId} className="text-text-muted">
-        &gt; {label}:
-      </label>
-      {isTextarea ? (
-        <textarea
-          id={inputId}
-          rows={3}
-          placeholder={placeholder}
-          className="w-full resize-none rounded-lg border bg-white/2 p-3 text-sm text-text-high transition-colors focus:border-primary-signal focus:outline-none focus:ring-1 focus:ring-primary-signal"
-        />
-      ) : (
-        <input
-          id={inputId}
-          type="text"
-          placeholder={placeholder}
-          className="h-11 w-full rounded-lg border border-white/10 bg-white/2 px-3.5 text-sm placeholder:text-text-dim transition-colors focus:outline-none focus:ring-1 focus:ring-primary-signal"
-        />
-      )}
-    </div>
-  );
+  if (isSecured) {
+    return (
+      <div
+        role="status"
+        className="flex flex-col gap-2 rounded-xl border border-status-success/40 bg-status-success/10 p-4 font-mono text-xs text-status-success"
+      >
+        <div className="flex items-center gap-2 font-bold uppercase">
+          <StatusBeacon variant="success" size="sm" pulse />
+          <span>[ SECURED ] HANDSHAKE_MUTUAL_CONNECTION_CONFIRMED</span>
+        </div>
+        <p className="font-sans text-zinc-300">
+          Payload encrypted and dispatched to edge ingestion cluster. Transmission verified.
+        </p>
+      </div>
+    );
+  }
+
+  return null;
 };
 
-interface ProtocolStepProps {
-  readonly step: string;
-  readonly title: string;
-  readonly description: string;
-}
-
-const ProtocolStep = ({ step, title, description }: ProtocolStepProps) => (
-  <div className="relative flex flex-1 flex-col gap-1 rounded-xl border border-white/5 bg-white/1 p-4 font-mono">
-    <span className="text-[10px] font-bold text-primary-signal uppercase">{step}</span>
-    <span className="text-xs font-bold text-text-high uppercase">{title}</span>
-    <span className="font-sans text-[11px] leading-tight text-text-muted">{description}</span>
-  </div>
-);
-
 export const DeploymentInitiationSection = () => {
-  const [isSecured, setIsSecured] = React.useState<boolean>(false);
   const t = useTranslations('landing.deployment');
-  const steps = t.raw('steps') as readonly ProtocolStepProps[];
+
+  const [identifier, setIdentifier] = React.useState<string>('');
+  const [returnAddress, setReturnAddress] = React.useState<string>('');
+  const [encryptedPayload, setEncryptedPayload] = React.useState<string>('');
+  const [formErrors, setFormErrors] = React.useState<Record<string, string>>({});
+  const [isSecured, setIsSecured] = React.useState<boolean>(false);
+  const [isSubmitting, setIsSubmitting] = React.useState<boolean>(false);
+  const [submissionError, setSubmissionError] = React.useState<string | null>(null);
+
+  const isFormValid = React.useMemo(() => {
+    return CreateContactRequestSchema.safeParse({
+      identifier,
+      returnAddress,
+      encryptedPayload,
+    }).success;
+  }, [identifier, returnAddress, encryptedPayload]);
+
+  const handleValidation = React.useCallback(() => {
+    const result = CreateContactRequestSchema.safeParse({
+      identifier,
+      returnAddress,
+      encryptedPayload,
+    });
+    if (!result.success) {
+      const fieldErrors: Record<string, string> = {};
+      for (const issue of result.error.issues) {
+        const path = issue.path[0];
+        if (typeof path === 'string') fieldErrors[path] = issue.message;
+      }
+      setFormErrors(fieldErrors);
+      return false;
+    }
+    setFormErrors({});
+    return true;
+  }, [identifier, returnAddress, encryptedPayload]);
+
+  const executeTransmission = React.useCallback(async () => {
+    if (!handleValidation()) return;
+    setIsSubmitting(true);
+    setSubmissionError(null);
+
+    try {
+      const response = await fetch('/v1/contact', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'X-Correlation-ID': crypto.randomUUID(),
+        },
+        body: JSON.stringify({ identifier, returnAddress, encryptedPayload }),
+      });
+
+      if (!response.ok) throw new Error(`HTTP_${response.status}`);
+      setIsSecured(true);
+    } catch {
+      setSubmissionError('TRANSMISSION_REJECTED_OR_TIMEOUT');
+    } finally {
+      setIsSubmitting(false);
+    }
+  }, [identifier, returnAddress, encryptedPayload, handleValidation]);
 
   return (
     <section
@@ -151,47 +219,63 @@ export const DeploymentInitiationSection = () => {
 
             <div className="flex flex-col justify-between gap-8 lg:col-span-7">
               <div className="flex flex-col gap-5">
-                <TerminalInput
+                <Input
                   label={t('form.identifier')}
                   placeholder={t('form.identifierPlaceholder')}
+                  value={identifier}
+                  disabled={isSecured || isSubmitting}
+                  error={formErrors.identifier}
+                  onChange={(e) => setIdentifier(e.target.value)}
                 />
-                <TerminalInput
+                <Input
+                  type="email"
                   label={t('form.returnAddress')}
                   placeholder={t('form.returnAddressPlaceholder')}
+                  value={returnAddress}
+                  disabled={isSecured || isSubmitting}
+                  error={formErrors.returnAddress}
+                  onChange={(e) => setReturnAddress(e.target.value)}
                 />
-                <TerminalInput
-                  label={t('form.payload')}
-                  placeholder={t('form.payloadPlaceholder')}
-                  isTextarea
-                />
+                <div className="flex flex-col gap-1.5 font-mono text-xs">
+                  <label htmlFor="encrypted-payload-landing" className="text-text-muted">
+                    &gt; {t('form.payload')}:
+                  </label>
+                  <textarea
+                    id="encrypted-payload-landing"
+                    rows={3}
+                    value={encryptedPayload}
+                    disabled={isSecured || isSubmitting}
+                    placeholder={t('form.payloadPlaceholder')}
+                    onChange={(e) => setEncryptedPayload(e.target.value)}
+                    className="w-full resize-none rounded-lg border bg-black px-3.5 py-3 text-sm text-text-high transition-colors focus:border-primary-signal focus:outline-none focus:ring-1 focus:ring-primary-signal disabled:cursor-not-allowed disabled:opacity-40"
+                  />
+                </div>
               </div>
+
+              <SubmissionStatusBanners
+                submissionError={submissionError}
+                isSecured={isSecured}
+                identifier={identifier}
+                encryptedPayload={encryptedPayload}
+              />
 
               <div className="pt-2">
-                <HoldButton
-                  onComplete={() => setIsSecured(true)}
-                  holdDurationMs={1500}
-                  primaryLabel={isSecured ? t('form.buttonSecured') : t('form.button')}
-                  subLabel={isSecured ? t('form.buttonSecuredSub') : t('form.buttonSub')}
-                />
+                <Button
+                  type="button"
+                  onClick={executeTransmission}
+                  disabled={!isFormValid || isSecured || isSubmitting}
+                  isLoading={isSubmitting}
+                  variant={isSecured ? 'secondary' : 'primary'}
+                  className="h-14 w-full rounded-xl font-mono text-sm uppercase tracking-wider"
+                >
+                  {isSecured
+                    ? '[ SECURED ] HANDSHAKE_COMPLETED'
+                    : isSubmitting
+                      ? 'TRANSMITTING_PAYLOAD...'
+                      : '[ TRANSMIT_PAYLOAD ]'}
+                </Button>
               </div>
             </div>
-          </div>
-
-          <div className="mt-10 flex flex-col gap-3 border-t border-white/10 pt-8 lg:flex-row lg:items-center">
-            {steps.map((stepItem, idx) => (
-              <React.Fragment key={stepItem.step}>
-                <ProtocolStep
-                  step={stepItem.step}
-                  title={stepItem.title}
-                  description={stepItem.description}
-                />
-                {idx < steps.length - 1 && (
-                  <span className="hidden font-mono text-xs text-primary-signal lg:inline">
-                    &gt;
-                  </span>
-                )}
-              </React.Fragment>
-            ))}
           </div>
         </StaggerItem>
       </Stagger>

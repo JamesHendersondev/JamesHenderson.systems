@@ -7,20 +7,6 @@ import { Stagger } from '@/components/providers/motion-primitives';
 import { AnimatedBorder, Button, Input, StatusBeacon } from '@/components/ui';
 import { siteConfig } from '@/config/site';
 
-interface ProtocolStepProps {
-  readonly step: string;
-  readonly title: string;
-  readonly description: string;
-}
-
-const ProtocolStep = ({ step, title, description }: ProtocolStepProps) => (
-  <div className="relative flex flex-1 flex-col gap-1 rounded-xl border border-white/5 bg-white/1 p-4 font-mono">
-    <span className="text-[10px] font-bold text-primary-signal uppercase">{step}</span>
-    <span className="text-xs font-bold text-text-high uppercase">{title}</span>
-    <span className="font-sans text-[11px] leading-tight text-text-muted">{description}</span>
-  </div>
-);
-
 interface StatusBannersProps {
   readonly submissionError: string | null;
   readonly isSecured: boolean;
@@ -79,7 +65,6 @@ const SubmissionStatusBanners = ({
 
 export const ContactForm = () => {
   const t = useTranslations('landing.deployment');
-  const steps = t.raw('steps') as readonly ProtocolStepProps[];
 
   const [identifier, setIdentifier] = React.useState<string>('');
   const [returnAddress, setReturnAddress] = React.useState<string>('');
@@ -218,26 +203,6 @@ export const ContactForm = () => {
                   ? 'TRANSMITTING_PAYLOAD...'
                   : '[ TRANSMIT_PAYLOAD ]'}
             </Button>
-          </div>
-
-          <div className="flex flex-col gap-3 border-t border-white/10 pt-6 lg:flex-row lg:items-center">
-            {steps.map((stepItem, idx) => (
-              <React.Fragment key={stepItem.step}>
-                <ProtocolStep
-                  step={stepItem.step}
-                  title={stepItem.title}
-                  description={stepItem.description}
-                />
-                {idx < steps.length - 1 && (
-                  <span
-                    aria-hidden="true"
-                    className="hidden font-mono text-xs text-primary-signal lg:inline"
-                  >
-                    &gt;
-                  </span>
-                )}
-              </React.Fragment>
-            ))}
           </div>
         </AnimatedBorder>
       </Stagger>
