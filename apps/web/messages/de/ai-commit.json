@@ -1,0 +1,66 @@
+{
+  "meta": {
+    "title": "AI Commit Gen Fallstudie | Local-First Conventional Commit Engine",
+    "description": "Deterministisches, air-gapped KI-CLI-Werkzeug zur Übersetzung semantischer Git-Diffs in Conventional Commits mittels Ollama und Gemini."
+  },
+  "hero": {
+    "projectId": "PROJEKT_ID: CG-01",
+    "class": "KLASSE: LOCAL_FIRST_CLI",
+    "spec": "SPEZ: 2026_ESM_TSDOWN",
+    "ref": "REF: 1440_960_AICOMMIT_V4",
+    "titleMain": "AI_COMMIT_GEN",
+    "titleSub": "SEMANTISCHE_DIFF_ENGINE",
+    "stackAlignment": "CLI_AUSRICHTUNG",
+    "runtime": "LAUFZEIT: NODE_22_ESM",
+    "models": "INFERENZ: OLLAMA_AIRGAPPED",
+    "cloud": "CLOUD_FALLBACK: GOOGLE_GENAI",
+    "bundler": "BUNDLER: TSDOWN_ESBUILD"
+  },
+  "architecture": {
+    "header": {
+      "title": "AIR_GAPPED_ARCHITEKTUR",
+      "subtitle": "[ DATENSCHUTZ_MANIFEST // NULL_CODE_LEAKS ]"
+    },
+    "cards": {
+      "privacy": {
+        "tag": "SÄULE_01 // LOKAL_AIRGAPPED",
+        "title": "100% PRIVATE OLLAMA-INFERENZ",
+        "desc": "Arbeitet standardmäßig ausschließlich im lokalen Arbeitsspeicher über localhost:11434. Diffs, Variablen und Geschäftslogik berühren niemals externe Netze.",
+        "metric": "DATENRETENTION: 0,00%"
+      },
+      "redact": {
+        "tag": "SÄULE_02 // GEHEIMNIS_SCHUTZ",
+        "title": "SCHLÜSSEL- & TOKEN-BEREINIGUNG",
+        "desc": "Integrierter Regex-Scanner bereinigt AWS-Schlüssel, GitHub-Tokens, Google-API-Schlüssel und private Schlüssel vor der Weitergabe an LLMs.",
+        "metric": "LEAK_VEKTOR: NULL"
+      },
+      "budget": {
+        "tag": "SÄULE_03 // TOKEN_BUDGET",
+        "title": "TOKEN-BEWUSSTER DIFF-KONTEXT",
+        "desc": "Binärdateien werden zu Metadaten-Tokens reduziert, Lockfiles auf 100 Zeilen begrenzt und Zeichenbudgets zur Vermeidung von Überläufen durchgesetzt.",
+        "metric": "BUDGET: 60.000_ZEICHEN"
+      }
+    }
+  },
+  "pipeline": {
+    "header": {
+      "title": "DETERMINISTISCHER_LINTER",
+      "subtitle": "[ CONVENTIONAL_SPEZ // REKURSIONSFREIER_HOOK ]"
+    },
+    "treeLock": {
+      "tag": "SICHERHEIT // INDEX_INTEGRITÄT",
+      "title": "WRITE-TREE-HASH-WÄCHTER",
+      "desc": "Ermittelt git.getWriteTree() vor der Generierung und validiert die Hash-Integrität vor dem Commit. Verhindert Race Conditions durch parallele Änderungen."
+    },
+    "linter": {
+      "tag": "SPEZ // CONVENTIONAL_50_72",
+      "title": "STRIKTER COMMIT-FORMATIERER",
+      "desc": "Erzwingt type(scope): Betreff in Kleinbuchstaben (<= 50 Zeichen), Imperativ, ohne Punkt am Ende, und bricht Beschreibungszeilen bei 72 Zeichen um."
+    },
+    "hook": {
+      "tag": "HOOK // REKURSIONSFREI",
+      "title": "PREPARE-COMMIT-MSG ENGINE",
+      "desc": "Installiert eine saubere Shell-Integration, die rekursive Commit-Schleifen bei Amends oder Merges ausschließt."
+    }
+  }
+}
