@@ -25,7 +25,7 @@ const BiometricHeadshotFrame = () => {
       >
         <Image
           src="/images/james.webp"
-          alt="James Armstrong - Systems Architect"
+          alt="James Henderson - Systems Architect"
           fill
           sizes="(max-width: 768px) 320px, 400px"
           priority
@@ -87,7 +87,7 @@ export const AboutHero = () => {
             <div className="flex flex-wrap items-center gap-3 pt-1">
               <a
                 href={siteConfig.links.resume}
-                download="James_Armstrong_Resume.pdf"
+                download="James_Henderson_Resume.pdf"
                 className="group inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-primary-signal bg-primary-signal/15 px-5 font-mono text-xs font-bold tracking-wider text-white uppercase transition-all duration-150 hover:bg-primary-signal hover:shadow-[0_0_24px_rgba(46,91,255,0.4)] active:scale-95"
               >
                 <Download
@@ -97,7 +97,7 @@ export const AboutHero = () => {
                 <span>[ DOWNLOAD_RESUME ]</span>
               </a>
               <span className="font-mono text-[11px] text-zinc-500">
-                {'// PDF DIRECT_STREAM (332KB)'}
+                {'// PDF DIRECT_STREAM (270.9KB)'}
               </span>
             </div>
           </StaggerItem>

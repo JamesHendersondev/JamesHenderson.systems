@@ -117,7 +117,7 @@ const ResourceConnectivityCard = () => {
           label="03 // DATA_PAYLOAD_EXTRACT"
           href={siteConfig.links.resume}
           statusText="RESUME.PDF"
-          download="James_Armstrong_Resume.pdf"
+          download="James_Henderson_Resume.pdf"
           showArrow={false}
         />
       </div>

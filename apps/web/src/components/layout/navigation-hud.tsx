@@ -268,7 +268,7 @@ export const NavigationHud = () => {
           >
             <a
               href={siteConfig.links.resume}
-              download="James_Armstrong_Resume.pdf"
+              download="James_Henderson_Resume.pdf"
               aria-label="Download Resume PDF"
               className="hidden sm:inline-flex items-center gap-1.5 rounded-xl border border-primary-signal/40 bg-primary-signal/10 px-2.5 py-1.5 font-mono text-[11px] font-bold text-primary-signal uppercase transition-all duration-150 hover:border-primary-signal hover:bg-primary-signal/20 hover:text-white hover:shadow-[0_0_16px_rgba(46,91,255,0.25)] active:scale-95"
             >
@@ -357,7 +357,7 @@ export const NavigationHud = () => {
               <m.div variants={MENU_LINK_VARIANTS} className="border-t border-white/5 pt-1 mt-0.5">
                 <a
                   href={siteConfig.links.resume}
-                  download="James_Armstrong_Resume.pdf"
+                  download="James_Henderson_Resume.pdf"
                   onClick={closeMenu}
                   className="flex items-center justify-center gap-1.5 rounded-xl border border-primary-signal/40 bg-primary-signal/15 px-3 py-2 text-center font-mono text-xs font-bold text-primary-signal uppercase"
                 >
