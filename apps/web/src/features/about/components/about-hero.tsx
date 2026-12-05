@@ -56,7 +56,7 @@ export const AboutHero = () => {
           variant="fade"
           className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 font-mono text-xs text-zinc-500"
         >
-          <span>[ SUBJECT_ID: JAMES_ARMSTRONG ] {'//'} [ STATUS: VERIFIED_ENGINEER ]</span>
+          <span>[ SUBJECT_ID: JAMES_HENDERSON ] {'//'} [ STATUS: VERIFIED_ENGINEER ]</span>
           <StatusBeacon variant="success" size="sm" pulse />
         </StaggerItem>
 

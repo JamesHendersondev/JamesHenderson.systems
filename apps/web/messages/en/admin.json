@@ -13,7 +13,7 @@
   "header": {
     "title": "OPERATOR_COMMAND_TERMINAL",
     "subtitle": "[ LEVEL_01_RESTRICTED_ACCESS // PROTOCOL: ZERO_TRUST ]",
-    "callsign": "OPERATOR: JAMES_ARMSTRONG",
+    "callsign": "OPERATOR: JAMES_HENDERSON",
     "status": "STATUS: AUTHENTICATED_SESSION",
     "nodeLoc": "NODE: CLOUDFLARE_EDGE_LHR"
   },
