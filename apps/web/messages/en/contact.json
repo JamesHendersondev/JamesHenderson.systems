@@ -35,27 +35,5 @@
     "errorFallback": "Direct edge transmission timed out. Secure fallback channel:",
     "successTitle": "HANDSHAKE_SECURED",
     "successDesc": "Payload encrypted and dispatched to edge ingestion cluster. Transmission verified."
-  },
-  "steps": [
-    {
-      "step": "01 // PRESS",
-      "title": "PRESS & HOLD",
-      "description": "Touch and hold to begin authorization"
-    },
-    {
-      "step": "02 // CHARGE",
-      "title": "PROGRESS (1.5S)",
-      "description": "Capacitive blue bar fills to 100%"
-    },
-    {
-      "step": "03 // TRANSMIT",
-      "title": "TRANSMITTING",
-      "description": "Payload is encrypted and dispatched"
-    },
-    {
-      "step": "04 // SECURED",
-      "title": "HANDSHAKE SECURED",
-      "description": "Mutual connection confirmed"
-    }
-  ]
+  }
 }
