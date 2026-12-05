@@ -17,6 +17,7 @@ export const AdminHeader = () => {
         <SectionHeader
           align="left"
           title={t('title')}
+          titleClassName="text-[clamp(1.2rem,4.4vw,2.75rem)] sm:text-5xl lg:text-6xl wrap-anywhere"
           subtitle={t('subtitle')}
           subtitleClassName="text-status-warning font-mono text-[11px] sm:text-xs tracking-wider"
         />

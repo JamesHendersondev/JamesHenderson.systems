@@ -103,7 +103,7 @@ export const AiCommitArchitecture = () => {
       <Stagger trigger="view" className="flex flex-col gap-8 sm:gap-10">
         <SectionHeader
           title={t('header.title')}
-          titleClassName="text-[clamp(1.2rem,5.4vw,2.5rem)] sm:text-6xl wrap-anywhere"
+          titleClassName="text-[clamp(1.15rem,5.2vw,2.5rem)] sm:text-6xl wrap-anywhere"
           subtitle={t('header.subtitle')}
         />
 

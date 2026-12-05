@@ -23,6 +23,7 @@ build/
 .env.*
 !.env.example
 !.env.test
+apps/api/.dev.vars
 
 # Logs & Diagnostics
 logs/
