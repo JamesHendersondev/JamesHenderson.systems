@@ -35,7 +35,7 @@ const nextConfig: NextConfig = {
         source: '/v1/:path*',
         destination:
           process.env.NODE_ENV === 'production'
-            ? 'https://james-systems-api.workers.dev/v1/:path*'
+            ? 'https://james-systems-api.jameshenderson.workers.dev/v1/:path*'
             : 'http://127.0.0.1:8787/v1/:path*',
       },
     ];
