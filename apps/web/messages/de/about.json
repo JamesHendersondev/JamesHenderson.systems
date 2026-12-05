@@ -107,18 +107,18 @@
     },
     "node2": {
       "tag": "KNOTEN: 2",
-      "title": "WEB_DEVELOPMENT_FULL_STACK",
+      "title": "FULL_STACK_WEB_PROGRAMMING",
       "issued": "MAI_2023",
-      "id1": "[ ID: CEoLjjuSUw ]",
-      "id2": "[ ID: FsnzDHzpr9 ]",
+      "id1": "[ ID: CEoLjjuSUw (SERVER-SIDE) ]",
+      "id2": "[ ID: FsnzDHzpr9 (FRONT-END) ]",
       "status": "FULL_STACK_INITIIERT"
     },
     "node3": {
       "tag": "KNOTEN: 3",
-      "title": "PYTHON_PROG_&_WEB_DESIGN",
+      "title": "PYTHON_SYSTEMS_&_WEB_DESIGN",
       "issued": "MAI_2023",
-      "id1": "[ ID: ltEgU7eqYG ]",
-      "id2": "[ ID: NM9fzzZ6zc ]",
+      "id1": "[ ID: ltEgU7eqYG · MGYQrcXudd ]",
+      "id2": "[ ID: NM9fzzZ6zc (WEB_DESIGN) ]",
       "status": "LOGISCHE_BASIS_ETABLIERT"
     }
   }

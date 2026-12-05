@@ -55,12 +55,6 @@ Desktop.ini
 # Local Developer Scratchpad
 .local/
 
-# Web Public Assets (Air-gap personal media and PDFs; track typography and UI vectors)
-apps/web/public/*
-!apps/web/public/fonts/
-!apps/web/public/fonts/**
-!apps/web/public/icon/
-!apps/web/public/icon/**
-!apps/web/public/logo.svg
-apps/web/src/app/favicon.ico
-apps/web/src/app/icon.png
+# Web Public Assets
+!apps/web/public/
+!apps/web/public/**
