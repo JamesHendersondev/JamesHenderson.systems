@@ -7,7 +7,7 @@ test.describe('James.systems Production Surface Audits', () => {
 
     const headers = response?.headers();
     expect(headers?.['x-content-type-options']).toBe('nosniff');
-    expect(headers?.['x-frame-options']).toBe('DENY');
+    expect(headers?.['referrer-policy']).toBe('strict-origin-when-cross-origin');
     expect(headers?.['content-security-policy']).toContain("default-src 'self'");
 
     await expect(page).toHaveTitle(/James Henderson/i);

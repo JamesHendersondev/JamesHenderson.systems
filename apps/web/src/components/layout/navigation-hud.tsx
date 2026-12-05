@@ -258,7 +258,7 @@ export const NavigationHud = () => {
               height={26}
               alt="James logo"
               priority
-              style={{ width: 'auto' }}
+              style={{ width: 'auto', height: 'auto' }}
               className="h-5 w-auto max-w-full object-contain md:h-6"
             />
           </Link>

@@ -5,6 +5,7 @@ import { useTranslations } from 'next-intl';
 import * as React from 'react';
 import { Stagger } from '@/components/providers/motion-primitives';
 import { AnimatedBorder, HoldButton, Input, StatusBeacon } from '@/components/ui';
+import { siteConfig } from '@/config/site';
 
 interface ProtocolStepProps {
   readonly step: string;
@@ -149,10 +150,10 @@ export const ContactForm = () => {
               <p className="font-sans text-zinc-300">
                 Direct edge transmission timed out. Secure fallback channel:{' '}
                 <a
-                  href={`mailto:james@example.com?subject=Transmission%20Fallback:%20${encodeURIComponent(identifier)}&body=${encodeURIComponent(encryptedPayload)}`}
+                  href={`mailto:${siteConfig.links.email}?subject=Transmission%20Fallback:%20${encodeURIComponent(identifier)}&body=${encodeURIComponent(encryptedPayload)}`}
                   className="font-mono text-white underline hover:text-primary-signal"
                 >
-                  james@example.com
+                  {siteConfig.links.email}
                 </a>
               </p>
             </div>

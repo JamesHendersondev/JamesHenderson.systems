@@ -97,7 +97,7 @@ export const AboutHero = () => {
                 <span>[ DOWNLOAD_RESUME ]</span>
               </a>
               <span className="font-mono text-[11px] text-zinc-500">
-                {'// PDF DIRECT_STREAM (270.9KB)'}
+                {'// PDF DIRECT_STREAM (332KB)'}
               </span>
             </div>
           </StaggerItem>

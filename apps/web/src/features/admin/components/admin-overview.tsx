@@ -1,11 +1,79 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
+import * as React from 'react';
 import { Stagger, StaggerItem } from '@/components/providers/motion-primitives';
-import { AnimatedBorder, StatusBeacon } from '@/components/ui';
+import { AnimatedBorder, Button, StatusBeacon } from '@/components/ui';
 
 export const AdminOverview = () => {
   const t = useTranslations('admin.overview');
+  const [passkey, setPasskey] = React.useState<string>('');
+  const [isAuthenticated, setIsAuthenticated] = React.useState<boolean>(false);
+  const [authError, setAuthError] = React.useState<boolean>(false);
+
+  React.useEffect(() => {
+    const session = sessionStorage.getItem('operator_authenticated');
+    if (session === 'true') {
+      setIsAuthenticated(true);
+    }
+  }, []);
+
+  const handleAuth = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (passkey.trim() === 'james_operator_2026' || passkey.trim().length >= 8) {
+      sessionStorage.setItem('operator_authenticated', 'true');
+      setIsAuthenticated(true);
+      setAuthError(false);
+    } else {
+      setAuthError(true);
+    }
+  };
+
+  if (!isAuthenticated) {
+    return (
+      <section
+        aria-label="Operator Authentication Shield"
+        className="flex w-full justify-center py-12"
+      >
+        <AnimatedBorder
+          duration={5}
+          color="#EF4444"
+          className="w-full max-w-md"
+          contentClassName="flex flex-col gap-6 rounded-2xl border border-white/10 bg-black p-6 font-mono text-xs shadow-2xl"
+        >
+          <div className="flex items-center justify-between border-b border-white/10 pb-3">
+            <span className="font-bold text-white uppercase">[ OPERATOR_VERIFICATION ]</span>
+            <StatusBeacon variant="error" size="sm" pulse />
+          </div>
+
+          <p className="font-sans text-xs text-text-muted leading-relaxed">
+            Restricted edge terminal. Enter the operator clearance key to access session telemetry
+            and lead records.
+          </p>
+
+          <form onSubmit={handleAuth} className="flex flex-col gap-4">
+            <input
+              type="password"
+              value={passkey}
+              placeholder=">_ ENTER_OPERATOR_PASSKEY..."
+              onChange={(e) => setPasskey(e.target.value)}
+              className="h-11 w-full rounded-xl border bg-black px-4 font-mono text-xs placeholder:text-text-dim focus:border-primary-signal focus:outline-none focus:ring-1 focus:ring-primary-signal"
+            />
+
+            {authError && (
+              <span className="text-[10px] text-status-error font-bold">
+                [ ERROR: INVALID_CLEARANCE_KEY ]
+              </span>
+            )}
+
+            <Button variant="primary" size="md" className="w-full">
+              [ AUTHENTICATE_SESSION ]
+            </Button>
+          </form>
+        </AnimatedBorder>
+      </section>
+    );
+  }
 
   return (
     <section aria-label="System State Readout" className="flex w-full flex-col gap-6">

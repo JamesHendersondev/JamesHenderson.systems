@@ -13,16 +13,17 @@ export default function proxy(request: NextRequest) {
   response.headers.set('x-nonce', nonce);
 
   response.headers.set('X-Content-Type-Options', 'nosniff');
-  response.headers.set('X-Frame-Options', 'DENY');
   response.headers.set('Referrer-Policy', 'strict-origin-when-cross-origin');
   response.headers.set(
     'Permissions-Policy',
     'camera=(), microphone=(), geolocation=(), payment=()',
   );
 
+  const isDev = process.env.NODE_ENV !== 'production';
+
   const cspDirectives = [
     "default-src 'self' https://*.pages.dev",
-    `script-src 'self' 'nonce-${nonce}' 'strict-dynamic' https:`,
+    `script-src 'self' 'nonce-${nonce}' 'strict-dynamic' https: ${isDev ? "'unsafe-eval'" : ''}`.trim(),
     "style-src 'self' 'unsafe-inline'",
     "img-src 'self' blob: data: https: https://*.pages.dev",
     "font-src 'self' data:",
@@ -30,7 +31,6 @@ export default function proxy(request: NextRequest) {
     "object-src 'none'",
     "base-uri 'self'",
     "form-action 'self'",
-    "frame-ancestors 'none'",
     'upgrade-insecure-requests',
   ];
 
