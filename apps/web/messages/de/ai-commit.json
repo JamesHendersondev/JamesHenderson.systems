@@ -31,7 +31,7 @@
       "redact": {
         "tag": "SÄULE_02 // GEHEIMNIS_SCHUTZ",
         "title": "SCHLÜSSEL- & TOKEN-BEREINIGUNG",
-        "desc": "Integrierter Regex-Scanner bereinigt AWS-Schlüssel, GitHub-Tokens, Google-API-Schlüssel und private Schlüssel vor der Weitergabe an LLMs.",
+        "desc": "Integrierter Regex-Bereinigungs-Scanner bereinigt AWS-Schlüssel, GitHub-Tokens, Google-API-Schlüssel und private Schlüssel vor der Weitergabe an LLMs.",
         "metric": "LEAK_VEKTOR: NULL"
       },
       "budget": {

@@ -31,7 +31,7 @@
       "redact": {
         "tag": "PILLAR_02 // REDACTION_SHIELD",
         "title": "SECRETS & TOKEN STRIPPER",
-        "desc": "Built-in AST scanner scrubs AWS keys, GitHub tokens, Google API keys, private keys, and env assignments before model submission.",
+        "desc": "Built-in regex redaction engine scrubs AWS keys, GitHub tokens, Google API keys, private keys, and env assignments before model submission.",
         "metric": "LEAK_VECTOR: ZERO"
       },
       "budget": {
