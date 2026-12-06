@@ -74,11 +74,11 @@ const NavLinkItem = ({ href, label, active, onNavigate }: NavLinkItemProps) => (
     href={href}
     aria-current={active ? 'page' : undefined}
     onClick={onNavigate}
-    className={`relative flex min-w-20 items-center justify-center rounded-xl px-2.5 py-2 text-center font-mono text-xs font-extrabold uppercase tracking-tight transition-colors duration-200 sm:min-w-22 md:min-w-24 ${
+    className={`relative flex shrink-0 items-center justify-center rounded-xl px-2.5 py-2 text-center font-mono text-xs font-extrabold uppercase tracking-tight whitespace-nowrap transition-colors duration-200 lg:min-w-22 xl:min-w-24 ${
       active ? 'bg-white/6 text-white' : 'text-zinc-400 hover:bg-white/3 hover:text-white'
     }`}
   >
-    <span className="truncate">{label}</span>
+    <span>{label}</span>
     {active && (
       <span
         aria-hidden="true"
@@ -120,19 +120,19 @@ const LanguageDropdown = () => {
   }, [isOpen]);
 
   return (
-    <div ref={dropdownRef} className="relative">
+    <div ref={dropdownRef} className="relative shrink-0">
       <button
         type="button"
         onClick={() => setIsOpen((prev) => !prev)}
         aria-expanded={isOpen}
         aria-haspopup="true"
-        className="flex h-9 min-w-20 items-center justify-center gap-1.5 rounded-xl border border-white/10 bg-white/4 px-2.5 font-mono text-xs text-text-high transition-all hover:border-white/20 active:scale-95 md:h-10"
+        className="flex h-9 min-w-16 items-center justify-center gap-1.5 rounded-xl border border-white/10 bg-white/4 px-2 font-mono text-xs text-text-high transition-all hover:border-white/20 active:scale-95 sm:min-w-20 sm:px-2.5 md:h-10"
       >
         <span className="text-sm leading-none">{locale === 'de' ? '🇩🇪' : '🌐'}</span>
         <span className="font-bold uppercase tracking-wider">{locale}</span>
         <ChevronDown
           aria-hidden="true"
-          className={`size-3 text-text-dim transition-transform duration-200 ${
+          className={`size-3 shrink-0 text-text-dim transition-transform duration-200 ${
             isOpen ? 'rotate-180 text-white' : ''
           }`}
         />
@@ -243,14 +243,14 @@ export const NavigationHud = () => {
   return (
     <header
       ref={headerRef}
-      className="fixed inset-x-0 top-4 z-50 flex justify-center px-4 md:top-6"
+      className="fixed inset-x-0 top-4 z-50 flex justify-center px-3 sm:px-4 md:top-6"
     >
-      <div className="flex flex-col items-center gap-2 md:flex-row md:gap-4 lg:gap-6">
-        <div className="flex items-center gap-2 md:contents">
+      <div className="flex max-w-full flex-col items-center gap-2 md:flex-row md:gap-2.5 lg:gap-4 xl:gap-6">
+        <div className="flex max-w-full items-center gap-1.5 sm:gap-2 md:contents">
           <Link
             href="/"
             aria-label={`${siteConfig.name} Home`}
-            className={`${PILL} flex h-11 w-24 items-center justify-center px-3 hover:border-primary-signal/40 md:order-1 md:h-14 md:w-32`}
+            className={`${PILL} flex h-11 w-20 shrink-0 items-center justify-center px-2.5 hover:border-primary-signal/40 sm:w-24 sm:px-3 md:order-1 md:h-14 md:w-24 lg:w-28 xl:w-32`}
           >
             <Image
               src="/logo.png"
@@ -259,20 +259,20 @@ export const NavigationHud = () => {
               alt="James logo"
               priority
               style={{ width: 'auto' }}
-              className="h-5 max-w-full object-contain md:h-6"
+              className="h-4.5 max-w-full object-contain sm:h-5 md:h-6"
             />
           </Link>
 
           <div
-            className={`${PILL} flex h-11 items-center gap-2.5 px-3 md:order-3 md:h-14 md:gap-3.5 md:px-4`}
+            className={`${PILL} flex h-11 shrink-0 items-center gap-2 px-2.5 sm:gap-2.5 sm:px-3 md:order-3 md:h-14 md:gap-2 lg:gap-3.5 md:px-3 lg:px-4`}
           >
             <a
               href={siteConfig.links.resume}
               download="James_Henderson_Resume.pdf"
               aria-label={t('downloadResume')}
-              className="hidden sm:inline-flex items-center gap-1.5 rounded-xl border border-primary-signal/40 bg-primary-signal/10 px-2.5 py-1.5 font-mono text-xs font-bold text-primary-signal uppercase transition-all duration-150 hover:border-primary-signal hover:bg-primary-signal/20 hover:text-white hover:shadow-[0_0_16px_rgba(77,115,255,0.25)] active:scale-95"
+              className="hidden sm:inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-primary-signal/40 bg-primary-signal/10 px-2 py-1.5 font-mono text-xs font-bold text-primary-signal uppercase whitespace-nowrap transition-all duration-150 hover:border-primary-signal hover:bg-primary-signal/20 hover:text-white hover:shadow-[0_0_16px_rgba(77,115,255,0.25)] active:scale-95 lg:px-2.5"
             >
-              <Download aria-hidden="true" className="size-3" />
+              <Download aria-hidden="true" className="size-3 shrink-0" />
               <span>{t('resume')}</span>
             </a>
 
@@ -281,9 +281,16 @@ export const NavigationHud = () => {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="LinkedIn Profile"
-              className="flex items-center text-primary-signal transition-transform duration-150 hover:scale-110 active:scale-95"
+              className="flex size-5 shrink-0 items-center justify-center text-primary-signal transition-transform duration-150 hover:scale-110 active:scale-95"
             >
-              <Image src="/icon/Linkedin.svg" width={18} height={18} alt="LinkedIn icon" priority />
+              <Image
+                src="/icon/Linkedin.svg"
+                width={18}
+                height={18}
+                alt="LinkedIn icon"
+                priority
+                className="size-4.5 shrink-0"
+              />
             </a>
 
             <a
@@ -291,9 +298,16 @@ export const NavigationHud = () => {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="GitHub Profile"
-              className="flex items-center text-zinc-300 transition-all duration-150 hover:scale-110 hover:text-white active:scale-95"
+              className="flex size-5 shrink-0 items-center justify-center text-zinc-300 transition-all duration-150 hover:scale-110 hover:text-white active:scale-95"
             >
-              <Image src="/icon/Github.svg" width={18} height={18} alt="GitHub icon" priority />
+              <Image
+                src="/icon/Github.svg"
+                width={18}
+                height={18}
+                alt="GitHub icon"
+                priority
+                className="size-4.5 shrink-0"
+              />
             </a>
 
             <LanguageDropdown />
@@ -305,7 +319,7 @@ export const NavigationHud = () => {
             aria-expanded={open}
             aria-controls="primary-nav"
             aria-label={open ? 'Collapse navigation menu' : 'Expand navigation menu'}
-            className={`${PILL} flex size-11 items-center justify-center text-primary-signal transition-transform duration-150 active:scale-95 md:hidden ${
+            className={`${PILL} flex size-11 shrink-0 items-center justify-center text-primary-signal transition-transform duration-150 active:scale-95 md:hidden ${
               open ? 'border-primary-signal/30' : ''
             }`}
           >
@@ -318,7 +332,7 @@ export const NavigationHud = () => {
 
         <nav
           aria-label="Primary Navigation"
-          className={`${PILL} hidden items-center gap-1 p-1.5 md:order-2 md:flex md:h-14 md:gap-2 md:px-3 md:py-0`}
+          className={`${PILL} hidden shrink-0 items-center gap-0.5 p-1.5 md:order-2 md:flex md:h-14 lg:gap-1.5 lg:px-3 md:py-0`}
         >
           {navLinks.map((link) => (
             <NavLinkItem
@@ -341,7 +355,7 @@ export const NavigationHud = () => {
               initial="closed"
               animate="open"
               exit="closed"
-              className={`${PILL} flex origin-top flex-col items-stretch gap-1 p-2 md:hidden`}
+              className={`${PILL} flex w-full origin-top flex-col items-stretch gap-1 p-2 md:hidden`}
             >
               {navLinks.map((link) => (
                 <m.div key={link.href} variants={MENU_LINK_VARIANTS}>

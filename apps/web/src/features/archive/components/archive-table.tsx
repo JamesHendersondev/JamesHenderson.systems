@@ -3,7 +3,7 @@
 import type { SystemLog } from '@acme/contracts';
 import { useTranslations } from 'next-intl';
 import { Stagger, StaggerItem } from '@/components/providers/motion-primitives';
-import { AnimatedBorder } from '@/components/ui';
+import { AnimatedBorder, BreakableHeading } from '@/components/ui';
 import { Link } from '@/i18n/navigation';
 
 interface ArchiveTableProps {
@@ -37,7 +37,7 @@ export const ArchiveTable = ({ logs }: ArchiveTableProps) => {
     >
       <Stagger trigger="view" className="flex flex-col gap-4">
         {logs.map((log) => (
-          <StaggerItem key={log.id} variant="rise">
+          <StaggerItem key={log.id} variant="rise" className="min-w-0">
             <Link
               href={`/archive/${log.slug}`}
               className="group block w-full focus-visible:outline-none"
@@ -62,14 +62,14 @@ export const ArchiveTable = ({ logs }: ArchiveTableProps) => {
 
                 <div className="flex flex-col gap-2">
                   <h3 className="font-clash text-lg sm:text-2xl font-bold uppercase tracking-tight text-white transition-colors group-hover:text-primary-signal wrap-anywhere">
-                    {log.title}
+                    <BreakableHeading text={log.title} />
                   </h3>
                   <p className="font-sans text-xs leading-relaxed text-zinc-300 sm:text-sm">
                     {log.summary}
                   </p>
                 </div>
 
-                <div className="flex items-center justify-between border-t border-white/5 pt-3 font-mono text-xs text-zinc-400 group-hover:text-zinc-200">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/5 pt-3 font-mono text-xs text-zinc-400 group-hover:text-zinc-200">
                   <span>{t('readPostMortem')}</span>
                   <span className="transition-transform group-hover:translate-x-1">→</span>
                 </div>

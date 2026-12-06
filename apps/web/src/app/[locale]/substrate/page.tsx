@@ -31,8 +31,8 @@ const SubstratePage = async ({ params }: { params: Promise<{ locale: string }> }
 
   return (
     <NextIntlClientProvider locale={locale} messages={messages}>
-      <main className="relative flex min-h-dvh w-full flex-col items-center bg-black px-4 pt-24 pb-20 text-white sm:pt-28 md:pt-32 lg:px-8">
-        <div className="mx-auto flex w-full max-w-7xl flex-col gap-16 sm:gap-24">
+      <main className="relative flex min-h-dvh w-full flex-col items-center overflow-x-clip bg-black px-4 pt-24 pb-20 text-white sm:pt-28 md:pt-32 lg:px-8">
+        <div className="mx-auto flex w-full min-w-0 max-w-7xl flex-col gap-16 sm:gap-24">
           <SubstrateHero />
           <SubstrateThesis />
           <SubstrateDesignSystem />

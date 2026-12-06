@@ -37,9 +37,11 @@
   }
   html,
   body {
+    position: relative;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip;
     background-color: #000000;
     color: var(--color-text-high);
-    overflow-x: hidden;
-    max-width: 100vw;
   }
 }

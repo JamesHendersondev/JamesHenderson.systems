@@ -10,7 +10,7 @@ const DependencyCruiserCard = () => (
     whileHover={{ rotate: 1, scale: 1.01 }}
     transition={{ duration: 0.2, ease: MOTION_EASE }}
     aria-hidden="true"
-    className="pointer-events-none absolute right-4 top-4 z-0 hidden w-full max-w-2xl select-none rotate-3 rounded-2xl border border-white/5 bg-zinc-950/80 p-6 font-mono text-xs leading-relaxed text-zinc-400 shadow-2xl backdrop-blur-sm lg:block"
+    className="pointer-events-none absolute right-4 top-4 z-0 hidden w-full max-w-2xl select-none rotate-3 rounded-2xl border border-white/5 bg-black/95 p-6 font-mono text-xs leading-relaxed text-zinc-400 shadow-2xl backdrop-blur-sm lg:block"
   >
     <div className="mb-4 flex items-center justify-between border-b border-white/5 pb-2 text-zinc-400">
       <span className="text-primary-signal font-semibold">dependency-cruiser.js</span>
@@ -41,13 +41,13 @@ const DependencyCruiserCard = () => (
 );
 
 const TokenServiceCard = () => (
-  <StaggerItem variant="rise" className="relative z-10 w-full max-w-xl">
+  <StaggerItem variant="rise" className="relative z-10 w-full min-w-0 max-w-xl">
     <m.div
       whileHover={{ y: -4 }}
       transition={{ duration: 0.2, ease: MOTION_EASE }}
-      className="w-full rounded-2xl border border-white/10 bg-black/95 p-4 sm:p-7 font-mono text-xs shadow-2xl"
+      className="w-full min-w-0 rounded-2xl border border-white/10 bg-black/95 p-4 sm:p-7 font-mono text-xs shadow-2xl"
     >
-      <div className="mb-4 flex items-center justify-between border-b border-white/10 pb-3">
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3">
         <span className="font-semibold text-primary-signal">token.service.ts</span>
         <span className="text-xs text-zinc-400">[ ED25519_PUBLIC ]</span>
       </div>
@@ -55,21 +55,20 @@ const TokenServiceCard = () => (
       <pre className="overflow-x-auto text-xs leading-relaxed text-zinc-300">
         <span className="text-zinc-400">
           {`/**
- * AXIOM_CRYPTO_CORE // TOKEN_VERIFICATION
- * PROTOCOL: PASETO_V4_PUBLIC (Ed25519)
+ * AXIOM_CRYPTO_CORE // PASETO_V4_PUBLIC
  */`}
         </span>
         {'\n'}
         <span className="text-primary-signal">async verifyToken</span>
-        {'(token: string): '}
+        {'(\n  token: string,\n): '}
         <span className="text-sky-400">{'Promise<UserPayload>'}</span>
         {' {\n  const payload = await '}
         <span className="text-sky-400">V4.verify</span>
         {
-          '(token, this.publicKey, {\n    issuer: this.issuer,\n    audience: this.audience,\n    clockTolerance: '
+          '(\n    token,\n    this.publicKey,\n    {\n      issuer: this.issuer,\n      audience: this.audience,\n      clockTolerance: '
         }
         <span className="text-status-success">&apos;1m&apos;</span>
-        {',\n  });\n\n  // Runtime schema validation enforces zero any tolerance\n  return '}
+        {',\n    },\n  );\n\n  // Enforce strict runtime validation\n  return '}
         <span className="text-primary-signal">UserPayloadSchema.parse</span>
         {'(payload);\n}'}
       </pre>
@@ -84,12 +83,12 @@ const FloatingAuditBadge = () => {
   return (
     <StaggerItem
       variant="fade"
-      className="relative z-20 -mt-4 sm:-mt-6 lg:absolute lg:right-48 lg:top-12 lg:mt-0"
+      className="relative z-20 mt-4 w-full lg:w-auto lg:absolute lg:right-16 xl:right-36 lg:top-12 lg:mt-0"
     >
       <m.div
         whileHover={{ scale: 1.02 }}
         transition={{ duration: 0.2, ease: MOTION_EASE }}
-        className="rounded-xl border border-white/10 bg-black/90 p-4 font-mono text-xs text-white shadow-[0_0_24px_rgba(0,0,0,0.9)] backdrop-blur-md"
+        className="rounded-xl border border-white/10 bg-black/95 p-4 font-mono text-xs text-white shadow-[0_0_24px_rgba(0,0,0,0.9)] backdrop-blur-md"
       >
         <div className="mb-2 font-bold text-primary-signal uppercase">[ {t('auditTitle')} ]</div>
         <div className="flex flex-col gap-1 text-xs text-zinc-300">
@@ -114,7 +113,7 @@ export const AxiomSecuritySection = () => {
       <Stagger trigger="view" className="flex flex-col gap-8">
         <SectionHeader title={t('header.title')} subtitle={t('header.subtitle')} />
 
-        <div className="relative mx-auto flex min-h-120 sm:min-h-145 w-full max-w-6xl flex-col items-start justify-center rounded-3xl p-3 sm:p-8 lg:flex-row lg:items-center lg:justify-start">
+        <div className="relative mx-auto flex min-h-120 sm:min-h-145 w-full max-w-6xl flex-col items-start justify-center rounded-3xl p-2 sm:p-8 lg:flex-row lg:items-center lg:justify-start">
           <DependencyCruiserCard />
           <TokenServiceCard />
           <FloatingAuditBadge />

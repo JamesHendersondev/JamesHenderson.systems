@@ -5,7 +5,7 @@ import { ArrowUpRight, Clock, Globe, MapPin, ShieldCheck } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import * as React from 'react';
 import { Stagger, StaggerItem } from '@/components/providers/motion-primitives';
-import { Button, Input, SectionHeader, StatusBeacon } from '@/components/ui';
+import { BreakableHeading, Button, Input, SectionHeader, StatusBeacon } from '@/components/ui';
 import { siteConfig } from '@/config/site';
 
 interface StatusBannersProps {
@@ -22,7 +22,7 @@ const SubmissionStatusBanners = ({ submissionError, isSecured }: StatusBannersPr
         role="alert"
         className="flex flex-col gap-2 rounded-xl border border-status-error/40 bg-status-error/10 p-4 font-mono text-xs text-status-error"
       >
-        <div className="flex items-center gap-2 font-bold uppercase">
+        <div className="flex items-center gap-2.5 font-bold uppercase">
           <StatusBeacon variant="error" size="sm" pulse />
           <span>{t('errorTitle')}</span>
         </div>
@@ -47,7 +47,7 @@ const SubmissionStatusBanners = ({ submissionError, isSecured }: StatusBannersPr
         role="status"
         className="flex flex-col gap-2 rounded-xl border border-status-success/40 bg-status-success/10 p-4 font-mono text-xs text-status-success"
       >
-        <div className="flex items-center gap-2 font-bold uppercase">
+        <div className="flex items-center gap-2.5 font-bold uppercase">
           <StatusBeacon variant="success" size="sm" pulse />
           <span>{t('successTitle')}</span>
         </div>
@@ -63,69 +63,71 @@ const DirectChannelPanel = () => {
   const t = useTranslations('landing.deployment');
 
   return (
-    <div className="flex flex-col justify-between gap-6 border-b border-white/10 pb-8 font-mono text-xs lg:border-b-0 lg:border-r lg:pb-0 lg:pr-10">
+    <div className="flex min-w-0 flex-col justify-between gap-6 border-b border-white/10 pb-8 font-mono text-xs lg:border-b-0 lg:border-r lg:pb-0 lg:pr-10">
       <div className="flex flex-col gap-4">
-        <div className="flex items-center justify-between border-b border-white/5 pb-2">
-          <span className="font-bold text-white uppercase">{t('channelTitle')}</span>
-          <span className="flex items-center gap-1.5 text-status-success font-semibold">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/5 pb-2">
+          <span className="min-w-0 font-bold text-white uppercase wrap-anywhere">
+            <BreakableHeading text={t('channelTitle')} />
+          </span>
+          <span className="flex shrink-0 items-center gap-2.5 text-status-success font-semibold">
             <StatusBeacon variant="success" size="sm" pulse />
             {t('statusOnline')}
           </span>
         </div>
 
         <div className="flex flex-col gap-3">
-          <div className="flex items-center justify-between gap-2">
+          <div className="flex flex-col items-start gap-1 sm:flex-row sm:items-center sm:justify-between sm:gap-2">
             <span className="flex items-center gap-2 text-text-muted">
-              <Globe aria-hidden="true" className="size-3.5 text-primary-signal" />
+              <Globe aria-hidden="true" className="size-3.5 shrink-0 text-primary-signal" />
               <span>LINKEDIN</span>
             </span>
             <span
               aria-hidden="true"
-              className="mx-2 h-px flex-1 border-b border-dotted border-zinc-700"
+              className="mx-2 hidden h-px flex-1 border-b border-dotted border-zinc-700 sm:block"
             />
             <a
               href={siteConfig.links.linkedin}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 text-primary-signal hover:underline"
+              className="inline-flex min-w-0 items-center gap-1 text-primary-signal hover:underline wrap-anywhere"
             >
               <span>in/jameshendersondev</span>
-              <ArrowUpRight aria-hidden="true" className="size-3" />
+              <ArrowUpRight aria-hidden="true" className="size-3 shrink-0" />
             </a>
           </div>
 
-          <div className="flex items-center justify-between gap-2">
+          <div className="flex flex-col items-start gap-1 sm:flex-row sm:items-center sm:justify-between sm:gap-2">
             <span className="flex items-center gap-2 text-text-muted">
-              <Clock aria-hidden="true" className="size-3.5 text-zinc-400" />
+              <Clock aria-hidden="true" className="size-3.5 shrink-0 text-zinc-400" />
               <span>{t('slaLabel')}</span>
             </span>
             <span
               aria-hidden="true"
-              className="mx-2 h-px flex-1 border-b border-dotted border-zinc-700"
+              className="mx-2 hidden h-px flex-1 border-b border-dotted border-zinc-700 sm:block"
             />
             <span className="text-text-high">{t('slaValue')}</span>
           </div>
 
-          <div className="flex items-center justify-between gap-2">
+          <div className="flex flex-col items-start gap-1 sm:flex-row sm:items-center sm:justify-between sm:gap-2">
             <span className="flex items-center gap-2 text-text-muted">
-              <MapPin aria-hidden="true" className="size-3.5 text-zinc-400" />
+              <MapPin aria-hidden="true" className="size-3.5 shrink-0 text-zinc-400" />
               <span>{t('tzLabel')}</span>
             </span>
             <span
               aria-hidden="true"
-              className="mx-2 h-px flex-1 border-b border-dotted border-zinc-700"
+              className="mx-2 hidden h-px flex-1 border-b border-dotted border-zinc-700 sm:block"
             />
             <span className="text-text-high">{siteConfig.timezoneLabel}</span>
           </div>
 
-          <div className="flex items-center justify-between gap-2">
+          <div className="flex flex-col items-start gap-1 sm:flex-row sm:items-center sm:justify-between sm:gap-2">
             <span className="flex items-center gap-2 text-text-muted">
-              <ShieldCheck aria-hidden="true" className="size-3.5 text-status-success" />
+              <ShieldCheck aria-hidden="true" className="size-3.5 shrink-0 text-status-success" />
               <span>{t('retentionLabel')}</span>
             </span>
             <span
               aria-hidden="true"
-              className="mx-2 h-px flex-1 border-b border-dotted border-zinc-700"
+              className="mx-2 hidden h-px flex-1 border-b border-dotted border-zinc-700 sm:block"
             />
             <span className="text-status-success font-bold">{t('retentionValue')}</span>
           </div>
@@ -211,7 +213,7 @@ export const DeploymentInitiationSection = () => {
         <SectionHeader
           align="center"
           title={t('header.title')}
-          titleClassName="text-[clamp(1.35rem,6.2vw,4.5rem)] leading-none tracking-tight"
+          titleClassName="text-[clamp(1.25rem,5.2vw,4.25rem)] leading-tight tracking-tight"
           subtitle={t('header.subtitle')}
           subtitleClassName="text-text-dim font-mono"
         />
@@ -221,11 +223,11 @@ export const DeploymentInitiationSection = () => {
           className="rounded-3xl border border-white/10 bg-black p-6 sm:p-10 lg:p-12 shadow-2xl"
         >
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-14">
-            <div className="lg:col-span-5">
+            <div className="min-w-0 lg:col-span-5">
               <DirectChannelPanel />
             </div>
 
-            <div className="flex flex-col justify-between gap-6 lg:col-span-7">
+            <div className="flex min-w-0 flex-col justify-between gap-6 lg:col-span-7">
               <div className="flex flex-col gap-5">
                 <Input
                   label={t('form.identifier')}

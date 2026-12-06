@@ -165,8 +165,8 @@ const CardHeaderRow = ({
   const t = useTranslations('landing.proofOfBuild');
 
   return (
-    <div className="flex items-center justify-between">
-      <div className="flex items-center gap-3">
+    <div className="flex flex-wrap items-center justify-between gap-2">
+      <div className="flex flex-wrap items-center gap-2 sm:gap-3">
         <span className="font-mono text-xs font-bold text-text-high uppercase">
           [ PROJECT_ID: {id} ]
         </span>
@@ -185,7 +185,7 @@ const CardHeaderRow = ({
         target="_blank"
         rel="noopener noreferrer"
         aria-label="View Project Source Code on GitHub"
-        className="relative z-20 flex size-8 items-center justify-center rounded-lg border border-border-subtle bg-black text-text-muted transition-all duration-150 hover:scale-110 hover:border-primary-signal hover:text-white active:scale-95"
+        className="relative z-20 flex size-8 shrink-0 items-center justify-center rounded-lg border border-border-subtle bg-black text-text-muted transition-all duration-150 hover:scale-110 hover:border-primary-signal hover:text-white active:scale-95"
       >
         <Image src="/icon/Github.svg" width={18} height={18} alt="GitHub icon" priority />
       </a>
@@ -253,18 +253,18 @@ const ProjectCard = ({
           className="w-full"
           contentClassName="relative flex flex-col justify-between gap-6 overflow-hidden rounded-2xl border border-white/10 bg-black p-5 sm:p-8 xl:p-10 lg:flex-row lg:items-center shadow-[inset_0px_1px_0px_0px_rgba(255,255,255,0.1)] transition-colors group-hover:border-primary-signal/40"
         >
-          <div className="flex w-full flex-col justify-between gap-5 lg:w-[52%]">
+          <div className="flex w-full min-w-0 flex-col justify-between gap-5 lg:w-[52%]">
             <CardHeaderRow
               id={project.id}
               githubUrl={project.githubUrl}
               caseStudyHref={project.caseStudyHref}
             />
             <div className="inline-flex items-center gap-2 text-text-high transition-colors group-hover:text-primary-signal">
-              <h3 className="font-clash text-3xl font-bold tracking-wide uppercase sm:text-4xl md:text-5xl">
+              <h3 className="font-clash text-3xl font-bold tracking-wide uppercase sm:text-4xl md:text-5xl wrap-anywhere">
                 {title}
               </h3>
               {project.caseStudyHref && project.caseStudyHref !== '#' && (
-                <span className="text-primary-signal text-2xl transition-transform group-hover:translate-x-1 group-hover:-translate-y-0.5">
+                <span className="shrink-0 text-primary-signal text-2xl transition-transform group-hover:translate-x-1 group-hover:-translate-y-0.5">
                   ↗
                 </span>
               )}

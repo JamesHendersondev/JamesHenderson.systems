@@ -33,7 +33,7 @@ const HeroMobileHeader = () => {
   return (
     <StaggerItem
       variant="fade"
-      className="flex flex-col gap-1.5 border-b border-white/10 pb-5 lg:hidden"
+      className="flex min-w-0 flex-col gap-1.5 border-b border-white/10 pb-5 lg:hidden"
     >
       <CharacterMorph
         texts={NAME_MORPH_TEXTS}
@@ -61,7 +61,10 @@ export const HeroSection = () => {
     >
       <HeroBackground />
 
-      <Stagger trigger="mount" className="relative z-10 flex flex-col gap-6 max-w-3xl">
+      <Stagger
+        trigger="mount"
+        className="relative z-10 flex w-full min-w-0 max-w-4xl flex-col gap-6"
+      >
         <HeroMobileHeader />
 
         <div className="hidden lg:flex items-center gap-3 font-mono text-xs text-text-muted">
@@ -73,25 +76,34 @@ export const HeroSection = () => {
           <span className="text-primary-signal font-semibold">{siteConfig.location}</span>
         </div>
 
-        <h1 className="flex select-none flex-col items-start font-clash text-[clamp(1.4rem,6vw,2.5rem)] uppercase sm:text-4xl md:text-5xl lg:text-6xl leading-tight">
-          <StaggerItem variant="slide" className="whitespace-nowrap font-extrabold text-text-high">
+        <h1 className="flex min-w-0 max-w-full select-none flex-col items-start font-clash text-[clamp(1.3rem,5.2vw,2.5rem)] uppercase sm:text-4xl md:text-5xl lg:text-[3.5rem] xl:text-6xl leading-tight">
+          <StaggerItem
+            variant="slide"
+            className="min-w-0 max-w-full font-extrabold text-text-high wrap-break-word"
+          >
             {headline[0]}
           </StaggerItem>
           <span className="sr-only"> </span>
-          <StaggerItem variant="slide" className="whitespace-nowrap font-extralight">
-            <ShinyText color="#9a9aa5" shineColor="#ffffff" speed={3} delay={2.5}>
+          <StaggerItem
+            variant="slide"
+            className="min-w-0 max-w-full font-extralight wrap-break-word"
+          >
+            <ShinyText color="#a1a1aa" shineColor="#ffffff" speed={3} delay={2.5}>
               {headline[1]}
             </ShinyText>
           </StaggerItem>
           <span className="sr-only"> </span>
-          <StaggerItem variant="slide" className="whitespace-nowrap font-extrabold text-text-high">
+          <StaggerItem
+            variant="slide"
+            className="min-w-0 max-w-full font-extrabold text-text-high wrap-break-word"
+          >
             <HighlightText variant="underline" color="#4d73ff" delay={0.9} duration={0.9}>
               {headline[2]}
             </HighlightText>
           </StaggerItem>
         </h1>
 
-        <StaggerItem variant="fade">
+        <StaggerItem variant="fade" className="min-w-0">
           <p className="max-w-xl font-sans text-sm leading-relaxed text-text-muted sm:text-base">
             {t('description')}
           </p>
@@ -100,15 +112,15 @@ export const HeroSection = () => {
         <StaggerItem variant="rise" className="flex flex-wrap items-center gap-3 pt-2">
           <Link
             href="/#proof-of-build"
-            className="inline-flex h-11 items-center justify-center rounded-xl bg-primary-signal px-6 font-mono text-xs font-bold text-white uppercase tracking-wider transition-all duration-150 hover:bg-primary-hover hover:shadow-[0_0_20px_rgba(77,115,255,0.4)] active:scale-95"
+            className="inline-flex h-11 items-center justify-center rounded-xl border border-white/30 bg-black px-6 font-mono text-xs font-bold text-white uppercase tracking-wider shadow-[inset_0_1px_0_0_rgba(255,255,255,0.2)] transition-all duration-150 hover:border-white hover:bg-white/6 hover:shadow-[0_0_24px_rgba(255,255,255,0.12)] active:scale-95"
           >
-            [ EXPLORE BUILDS ]
+            {t('ctaExplore')}
           </Link>
           <Link
             href="/contact"
-            className="inline-flex h-11 items-center justify-center rounded-xl border border-white/10 bg-white/5 px-6 font-mono text-xs font-bold text-zinc-200 uppercase tracking-wider transition-all duration-150 hover:border-white/20 hover:bg-white/10 hover:text-white active:scale-95"
+            className="inline-flex h-11 items-center justify-center rounded-xl border border-white/12 bg-black/60 px-6 font-mono text-xs font-bold text-zinc-300 uppercase tracking-wider transition-all duration-150 hover:border-white/35 hover:bg-white/5 hover:text-white active:scale-95"
           >
-            [ GET IN TOUCH ]
+            {t('ctaContact')}
           </Link>
         </StaggerItem>
       </Stagger>

@@ -88,12 +88,12 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
           <p
             id={errorId}
             role="alert"
-            className="text-[11px] font-medium tracking-tight text-status-error"
+            className="text-xs font-medium tracking-tight text-status-error"
           >
             [ ERROR: {error.toUpperCase()} ]
           </p>
         ) : helperText ? (
-          <p id={helperId} className="text-[11px] tracking-tight text-text-dim">
+          <p id={helperId} className="text-xs tracking-tight text-text-dim">
             {helperText}
           </p>
         ) : null}

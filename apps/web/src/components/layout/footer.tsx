@@ -2,6 +2,7 @@
 
 import { useTranslations } from 'next-intl';
 import { Stagger, StaggerItem } from '@/components/providers/motion-primitives';
+import { BreakableHeading } from '@/components/ui';
 import { siteConfig } from '@/config/site';
 import { Link, usePathname } from '@/i18n/navigation';
 
@@ -67,19 +68,21 @@ export const Footer = () => {
 
               <dl className="flex flex-col gap-2.5 text-xs tracking-wide md:text-sm">
                 <div className="flex flex-col gap-0.5 sm:flex-row sm:gap-2">
-                  <dt className="text-text-muted">{t('edgeRoutingLabel')}</dt>
-                  <dd className="break-all text-text-high">{siteConfig.systemMetadata.routing}</dd>
+                  <dt className="shrink-0 text-text-muted">{t('edgeRoutingLabel')}</dt>
+                  <dd className="min-w-0 wrap-break-word text-text-high">
+                    <BreakableHeading text={siteConfig.systemMetadata.routing} />
+                  </dd>
                 </div>
                 <div className="flex flex-col gap-0.5 sm:flex-row sm:gap-2">
-                  <dt className="text-text-muted">{t('dnsLabel')}</dt>
+                  <dt className="shrink-0 text-text-muted">{t('dnsLabel')}</dt>
                   <dd className="text-text-high">{t('dnsResolution')}</dd>
                 </div>
                 <div className="flex flex-col gap-0.5 sm:flex-row sm:gap-2">
-                  <dt className="text-text-muted">{t('transportLabel')}</dt>
+                  <dt className="shrink-0 text-text-muted">{t('transportLabel')}</dt>
                   <dd className="text-text-high">{t('transportValue')}</dd>
                 </div>
                 <div className="flex flex-col gap-0.5 sm:flex-row sm:gap-2">
-                  <dt className="text-text-muted">{t('gatewayLabel')}</dt>
+                  <dt className="shrink-0 text-text-muted">{t('gatewayLabel')}</dt>
                   <dd className="font-semibold text-status-success">[ {t('gatewayStatus')} ]</dd>
                 </div>
               </dl>
@@ -134,16 +137,16 @@ export const Footer = () => {
           variant="fade"
           className="flex flex-col items-start justify-between gap-4 border-t border-border-default pt-6 md:flex-row md:items-center"
         >
-          <div className="flex items-center gap-2.5">
+          <div className="flex shrink-0 items-center gap-2.5">
             <div className="relative flex h-2.5 w-2.5 shrink-0 items-center justify-center">
               <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-status-success" />
             </div>
-            <span className="text-xs uppercase tracking-wider text-text-dim">
+            <span className="whitespace-nowrap text-xs uppercase tracking-wider text-text-dim">
               {t('deploymentLiveLabel')}
             </span>
           </div>
 
-          <p className="font-sans text-xs uppercase leading-relaxed tracking-wider text-text-dim md:text-right">
+          <p className="min-w-0 font-sans text-xs uppercase leading-relaxed tracking-wider text-text-dim md:text-right">
             © 2026 {siteConfig.name.toUpperCase()} {'//'} {siteConfig.timezoneLabel} {'//'}{' '}
             {t('allEnginesSecured')}
           </p>

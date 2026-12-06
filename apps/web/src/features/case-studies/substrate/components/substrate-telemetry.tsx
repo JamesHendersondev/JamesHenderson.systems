@@ -2,7 +2,7 @@
 
 import { useTranslations } from 'next-intl';
 import { Stagger, StaggerItem } from '@/components/providers/motion-primitives';
-import { AnimatedBorder, SectionHeader, StatusBeacon } from '@/components/ui';
+import { AnimatedBorder, BreakableHeading, SectionHeader, StatusBeacon } from '@/components/ui';
 
 export const SubstrateTelemetry = () => {
   const t = useTranslations('substrate.telemetry');
@@ -23,25 +23,21 @@ export const SubstrateTelemetry = () => {
       className="relative flex w-full flex-col gap-8 sm:gap-10 rounded-3xl border border-white/10 bg-black p-4 sm:p-10 lg:p-16"
     >
       <Stagger trigger="view" className="flex flex-col gap-8 sm:gap-10">
-        <SectionHeader
-          title={t('header.title')}
-          titleClassName="text-[clamp(1.2rem,5.4vw,2.5rem)] sm:text-6xl wrap-anywhere"
-          subtitle={t('header.subtitle')}
-        />
+        <SectionHeader title={t('header.title')} subtitle={t('header.subtitle')} />
 
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-          <StaggerItem variant="rise">
+          <StaggerItem variant="rise" className="min-w-0">
             <AnimatedBorder
               duration={5}
               color="#10B981"
               className="w-full h-full"
-              contentClassName="flex h-full flex-col justify-between gap-6 rounded-2xl border border-white/10 bg-black p-6 sm:p-8 font-mono text-xs shadow-2xl"
+              contentClassName="flex h-full flex-col justify-between gap-6 rounded-2xl border border-white/10 bg-black p-5 sm:p-8 font-mono text-xs shadow-2xl"
             >
-              <div className="flex items-center justify-between border-b border-white/10 pb-3">
-                <span className="font-bold text-white uppercase tracking-wider">
-                  {'//'} {t('gateTitle')}
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3">
+                <span className="min-w-0 font-bold text-white uppercase tracking-wider wrap-anywhere">
+                  {'//'} <BreakableHeading text={t('gateTitle')} />
                 </span>
-                <span className="flex items-center gap-1.5 text-status-success font-bold text-xs">
+                <span className="flex shrink-0 items-center gap-2.5 text-status-success font-bold text-xs">
                   <StatusBeacon variant="success" size="sm" pulse />
                   {t('gateBadge')}
                 </span>
@@ -51,10 +47,12 @@ export const SubstrateTelemetry = () => {
                 {gateItems.map((item) => (
                   <div
                     key={item}
-                    className="flex items-center justify-between rounded-xl border border-white/5 bg-white/2 p-3 text-xs"
+                    className="flex items-center justify-between gap-3 rounded-xl border border-white/5 bg-white/2 p-3 text-xs"
                   >
-                    <span className="text-zinc-300">{item}</span>
-                    <span className="font-bold text-status-success">{t('gateStatus')}</span>
+                    <span className="min-w-0 text-zinc-300 wrap-anywhere">{item}</span>
+                    <span className="shrink-0 font-bold text-status-success">
+                      {t('gateStatus')}
+                    </span>
                   </div>
                 ))}
               </div>
@@ -65,18 +63,18 @@ export const SubstrateTelemetry = () => {
             </AnimatedBorder>
           </StaggerItem>
 
-          <StaggerItem variant="rise">
+          <StaggerItem variant="rise" className="min-w-0">
             <AnimatedBorder
               duration={5}
               color="#4D73FF"
               className="w-full h-full"
-              contentClassName="flex h-full flex-col justify-between gap-6 rounded-2xl border border-white/10 bg-black p-6 sm:p-8 font-mono text-xs shadow-2xl"
+              contentClassName="flex h-full flex-col justify-between gap-6 rounded-2xl border border-white/10 bg-black p-5 sm:p-8 font-mono text-xs shadow-2xl"
             >
-              <div className="flex items-center justify-between border-b border-white/10 pb-3">
-                <span className="font-bold text-white uppercase tracking-wider">
-                  {'//'} {t('boundsTitle')}
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3">
+                <span className="min-w-0 font-bold text-white uppercase tracking-wider wrap-anywhere">
+                  {'//'} <BreakableHeading text={t('boundsTitle')} />
                 </span>
-                <span className="rounded bg-primary-signal/15 px-2.5 py-1 text-xs font-bold text-primary-signal border border-primary-signal/30">
+                <span className="shrink-0 rounded bg-primary-signal/15 px-2.5 py-1 text-xs font-bold text-primary-signal border border-primary-signal/30">
                   {t('boundsBadge')}
                 </span>
               </div>
@@ -85,10 +83,10 @@ export const SubstrateTelemetry = () => {
                 {boundItems.map((bound) => (
                   <div
                     key={bound.label}
-                    className="flex items-center justify-between rounded-xl border border-white/5 bg-white/2 p-3 text-xs"
+                    className="flex items-center justify-between gap-3 rounded-xl border border-white/5 bg-white/2 p-3 text-xs"
                   >
-                    <span className="text-zinc-300">{bound.label}</span>
-                    <span className={`font-bold ${bound.accent}`}>{bound.val}</span>
+                    <span className="min-w-0 text-zinc-300 wrap-anywhere">{bound.label}</span>
+                    <span className={`shrink-0 font-bold ${bound.accent}`}>{bound.val}</span>
                   </div>
                 ))}
               </div>

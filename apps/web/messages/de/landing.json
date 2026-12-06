@@ -2,6 +2,8 @@
   "hero": {
     "headline": ["SYSTEME, DIE SKALIEREN", "BENUTZEROBERFLÄCHEN, DIE SICH", "RICHTIG ANFÜHLEN"],
     "description": "Entwicklung verlässlicher Softwaresysteme mit strikten Typgrenzen, verteilten Backends und barrierefreien Web-Interfaces.",
+    "ctaExplore": "[ PROJEKTE ANSEHEN ]",
+    "ctaContact": "[ KONTAKT AUFNEHMEN ]",
     "telemetry": {
       "initializing": "SYSTEMKERN",
       "status": "STATUS: STABIL",
@@ -84,7 +86,7 @@
       "title": "AUSLIEFERUNGS_PIPELINE",
       "subtitle": "LOKALE_PRÜFUNG_ZUR_EDGE"
     },
-    "status": "[ PIPELINE: CI_ZU_WORKERS ]",
+    "status": "[ PIPELINE: CI_TO_WORKERS ]",
     "target": "[ ZIEL: V8_EDGE_ISOLATE ]",
     "step1": {
       "step": "STUFE_01",

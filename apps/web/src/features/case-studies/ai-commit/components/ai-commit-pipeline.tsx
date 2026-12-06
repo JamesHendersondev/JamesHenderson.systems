@@ -3,7 +3,7 @@
 import * as m from 'motion/react-m';
 import { useTranslations } from 'next-intl';
 import { MOTION_EASE, Stagger, StaggerItem } from '@/components/providers/motion-primitives';
-import { AnimatedBorder, SectionHeader, StatusBeacon } from '@/components/ui';
+import { AnimatedBorder, BreakableHeading, SectionHeader, StatusBeacon } from '@/components/ui';
 
 export const AiCommitPipeline = () => {
   const t = useTranslations('aiCommit.pipeline');
@@ -15,23 +15,19 @@ export const AiCommitPipeline = () => {
       className="relative flex w-full flex-col gap-8 sm:gap-10 rounded-3xl border border-white/10 bg-black p-4 sm:p-10 lg:p-16"
     >
       <Stagger trigger="view" className="flex flex-col gap-8 sm:gap-10">
-        <SectionHeader
-          title={t('header.title')}
-          titleClassName="text-[clamp(1.2rem,5.4vw,2.5rem)] sm:text-6xl wrap-anywhere"
-          subtitle={t('header.subtitle')}
-        />
+        <SectionHeader title={t('header.title')} subtitle={t('header.subtitle')} />
 
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
-          <StaggerItem variant="rise">
+          <StaggerItem variant="rise" className="min-w-0">
             <AnimatedBorder
               duration={5}
               color="#4D73FF"
               className="w-full h-full"
               contentClassName="flex h-full flex-col justify-between gap-4 rounded-2xl border border-white/10 bg-black p-6 font-mono text-xs shadow-xl"
             >
-              <div className="flex items-center justify-between border-b border-white/10 pb-2.5">
-                <span className="font-bold text-primary-signal uppercase text-xs">
-                  {t('treeLock.tag')}
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-2.5">
+                <span className="font-bold text-primary-signal uppercase text-xs wrap-anywhere">
+                  <BreakableHeading text={t('treeLock.tag')} />
                 </span>
                 <StatusBeacon variant="primary" size="sm" pulse />
               </div>
@@ -49,16 +45,16 @@ export const AiCommitPipeline = () => {
             </AnimatedBorder>
           </StaggerItem>
 
-          <StaggerItem variant="rise">
+          <StaggerItem variant="rise" className="min-w-0">
             <AnimatedBorder
               duration={5}
               color="#10B981"
               className="w-full h-full"
               contentClassName="flex h-full flex-col justify-between gap-4 rounded-2xl border border-white/10 bg-black p-6 font-mono text-xs shadow-xl"
             >
-              <div className="flex items-center justify-between border-b border-white/10 pb-2.5">
-                <span className="font-bold text-status-success uppercase text-xs">
-                  {t('linter.tag')}
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-2.5">
+                <span className="font-bold text-status-success uppercase text-xs wrap-anywhere">
+                  <BreakableHeading text={t('linter.tag')} />
                 </span>
                 <StatusBeacon variant="success" size="sm" pulse />
               </div>
@@ -76,15 +72,17 @@ export const AiCommitPipeline = () => {
             </AnimatedBorder>
           </StaggerItem>
 
-          <StaggerItem variant="rise">
+          <StaggerItem variant="rise" className="min-w-0">
             <AnimatedBorder
               duration={5}
               color="#ffffff"
               className="w-full h-full"
               contentClassName="flex h-full flex-col justify-between gap-4 rounded-2xl border border-white/10 bg-black p-6 font-mono text-xs shadow-xl"
             >
-              <div className="flex items-center justify-between border-b border-white/10 pb-2.5">
-                <span className="font-bold text-white uppercase text-xs">{t('hook.tag')}</span>
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-2.5">
+                <span className="font-bold text-white uppercase text-xs wrap-anywhere">
+                  <BreakableHeading text={t('hook.tag')} />
+                </span>
                 <StatusBeacon variant="warning" size="sm" />
               </div>
               <div className="flex flex-col gap-1.5">
@@ -106,9 +104,9 @@ export const AiCommitPipeline = () => {
             transition={{ duration: 0.15, ease: MOTION_EASE }}
             className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 rounded-2xl border border-white/10 bg-black p-5 font-mono text-xs shadow-2xl"
           >
-            <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:gap-3">
-              <span className="text-primary-signal font-bold">[ VERIFIED_INSTALL ]</span>
-              <span className="text-zinc-300 break-all">
+            <div className="flex min-w-0 flex-col gap-1 sm:flex-row sm:items-center sm:gap-3">
+              <span className="shrink-0 text-primary-signal font-bold">[ VERIFIED_INSTALL ]</span>
+              <span className="min-w-0 text-zinc-300 break-all">
                 git clone https://github.com/JamesHendersondev/ai-commit-generator.git &amp;&amp; cd
                 ai-commit-generator &amp;&amp; pnpm install &amp;&amp; pnpm build &amp;&amp; pnpm
                 link --global
@@ -118,7 +116,7 @@ export const AiCommitPipeline = () => {
               href="https://github.com/JamesHendersondev/ai-commit-generator"
               target="_blank"
               rel="noopener noreferrer"
-              className="rounded bg-primary-signal/15 px-3 py-1.5 text-primary-signal font-bold self-start sm:self-auto hover:bg-primary-signal hover:text-white transition-colors"
+              className="shrink-0 whitespace-nowrap rounded bg-primary-signal/15 px-3 py-1.5 text-primary-signal font-bold self-start sm:self-auto hover:bg-primary-signal hover:text-white transition-colors"
             >
               ai-commit --all ↗
             </a>

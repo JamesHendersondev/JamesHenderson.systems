@@ -4,7 +4,7 @@ import * as m from 'motion/react-m';
 import Image from 'next/image';
 import { useTranslations } from 'next-intl';
 import { MOTION_EASE, Stagger, StaggerItem } from '@/components/providers/motion-primitives';
-import { StatusBeacon } from '@/components/ui';
+import { BreakableHeading, StatusBeacon } from '@/components/ui';
 import { siteConfig } from '@/config/site';
 
 const BlueprintGrid = () => (
@@ -119,10 +119,10 @@ export const SonderixHero = () => {
         trigger="mount"
         className="relative z-10 flex w-full flex-col items-center pt-8 text-center sm:pt-12"
       >
-        <StaggerItem variant="slide">
-          <h1 className="relative inline-block font-clash text-[clamp(2.5rem,11vw,5rem)] font-extrabold uppercase tracking-tight text-white select-none leading-none sm:text-7xl lg:text-[140px] wrap-anywhere">
+        <StaggerItem variant="slide" className="min-w-0 max-w-full">
+          <h1 className="relative inline-block font-clash text-[clamp(2.25rem,10.5vw,5rem)] font-extrabold uppercase tracking-tight text-white select-none leading-none sm:text-7xl lg:text-[140px] wrap-anywhere">
             <span className="relative z-10 drop-shadow-[0_2px_12px_rgba(255,255,255,0.15)]">
-              {t('title')}
+              <BreakableHeading text={t('title')} />
             </span>
             <span
               aria-hidden="true"

@@ -3,7 +3,7 @@
 import * as m from 'motion/react-m';
 import { useTranslations } from 'next-intl';
 import { MOTION_EASE, Stagger, StaggerItem } from '@/components/providers/motion-primitives';
-import { AnimatedBorder, SectionHeader, StatusBeacon } from '@/components/ui';
+import { AnimatedBorder, BreakableHeading, SectionHeader, StatusBeacon } from '@/components/ui';
 
 interface TopologyNodeProps {
   readonly tag: string;
@@ -20,11 +20,11 @@ const TopologyNode = ({
   status = 'NOMINAL',
   accentColor = '#4D73FF',
 }: TopologyNodeProps) => (
-  <StaggerItem variant="rise" className="flex h-full w-full">
+  <StaggerItem variant="rise" className="flex h-full w-full min-w-0">
     <m.div
       whileHover={{ y: -3 }}
       transition={{ duration: 0.2, ease: MOTION_EASE }}
-      className="flex w-full"
+      className="flex w-full min-w-0"
     >
       <AnimatedBorder
         duration={5}
@@ -32,9 +32,11 @@ const TopologyNode = ({
         className="w-full"
         contentClassName="flex h-full flex-col justify-between gap-4 rounded-2xl border border-white/10 bg-black p-5 sm:p-6 font-mono text-xs shadow-xl"
       >
-        <div className="flex items-center justify-between border-b border-white/10 pb-2.5">
-          <span className="font-bold text-primary-signal uppercase text-xs">{tag}</span>
-          <span className="flex items-center gap-1.5 text-status-success font-semibold text-xs">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-2.5">
+          <span className="min-w-0 font-bold text-primary-signal uppercase text-xs wrap-anywhere">
+            <BreakableHeading text={tag} />
+          </span>
+          <span className="flex shrink-0 items-center gap-2.5 text-status-success font-semibold text-xs">
             <StatusBeacon variant="success" size="sm" pulse />
             {status}
           </span>
@@ -65,15 +67,11 @@ export const SubstrateTopology = () => {
       className="relative flex w-full flex-col gap-8 sm:gap-10 rounded-3xl border border-white/10 bg-black p-4 sm:p-10 lg:p-16"
     >
       <Stagger trigger="view" className="flex flex-col gap-8 sm:gap-10">
-        <SectionHeader
-          title={t('header.title')}
-          titleClassName="text-[clamp(1.2rem,5.4vw,2.5rem)] sm:text-6xl wrap-anywhere"
-          subtitle={t('header.subtitle')}
-        />
+        <SectionHeader title={t('header.title')} subtitle={t('header.subtitle')} />
 
         <StaggerItem variant="rise" className="w-full max-w-3xl self-center">
           <div className="flex flex-col gap-3 rounded-2xl border border-primary-signal/50 bg-primary-signal/5 p-5 sm:p-7 font-mono text-xs shadow-[0_0_30px_rgba(77,115,255,0.2)]">
-            <div className="flex items-center justify-between border-b border-primary-signal/20 pb-3">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-primary-signal/20 pb-3">
               <span className="font-bold text-primary-signal uppercase">{t('ingress.tag')}</span>
               <span className="text-xs text-zinc-300">{'[ ANYCAST_ROUTING // TLS_1.3 ]'}</span>
             </div>
@@ -144,7 +142,7 @@ export const SubstrateTopology = () => {
         <StaggerItem variant="fade">
           <div className="flex items-center justify-center pt-2">
             <span className="font-mono text-xs font-semibold tracking-wider text-status-success uppercase text-center wrap-anywhere">
-              {t('gateTag')}
+              <BreakableHeading text={t('gateTag')} />
             </span>
           </div>
         </StaggerItem>

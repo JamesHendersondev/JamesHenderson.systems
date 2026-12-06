@@ -5,7 +5,7 @@ import * as m from 'motion/react-m';
 import Image from 'next/image';
 import { useTranslations } from 'next-intl';
 import { MOTION_EASE, Stagger, StaggerItem } from '@/components/providers/motion-primitives';
-import { StatusBeacon } from '@/components/ui';
+import { BreakableHeading, StatusBeacon } from '@/components/ui';
 import { siteConfig } from '@/config/site';
 
 const BlueprintGrid = () => (
@@ -51,23 +51,28 @@ export const AboutHero = () => {
     >
       <BlueprintGrid />
 
-      <Stagger trigger="mount" className="relative z-10 flex flex-col gap-6">
+      <Stagger trigger="mount" className="relative z-10 flex min-w-0 flex-col gap-6">
         <StaggerItem
           variant="fade"
-          className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 font-mono text-xs text-zinc-400"
+          className="flex flex-wrap items-center justify-between gap-2 font-mono text-xs text-zinc-400"
         >
-          <span>{t('badgeSubject')}</span>
+          <span className="min-w-0 wrap-anywhere">
+            <BreakableHeading text={t('badgeSubject')} />
+          </span>
           <StatusBeacon variant="success" size="sm" pulse />
         </StaggerItem>
 
-        <StaggerItem variant="slide">
-          <h1 className="font-clash text-[clamp(2rem,8.5vw,5rem)] font-extrabold uppercase tracking-tight text-primary-signal leading-tight sm:leading-none drop-shadow-[0_0_35px_rgba(77,115,255,0.35)] wrap-anywhere">
-            {t('title')}
+        <StaggerItem variant="slide" className="min-w-0">
+          <h1 className="font-clash text-[clamp(1.75rem,7.8vw,5rem)] font-extrabold uppercase tracking-tight text-primary-signal leading-tight sm:leading-none drop-shadow-[0_0_35px_rgba(77,115,255,0.35)] wrap-anywhere">
+            <BreakableHeading text={t('title')} />
           </h1>
         </StaggerItem>
 
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
-          <StaggerItem variant="rise" className="flex flex-col gap-5 sm:gap-6 lg:col-span-7">
+          <StaggerItem
+            variant="rise"
+            className="flex min-w-0 flex-col gap-5 sm:gap-6 lg:col-span-7"
+          >
             <p className="font-sans text-base leading-relaxed text-zinc-200 sm:text-lg">
               {t('thesis')}
             </p>

@@ -67,14 +67,14 @@ export const AdminAuthGuard = ({ children }: AdminAuthGuardProps) => {
 
   if (!isAuthenticated) {
     return (
-      <main className="relative flex min-h-dvh w-full flex-col items-center justify-center bg-black px-4 py-20 text-white">
+      <main className="relative flex min-h-dvh w-full flex-col items-center justify-center overflow-x-clip bg-black px-4 py-20 text-white">
         <AnimatedBorder
           duration={5}
           color="#EF4444"
           className="w-full max-w-md"
           contentClassName="flex flex-col gap-6 rounded-2xl border border-white/10 bg-black p-6 sm:p-8 font-mono text-xs shadow-2xl"
         >
-          <div className="flex items-center justify-between border-b border-white/10 pb-3">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3">
             <span className="font-bold text-white uppercase">{t('title')}</span>
             <StatusBeacon variant="error" size="sm" pulse />
           </div>
@@ -91,9 +91,7 @@ export const AdminAuthGuard = ({ children }: AdminAuthGuardProps) => {
               className="h-11 w-full rounded-xl border bg-black px-4 font-mono text-xs placeholder:text-text-dim focus:border-primary-signal focus:outline-none focus:ring-1 focus:ring-primary-signal disabled:opacity-50"
             />
 
-            {authError && (
-              <span className="text-[11px] text-status-error font-bold">{t('error')}</span>
-            )}
+            {authError && <span className="text-xs text-status-error font-bold">{t('error')}</span>}
 
             <Button variant="primary" size="md" className="w-full" isLoading={isLoading}>
               {t('submit')}

@@ -25,7 +25,7 @@ interface StepHeaderProps {
 
 const StepHeader = ({ step, label }: StepHeaderProps) => (
   <div className="flex w-full items-center justify-between gap-2">
-    <span className="font-mono text-xs font-bold tracking-wider text-text-dim uppercase">
+    <span className="min-w-0 font-mono text-xs font-bold tracking-wider text-text-dim uppercase wrap-anywhere">
       [ {step} {'//'} {label} ]
     </span>
     <StatusBeacon variant="primary" size="md" />
@@ -42,7 +42,7 @@ const Step01Terminal = () => {
   ] as const;
 
   return (
-    <div className="flex w-full flex-col gap-2 rounded-lg border border-border-subtle/40 bg-black/80 p-3.5 font-mono text-xs leading-relaxed sm:p-4">
+    <div className="flex w-full min-w-0 flex-col gap-2 rounded-lg border border-border-subtle/40 bg-black/80 p-3.5 font-mono text-xs leading-relaxed sm:p-4">
       {logs.map((log) => (
         <div key={log.id} className="flex flex-wrap items-baseline gap-2">
           <span className="text-text-dim">{log.line}</span>
@@ -55,7 +55,7 @@ const Step01Terminal = () => {
           >
             {log.tag}
           </span>
-          <span className="text-text-muted">{log.text}</span>
+          <span className="min-w-0 wrap-break-word text-text-muted">{log.text}</span>
         </div>
       ))}
     </div>
@@ -66,7 +66,7 @@ const Step01Card = () => {
   const t = useTranslations('landing.productionEngine.step1');
 
   return (
-    <StaggerItem variant="rise" className="w-full lg:w-[54%]">
+    <StaggerItem variant="rise" className="w-full min-w-0 lg:w-[54%]">
       <AnimatedBorder
         duration={4}
         color="#ffffff"
@@ -90,7 +90,7 @@ interface FlowNodeProps {
 
 const FlowNode = ({ label, active = false }: FlowNodeProps) => (
   <div
-    className={`flex items-center justify-center rounded-lg border px-3 py-2 font-mono text-xs font-semibold uppercase tracking-wider transition-colors ${
+    className={`flex max-w-full items-center justify-center rounded-lg border px-3 py-2 text-center font-mono text-xs font-semibold uppercase tracking-wider transition-colors wrap-anywhere ${
       active
         ? 'border-primary-signal/70 bg-primary-signal/10 text-primary-signal shadow-[0_0_12px_rgba(77,115,255,0.25)]'
         : 'border-border-subtle/70 bg-black/60 text-text-muted hover:border-primary-signal/40 hover:text-text-high'
@@ -101,16 +101,16 @@ const FlowNode = ({ label, active = false }: FlowNodeProps) => (
 );
 
 const BuildFlowchart = () => (
-  <div className="flex w-full flex-col items-center justify-center gap-4 rounded-2xl border border-border-subtle/40 bg-black/60 p-5 lg:w-[46%]">
+  <div className="flex w-full min-w-0 flex-col items-center justify-center gap-4 rounded-2xl border border-border-subtle/40 bg-black/60 p-5 lg:w-[46%]">
     <FlowNode label="globals.css (@theme)" active />
     <div className="flex h-5 w-px bg-primary-signal/50" />
-    <div className="grid w-full grid-cols-2 gap-3">
-      <div className="flex flex-col items-center gap-2">
+    <div className="grid w-full min-w-0 grid-cols-1 gap-3 sm:grid-cols-2">
+      <div className="flex min-w-0 flex-col items-center gap-2">
         <FlowNode label="next build" />
         <div className="h-4 w-px bg-border-subtle" />
         <FlowNode label="app-router-rsc" />
       </div>
-      <div className="flex flex-col items-center gap-2">
+      <div className="flex min-w-0 flex-col items-center gap-2">
         <FlowNode label="tailwind-oxide" />
         <div className="h-4 w-px bg-border-subtle" />
         <FlowNode label="opennext-bundle" active />
@@ -122,7 +122,7 @@ const BuildFlowchart = () => (
 );
 
 const Step01Stage = () => (
-  <div className="flex flex-col items-stretch justify-between gap-6 lg:flex-row">
+  <div className="flex min-w-0 flex-col items-stretch justify-between gap-6 lg:flex-row">
     <Step01Card />
     <BuildFlowchart />
   </div>
@@ -142,7 +142,7 @@ const Step02Card = () => {
   const t = useTranslations('landing.productionEngine.step2');
 
   return (
-    <StaggerItem variant="rise" className="w-full max-w-5xl self-center">
+    <StaggerItem variant="rise" className="w-full min-w-0 max-w-5xl self-center">
       <AnimatedBorder
         duration={4}
         color="#ffffff"
@@ -174,7 +174,7 @@ const Step03Card = () => {
   const t = useTranslations('landing.productionEngine.step3');
 
   return (
-    <StaggerItem variant="rise" className="w-full">
+    <StaggerItem variant="rise" className="w-full min-w-0">
       <AnimatedBorder
         duration={4}
         color="#4D73FF"

@@ -64,19 +64,21 @@ const ComparisonCards = () => {
         </p>
 
         <div className="flex flex-col gap-3 border-t border-white/5 pt-4 font-mono text-xs">
-          <div className="flex items-center justify-between text-zinc-400">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-zinc-400">
             <span>{tCrypto('jwtTag')}</span>
             <span>{tCrypto('pasetoTag')}</span>
           </div>
 
-          <div className="flex items-center justify-between rounded-lg border border-white/5 bg-white/2 p-3">
-            <span className="text-red-400">{'{"alg": "HS256", "typ": "JWT"}'}</span>
+          <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-white/5 bg-white/2 p-3">
+            <span className="text-red-400 wrap-anywhere">{'{"alg": "HS256", "typ": "JWT"}'}</span>
             <span className="font-bold text-primary-signal">v4.public.ey...</span>
           </div>
 
           <div className="flex items-center gap-2 text-status-success">
             <span>✓</span>
-            <span className="text-xs tracking-wider uppercase">{tCrypto('status')}</span>
+            <span className="text-xs tracking-wider uppercase wrap-anywhere">
+              {tCrypto('status')}
+            </span>
           </div>
         </div>
       </AnimatedBorder>

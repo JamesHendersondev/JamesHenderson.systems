@@ -64,19 +64,23 @@ const ComparisonCards = () => {
         </p>
 
         <div className="flex flex-col gap-3 border-t border-white/5 pt-4 font-mono text-xs">
-          <div className="flex items-center justify-between text-zinc-400">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-zinc-400">
             <span>{tTokens('legacyTag')}</span>
             <span>{tTokens('modernTag')}</span>
           </div>
 
-          <div className="flex items-center justify-between rounded-lg border border-white/5 bg-white/2 p-3">
-            <span className="text-red-400">{'<styled.div css={...}>'}</span>
-            <span className="font-bold text-primary-signal">@theme {'{ --color-... }'}</span>
+          <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-white/5 bg-white/2 p-3">
+            <span className="text-red-400 wrap-anywhere">{'<styled.div css={...}>'}</span>
+            <span className="font-bold text-primary-signal wrap-anywhere">
+              @theme {'{ --color-... }'}
+            </span>
           </div>
 
           <div className="flex items-center gap-2 text-status-success">
             <span>✓</span>
-            <span className="text-xs tracking-wider uppercase">{tTokens('status')}</span>
+            <span className="text-xs tracking-wider uppercase wrap-anywhere">
+              {tTokens('status')}
+            </span>
           </div>
         </div>
       </AnimatedBorder>

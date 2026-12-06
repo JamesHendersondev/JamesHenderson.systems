@@ -3,7 +3,7 @@
 import { ArrowUpRight, Clock, Globe, MapPin, ShieldCheck } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { Stagger, StaggerItem } from '@/components/providers/motion-primitives';
-import { SectionHeader, StatusBeacon } from '@/components/ui';
+import { BreakableHeading, SectionHeader, StatusBeacon } from '@/components/ui';
 import { siteConfig } from '@/config/site';
 
 interface InfoRowProps {
@@ -13,13 +13,16 @@ interface InfoRowProps {
 }
 
 const InfoRow = ({ icon, label, value }: InfoRowProps) => (
-  <div className="flex items-center justify-between gap-3 font-mono text-xs">
-    <span className="flex items-center gap-2 text-text-muted">
+  <div className="flex min-w-0 flex-col items-start gap-1 font-mono text-xs sm:flex-row sm:items-center sm:justify-between sm:gap-3">
+    <span className="flex min-w-0 items-center gap-2 text-text-muted">
       {icon}
-      <span className="truncate">{label}</span>
+      <span className="wrap-break-word">{label}</span>
     </span>
-    <span aria-hidden="true" className="mx-2 h-px flex-1 border-b border-dotted border-zinc-700" />
-    <span className="shrink-0 font-medium text-text-high">{value}</span>
+    <span
+      aria-hidden="true"
+      className="mx-2 hidden h-px flex-1 border-b border-dotted border-zinc-700 sm:block"
+    />
+    <span className="min-w-0 font-medium text-text-high wrap-anywhere sm:text-right">{value}</span>
   </div>
 );
 
@@ -27,10 +30,12 @@ const DirectDispatchCard = () => {
   const t = useTranslations('contact.hero');
 
   return (
-    <div className="relative flex flex-col justify-between gap-4 rounded-2xl border border-white/10 bg-black/80 p-5 font-mono shadow-2xl">
-      <div className="flex items-center justify-between border-b border-white/10 pb-3 text-xs">
-        <span className="font-bold text-white uppercase">{t('channelHeader')}</span>
-        <span className="flex items-center gap-1.5 text-status-success font-semibold">
+    <div className="relative flex min-w-0 flex-col justify-between gap-4 rounded-2xl border border-white/10 bg-black/80 p-5 font-mono shadow-2xl">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3 text-xs">
+        <span className="min-w-0 font-bold text-white uppercase wrap-anywhere">
+          <BreakableHeading text={t('channelHeader')} />
+        </span>
+        <span className="flex shrink-0 items-center gap-2.5 text-status-success font-semibold">
           <StatusBeacon variant="success" size="sm" pulse />
           {t('statusActive')}
         </span>
@@ -38,7 +43,7 @@ const DirectDispatchCard = () => {
 
       <div className="flex flex-col gap-3.5">
         <InfoRow
-          icon={<Globe aria-hidden="true" className="size-3.5 text-primary-signal" />}
+          icon={<Globe aria-hidden="true" className="size-3.5 shrink-0 text-primary-signal" />}
           label={t('profileLabel')}
           value={
             <a
@@ -48,22 +53,24 @@ const DirectDispatchCard = () => {
               className="inline-flex items-center gap-1 text-primary-signal hover:underline"
             >
               <span>in/jameshendersondev</span>
-              <ArrowUpRight aria-hidden="true" className="size-3" />
+              <ArrowUpRight aria-hidden="true" className="size-3 shrink-0" />
             </a>
           }
         />
         <InfoRow
-          icon={<Clock aria-hidden="true" className="size-3.5 text-zinc-400" />}
+          icon={<Clock aria-hidden="true" className="size-3.5 shrink-0 text-zinc-400" />}
           label={t('responseLabel')}
           value={t('responseValue')}
         />
         <InfoRow
-          icon={<MapPin aria-hidden="true" className="size-3.5 text-zinc-400" />}
+          icon={<MapPin aria-hidden="true" className="size-3.5 shrink-0 text-zinc-400" />}
           label={t('baseLabel')}
           value={`${siteConfig.location} (${siteConfig.timezoneLabel})`}
         />
         <InfoRow
-          icon={<ShieldCheck aria-hidden="true" className="size-3.5 text-status-success" />}
+          icon={
+            <ShieldCheck aria-hidden="true" className="size-3.5 shrink-0 text-status-success" />
+          }
           label={t('privacyLabel')}
           value={t('privacyValue')}
         />
@@ -83,9 +90,9 @@ export const ContactHero = () => {
     <section
       id="contact-hero"
       aria-label="Direct Communication and Ingestion Overview"
-      className="relative flex w-full flex-col gap-10 overflow-hidden rounded-3xl border border-white/10 bg-black p-6 sm:p-10 lg:p-14 shadow-2xl"
+      className="relative flex w-full min-w-0 flex-col gap-10 overflow-hidden rounded-3xl border border-white/10 bg-black p-5 sm:p-10 lg:p-14 shadow-2xl"
     >
-      <Stagger trigger="mount" className="relative z-10 flex flex-col gap-8">
+      <Stagger trigger="mount" className="relative z-10 flex min-w-0 flex-col gap-8">
         <SectionHeader
           align="center"
           title={t('title')}
@@ -94,7 +101,7 @@ export const ContactHero = () => {
         />
 
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
-          <StaggerItem variant="rise" className="flex flex-col gap-4 lg:col-span-6">
+          <StaggerItem variant="rise" className="flex min-w-0 flex-col gap-4 lg:col-span-6">
             <h3 className="font-clash text-2xl sm:text-3xl font-bold uppercase text-white tracking-wide">
               {t('rolesHeader')}
             </h3>
@@ -108,7 +115,7 @@ export const ContactHero = () => {
             </div>
           </StaggerItem>
 
-          <StaggerItem variant="rise" className="lg:col-span-6">
+          <StaggerItem variant="rise" className="min-w-0 lg:col-span-6">
             <DirectDispatchCard />
           </StaggerItem>
         </div>

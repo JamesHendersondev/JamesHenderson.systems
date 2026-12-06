@@ -18,7 +18,7 @@ const ErrorBoundary = ({ error, reset }: ErrorProps) => {
   return (
     <main className="flex min-h-[65vh] w-full flex-col items-center justify-center px-4 py-12 text-center font-mono sm:py-16">
       <div className="flex w-full max-w-sm flex-col items-center gap-5 sm:max-w-md sm:gap-6">
-        <div className="inline-flex items-center gap-2 rounded-lg border border-status-error/40 bg-black px-3 py-1 text-[11px] text-status-error sm:text-xs">
+        <div className="inline-flex items-center gap-2 rounded-lg border border-status-error/40 bg-black px-3 py-1 text-xs text-status-error">
           <span className="h-1.5 w-1.5 rounded-full bg-status-error animate-ping" />
           <span>[ STATUS: 500_KERNEL_PANIC ]</span>
         </div>
@@ -31,11 +31,7 @@ const ErrorBoundary = ({ error, reset }: ErrorProps) => {
           <p className="text-xs text-text-muted leading-relaxed sm:text-sm">
             An unhandled runtime fault interrupted execution. The error has been isolated.
           </p>
-          {error.digest && (
-            <code className="text-[10px] text-text-dim sm:text-[11px]">
-              TRACE_ID: {error.digest}
-            </code>
-          )}
+          {error.digest && <code className="text-xs text-text-dim">TRACE_ID: {error.digest}</code>}
         </div>
 
         <div className="flex w-full flex-col items-stretch justify-center gap-2.5 pt-2 sm:w-auto sm:flex-row sm:items-center sm:gap-3">

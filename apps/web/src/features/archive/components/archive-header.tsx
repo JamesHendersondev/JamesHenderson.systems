@@ -57,15 +57,15 @@ export const ArchiveHeader = ({
             variant="rise"
             className="flex flex-col gap-2 font-mono text-xs lg:col-span-4"
           >
-            <div className="flex items-center justify-between rounded-xl border border-white/5 bg-white/2 p-3">
+            <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-white/5 bg-white/2 p-3">
               <span className="text-zinc-300">{t('totalRecords')}</span>
               <span className="font-bold text-white">
                 [ {totalEntries.toString().padStart(2, '0')} ]
               </span>
             </div>
-            <div className="flex items-center justify-between rounded-xl border border-white/5 bg-white/2 p-3">
+            <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-white/5 bg-white/2 p-3">
               <span className="text-zinc-300">{t('scopeLabel')}</span>
-              <span className="flex items-center gap-1.5 font-bold text-primary-signal">
+              <span className="flex items-center gap-2.5 font-bold text-primary-signal">
                 <StatusBeacon variant="primary" size="sm" pulse />
                 {t('scopeValue')}
               </span>

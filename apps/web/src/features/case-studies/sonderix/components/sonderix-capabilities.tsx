@@ -16,7 +16,7 @@ interface CapabilityCardProps {
 }
 
 const CapabilityCard = ({ title, items, highlighted = false, children }: CapabilityCardProps) => (
-  <StaggerItem variant="rise" className="flex h-full w-full">
+  <StaggerItem variant="rise" className="flex h-full w-full min-w-0">
     <m.article
       whileHover={{ y: -4 }}
       transition={{ duration: 0.25, ease: MOTION_EASE }}
@@ -33,7 +33,7 @@ const CapabilityCard = ({ title, items, highlighted = false, children }: Capabil
         <ul className="flex flex-col gap-1.5 font-sans text-xs text-zinc-300">
           {items.map((item) => (
             <li key={item} className="flex items-center gap-2">
-              <span className="size-1 rounded-full bg-primary-signal" />
+              <span className="size-1 shrink-0 rounded-full bg-primary-signal" />
               <span>{item}</span>
             </li>
           ))}
@@ -47,7 +47,7 @@ const CapabilityCard = ({ title, items, highlighted = false, children }: Capabil
 const CsrfCodeBackdrop = () => (
   <pre
     aria-hidden="true"
-    className="pointer-events-none absolute right-2 bottom-2 z-0 select-none font-mono text-[8px] leading-tight text-zinc-500 opacity-35"
+    className="pointer-events-none absolute right-2 bottom-2 z-0 select-none font-mono text-xs leading-tight text-zinc-500 opacity-15"
   >
     {`import { doubleCsrf } from 'csrf-csrf';
 const { doubleCsrfProtection } = doubleCsrf({
@@ -78,7 +78,7 @@ export const SonderixCapabilitiesSection = () => {
         trigger="view"
         className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-center lg:gap-16"
       >
-        <StaggerItem variant="slide" className="flex flex-col gap-8 lg:col-span-5">
+        <StaggerItem variant="slide" className="flex min-w-0 flex-col gap-8 lg:col-span-5">
           <div className="flex flex-col gap-4">
             <span className="font-mono text-xs font-semibold text-primary-signal uppercase tracking-widest">
               [ {t('eyebrow')} ]

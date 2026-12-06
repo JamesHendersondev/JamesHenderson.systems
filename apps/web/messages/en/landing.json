@@ -2,6 +2,8 @@
   "hero": {
     "headline": ["SYSTEMS THAT SCALE", "INTERFACES THAT FEEL", "INEVITABLE"],
     "description": "Engineering resilient software systems through strict type boundaries, distributed backends, and clean, accessible web interfaces.",
+    "ctaExplore": "[ EXPLORE BUILDS ]",
+    "ctaContact": "[ GET IN TOUCH ]",
     "telemetry": {
       "initializing": "SYSTEM_CORE",
       "status": "STATUS: STABLE",
@@ -90,7 +92,7 @@
       "step": "STAGE_01",
       "label": "TOKENS_AND_QUALITY_GATES",
       "title": "STATIC VERIFICATION & DESIGN TOKENS",
-      "line1": "Tailwind v4 CSS @theme tokens calibrated to >= 4.5:1 AA contrast",
+      "line1": "Tailwind v4 @theme tokens calibrated to >= 4.5:1 AA contrast",
       "line2": "TypeScript 7 strict typecheck across all monorepo packages",
       "line3": "Biome 2, Oxlint, Sherif, Knip & Secretlint verification"
     },

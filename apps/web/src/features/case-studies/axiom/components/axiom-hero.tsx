@@ -4,7 +4,7 @@ import * as m from 'motion/react-m';
 import Image from 'next/image';
 import { useTranslations } from 'next-intl';
 import { MOTION_EASE, Stagger, StaggerItem } from '@/components/providers/motion-primitives';
-import { StatusBeacon } from '@/components/ui';
+import { BreakableHeading, StatusBeacon } from '@/components/ui';
 import { siteConfig } from '@/config/site';
 
 const CornerBrackets = () => (
@@ -37,8 +37,8 @@ const StackAlignmentBadge = () => {
         transition={{ duration: 0.2, ease: MOTION_EASE }}
         className="flex flex-col gap-2 rounded-2xl border border-white/10 bg-black/95 p-4 sm:p-5 font-mono text-xs text-white shadow-[0_0_24px_rgba(0,0,0,0.8)] backdrop-blur-md"
       >
-        <div className="flex items-center justify-between gap-3 border-b border-white/5 pb-2">
-          <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/5 pb-2">
+          <div className="flex items-center gap-2.5">
             <StatusBeacon variant="success" size="sm" pulse />
             <span className="font-bold text-primary-signal uppercase">
               [ {t('stackAlignment')} ]
@@ -115,14 +115,14 @@ export * from './webhooks';`}
       </div>
 
       <Stagger trigger="mount" className="relative z-10 flex flex-col gap-1 pt-8 sm:pt-16">
-        <StaggerItem variant="slide">
-          <h1 className="flex flex-col font-clash text-[clamp(2.1rem,9vw,3.5rem)] font-extrabold uppercase tracking-tight text-white leading-tight sm:text-7xl lg:text-[110px] lg:leading-none wrap-anywhere">
+        <StaggerItem variant="slide" className="min-w-0">
+          <h1 className="flex flex-col font-clash text-[clamp(1.85rem,8.2vw,3.5rem)] font-extrabold uppercase tracking-tight text-white leading-tight sm:text-7xl lg:text-[110px] lg:leading-none wrap-anywhere">
             <span className="drop-shadow-[0_2px_12px_rgba(255,255,255,0.15)]">
-              {t('titleMain')}
+              <BreakableHeading text={t('titleMain')} />
             </span>
             <span className="sr-only"> </span>
             <span className="bg-linear-to-r from-blue-600 via-primary-signal to-sky-400 bg-clip-text text-transparent drop-shadow-[0_0_35px_rgba(77,115,255,0.4)]">
-              {t('titleSub')}
+              <BreakableHeading text={t('titleSub')} />
             </span>
           </h1>
         </StaggerItem>

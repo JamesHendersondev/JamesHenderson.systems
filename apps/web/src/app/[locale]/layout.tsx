@@ -134,7 +134,7 @@ const RootLayout = async ({ children, params }: RootLayoutProps) => {
           <SmoothScroll>
             <MotionProvider>
               <NavigationHud />
-              <div className="flex-1">{children}</div>
+              <div className="w-full min-w-0 flex-1 overflow-x-clip">{children}</div>
               <Footer />
             </MotionProvider>
           </SmoothScroll>

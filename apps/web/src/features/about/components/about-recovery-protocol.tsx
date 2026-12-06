@@ -3,7 +3,7 @@
 import { CheckCircle2, Shield, Target, Users } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { Stagger, StaggerItem } from '@/components/providers/motion-primitives';
-import { SectionHeader, StatusBeacon } from '@/components/ui';
+import { BreakableHeading, SectionHeader, StatusBeacon } from '@/components/ui';
 
 interface PillarCardProps {
   readonly icon: React.ReactNode;
@@ -33,11 +33,13 @@ export const AboutRecoveryProtocol = () => {
       <Stagger trigger="view" className="flex flex-col gap-8">
         <SectionHeader title={t('header.title')} subtitle={t('header.subtitle')} />
 
-        <StaggerItem variant="rise">
-          <div className="flex flex-col gap-6 rounded-2xl border border-white/10 bg-black/95 p-6 sm:p-8">
-            <div className="flex items-center justify-between border-b border-white/10 pb-4 font-mono text-xs">
-              <span className="font-bold text-white uppercase">{t('panelTitle')}</span>
-              <span className="flex items-center gap-1.5 text-status-success font-semibold text-xs">
+        <StaggerItem variant="rise" className="min-w-0">
+          <div className="flex min-w-0 flex-col gap-6 rounded-2xl border border-white/10 bg-black/95 p-5 sm:p-8">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-4 font-mono text-xs">
+              <span className="min-w-0 font-bold text-white uppercase wrap-anywhere">
+                <BreakableHeading text={t('panelTitle')} />
+              </span>
+              <span className="flex shrink-0 items-center gap-2.5 text-status-success font-semibold text-xs">
                 <StatusBeacon variant="success" size="sm" pulse />
                 {t('panelStatus')}
               </span>
@@ -49,22 +51,22 @@ export const AboutRecoveryProtocol = () => {
 
             <div className="grid grid-cols-1 gap-4 pt-2 sm:grid-cols-2 lg:grid-cols-4">
               <PillarCard
-                icon={<Shield aria-hidden="true" className="size-4" />}
+                icon={<Shield aria-hidden="true" className="size-4 shrink-0" />}
                 title={t('pillar1Title')}
                 desc={t('pillar1Desc')}
               />
               <PillarCard
-                icon={<Target aria-hidden="true" className="size-4" />}
+                icon={<Target aria-hidden="true" className="size-4 shrink-0" />}
                 title={t('pillar2Title')}
                 desc={t('pillar2Desc')}
               />
               <PillarCard
-                icon={<Users aria-hidden="true" className="size-4" />}
+                icon={<Users aria-hidden="true" className="size-4 shrink-0" />}
                 title={t('pillar3Title')}
                 desc={t('pillar3Desc')}
               />
               <PillarCard
-                icon={<CheckCircle2 aria-hidden="true" className="size-4" />}
+                icon={<CheckCircle2 aria-hidden="true" className="size-4 shrink-0" />}
                 title={t('pillar4Title')}
                 desc={t('pillar4Desc')}
               />

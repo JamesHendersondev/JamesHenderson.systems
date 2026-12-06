@@ -38,7 +38,7 @@ const ArsenalCard = ({
   readonly className?: string;
   readonly children: React.ReactNode;
 }) => (
-  <StaggerItem variant="rise" className={`flex ${className}`}>
+  <StaggerItem variant="rise" className={`flex min-w-0 ${className}`}>
     <m.article
       whileHover={{ y: -4 }}
       transition={{ duration: 0.25, ease: MOTION_EASE }}
@@ -84,7 +84,7 @@ const CardBody = ({
   readonly children: React.ReactNode;
 }) => (
   <div
-    className={`flex flex-col justify-between gap-6 xl:flex-row xl:items-stretch xl:gap-8 ${
+    className={`flex min-w-0 flex-col justify-between gap-6 xl:flex-row xl:items-stretch xl:gap-8 ${
       stackUntilXl ? '' : 'md:flex-row md:items-stretch lg:flex-col'
     }`}
   >
@@ -93,26 +93,26 @@ const CardBody = ({
 );
 
 const RuntimeInvariantsPanel = () => (
-  <div className="flex w-full flex-col gap-3.5 rounded-xl border border-border-subtle/40 bg-transparent p-4 font-mono md:w-64 md:flex-none lg:w-full xl:w-64">
+  <div className="flex w-full min-w-0 flex-col gap-3.5 rounded-xl border border-border-subtle/40 bg-transparent p-4 font-mono md:w-64 md:flex-none lg:w-full xl:w-64">
     <span className="text-xs font-semibold tracking-widest text-primary-signal uppercase">
       RUNTIME INVARIANTS
     </span>
     <div className="flex flex-col gap-2.5 text-xs">
-      <div className="flex items-center justify-between border-b border-border-subtle/30 pb-2">
+      <div className="flex items-center justify-between gap-2 border-b border-border-subtle/30 pb-2">
         <span className="text-text-muted">MEMORY CEILING</span>
-        <span className="text-text-high font-semibold">128 MB (V8)</span>
+        <span className="shrink-0 text-text-high font-semibold">128 MB (V8)</span>
       </div>
-      <div className="flex items-center justify-between border-b border-border-subtle/30 pb-2">
+      <div className="flex items-center justify-between gap-2 border-b border-border-subtle/30 pb-2">
         <span className="text-text-muted">COLD STARTS</span>
-        <span className="text-status-success font-semibold">&lt; 5 MS</span>
+        <span className="shrink-0 text-status-success font-semibold">&lt; 5 MS</span>
       </div>
-      <div className="flex items-center justify-between border-b border-border-subtle/30 pb-2">
+      <div className="flex items-center justify-between gap-2 border-b border-border-subtle/30 pb-2">
         <span className="text-text-muted">TYPE SYSTEM</span>
-        <span className="text-text-high font-semibold">TS 7 STRICT</span>
+        <span className="shrink-0 text-text-high font-semibold">TS 7 STRICT</span>
       </div>
-      <div className="flex items-center justify-between">
+      <div className="flex items-center justify-between gap-2">
         <span className="text-text-muted">TOKEN SPEC</span>
-        <span className="text-primary-signal font-semibold">PASETO v4</span>
+        <span className="shrink-0 text-primary-signal font-semibold">PASETO v4</span>
       </div>
     </div>
   </div>
@@ -179,21 +179,21 @@ const SecurityCard = () => {
 const pipelineSteps = ['BUILD', 'TYPECHECK', 'TEST', 'DEPLOY'] as const;
 
 const PipelineNode = ({ label }: { readonly label: string }) => (
-  <div className="flex items-center justify-center rounded-lg border border-border-subtle bg-transparent px-4 py-3 text-center text-xs font-semibold tracking-wider text-text-high">
+  <div className="flex items-center justify-center rounded-lg border border-border-subtle bg-transparent px-3 py-2.5 text-center text-xs font-semibold tracking-wider text-text-high sm:px-4 sm:py-3">
     {label}
   </div>
 );
 
 const InfraPipeline = () => (
-  <div className="flex w-full flex-col items-center gap-4 rounded-xl border border-border-subtle/30 bg-transparent p-4 font-mono md:w-64 md:flex-none lg:w-full xl:w-64">
-    <div className="flex items-center justify-center gap-6">
+  <div className="flex w-full min-w-0 flex-col items-center gap-4 rounded-xl border border-border-subtle/30 bg-transparent p-4 font-mono md:w-64 md:flex-none lg:w-full xl:w-64">
+    <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-6">
       <PipelineNode label="TURBO 2" />
       <span className="text-primary-signal">→</span>
       <PipelineNode label="CLOUDFLARE" />
     </div>
     <div className="h-6 w-full max-w-56 border-x border-t border-dashed border-primary-signal/40" />
     <PipelineNode label="GITHUB ACTIONS" />
-    <div className="flex items-center justify-center gap-2 text-xs">
+    <div className="flex flex-wrap items-center justify-center gap-2 text-xs">
       {pipelineSteps.map((step, idx) => (
         <React.Fragment key={step}>
           <div className="flex flex-col items-center gap-1">
@@ -228,9 +228,9 @@ const InfraCard = () => {
 const blockClass = 'border-border-subtle bg-transparent rounded border';
 
 const InterfaceBlueprint = () => (
-  <div className="flex w-full flex-col gap-2 rounded-xl border border-border-subtle/30 bg-transparent p-4 font-mono text-xs md:w-72 md:flex-none lg:w-full xl:w-72">
+  <div className="flex w-full min-w-0 flex-col gap-2 rounded-xl border border-border-subtle/30 bg-transparent p-4 font-mono text-xs md:w-72 md:flex-none lg:w-full xl:w-72">
     <span className="text-center text-text-dim">{'WCAG 2.2 AA CALIBRATED // 4PX GRID'}</span>
-    <div className="flex items-center gap-2">
+    <div className="flex min-w-0 items-center gap-2">
       <span className="hidden w-12 flex-none text-text-dim xl:block">
         PAD: 16
         <br />

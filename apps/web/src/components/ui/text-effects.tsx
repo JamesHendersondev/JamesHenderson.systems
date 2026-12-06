@@ -289,7 +289,7 @@ export type HighlightTextProps = {
 export const HighlightText = ({
   children,
   variant = 'underline',
-  color = '#2E5BFF',
+  color = '#4d73ff',
   duration = 0.8,
   delay = 0,
   strokeWidth = 2.5,
@@ -379,7 +379,7 @@ export type ShinyTextProps = {
 
 export const ShinyText = ({
   children,
-  color = '#8a8a8a',
+  color = '#a1a1aa',
   shineColor = '#ffffff',
   speed = 2.5,
   delay = 1,
