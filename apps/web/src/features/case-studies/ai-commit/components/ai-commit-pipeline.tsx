@@ -22,16 +22,15 @@ export const AiCommitPipeline = () => {
         />
 
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
-          {/* Tree-Lock Card */}
           <StaggerItem variant="rise">
             <AnimatedBorder
               duration={5}
-              color="#2E5BFF"
+              color="#4D73FF"
               className="w-full h-full"
               contentClassName="flex h-full flex-col justify-between gap-4 rounded-2xl border border-white/10 bg-black p-6 font-mono text-xs shadow-xl"
             >
               <div className="flex items-center justify-between border-b border-white/10 pb-2.5">
-                <span className="font-bold text-primary-signal uppercase text-[11px]">
+                <span className="font-bold text-primary-signal uppercase text-xs">
                   {t('treeLock.tag')}
                 </span>
                 <StatusBeacon variant="primary" size="sm" pulse />
@@ -40,17 +39,16 @@ export const AiCommitPipeline = () => {
                 <h4 className="font-clash text-lg font-bold uppercase text-white tracking-wide wrap-anywhere">
                   {t('treeLock.title')}
                 </h4>
-                <p className="font-sans text-xs leading-relaxed text-zinc-400">
+                <p className="font-sans text-xs leading-relaxed text-zinc-300">
                   {t('treeLock.desc')}
                 </p>
               </div>
-              <div className="border-t border-white/5 pt-2 text-[10px] text-zinc-500">
+              <div className="border-t border-white/5 pt-2 text-xs text-zinc-400">
                 ATOMIC: git.getWriteTree() SHA VERIFICATION
               </div>
             </AnimatedBorder>
           </StaggerItem>
 
-          {/* Linter Card */}
           <StaggerItem variant="rise">
             <AnimatedBorder
               duration={5}
@@ -59,7 +57,7 @@ export const AiCommitPipeline = () => {
               contentClassName="flex h-full flex-col justify-between gap-4 rounded-2xl border border-white/10 bg-black p-6 font-mono text-xs shadow-xl"
             >
               <div className="flex items-center justify-between border-b border-white/10 pb-2.5">
-                <span className="font-bold text-status-success uppercase text-[11px]">
+                <span className="font-bold text-status-success uppercase text-xs">
                   {t('linter.tag')}
                 </span>
                 <StatusBeacon variant="success" size="sm" pulse />
@@ -68,17 +66,16 @@ export const AiCommitPipeline = () => {
                 <h4 className="font-clash text-lg font-bold uppercase text-white tracking-wide wrap-anywhere">
                   {t('linter.title')}
                 </h4>
-                <p className="font-sans text-xs leading-relaxed text-zinc-400">
+                <p className="font-sans text-xs leading-relaxed text-zinc-300">
                   {t('linter.desc')}
                 </p>
               </div>
-              <div className="border-t border-white/5 pt-2 text-[10px] text-status-success">
+              <div className="border-t border-white/5 pt-2 text-xs text-status-success">
                 AUTOMATED: wrapDescription(text, 72)
               </div>
             </AnimatedBorder>
           </StaggerItem>
 
-          {/* Hook Card */}
           <StaggerItem variant="rise">
             <AnimatedBorder
               duration={5}
@@ -87,38 +84,44 @@ export const AiCommitPipeline = () => {
               contentClassName="flex h-full flex-col justify-between gap-4 rounded-2xl border border-white/10 bg-black p-6 font-mono text-xs shadow-xl"
             >
               <div className="flex items-center justify-between border-b border-white/10 pb-2.5">
-                <span className="font-bold text-white uppercase text-[11px]">{t('hook.tag')}</span>
+                <span className="font-bold text-white uppercase text-xs">{t('hook.tag')}</span>
                 <StatusBeacon variant="warning" size="sm" />
               </div>
               <div className="flex flex-col gap-1.5">
                 <h4 className="font-clash text-lg font-bold uppercase text-white tracking-wide wrap-anywhere">
                   {t('hook.title')}
                 </h4>
-                <p className="font-sans text-xs leading-relaxed text-zinc-400">{t('hook.desc')}</p>
+                <p className="font-sans text-xs leading-relaxed text-zinc-300">{t('hook.desc')}</p>
               </div>
-              <div className="border-t border-white/5 pt-2 text-[10px] text-zinc-500">
+              <div className="border-t border-white/5 pt-2 text-xs text-zinc-400">
                 INTEGRATION: prepare-commit-msg
               </div>
             </AnimatedBorder>
           </StaggerItem>
         </div>
 
-        {/* Global CLI Shell Install Strip */}
         <StaggerItem variant="fade">
           <m.div
             whileHover={{ scale: 1.01 }}
             transition={{ duration: 0.15, ease: MOTION_EASE }}
             className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 rounded-2xl border border-white/10 bg-black p-5 font-mono text-xs shadow-2xl"
           >
-            <div className="flex items-center gap-3">
-              <span className="text-primary-signal font-bold">[ QUICK_START ]</span>
-              <span className="text-zinc-300">
-                git clone && pnpm install && pnpm build && pnpm -g link
+            <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:gap-3">
+              <span className="text-primary-signal font-bold">[ VERIFIED_INSTALL ]</span>
+              <span className="text-zinc-300 break-all">
+                git clone https://github.com/JamesHendersondev/ai-commit-generator.git &amp;&amp; cd
+                ai-commit-generator &amp;&amp; pnpm install &amp;&amp; pnpm build &amp;&amp; pnpm
+                link --global
               </span>
             </div>
-            <span className="rounded bg-primary-signal/15 px-3 py-1 text-primary-signal font-bold self-start sm:self-auto">
-              aic --all
-            </span>
+            <a
+              href="https://github.com/JamesHendersondev/ai-commit-generator"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded bg-primary-signal/15 px-3 py-1.5 text-primary-signal font-bold self-start sm:self-auto hover:bg-primary-signal hover:text-white transition-colors"
+            >
+              ai-commit --all ↗
+            </a>
           </m.div>
         </StaggerItem>
       </Stagger>

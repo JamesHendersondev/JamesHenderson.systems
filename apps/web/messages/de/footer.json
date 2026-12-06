@@ -1,24 +1,29 @@
 {
   "rootDirectoryTitle": "[ STAMMVERZEICHNIS ]",
-  "serverRoutingTitle": "[ SERVER-ROUTING-KNOTEN ]",
+  "serverRoutingTitle": "[ EDGE_INFRASTRUKTUR ]",
   "systemEndpointsTitle": "[ SYSTEM-ENDPUNKTE ]",
-  "corePowerStateTitle": "[ SYSTEMKERN_ENERGIESTATUS ]",
-  "dnsResolution": "SICHER // EDGE_HONO",
-  "certificate": "SHA256_VERIFIZIERT",
+  "corePowerStateTitle": "[ BETRIEBSSTATUS ]",
+  "edgeRoutingLabel": "EDGE_ROUTING:",
+  "dnsLabel": "DNS_AUFLÖSUNG:",
+  "dnsResolution": "SICHER // HONO_EDGE",
+  "transportLabel": "TRANSPORT:",
+  "transportValue": "TLS_1.3_STRIKT",
+  "gatewayLabel": "GATEWAY_STATUS:",
   "gatewayStatus": "AKTIV",
-  "systemIntegrity": "NOMINAL_100%",
-  "systemCoreOffline": "[ SYSTEMKERN: OFFLINE_STANDBY ]",
-  "allEnginesSecured": "ALLE SYSTEME GESICHERT.",
+  "systemStatusLabel": "SYSTEM_STATUS:",
+  "operationalLabel": "BETRIEBSBEREIT",
+  "deploymentLiveLabel": "[ EDGE_DEPLOYMENT: AKTIV ]",
+  "allEnginesSecured": "ALLE SYSTEME BETRIEBSBEREIT.",
   "nodes": [
     {
       "id": "01",
-      "label": "01_KOMMANDOZENTRALE",
+      "label": "01_ÜBERSICHT",
       "href": "#biometric-overview",
       "isLast": false
     },
     {
       "id": "02",
-      "label": "02_DAS_ARSENAL",
+      "label": "02_ARSENAL",
       "href": "#arsenal-matrix",
       "isLast": false
     },
@@ -36,7 +41,7 @@
     },
     {
       "id": "05",
-      "label": "05_DEPLOYMENT_START",
+      "label": "05_DIREKTKONTAKT",
       "href": "#deployment-initiation",
       "isLast": true
     }

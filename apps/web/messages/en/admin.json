@@ -5,7 +5,7 @@
   },
   "auth": {
     "title": "[ OPERATOR_VERIFICATION ]",
-    "description": "Restricted single-operator terminal. Enter the clearance key configured in the edge environment to access lead records and session telemetry.",
+    "description": "Restricted single-operator terminal. Enter the clearance key configured in the edge environment to access lead records.",
     "placeholder": ">_ ENTER_OPERATOR_PASSKEY...",
     "error": "[ ERROR: INVALID_CLEARANCE_KEY ]",
     "submit": "[ AUTHENTICATE_SESSION ]",
@@ -13,28 +13,14 @@
   },
   "nav": {
     "overview": "OVERVIEW",
-    "leads": "LEADS_CRM",
-    "telemetry": "TELEMETRY",
-    "security": "SECURITY",
-    "logs": "INCIDENTS"
+    "leads": "LEADS_CRM"
   },
   "header": {
     "title": "OPERATOR_COMMAND_TERMINAL",
-    "subtitle": "[ LEVEL_01_RESTRICTED_ACCESS // PROTOCOL: SESSION_COOKIE ]",
+    "subtitle": "[ LEVEL_01_RESTRICTED_ACCESS // PROTOCOL: HMAC_SESSION_COOKIE ]",
     "callsign": "OPERATOR: JAMES_HENDERSON",
     "status": "STATUS: AUTHENTICATED_SESSION",
     "nodeLoc": "NODE: CLOUDFLARE_EDGE_WORKER"
-  },
-  "overview": {
-    "systemStateTitle": "[ SYSTEM_INTEGRITY_READOUT ]",
-    "dbStatus": "DATABASE: NEON_POSTGRES_UP",
-    "edgeStatus": "RUNTIME: HONO_V8_ISOLATE",
-    "redisStatus": "RATE_LIMITER: ACTIVE",
-    "stats": {
-      "leadsLabel": "CONTACT_SUBMISSIONS",
-      "p95Label": "API_P95_LATENCY",
-      "uptimeLabel": "GLOBAL_UPTIME"
-    }
   },
   "leads": {
     "title": "LEAD_HANDSHAKE_CRM",
@@ -48,23 +34,5 @@
     "noLeads": "[ 0_CONTACT_SUBMISSIONS_RECORDED ]",
     "modalTitle": "TRANSMITTED_PAYLOAD_VIEWER",
     "close": "[ DISMISS ]"
-  },
-  "telemetry": {
-    "title": "LIVE_EDGE_TELEMETRY",
-    "subtitle": "[ STREAM: REAL-TIME RUNTIME PERFORMANCE ]",
-    "v8HeapLabel": "V8_HEAP_UTILIZATION",
-    "dbPoolLabel": "CONNECTION_POOL",
-    "lcpFieldLabel": "FIELD_LCP_RUM",
-    "trafficNodesLabel": "ACTIVE_EDGE_NODES"
-  },
-  "security": {
-    "title": "CRYPTOGRAPHIC_AUDIT_LOG",
-    "subtitle": "[ SINK: PASETO_V4_ED25519_ISSUANCE_LEDGER ]",
-    "auditTitle": "RECENT_SECURITY_EVENTS"
-  },
-  "logs": {
-    "title": "INCIDENT_PROBLEM_DETAILS",
-    "subtitle": "[ PROTOCOL: RFC_9457_INGESTION ]",
-    "incidentTitle": "EDGE_RUNTIME_INCIDENT_MONITOR"
   }
 }

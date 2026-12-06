@@ -20,7 +20,7 @@ export const AboutSpark = () => {
             <p className="font-sans text-base leading-relaxed text-zinc-300 sm:text-lg">
               {t('p1')}
             </p>
-            <p className="font-sans text-sm leading-relaxed text-zinc-400 sm:text-base">
+            <p className="font-sans text-sm leading-relaxed text-zinc-300 sm:text-base">
               {t('p2')}
             </p>
             <span className="font-mono text-xs font-bold text-status-success">
@@ -31,7 +31,7 @@ export const AboutSpark = () => {
           <StaggerItem variant="rise" className="lg:col-span-5">
             <AnimatedBorder
               duration={5}
-              color="#2E5BFF"
+              color="#4D73FF"
               className="w-full"
               contentClassName="p-6 flex flex-col gap-3 font-mono text-xs"
             >

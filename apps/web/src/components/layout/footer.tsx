@@ -67,32 +67,32 @@ export const Footer = () => {
 
               <dl className="flex flex-col gap-2.5 text-xs tracking-wide md:text-sm">
                 <div className="flex flex-col gap-0.5 sm:flex-row sm:gap-2">
-                  <dt className="text-text-muted">EDGE_ROUTING:</dt>
+                  <dt className="text-text-muted">{t('edgeRoutingLabel')}</dt>
                   <dd className="break-all text-text-high">{siteConfig.systemMetadata.routing}</dd>
                 </div>
                 <div className="flex flex-col gap-0.5 sm:flex-row sm:gap-2">
-                  <dt className="text-text-muted">DNS_RESOLUTION:</dt>
+                  <dt className="text-text-muted">{t('dnsLabel')}</dt>
                   <dd className="text-text-high">{t('dnsResolution')}</dd>
                 </div>
                 <div className="flex flex-col gap-0.5 sm:flex-row sm:gap-2">
-                  <dt className="text-text-muted">TRANSPORT:</dt>
-                  <dd className="text-text-high">TLS_1.3_STRICT</dd>
+                  <dt className="text-text-muted">{t('transportLabel')}</dt>
+                  <dd className="text-text-high">{t('transportValue')}</dd>
                 </div>
                 <div className="flex flex-col gap-0.5 sm:flex-row sm:gap-2">
-                  <dt className="text-text-muted">GATEWAY_STATUS:</dt>
+                  <dt className="text-text-muted">{t('gatewayLabel')}</dt>
                   <dd className="font-semibold text-status-success">[ {t('gatewayStatus')} ]</dd>
                 </div>
               </dl>
             </div>
 
             <div className="flex flex-col gap-2 border-t border-border-subtle pt-4">
-              <h4 className="text-[11px] font-semibold uppercase tracking-wider text-primary-signal">
+              <h4 className="text-xs font-semibold uppercase tracking-wider text-primary-signal">
                 {t('corePowerStateTitle')}
               </h4>
               <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs">
                 <span className="h-2 w-2 shrink-0 rounded-full bg-status-success shadow-[0_0_8px_rgba(16,185,129,0.6)]" />
-                <span className="font-medium text-text-high">SYSTEM_STATUS:</span>
-                <span className="font-bold text-status-success">[ OPERATIONAL ]</span>
+                <span className="font-medium text-text-high">{t('systemStatusLabel')}</span>
+                <span className="font-bold text-status-success">[ {t('operationalLabel')} ]</span>
               </div>
             </div>
           </StaggerItem>
@@ -114,7 +114,7 @@ export const Footer = () => {
                     <span className="truncate font-medium tracking-wide text-text-high">
                       {endpoint.id} {'//'} {endpoint.name}
                     </span>
-                    <span className="break-all text-[11px] tracking-wide text-text-muted">
+                    <span className="break-all text-xs tracking-wide text-text-muted">
                       [{endpoint.urlDisplay}]
                     </span>
                   </span>
@@ -138,12 +138,12 @@ export const Footer = () => {
             <div className="relative flex h-2.5 w-2.5 shrink-0 items-center justify-center">
               <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-status-success" />
             </div>
-            <span className="text-[11px] uppercase tracking-wider text-text-dim">
-              [ EDGE_DEPLOYMENT: LIVE ]
+            <span className="text-xs uppercase tracking-wider text-text-dim">
+              {t('deploymentLiveLabel')}
             </span>
           </div>
 
-          <p className="font-sans text-[11px] uppercase leading-relaxed tracking-wider text-text-dim md:text-right">
+          <p className="font-sans text-xs uppercase leading-relaxed tracking-wider text-text-dim md:text-right">
             © 2026 {siteConfig.name.toUpperCase()} {'//'} {siteConfig.timezoneLabel} {'//'}{' '}
             {t('allEnginesSecured')}
           </p>

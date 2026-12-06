@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "AI Commit Gen Fallstudie | Local-First Conventional Commit Engine",
-    "description": "Deterministisches, air-gapped KI-CLI-Werkzeug zur Übersetzung semantischer Git-Diffs in Conventional Commits mittels Ollama und Gemini."
+    "description": "Local-First-KI-CLI-Werkzeug zur Übersetzung semantischer Git-Diffs in formatierte Conventional Commits mittels Ollama oder opt-in Gemini."
   },
   "hero": {
     "projectId": "PROJEKT_ID: CG-01",
@@ -12,50 +12,50 @@
     "titleSub": "SEMANTISCHE_DIFF_ENGINE",
     "stackAlignment": "CLI_AUSRICHTUNG",
     "runtime": "LAUFZEIT: NODE_22_ESM",
-    "models": "INFERENZ: OLLAMA_AIRGAPPED",
-    "cloud": "CLOUD_FALLBACK: GOOGLE_GENAI",
+    "models": "INFERENZ: OLLAMA_LOCAL_FIRST",
+    "cloud": "OPT_IN_CLOUD: GOOGLE_GENAI",
     "bundler": "BUNDLER: TSDOWN_ESBUILD"
   },
   "architecture": {
     "header": {
-      "title": "AIR_GAPPED_ARCHITEKTUR",
-      "subtitle": "[ DATENSCHUTZ_MANIFEST // NULL_CODE_LEAKS ]"
+      "title": "LOKAL_ERSTE_ARCHITEKTUR",
+      "subtitle": "[ DATENSCHUTZ_GRENZEN // BEST_EFFORT_BEREINIGUNG ]"
     },
     "cards": {
       "privacy": {
-        "tag": "SÄULE_01 // LOKAL_AIRGAPPED",
-        "title": "100% PRIVATE OLLAMA-INFERENZ",
-        "desc": "Arbeitet standardmäßig ausschließlich im lokalen Arbeitsspeicher über localhost:11434. Diffs, Variablen und Geschäftslogik berühren niemals externe Netze.",
-        "metric": "DATENRETENTION: 0,00%"
+        "tag": "SÄULE_01 // LOKALER_STANDARD",
+        "title": "LOKALE OLLAMA-INFERENZ (STANDARD)",
+        "desc": "Läuft standardmäßig lokal über localhost:11434, sodass Diffs auf dem Gerät bleiben. Eine Übertragung an Google Gemini erfolgt nur nach expliziter Auswahl.",
+        "metric": "CLOUD_VERSAND: NUR_BEI_OPT_IN"
       },
       "redact": {
         "tag": "SÄULE_02 // GEHEIMNIS_SCHUTZ",
         "title": "SCHLÜSSEL- & TOKEN-BEREINIGUNG",
-        "desc": "Integrierter Regex-Bereinigungs-Scanner bereinigt AWS-Schlüssel, GitHub-Tokens, Google-API-Schlüssel und private Schlüssel vor der Weitergabe an LLMs.",
-        "metric": "LEAK_VEKTOR: NULL"
+        "desc": "6-Muster-Regex-Bereiniger entfernt bekannte AWS-, GitHub-, Google-API-, Slack-Tokens, private Schlüssel und Umgebungszuweisungen als Tiefenschutz.",
+        "metric": "SCHUTZ: 6_REGEX_MUSTER"
       },
       "budget": {
         "tag": "SÄULE_03 // TOKEN_BUDGET",
         "title": "TOKEN-BEWUSSTER DIFF-KONTEXT",
-        "desc": "Binärdateien werden zu Metadaten-Tokens reduziert, Lockfiles auf 100 Zeilen begrenzt und Zeichenbudgets zur Vermeidung von Überläufen durchgesetzt.",
+        "desc": "Binärdateien werden zu Metadaten-Tokens reduziert, Lockfiles auf 100 Zeilen begrenzt und Zeichenbudgets zur Vermeidung von Kontextüberläufen durchgesetzt.",
         "metric": "BUDGET: 60.000_ZEICHEN"
       }
     }
   },
   "pipeline": {
     "header": {
-      "title": "DETERMINISTISCHER_LINTER",
-      "subtitle": "[ CONVENTIONAL_SPEZ // REKURSIONSFREIER_HOOK ]"
+      "title": "STRIKTER_LINTER",
+      "subtitle": "[ LINTER_REGELN // REKURSIONSFREIER_HOOK ]"
     },
     "treeLock": {
       "tag": "SICHERHEIT // INDEX_INTEGRITÄT",
       "title": "WRITE-TREE-HASH-WÄCHTER",
-      "desc": "Ermittelt git.getWriteTree() vor der Generierung und validiert die Hash-Integrität vor dem Commit. Verhindert Race Conditions durch parallele Änderungen."
+      "desc": "Ermittelt git.getWriteTree() vor der Generierung und validiert die Hash-Integrität vor dem Commit zur Vermeidung von Index-Konflikten."
     },
     "linter": {
-      "tag": "SPEZ // CONVENTIONAL_50_72",
+      "tag": "REGELN // 50_72_FORMAT",
       "title": "STRIKTER COMMIT-FORMATIERER",
-      "desc": "Erzwingt type(scope): Betreff in Kleinbuchstaben (<= 50 Zeichen), Imperativ, ohne Punkt am Ende, und bricht Beschreibungszeilen bei 72 Zeichen um."
+      "desc": "Erweitert den Conventional-Commits-Standard um eigene Stilregeln: Kleinschreibung im Betreff (<= 50 Zeichen), Imperativ, ohne Punkt am Ende und Umbruch bei 72 Zeichen."
     },
     "hook": {
       "tag": "HOOK // REKURSIONSFREI",

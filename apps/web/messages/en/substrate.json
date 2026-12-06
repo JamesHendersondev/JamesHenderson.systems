@@ -22,7 +22,7 @@
     "intro": {
       "p1": "A systems engineer's portfolio should be an inspectable software system: <bold>cleanly structured, verifiable in source, and free of inflated metrics.</bold>",
       "p2": "Rather than reaching for an off-the-shelf static template, I engineered James.systems as a monorepo workspace unifying shared Zod contracts, Drizzle PostgreSQL schemas, and strict edge boundaries.",
-      "p3": "The codebase isolates client interactivity, enforces strict type soundness without any casts, and verifies every commit through a 7-layer local and CI pipeline."
+      "p3": "The codebase isolates route translations per page, enforces strict type soundness without any casts, and verifies every commit through a 7-layer local and CI pipeline."
     },
     "migration": {
       "template": {
@@ -36,8 +36,8 @@
     },
     "comparisons": {
       "rsc": {
-        "text": "Interactive client widgets are scoped to explicit client components while layouts, metadata, and structured schemas execute cleanly on the server.",
-        "badge1": "Client Boundaries: Scoped",
+        "text": "Route layouts, metadata, and structured schemas execute cleanly on the server, while NextIntl providers serialize only the specific translation namespace required for each visited route.",
+        "badge1": "JSON Scope: Route-Isolated",
         "badge2": "Server Rendering: Default App Router"
       },
       "tokens": {
@@ -49,7 +49,7 @@
     },
     "manifesto": {
       "quote": "Good architecture is proven in the source code, the type boundaries, and the honesty of its constraints.",
-      "p1": "Every layer of this repository—from shared contracts in @acme/contracts to fail-closed session verification and automated secretlint gates—is directly inspectable in public source control.",
+      "p1": "Every layer of this repository, from shared contracts in @acme/contracts to fail-closed session verification and automated secretlint gates, is directly inspectable in public source control.",
       "p2": "No hidden endpoints, no backdoor defaults, and transparent documentation of every trade-off."
     }
   },
@@ -102,7 +102,7 @@
     "webApp": {
       "tag": "APPS/WEB // APPLICATION_SHELL",
       "title": "NEXT.JS 16 APP ROUTER (OPENNEXT)",
-      "desc": "Serves SSR/RSC pages, localized dictionaries, and HMAC-protected server route handlers (/api/admin/*) for private operator lead inspection."
+      "desc": "Serves SSR/RSC pages, route-scoped dictionaries, and HMAC-protected server route handlers (/api/admin/*) for private operator lead inspection."
     },
     "edgeApi": {
       "tag": "APPS/API // PUBLIC_INGRESS",
@@ -144,7 +144,7 @@
         "id": "02",
         "name": "UNIT & CONTRACT TESTS",
         "engine": "VITEST 3.X",
-        "desc": "Boundary validation tests, fail-closed PASETO checks, rate-limiter tests, and DTO verification."
+        "desc": "Boundary validation tests, fail-closed PASETO checks, HMAC TTL tests, and rate-limiter tests."
       },
       {
         "id": "03",

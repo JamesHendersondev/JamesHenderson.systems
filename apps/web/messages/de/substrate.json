@@ -22,7 +22,7 @@
     "intro": {
       "p1": "Ein Systems-Engineering-Portfolio sollte eine überprüfbare Software-Architektur sein: <bold>klar strukturiert, im Quellcode prüfbar und frei von künstlichen Metriken.</bold>",
       "p2": "Anstatt auf fertige Baukasten-Vorlagen zu setzen, entstand James.systems als Monorepo-Workspace mit gemeinsamen Zod-Verträgen, Drizzle-PostgreSQL-Schemas und strikten Edge-Grenzen.",
-      "p3": "Die Codebasis trennt interaktive Client-Inseln sauber ab, erzwingt strikte Typsicherheit ohne any und prüft jeden Commit über eine 7-Schichten-Pipeline."
+      "p3": "Die Codebasis isoliert Sprachpakete pro Route, erzwingt strikte Typsicherheit ohne any und prüft jeden Commit über eine 7-Schichten-Pipeline."
     },
     "migration": {
       "template": {
@@ -36,8 +36,8 @@
     },
     "comparisons": {
       "rsc": {
-        "text": "Interaktive Client-Komponenten bleiben gezielt auf ihre Blätter begrenzt, während Layouts, Metadaten und strukturierte Daten auf dem Server laufen.",
-        "badge1": "Client-Grenzen: Begrenzt",
+        "text": "Layouts, Metadaten und strukturierte Daten laufen sauber auf dem Server, während NextIntl pro Route ausschließlich die tatsächlich benötigten Sprach-Namespaces ausliefert.",
+        "badge1": "JSON-Umfang: Pro Route isoliert",
         "badge2": "Server-Rendering: Standard App Router"
       },
       "tokens": {
@@ -49,7 +49,7 @@
     },
     "manifesto": {
       "quote": "Gute Architektur beweist sich im Quellcode, in klaren Typgrenzen und im ehrlichen Umgang mit Systemschranken.",
-      "p1": "Jede Ebene dieses Repositorys – von Verträgen in @acme/contracts über fail-closed Session-Prüfungen bis hin zu Secretlint-Gates – ist öffentlich einsehbar.",
+      "p1": "Jede Ebene dieses Repositorys, von Verträgen in @acme/contracts über fail-closed Session-Prüfungen bis hin zu Secretlint-Gates, ist öffentlich einsehbar.",
       "p2": "Keine versteckten Backdoors und transparente Dokumentation jeder technischen Abwägung."
     }
   },
@@ -102,7 +102,7 @@
     "webApp": {
       "tag": "APPS/WEB // ANWENDUNG",
       "title": "NEXT.JS 16 APP ROUTER (OPENNEXT)",
-      "desc": "Liefert SSR/RSC-Seiten, Sprachpakete und HMAC-geschützte Server-Route-Handler (/api/admin/*) für das Operator-Panel."
+      "desc": "Liefert SSR/RSC-Seiten, routenspezifische Sprachpakete und HMAC-geschützte Server-Route-Handler (/api/admin/*) für das Operator-Panel."
     },
     "edgeApi": {
       "tag": "APPS/API // ÖFFENTLICHER_INGRESS",
@@ -144,7 +144,7 @@
         "id": "02",
         "name": "UNIT- & VERTRAGSTESTS",
         "engine": "VITEST 3.X",
-        "desc": "Grenzprüfungen, Fail-Closed-PASETO-Tests, Rate-Limiter-Tests und DTO-Verträge."
+        "desc": "Grenzprüfungen, Fail-Closed-PASETO-Tests, HMAC-TTL-Tests und Rate-Limiter-Tests."
       },
       {
         "id": "03",

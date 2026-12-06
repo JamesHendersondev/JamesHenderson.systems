@@ -2,6 +2,8 @@ import { cookies } from 'next/headers';
 import { NextResponse } from 'next/server';
 import { COOKIE_NAME, signSessionToken, verifySessionToken } from '@/features/admin/utils/session';
 
+export const dynamic = 'force-dynamic';
+
 const AUTH_ATTEMPT_LIMIT = 5;
 const AUTH_WINDOW_MS = 15 * 60 * 1000;
 const attemptStore = new Map<string, { count: number; expiresAt: number }>();

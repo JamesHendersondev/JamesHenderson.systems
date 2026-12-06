@@ -9,7 +9,7 @@ import { AnimatedBorder, SectionHeader } from '@/components/ui';
 const HeaderTelemetry = () => (
   <StaggerItem
     variant="fade"
-    className="flex flex-col gap-0.5 font-mono text-[10px] text-primary-signal sm:items-end sm:text-xs"
+    className="flex flex-col gap-0.5 font-mono text-xs text-primary-signal sm:items-end"
   >
     <span>[ RUNTIME: CLOUDFLARE_WORKERS_V8 ]</span>
     <span>[ TYPE_SOUNDNESS: 100%_STRICT ]</span>
@@ -18,7 +18,7 @@ const HeaderTelemetry = () => (
 );
 
 const TechBadge = ({ label }: { readonly label: string }) => (
-  <span className="inline-flex items-center rounded-sm border border-border-subtle bg-transparent px-2.5 py-1 font-mono text-[10px] font-semibold tracking-wider text-primary-signal uppercase transition-colors hover:border-primary-signal hover:text-text-high">
+  <span className="inline-flex items-center rounded-sm border border-border-subtle bg-transparent px-2.5 py-1 font-mono text-xs font-semibold tracking-wider text-primary-signal uppercase transition-colors hover:border-primary-signal hover:text-text-high">
     {label}
   </span>
 );
@@ -66,7 +66,7 @@ const CardCopy = ({
   readonly description: string;
 }) => (
   <div className="flex min-w-0 flex-col gap-3">
-    <span className="font-mono text-[9px] text-text-dim uppercase">[ SYS_REF: {sysRef} ]</span>
+    <span className="font-mono text-xs text-text-dim uppercase">[ SYS_REF: {sysRef} ]</span>
     <div className="flex flex-col gap-2 xl:pt-16">
       <h3 className="font-clash text-2xl font-bold tracking-wide text-text-high uppercase sm:text-3xl">
         {title}
@@ -146,7 +146,7 @@ const securityLogs = [
 ] as const;
 
 const SecurityTerminal = () => (
-  <div className="flex w-full min-w-0 flex-col gap-1 rounded-xl border border-border-subtle/30 bg-transparent p-4 font-mono text-[9px] leading-tight xl:flex-1">
+  <div className="flex w-full min-w-0 flex-col gap-1.5 rounded-xl border border-border-subtle/30 bg-transparent p-4 font-mono text-xs leading-tight xl:flex-1">
     {securityLogs.map((log) => (
       <div key={log.line} className="flex items-start gap-2">
         <span className="flex-none text-primary-signal">{log.line}</span>
@@ -179,7 +179,7 @@ const SecurityCard = () => {
 const pipelineSteps = ['BUILD', 'TYPECHECK', 'TEST', 'DEPLOY'] as const;
 
 const PipelineNode = ({ label }: { readonly label: string }) => (
-  <div className="flex items-center justify-center rounded-lg border border-border-subtle bg-transparent px-4 py-3 text-center text-[9px] font-semibold tracking-wider text-text-high">
+  <div className="flex items-center justify-center rounded-lg border border-border-subtle bg-transparent px-4 py-3 text-center text-xs font-semibold tracking-wider text-text-high">
     {label}
   </div>
 );
@@ -193,11 +193,11 @@ const InfraPipeline = () => (
     </div>
     <div className="h-6 w-full max-w-56 border-x border-t border-dashed border-primary-signal/40" />
     <PipelineNode label="GITHUB ACTIONS" />
-    <div className="flex items-center justify-center gap-2 text-[9px]">
+    <div className="flex items-center justify-center gap-2 text-xs">
       {pipelineSteps.map((step, idx) => (
         <React.Fragment key={step}>
           <div className="flex flex-col items-center gap-1">
-            <span className="flex h-4 w-4 items-center justify-center rounded-full bg-primary-signal text-[9px] text-text-high">
+            <span className="flex h-4 w-4 items-center justify-center rounded-full bg-primary-signal text-xs text-text-high">
               ✓
             </span>
             <span className="text-text-muted">{step}</span>
@@ -228,8 +228,8 @@ const InfraCard = () => {
 const blockClass = 'border-border-subtle bg-transparent rounded border';
 
 const InterfaceBlueprint = () => (
-  <div className="flex w-full flex-col gap-2 rounded-xl border border-border-subtle/30 bg-transparent p-4 font-mono text-[8px] md:w-72 md:flex-none lg:w-full xl:w-72">
-    <span className="text-center text-text-dim">{'WCAG 2.2 AA VERIFIED // 4PX GRID'}</span>
+  <div className="flex w-full flex-col gap-2 rounded-xl border border-border-subtle/30 bg-transparent p-4 font-mono text-xs md:w-72 md:flex-none lg:w-full xl:w-72">
+    <span className="text-center text-text-dim">{'WCAG 2.2 AA CALIBRATED // 4PX GRID'}</span>
     <div className="flex items-center gap-2">
       <span className="hidden w-12 flex-none text-text-dim xl:block">
         PAD: 16
@@ -237,8 +237,8 @@ const InterfaceBlueprint = () => (
         GAP: 8
       </span>
       <div className="flex w-full min-w-0 flex-col gap-2 rounded border border-primary-signal/40 bg-transparent p-3">
-        <div className="flex items-center justify-between text-primary-signal/80">
-          <span>RESPONSIVE COMPONENT MATRIX</span>
+        <div className="flex items-center justify-between text-primary-signal">
+          <span>COMPONENT MATRIX</span>
           <span aria-hidden="true">•••</span>
         </div>
         <div className="flex gap-2">

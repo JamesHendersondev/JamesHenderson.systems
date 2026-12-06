@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "AI Commit Gen Case Study | Local-First Conventional Commit Engine",
-    "description": "Deterministic, air-gapped AI CLI utility engineering semantic Git diffs into Conventional Commits using Ollama and Gemini."
+    "description": "Local-first AI CLI utility translating semantic Git diffs into formatted Conventional Commits using Ollama or opt-in Gemini."
   },
   "hero": {
     "projectId": "PROJECT_ID: CG-01",
@@ -12,50 +12,50 @@
     "titleSub": "SEMANTIC_DIFF_ENGINE",
     "stackAlignment": "CLI_ALIGNMENT",
     "runtime": "RUNTIME: NODE_22_ESM",
-    "models": "INFERENCE: OLLAMA_AIRGAPPED",
-    "cloud": "CLOUD_FALLBACK: GOOGLE_GENAI",
+    "models": "INFERENCE: OLLAMA_LOCAL_FIRST",
+    "cloud": "OPT_IN_CLOUD: GOOGLE_GENAI",
     "bundler": "BUNDLER: TSDOWN_ESBUILD"
   },
   "architecture": {
     "header": {
-      "title": "AIR_GAPPED_ARCHITECTURE",
-      "subtitle": "[ PRIVACY_MANIFESTO // ZERO_CODE_LEAKAGE ]"
+      "title": "LOCAL_FIRST_ARCHITECTURE",
+      "subtitle": "[ PRIVACY_BOUNDARIES // BEST_EFFORT_REDACTION ]"
     },
     "cards": {
       "privacy": {
-        "tag": "PILLAR_01 // AIR_GAPPED_LOCAL",
-        "title": "100% PRIVATE OLLAMA INFERENCE",
-        "desc": "By default, operates exclusively in local RAM via localhost:11434. Diffs, variable names, and internal logic never touch external networks.",
-        "metric": "DATA_RETENTION: 0.00%"
+        "tag": "PILLAR_01 // LOCAL_DEFAULT",
+        "title": "LOCAL OLLAMA INFERENCE (DEFAULT)",
+        "desc": "Runs against local Ollama over localhost:11434 by default so diffs stay on your workstation. External API calls occur only if you explicitly invoke the optional Google Gemini provider.",
+        "metric": "CLOUD_SENT: OPT_IN_ONLY"
       },
       "redact": {
         "tag": "PILLAR_02 // REDACTION_SHIELD",
         "title": "SECRETS & TOKEN STRIPPER",
-        "desc": "Built-in regex redaction engine scrubs AWS keys, GitHub tokens, Google API keys, private keys, and env assignments before model submission.",
-        "metric": "LEAK_VECTOR: ZERO"
+        "desc": "6-pattern regex redaction engine scrubs common AWS, GitHub, Google API, Slack tokens, private keys, and env assignments prior to model input as defense-in-depth.",
+        "metric": "DEFENSE: 6_REGEX_PATTERNS"
       },
       "budget": {
         "tag": "PILLAR_03 // TOKEN_BUDGET",
         "title": "TOKEN-AWARE CONTEXT ASSEMBLY",
-        "desc": "Media files are collapsed into binary tokens, lockfiles capped at 100 lines, and character limits enforced to prevent LLM context exhaustion.",
+        "desc": "Binary files are collapsed to metadata tokens, lockfiles capped at 100 lines, and character limits enforced to prevent context window exhaustion.",
         "metric": "BUDGET: 60K_CHARS"
       }
     }
   },
   "pipeline": {
     "header": {
-      "title": "DETERMINISTIC_LINTER",
-      "subtitle": "[ CONVENTIONAL_SPEC // NON_RECURSIVE_HOOK ]"
+      "title": "OPINIONATED_LINTER",
+      "subtitle": "[ LINTER_RULES // NON_RECURSIVE_HOOK ]"
     },
     "treeLock": {
       "tag": "SAFETY // INDEX_INTEGRITY",
       "title": "WRITE-TREE DRIFT GUARD",
-      "desc": "Computes git.getWriteTree() before generation and verifies hash integrity before committing. Prevents race conditions from background file edits."
+      "desc": "Computes git.getWriteTree() before generation and verifies hash integrity before committing to avoid stale index races."
     },
     "linter": {
-      "tag": "SPEC // CONVENTIONAL_50_72",
-      "title": "STRICT CONVENTIONAL FORMATTER",
-      "desc": "Enforces type(scope): lowercase subject (<= 50 chars), imperative mood, no terminal period, and wraps description lines at 72 characters."
+      "tag": "RULES // 50_72_FORMAT",
+      "title": "OPINIONATED COMMIT FORMATTER",
+      "desc": "Builds on Conventional Commits structure with opinionated style rules: lowercase subject (<= 50 chars), imperative mood, no trailing period, and 72-character body wrapping."
     },
     "hook": {
       "tag": "HOOK // NON_RECURSIVE",

@@ -5,7 +5,7 @@
   },
   "auth": {
     "title": "[ OPERATOR_VERIFIZIERUNG ]",
-    "description": "Geschütztes Einzel-Operator-Terminal. Geben Sie den in der Edge-Umgebung hinterlegten Sicherheitsschlüssel ein, um auf Leads und Telemetrie zuzugreifen.",
+    "description": "Geschütztes Einzel-Operator-Terminal. Geben Sie den in der Edge-Umgebung hinterlegten Sicherheitsschlüssel ein, um auf Leads zuzugreifen.",
     "placeholder": ">_ OPERATOR_PASSKEY_EINGEBEN...",
     "error": "[ FEHLER: UNGÜLTIGER_SCHLÜSSEL ]",
     "submit": "[ SITZUNG_AUTHENTIFIZIEREN ]",
@@ -13,28 +13,14 @@
   },
   "nav": {
     "overview": "ÜBERSICHT",
-    "leads": "LEADS_CRM",
-    "telemetry": "TELEMETRIE",
-    "security": "SICHERHEIT",
-    "logs": "VORFÄLLE"
+    "leads": "LEADS_CRM"
   },
   "header": {
     "title": "OPERATOR_KOMMANDO_TERMINAL",
-    "subtitle": "[ STUFE_01_ZUGANGSBESCHRÄNKT // PROTOKOLL: SESSION_COOKIE ]",
+    "subtitle": "[ STUFE_01_ZUGANGSBESCHRÄNKT // PROTOKOLL: HMAC_SESSION_COOKIE ]",
     "callsign": "OPERATOR: JAMES_HENDERSON",
     "status": "STATUS: AUTHENTIFIZIERTE_SITZUNG",
     "nodeLoc": "KNOTEN: CLOUDFLARE_EDGE_WORKER"
-  },
-  "overview": {
-    "systemStateTitle": "[ SYSTEM_INTEGRITÄTS_ANZEIGE ]",
-    "dbStatus": "DATENBANK: NEON_POSTGRES_AKTIV",
-    "edgeStatus": "LAUFZEIT: HONO_V8_ISOLAT",
-    "redisStatus": "RATE_LIMITER: AKTIV",
-    "stats": {
-      "leadsLabel": "KONTAKT_ÜBERMITTLUNGEN",
-      "p95Label": "API_P95_LATENZ",
-      "uptimeLabel": "GLOBALE_VERFÜGBARKEIT"
-    }
   },
   "leads": {
     "title": "LEAD_HANDSHAKE_CRM",
@@ -48,23 +34,5 @@
     "noLeads": "[ 0_KONTAKT_EINTRÄGE_ERFASST ]",
     "modalTitle": "ÜBERMITTELTE_NUTZLAST_ANZEIGE",
     "close": "[ SCHLIESSEN ]"
-  },
-  "telemetry": {
-    "title": "LIVE_EDGE_TELEMETRIE",
-    "subtitle": "[ DATENSTROM: ECHTZEIT-LAUFZEIT-LEISTUNG ]",
-    "v8HeapLabel": "V8_HEAP_AUSLASTUNG",
-    "dbPoolLabel": "VERBINDUNGSPOOL",
-    "lcpFieldLabel": "LCP_FELDDATEN (RUM)",
-    "trafficNodesLabel": "AKTIVE_EDGE_KNOTEN"
-  },
-  "security": {
-    "title": "KRYPTOGRAFISCHES_AUDIT_LOG",
-    "subtitle": "[ SENKE: PASETO_V4_ED25519_ISSUANCE_LEDGER ]",
-    "auditTitle": "AKTUELLE_SICHERHEITSEREIGNISSE"
-  },
-  "logs": {
-    "title": "VORFALLS_PROBLEMDETAILS",
-    "subtitle": "[ PROTOKOLL: RFC_9457_ERFASSUNG ]",
-    "incidentTitle": "EDGE_LAUFZEIT_VORFALLS_MONITOR"
   }
 }

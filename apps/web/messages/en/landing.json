@@ -125,7 +125,7 @@
       {
         "subtitle": "[ 01 // ARCHITECTURAL_FOCUS ]",
         "title": "DISTRIBUTED BACKENDS & EDGE RUNTIMES",
-        "text": "I specialize in <bold>TypeScript systems engineering</bold>, focusing on <bold>modular monoliths, Cloudflare Workers edge runtimes</bold>, and <bold>strict data-integrity boundaries</bold>.\n\nI build backends from first principles—evaluating how database transaction limits, memory ceilings, and network jitter affect real application reliability."
+        "text": "I specialize in <bold>TypeScript systems engineering</bold>, focusing on <bold>modular monoliths, Cloudflare Workers edge runtimes</bold>, and <bold>strict data-integrity boundaries</bold>.\n\nI build backends from first principles, evaluating how database transaction limits, memory ceilings, and network jitter affect real application reliability."
       },
       {
         "subtitle": "[ 02 // BOUNDARY_DISCIPLINE ]",

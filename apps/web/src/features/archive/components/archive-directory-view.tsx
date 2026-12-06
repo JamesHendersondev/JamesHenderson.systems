@@ -9,6 +9,14 @@ interface ArchiveDirectoryViewProps {
   readonly logs: readonly SystemLog[];
 }
 
+const SLUG_CATEGORY: Record<string, string> = {
+  'outbox-race-condition': 'CONCURRENCY',
+  'paseto-clock-skew': 'CRYPTOGRAPHY',
+  'v8-isolate-memory-leak': 'V8_MEMORY',
+  'argon2id-wasm-benchmarks': 'WASM_PARAMETER_STUDY',
+  'dpop-replay-bloom-filter': 'REPLAY_DEFENSE',
+};
+
 export const ArchiveDirectoryView = ({ logs }: ArchiveDirectoryViewProps) => {
   const [searchQuery, setSearchQuery] = React.useState<string>('');
 
@@ -17,11 +25,12 @@ export const ArchiveDirectoryView = ({ logs }: ArchiveDirectoryViewProps) => {
 
     const q = searchQuery.toLowerCase();
     return logs.filter((log) => {
+      const category = (SLUG_CATEGORY[log.slug] ?? '').toLowerCase();
       return (
         log.title.toLowerCase().includes(q) ||
         log.hexId.toLowerCase().includes(q) ||
         log.summary.toLowerCase().includes(q) ||
-        log.severityScore.includes(q)
+        category.includes(q)
       );
     });
   }, [logs, searchQuery]);
