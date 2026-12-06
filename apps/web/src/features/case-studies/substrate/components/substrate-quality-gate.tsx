@@ -52,23 +52,23 @@ export const SubstrateQualityGate = () => {
               >
                 <AnimatedBorder
                   duration={4}
-                  color={index % 2 === 0 ? '#2E5BFF' : '#ffffff'}
+                  color={index % 2 === 0 ? '#4D73FF' : '#ffffff'}
                   className="w-full h-full"
                   contentClassName="flex h-full flex-col justify-between gap-3 rounded-2xl border border-white/10 bg-black p-5 font-mono text-xs shadow-xl"
                 >
                   <div className="flex items-center justify-between border-b border-white/10 pb-2">
                     <span className="text-primary-signal font-bold">LAYER_{layer.id}</span>
-                    <span className="text-[10px] text-zinc-400 font-semibold">{layer.engine}</span>
+                    <span className="text-xs text-zinc-300 font-semibold">{layer.engine}</span>
                   </div>
 
                   <div className="flex flex-col gap-1.5">
                     <h4 className="font-clash text-base font-bold uppercase text-white wrap-anywhere">
                       {layer.name}
                     </h4>
-                    <p className="font-sans text-xs leading-relaxed text-zinc-400">{layer.desc}</p>
+                    <p className="font-sans text-xs leading-relaxed text-zinc-300">{layer.desc}</p>
                   </div>
 
-                  <div className="flex items-center justify-between border-t border-white/5 pt-2 text-[10px] text-status-success font-semibold">
+                  <div className="flex items-center justify-between border-t border-white/5 pt-2 text-xs text-status-success font-semibold">
                     <span>STATUS: PASSING</span>
                     <StatusBeacon variant="success" size="sm" pulse />
                   </div>
