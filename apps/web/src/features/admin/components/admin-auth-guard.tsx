@@ -12,16 +12,21 @@ export const AdminAuthGuard = ({ children }: AdminAuthGuardProps) => {
   const t = useTranslations('admin.auth');
   const [passkey, setPasskey] = React.useState<string>('');
   const [isAuthenticated, setIsAuthenticated] = React.useState<boolean>(false);
+  const [isCheckingSession, setIsCheckingSession] = React.useState<boolean>(true);
   const [authError, setAuthError] = React.useState<boolean>(false);
   const [isLoading, setIsLoading] = React.useState<boolean>(false);
-  const [isMounted, setIsMounted] = React.useState<boolean>(false);
 
   React.useEffect(() => {
-    setIsMounted(true);
-    const session = sessionStorage.getItem('operator_authenticated');
-    if (session === 'true') {
-      setIsAuthenticated(true);
-    }
+    fetch('/api/admin/auth')
+      .then((res) => {
+        if (res.ok) {
+          setIsAuthenticated(true);
+        }
+      })
+      .catch(() => undefined)
+      .finally(() => {
+        setIsCheckingSession(false);
+      });
   }, []);
 
   const handleAuth = async (e: React.FormEvent) => {
@@ -39,7 +44,6 @@ export const AdminAuthGuard = ({ children }: AdminAuthGuardProps) => {
       });
 
       if (response.ok) {
-        sessionStorage.setItem('operator_authenticated', 'true');
         setIsAuthenticated(true);
       } else {
         setAuthError(true);
@@ -53,12 +57,13 @@ export const AdminAuthGuard = ({ children }: AdminAuthGuardProps) => {
 
   const handleLogout = async () => {
     await fetch('/api/admin/auth', { method: 'DELETE' }).catch(() => undefined);
-    sessionStorage.removeItem('operator_authenticated');
     setIsAuthenticated(false);
     setPasskey('');
   };
 
-  if (!isMounted) return null;
+  if (isCheckingSession) {
+    return null;
+  }
 
   if (!isAuthenticated) {
     return (
@@ -87,7 +92,7 @@ export const AdminAuthGuard = ({ children }: AdminAuthGuardProps) => {
             />
 
             {authError && (
-              <span className="text-[10px] text-status-error font-bold">{t('error')}</span>
+              <span className="text-[11px] text-status-error font-bold">{t('error')}</span>
             )}
 
             <Button variant="primary" size="md" className="w-full" isLoading={isLoading}>
@@ -105,7 +110,7 @@ export const AdminAuthGuard = ({ children }: AdminAuthGuardProps) => {
         <button
           type="button"
           onClick={handleLogout}
-          className="rounded border border-white/10 bg-white/2 px-3 py-1 font-mono text-[10px] text-text-dim uppercase transition-colors hover:border-status-error hover:text-status-error"
+          className="rounded border border-white/10 bg-white/2 px-3 py-1 font-mono text-xs text-text-dim uppercase transition-colors hover:border-status-error hover:text-status-error"
         >
           {t('logout')}
         </button>

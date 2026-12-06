@@ -1,31 +1,52 @@
 import { cookies } from 'next/headers';
 import { NextResponse } from 'next/server';
+import { COOKIE_NAME, signSessionToken, verifySessionToken } from '@/features/admin/utils/session';
 
-const COOKIE_NAME = 'james_operator_session';
+const AUTH_ATTEMPT_LIMIT = 5;
+const AUTH_WINDOW_MS = 15 * 60 * 1000;
+const attemptStore = new Map<string, { count: number; expiresAt: number }>();
 
-const signSessionToken = async (secret: string): Promise<string> => {
-  const encoder = new TextEncoder();
-  const key = await crypto.subtle.importKey(
-    'raw',
-    encoder.encode(secret),
-    { name: 'HMAC', hash: 'SHA-256' },
-    false,
-    ['sign'],
-  );
-  const timestamp = Date.now().toString();
-  const data = encoder.encode(`authenticated:${timestamp}`);
-  const signature = await crypto.subtle.sign('HMAC', key, data);
-  const sigHex = Array.from(new Uint8Array(signature))
-    .map((b) => b.toString(16).padStart(2, '0'))
-    .join('');
-  const dataHex = Array.from(data)
-    .map((b) => b.toString(16).padStart(2, '0'))
-    .join('');
-  return `${dataHex}.${sigHex}`;
+const checkAuthRateLimit = (clientIp: string): boolean => {
+  const now = Date.now();
+  const record = attemptStore.get(clientIp);
+  if (!record || record.expiresAt <= now) {
+    attemptStore.set(clientIp, { count: 1, expiresAt: now + AUTH_WINDOW_MS });
+    return true;
+  }
+  record.count += 1;
+  return record.count <= AUTH_ATTEMPT_LIMIT;
+};
+
+export const GET = async () => {
+  const configuredKey = process.env.ADMIN_PASSKEY;
+  if (!configuredKey) {
+    return NextResponse.json({ authenticated: false }, { status: 401 });
+  }
+
+  const cookieStore = await cookies();
+  const sessionCookie = cookieStore.get(COOKIE_NAME)?.value;
+
+  if (!sessionCookie || !(await verifySessionToken(sessionCookie, configuredKey))) {
+    return NextResponse.json({ authenticated: false }, { status: 401 });
+  }
+
+  return NextResponse.json({ authenticated: true }, { status: 200 });
 };
 
 export const POST = async (request: Request) => {
   try {
+    const clientIp =
+      request.headers.get('cf-connecting-ip') ??
+      request.headers.get('x-forwarded-for') ??
+      '127.0.0.1';
+
+    if (!checkAuthRateLimit(clientIp)) {
+      return NextResponse.json(
+        { authenticated: false, error: 'RATE_LIMIT_EXCEEDED' },
+        { status: 429 },
+      );
+    }
+
     const configuredKey = process.env.ADMIN_PASSKEY;
     if (!configuredKey) {
       return NextResponse.json(
@@ -37,7 +58,6 @@ export const POST = async (request: Request) => {
     const { passkey } = (await request.json()) as { passkey?: string };
     const trimmed = passkey?.trim() ?? '';
 
-    // Constant-time byte comparison prevents timing attacks
     const encoder = new TextEncoder();
     const a = encoder.encode(trimmed);
     const b = encoder.encode(configuredKey);
@@ -56,6 +76,7 @@ export const POST = async (request: Request) => {
       );
     }
 
+    attemptStore.delete(clientIp);
     const sessionToken = await signSessionToken(configuredKey);
     const cookieStore = await cookies();
     cookieStore.set(COOKIE_NAME, sessionToken, {
@@ -63,7 +84,7 @@ export const POST = async (request: Request) => {
       sameSite: 'strict',
       secure: process.env.NODE_ENV === 'production',
       path: '/',
-      maxAge: 60 * 60 * 24, // 24 hours
+      maxAge: 60 * 60 * 24,
     });
 
     return NextResponse.json({ authenticated: true }, { status: 200 });
