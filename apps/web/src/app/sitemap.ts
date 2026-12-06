@@ -1,22 +1,42 @@
 import type { MetadataRoute } from 'next';
 import { siteConfig } from '@/config/site';
+import { getSystemLogs } from '@/features/archive/data/system-logs.data';
 import { routing } from '@/i18n/routing';
 
+const STATIC_ROUTES = [
+  { path: '', priority: 1.0, changeFrequency: 'weekly' as const },
+  { path: '/about', priority: 0.9, changeFrequency: 'monthly' as const },
+  { path: '/contact', priority: 0.9, changeFrequency: 'monthly' as const },
+  { path: '/archive', priority: 0.8, changeFrequency: 'weekly' as const },
+  { path: '/axiom', priority: 0.85, changeFrequency: 'monthly' as const },
+  { path: '/sonderix', priority: 0.85, changeFrequency: 'monthly' as const },
+  { path: '/substrate', priority: 0.85, changeFrequency: 'monthly' as const },
+  { path: '/ai-commit', priority: 0.85, changeFrequency: 'monthly' as const },
+];
+
 const sitemap = (): MetadataRoute.Sitemap => {
-  const lastModified = new Date();
-  const routes = ['', '/archive'];
   const entries: MetadataRoute.Sitemap = [];
+  const now = new Date();
 
-  for (const route of routes) {
-    for (const locale of routing.locales) {
-      const prefix = locale === routing.defaultLocale ? '' : `/${locale}`;
-      const path = `${prefix}${route}` || '/';
+  for (const locale of routing.locales) {
+    const localePrefix = locale === routing.defaultLocale ? '' : `/${locale}`;
 
+    for (const route of STATIC_ROUTES) {
       entries.push({
-        url: `${siteConfig.url}${path}`,
-        lastModified,
-        changeFrequency: route === '' ? 'weekly' : 'monthly',
-        priority: route === '' ? 1.0 : 0.8,
+        url: `${siteConfig.url}${localePrefix}${route.path}` || `${siteConfig.url}/`,
+        lastModified: now,
+        changeFrequency: route.changeFrequency,
+        priority: route.priority,
+      });
+    }
+
+    const logs = getSystemLogs(locale);
+    for (const log of logs) {
+      entries.push({
+        url: `${siteConfig.url}${localePrefix}/archive/${log.slug}`,
+        lastModified: new Date(log.publishedAt),
+        changeFrequency: 'monthly',
+        priority: 0.7,
       });
     }
   }
