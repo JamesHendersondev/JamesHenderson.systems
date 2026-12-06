@@ -101,22 +101,24 @@ export async function createSubscriptionWithOutbox(db: Database, data: Subscript
   });
 }
 
-// [02] ASYNC RELAY DISPATCHER (AT-LEAST-ONCE DELIVERY WITH ROW LOCKS)
+// [02] ASYNC RELAY DISPATCHER (TRANSACTION-WRAPPED AT-LEAST-ONCE DELIVERY)
 // Location: apps/worker/src/relay.ts
 
-export async function processOutboxQueue(db: Database, publisher: EventPublisher) {
-  const events = await db.execute(sql\`
-    SELECT id, event_type, payload FROM outbox_events
-    WHERE status = 'PENDING'
-    ORDER BY created_at ASC LIMIT 50
-    FOR UPDATE SKIP LOCKED
-  \`);
-  for (const event of events) {
-    await publisher.emit(event.event_type, event.payload);
-    await db.update(outboxEvents)
-      .set({ status: 'PUBLISHED', processedAt: sql\`NOW()\` })
-      .where(eq(outboxEvents.id, event.id));
-  }
+export async function processOutboxBatch(db: Database, publisher: EventPublisher) {
+  return db.transaction(async (tx) => {
+    const events = await tx.execute(sql\`
+      SELECT id, event_type, payload FROM outbox_events
+      WHERE status = 'PENDING'
+      ORDER BY created_at ASC LIMIT 50
+      FOR UPDATE SKIP LOCKED
+    \`);
+    for (const event of events) {
+      await publisher.emit(event.event_type, event.payload);
+      await tx.update(outboxEvents)
+        .set({ status: 'PUBLISHED', processedAt: sql\`NOW()\` })
+        .where(eq(outboxEvents.id, event.id));
+    }
+  });
 }`}
     </pre>
   </div>
@@ -132,7 +134,7 @@ const HeaderProbe = () => {
     >
       <span className="text-base font-bold sm:text-lg">{t('probeStatus')}</span>
       <div className="flex flex-col gap-0.5 text-xs text-text-dim">
-        <span>[ REPOSITORIES: 04 ]</span>
+        <span>[ FEATURED_BUILDS: 04 ]</span>
         <span>[ ACCESS: PUBLIC_GITHUB ]</span>
       </div>
     </StaggerItem>

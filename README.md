@@ -1,6 +1,6 @@
 # James.systems
 
-> Edge-native TypeScript systems platform engineered with Next.js 16, Tailwind CSS v4, Hono v4 on Cloudflare Workers, and Neon Serverless PostgreSQL.
+> Full-stack TypeScript software engineering platform built with Next.js 16, Tailwind CSS v4, Hono v4 on Cloudflare Workers, and Neon Serverless PostgreSQL.
 
 ---
 
@@ -26,7 +26,7 @@ The platform operates as a pnpm/Turborepo monorepo decoupling shared validation 
 ### Core Technologies
 
 - **Frontend Application:** Next.js 16 App Router, React 19, Tailwind CSS v4 Oxide engine, Motion LazyMotion, route-scoped `next-intl` localization.
-- **Edge API & Routing:** Hono v4 deployed to Cloudflare Workers V8 isolates (`nodejs_compat`).
+- **Backend API & Routing:** Hono v4 deployed to Cloudflare Workers V8 isolates (`nodejs_compat`).
 - **Security & Authorization:** Fail-closed PASETO v4 (`v4.public`) Ed25519 verification middleware, HMAC-SHA256 signed `HttpOnly` admin sessions with 24-hour TTL expiration, CSP Level 3 cryptographic per-request nonces, `/24` IP subnet truncation + secret pepper hashing.
 - **Persistence Layer:** Neon Serverless PostgreSQL with Drizzle ORM and SQL migrations.
 - **Rate Limiting:** Sliding-window token rate limiting via Upstash Redis REST pipeline (with isolate fallback).
@@ -52,10 +52,10 @@ The platform operates as a pnpm/Turborepo monorepo decoupling shared validation 
 
 ---
 
-## 3. Flagship Engineering Proofs
+## 3. Featured Engineering Proofs
 
-1. **Axiom (`/axiom`):** Cryptographic edge authentication research testbed investigating 128MB V8 isolate limits, PASETO v4 Ed25519 verification, and RFC 9449 DPoP boundaries.
-2. **Sonderix (`/sonderix`):** Modular monolith backend exploring hexagonal domain separation, transactional outbox intent durability, Stripe webhooks, and singleflight cache coalescing.
+1. **Axiom Auth (`/axiom`):** Cryptographic identity research testbed investigating 128MB V8 isolate limits, PASETO v4 Ed25519 verification, and RFC 9449 DPoP boundaries.
+2. **Sonderix Backend (`/sonderix`):** Modular monolith backend exploring hexagonal domain separation, transactional outbox intent durability, Stripe webhooks, and singleflight cache coalescing.
 3. **ai-commit (`ai-commit-generator`):** Local-first CLI utility analyzing git diffs via Ollama/Gemini with 6-pattern regex secret redaction and commit formatting.
 4. **James.systems (`/substrate`):** Monorepo architecture powering this platform with strict boundary isolation and automated verification gates.
 
