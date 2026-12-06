@@ -106,50 +106,54 @@ const CardBody = ({
 const metricRowClass =
   'flex items-center justify-between gap-3 border-b border-border-subtle/30 pb-3';
 
-const LiveMetricsPanel = () => (
-  <div className="flex w-full flex-col gap-4 rounded-xl border border-border-subtle/30 bg-transparent p-4 font-mono md:w-64 md:flex-none lg:w-full xl:w-64">
-    <span className="text-xs font-semibold tracking-widest text-primary-signal uppercase">
-      STRESS LOAD BENCHMARK
-    </span>
-    <div className="flex flex-col gap-4">
-      <div className={metricRowClass}>
-        <div className="flex flex-col">
-          <span className="text-xs text-text-muted">PEAK THROUGHPUT</span>
-          <span className="text-xs text-text-high">2,842 REQ/S</span>
+const LiveMetricsPanel = () => {
+  const tMetrics = useTranslations('landing.arsenal.metrics');
+
+  return (
+    <div className="flex w-full flex-col gap-4 rounded-xl border border-border-subtle/30 bg-transparent p-4 font-mono md:w-64 md:flex-none lg:w-full xl:w-64">
+      <span className="text-xs font-semibold tracking-widest text-primary-signal uppercase">
+        {tMetrics('title')}
+      </span>
+      <div className="flex flex-col gap-4">
+        <div className={metricRowClass}>
+          <div className="flex flex-col">
+            <span className="text-xs text-text-muted">{tMetrics('peakThroughput')}</span>
+            <span className="text-xs text-text-high">2,842 REQ/S</span>
+          </div>
+          <TrendLine points="M0 9 L8 4 L16 9 L24 2 L32 7 L40 3" />
         </div>
-        <TrendLine points="M0 9 L8 4 L16 9 L24 2 L32 7 L40 3" />
-      </div>
-      <div className={metricRowClass}>
-        <div className="flex flex-col">
-          <span className="text-xs text-text-muted">DB POOL</span>
-          <span className="text-xs text-text-high">16 / 20</span>
+        <div className={metricRowClass}>
+          <div className="flex flex-col">
+            <span className="text-xs text-text-muted">{tMetrics('dbPool')}</span>
+            <span className="text-xs text-text-high">16 / 20</span>
+          </div>
+          <div aria-hidden="true" className="flex h-6 items-end gap-1">
+            <span className="h-3 w-1.5 bg-primary-signal" />
+            <span className="h-5 w-1.5 bg-primary-signal" />
+            <span className="h-4 w-1.5 bg-primary-signal" />
+            <span className="h-6 w-1.5 bg-primary-signal" />
+            <span className="h-3 w-1.5 bg-primary-signal" />
+            <span className="h-5 w-1.5 bg-primary-signal" />
+          </div>
         </div>
-        <div aria-hidden="true" className="flex h-6 items-end gap-1">
-          <span className="h-3 w-1.5 bg-primary-signal" />
-          <span className="h-5 w-1.5 bg-primary-signal" />
-          <span className="h-4 w-1.5 bg-primary-signal" />
-          <span className="h-6 w-1.5 bg-primary-signal" />
-          <span className="h-3 w-1.5 bg-primary-signal" />
-          <span className="h-5 w-1.5 bg-primary-signal" />
+        <div className={metricRowClass}>
+          <div className="flex flex-col">
+            <span className="text-xs text-text-muted">{tMetrics('p95Latency')}</span>
+            <span className="text-xs text-text-high">28 MS</span>
+          </div>
+          <TrendLine points="M0 8 L10 5 L20 10 L30 3 L40 6" />
         </div>
-      </div>
-      <div className={metricRowClass}>
-        <div className="flex flex-col">
-          <span className="text-xs text-text-muted">P95 LATENCY</span>
-          <span className="text-xs text-text-high">28 MS</span>
+        <div className="flex items-center justify-between gap-3">
+          <div className="flex flex-col">
+            <span className="text-xs text-text-muted">{tMetrics('errorRate')}</span>
+            <span className="text-xs text-primary-signal">0.02%</span>
+          </div>
+          <TrendLine points="M0 10 L25 10 L30 4 L35 10 L40 10" />
         </div>
-        <TrendLine points="M0 8 L10 5 L20 10 L30 3 L40 6" />
-      </div>
-      <div className="flex items-center justify-between gap-3">
-        <div className="flex flex-col">
-          <span className="text-xs text-text-muted">ERROR RATE</span>
-          <span className="text-xs text-primary-signal">0.02%</span>
-        </div>
-        <TrendLine points="M0 10 L25 10 L30 4 L35 10 L40 10" />
       </div>
     </div>
-  </div>
-);
+  );
+};
 
 const backendTags = ['NODE JS', 'TYPESCRIPT', 'HONO (EDGE)', 'DRIZZLE ORM', 'POSTGRESQL'] as const;
 
