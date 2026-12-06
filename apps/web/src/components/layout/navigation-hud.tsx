@@ -145,7 +145,7 @@ const LanguageDropdown = () => {
             initial="closed"
             animate="open"
             exit="closed"
-            className="absolute right-0 top-full z-50 mt-2 flex w-48 flex-col gap-1 rounded-2xl border border-white/10 bg-black/95 p-1.5 shadow-2xl backdrop-blur-2xl"
+            className="absolute top-full right-0 z-50 mt-2 flex w-48 flex-col gap-1 rounded-2xl border border-white/10 bg-black/95 p-1.5 shadow-2xl backdrop-blur-2xl"
           >
             <Link
               href={pathname}
@@ -243,9 +243,9 @@ export const NavigationHud = () => {
   return (
     <header
       ref={headerRef}
-      className="fixed inset-x-0 top-4 z-50 flex justify-center px-3 sm:px-4 md:top-6"
+      className="pointer-events-none fixed inset-x-0 top-4 z-50 flex max-w-full justify-center overflow-x-hidden px-3 sm:px-4 md:top-6"
     >
-      <div className="flex max-w-full flex-col items-center gap-2 md:flex-row md:gap-2.5 lg:gap-4 xl:gap-6">
+      <div className="pointer-events-auto flex max-w-full flex-col items-center gap-2 md:flex-row md:gap-2.5 lg:gap-4 xl:gap-6">
         <div className="flex max-w-full items-center gap-1.5 sm:gap-2 md:contents">
           <Link
             href="/"
@@ -368,7 +368,7 @@ export const NavigationHud = () => {
                 </m.div>
               ))}
 
-              <m.div variants={MENU_LINK_VARIANTS} className="border-t border-white/5 pt-1 mt-0.5">
+              <m.div variants={MENU_LINK_VARIANTS} className="mt-0.5 border-t border-white/5 pt-1">
                 <a
                   href={siteConfig.links.resume}
                   download="James_Henderson_Resume.pdf"

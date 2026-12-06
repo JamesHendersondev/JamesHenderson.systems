@@ -31,17 +31,24 @@
   --font-clash: var(--font-clash);
 }
 
+html {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+  background-color: #000000;
+  color: var(--color-text-high);
+}
+
 @layer base {
   * {
     border-color: var(--color-border-default);
-  }
-  html,
-  body {
-    position: relative;
-    width: 100%;
-    max-width: 100%;
-    overflow-x: clip;
-    background-color: #000000;
-    color: var(--color-text-high);
   }
 }

@@ -29,13 +29,13 @@ export const Footer = () => {
   const nodes = t.raw('nodes') as readonly FooterNode[];
 
   return (
-    <footer className="w-full border-t border-border-default bg-black font-mono text-text-high">
+    <footer className="w-full max-w-full overflow-x-hidden border-t border-border-default bg-black font-mono text-text-high">
       <Stagger
         trigger="view"
-        className="mx-auto flex max-w-7xl flex-col gap-10 px-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-10 sm:px-8 md:gap-14 md:px-12 md:pt-14 lg:pt-16"
+        className="mx-auto flex w-full max-w-7xl flex-col gap-10 px-4 pt-10 pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:px-6 md:gap-14 md:px-8 md:pt-14 lg:px-12 lg:pt-16"
       >
         <div className="grid grid-cols-1 gap-10 md:grid-cols-2 md:gap-x-12 md:gap-y-12 lg:grid-cols-3 lg:gap-16">
-          <StaggerItem className="flex flex-col gap-4">
+          <StaggerItem className="flex min-w-0 flex-col gap-4">
             <h3 className={sectionTitle}>{t('rootDirectoryTitle')}</h3>
 
             <nav aria-label="Footer Directory" className="flex flex-col">
@@ -50,11 +50,11 @@ export const Footer = () => {
                     className="pointer-events-none absolute inset-y-0 left-0 w-8 text-border-default transition-colors group-hover:text-primary-signal"
                   >
                     <span
-                      className={`absolute left-2 top-0 w-px bg-current ${
+                      className={`absolute top-0 left-2 w-px bg-current ${
                         node.isLast ? 'h-1/2' : 'h-full'
                       }`}
                     />
-                    <span className="absolute left-2 top-1/2 h-px w-5 bg-current" />
+                    <span className="absolute top-1/2 left-2 h-px w-5 bg-current" />
                   </span>
                   <span className="truncate">{node.label}</span>
                 </Link>
@@ -62,7 +62,7 @@ export const Footer = () => {
             </nav>
           </StaggerItem>
 
-          <StaggerItem className="flex flex-col justify-between gap-8">
+          <StaggerItem className="flex min-w-0 flex-col justify-between gap-8">
             <div className="flex flex-col gap-4">
               <h3 className={sectionTitle}>{t('serverRoutingTitle')}</h3>
 
@@ -75,11 +75,11 @@ export const Footer = () => {
                 </div>
                 <div className="flex flex-col gap-0.5 sm:flex-row sm:gap-2">
                   <dt className="shrink-0 text-text-muted">{t('dnsLabel')}</dt>
-                  <dd className="text-text-high">{t('dnsResolution')}</dd>
+                  <dd className="min-w-0 text-text-high">{t('dnsResolution')}</dd>
                 </div>
                 <div className="flex flex-col gap-0.5 sm:flex-row sm:gap-2">
                   <dt className="shrink-0 text-text-muted">{t('transportLabel')}</dt>
-                  <dd className="text-text-high">{t('transportValue')}</dd>
+                  <dd className="min-w-0 text-text-high">{t('transportValue')}</dd>
                 </div>
                 <div className="flex flex-col gap-0.5 sm:flex-row sm:gap-2">
                   <dt className="shrink-0 text-text-muted">{t('gatewayLabel')}</dt>
@@ -93,14 +93,14 @@ export const Footer = () => {
                 {t('corePowerStateTitle')}
               </h4>
               <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs">
-                <span className="h-2 w-2 shrink-0 rounded-full bg-status-success shadow-[0_0_8px_rgba(16,185,129,0.6)]" />
+                <span className="size-2 shrink-0 rounded-full bg-status-success shadow-[0_0_8px_rgba(16,185,129,0.6)]" />
                 <span className="font-medium text-text-high">{t('systemStatusLabel')}</span>
                 <span className="font-bold text-status-success">[ {t('operationalLabel')} ]</span>
               </div>
             </div>
           </StaggerItem>
 
-          <StaggerItem className="flex flex-col gap-4 md:col-span-2 lg:col-span-1">
+          <StaggerItem className="flex min-w-0 flex-col gap-4 md:col-span-2 lg:col-span-1">
             <h3 className={sectionTitle}>{t('systemEndpointsTitle')}</h3>
 
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-1">
@@ -138,8 +138,8 @@ export const Footer = () => {
           className="flex flex-col items-start justify-between gap-4 border-t border-border-default pt-6 md:flex-row md:items-center"
         >
           <div className="flex shrink-0 items-center gap-2.5">
-            <div className="relative flex h-2.5 w-2.5 shrink-0 items-center justify-center">
-              <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-status-success" />
+            <div className="relative flex size-2.5 shrink-0 items-center justify-center">
+              <span className="relative inline-flex size-1.5 rounded-full bg-status-success" />
             </div>
             <span className="whitespace-nowrap text-xs uppercase tracking-wider text-text-dim">
               {t('deploymentLiveLabel')}

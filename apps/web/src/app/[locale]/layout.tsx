@@ -124,7 +124,7 @@ const RootLayout = async ({ children, params }: RootLayoutProps) => {
     >
       <body
         suppressHydrationWarning
-        className="flex min-h-screen flex-col bg-black font-sans text-text-high antialiased selection:bg-primary-signal selection:text-white"
+        className="relative flex min-h-screen w-full max-w-full flex-col overflow-x-hidden bg-black font-sans text-text-high antialiased selection:bg-primary-signal selection:text-white"
       >
         <script type="application/ld+json" nonce={nonce}>
           {JSON.stringify(structuredData)}
@@ -134,7 +134,9 @@ const RootLayout = async ({ children, params }: RootLayoutProps) => {
           <SmoothScroll>
             <MotionProvider>
               <NavigationHud />
-              <div className="w-full min-w-0 flex-1 overflow-x-clip">{children}</div>
+              <div className="flex w-full min-w-0 max-w-full flex-1 flex-col overflow-x-hidden">
+                {children}
+              </div>
               <Footer />
             </MotionProvider>
           </SmoothScroll>
