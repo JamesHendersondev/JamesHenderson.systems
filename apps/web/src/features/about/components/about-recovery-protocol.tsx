@@ -36,10 +36,10 @@ export const AboutRecoveryProtocol = () => {
         <StaggerItem variant="rise">
           <div className="flex flex-col gap-6 rounded-2xl border border-white/10 bg-black/95 p-6 sm:p-8">
             <div className="flex items-center justify-between border-b border-white/10 pb-4 font-mono text-xs">
-              <span className="font-bold text-white uppercase">[ DISCIPLINE_AND_OWNERSHIP ]</span>
-              <span className="flex items-center gap-1.5 text-status-success font-semibold text-[11px]">
+              <span className="font-bold text-white uppercase">{t('panelTitle')}</span>
+              <span className="flex items-center gap-1.5 text-status-success font-semibold text-xs">
                 <StatusBeacon variant="success" size="sm" pulse />
-                ACTIVE_PRACTICE
+                {t('panelStatus')}
               </span>
             </div>
 
