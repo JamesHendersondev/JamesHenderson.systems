@@ -25,12 +25,12 @@ export default function proxy(request: NextRequest) {
   );
 
   const cspDirectives = [
-    "default-src 'self' https://*.pages.dev",
+    "default-src 'self'",
     `script-src 'self' 'nonce-${nonce}' 'strict-dynamic' https: ${isDev ? "'unsafe-eval'" : ''}`.trim(),
     "style-src 'self' 'unsafe-inline'",
-    "img-src 'self' blob: data: https: https://*.pages.dev",
+    "img-src 'self' blob: data: https:",
     "font-src 'self' data:",
-    "connect-src 'self' https: https://*.pages.dev https://*.workers.dev http://127.0.0.1:8787 http://localhost:8787",
+    "connect-src 'self' https://james-systems-api.jameshenderson.workers.dev https://*.workers.dev http://127.0.0.1:8787 http://localhost:8787",
     "object-src 'none'",
     "base-uri 'self'",
     "form-action 'self'",
