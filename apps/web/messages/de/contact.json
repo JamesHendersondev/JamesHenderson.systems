@@ -14,10 +14,10 @@
     "baseLabel": "STANDORT & ZEITZONE",
     "privacyLabel": "DATENSPEICHERUNG",
     "privacyValue": "90-TAGE-FRIST",
-    "privacyNotice": "Anfragen werden in Neon Serverless PostgreSQL gespeichert und per Telegram-Bot-Webhook ausschließlich zur Bearbeitung Ihrer Anfrage an den Betreiber weitergeleitet. Daten werden niemals an Werbepartner oder Dritte weitergegeben und nach 90 Tagen automatisch bereinigt.",
+    "privacyNotice": "Anfragen werden direkt von James Henderson (Verantwortlicher) verarbeitet, in Neon Serverless PostgreSQL (Infrastruktur-Auftragsverarbeiter) gespeichert und per Telegram-Bot-API-Webhook ausschließlich zur Beantwortung Ihrer Anfrage weitergeleitet. Daten werden niemals an Werbenetzwerke übertragen oder an Dritte weitergegeben und nach 90 Tagen automatisch bereinigt.",
     "rolesHeader": "ZIELPOSITIONEN",
-    "rolesDescription": "Interessiert an anspruchsvollen Remote-Systems-Engineering-Teams mit Fokus auf verteilte Backends, Edge-Architektur oder moderne Full-Stack-Webanwendungen.",
-    "roleBadge1": "FULL-STACK-SYSTEMINGENIEUR"
+    "rolesDescription": "Interessiert an anspruchsvollen Remote-Software-Engineering-Teams mit Fokus auf verteilte Backends, robuste APIs oder moderne Full-Stack-Webanwendungen.",
+    "roleBadge1": "FULL-STACK SOFTWARE ENGINEER"
   },
   "form": {
     "title": "NACHRICHTEN_EINGABE",
@@ -32,7 +32,7 @@
     "buttonSubmitting": "ÜBERTRAGUNG_LÄUFT...",
     "buttonSecured": "[ ÜBERTRAGUNG_BESTÄTIGT ]",
     "errorTitle": "[ FEHLER: ÜBERTRAGUNG_FEHLGESCHLAGEN ]",
-    "errorFallback": "Direkte Edge-Übertragung fehlgeschlagen. Bitte kontaktieren Sie mich direkt über",
+    "errorFallback": "Direkte Übertragung fehlgeschlagen. Bitte kontaktieren Sie mich direkt über",
     "successTitle": "[ ANFRAGE_EINGEGANGEN ]",
     "successDesc": "Ihre Nachricht wurde in Neon PostgreSQL erfasst und weitergeleitet. Rückmeldung erfolgt innerhalb von 24 Stunden."
   }

@@ -1,18 +1,21 @@
 {
   "meta": {
-    "title": "Über James Henderson | Systemarchitekt & Full-Stack-Ingenieur",
-    "description": "System-Engineering-Dossier, autodidaktische Methodik und bewährte Problemlösungskompetenz unter realen Bedingungen."
+    "title": "Über James Henderson | Full-Stack Software Engineer",
+    "description": "Software-Engineering-Dossier, autodidaktische Methodik und bewährte Problemlösungskompetenz unter realen Bedingungen."
   },
   "hero": {
-    "badgeSubject": "[ JAMES_HENDERSON // SYSTEMINGENIEUR ]",
+    "badgeSubject": "[ JAMES_HENDERSON // SOFTWARE_ENTWICKLER ]",
     "downloadResume": "[ LEBENSLAUF_HERUNTERLADEN ]",
     "resumeMeta": "// PDF DIREKTDOWNLOAD",
     "title": "SYSTEM_ÜBERSICHT",
-    "thesis": "Ich bin ein autodidaktischer Full-Stack-Systemingenieur mit Schwerpunkt auf verteilten Backend-Architekturen und strikten TypeScript-Grenzen. Mein unabhängiger Lernweg schuf Verlässlichkeit: unbekannte Codebasen analysieren, Ursachen sauber isolieren und wartbare Software liefern.",
+    "thesis": "Ich bin ein disziplinierter Full-Stack Software Engineer mit Schwerpunkt auf verteilten TypeScript-Architekturen, modularen Backend-Services und relationaler Datenintegrität. Mein unabhängiger Lernweg schuf Verlässlichkeit: unbekannte Codebasen analysieren, Ursachen sauber isolieren und wartbare Software liefern.",
     "missionTag": "[ MISSION_FOKUS ]",
-    "missionText": "Ich löse fundamentale Systemprobleme mit Leidenschaft. Ich suche ein wachstumsstarkes Remote-Engineering-Team, bei dem ich sofort Mehrwert für skalierbare Backends und Webanwendungen stiften kann.",
+    "missionText": "Ich löse fundamentale Software-Engineering-Probleme mit Leidenschaft. Ich suche ein wachstumsstarkes Remote-Engineering-Team, bei dem ich sofort Mehrwert für skalierbare Backends und Webanwendungen stiften kann.",
     "techThesisTag": "[ ARCHITEKTUR_PHILOSOPHIE ]",
-    "techThesisText": "Axiom und Sonderix wurden entwickelt, um architektonische Grenzen zu untersuchen: V8-Isolat-Speicherlimits, Outbox-Muster-Persistenz und durchgehende Schema-Validierung."
+    "techThesisText": "Axiom und Sonderix wurden entwickelt, um architektonische Grenzen zu untersuchen: V8-Isolat-Speicherlimits, Outbox-Muster-Persistenz und durchgehende Schema-Validierung.",
+    "rolesHeader": "ZIELPOSITIONEN",
+    "rolesDescription": "Interessiert an anspruchsvollen Remote-Software-Engineering-Teams mit Fokus auf verteilte Backends, robuste APIs oder moderne Full-Stack-Webanwendungen.",
+    "roleBadge1": "FULL-STACK SOFTWARE ENGINEER"
   },
   "milestoneSpine": {
     "header": {
@@ -32,9 +35,9 @@
     "entry3Title": "SONDERIX: MODULARER MONOLITH",
     "entry3Desc": "Einen modularen Monolithen mit hexagonaler Architektur, Redis-Cache-Invalidierung und Transactional-Outbox-Muster konstruiert.",
     "milestoneTag": "[ MEILENSTEIN: AXIOM_FORSCHUNG ]",
-    "milestoneStatus": "[ STATUS: EDGE_TESTFELD ]",
-    "milestoneTitle": "AXIOM: EDGE-SICHERHEITSFORSCHUNG",
-    "milestoneDesc": "Edge-Laufzeitgrenzen mit Cloudflare Workers, asymmetrischer PASETO-v4-Kryptografie und ClickHouse-Audit-Ingestion erforscht."
+    "milestoneStatus": "[ STATUS: OPEN_SOURCE_TESTBED ]",
+    "milestoneTitle": "AXIOM: IDENTITÄTS-FORSCHUNGSTESTFELD",
+    "milestoneDesc": "Laufzeitgrenzen mit Cloudflare Workers, asymmetrischer PASETO-v4-Kryptografie und ClickHouse-Audit-Ingestion erforscht."
   },
   "spark": {
     "header": {
@@ -46,7 +49,7 @@
     "coreTrait": "[ KERN_EIGENSCHAFT: FIRST_PRINCIPLES_DISZIPLIN ]",
     "attributesTitle": "[ TECHNISCHE_FUNDAMENT_ATTRIBUTE ]",
     "attr1": "HAUPT_LAUFZEIT: TYPESCRIPT // NODE_22",
-    "attr2": "ARCHITEKTUR: VERTEILTE_EDGE_SYSTEME",
+    "attr2": "ARCHITEKTUR: MODULARE_BACKEND_SERVICES",
     "attr3": "PROJEKTE: ÖFFENTLICHE_REPOSITORIES",
     "attr4": "OPERATIVE_DISZIPLIN: URSACHEN_ISOLATION"
   },
@@ -55,7 +58,7 @@
       "title": "AUTODIDAKTISCHE_LERNGESCHWINDIGKEIT",
       "subtitle": "[ UMSETZUNGS_PHILOSOPHIE // PROBLEMLÖSUNG ]"
     },
-    "p1": "Ich kombinierte formale Grundlagenkurse mit intensiver Arbeit an realem Quellcode, RFC-Spezifikationen und Edge-Laufzeiten – durch konsequentes Bauen, Messen und Debuggen.",
+    "p1": "Ich kombinierte formale Grundlagenkurse mit intensiver Arbeit an realem Quellcode, RFC-Spezifikationen und Laufzeit-Interna – durch konsequentes Bauen, Messen und Debuggen.",
     "p2": "Diese Eigenständigkeit ermöglicht es mir, komplexe Architekturen zügig zu erschließen, neue Werkzeuge eigenständig zu meistern und lesbaren, robusten Code zu schreiben.",
     "p3": "Ich untersuche, wie Laufzeiten Abstraktionen unter realen Speicher- und Netzwerkgrenzen ausführen.",
     "tag1": "[ STUDIEN_MODELL: STRUKTURIERTER_SYSTEM_TRACK ]",
@@ -93,7 +96,7 @@
     },
     "bus1": "[ BACKEND_KERN ]",
     "bus2": "[ SYSTEM_DESIGN ]",
-    "bus3": "[ EDGE_SICHERHEIT ]",
+    "bus3": "[ KRYPTOGRAFIE_&_SICHERHEIT ]",
     "bus4": "[ BEOBACHTBARKEIT ]"
   },
   "coursework": {

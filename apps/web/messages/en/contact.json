@@ -14,10 +14,10 @@
     "baseLabel": "LOCATION & TIMEZONE",
     "privacyLabel": "DATA RETENTION",
     "privacyValue": "90-DAY RETENTION",
-    "privacyNotice": "Inquiries are stored in Neon Serverless PostgreSQL and forwarded via Telegram Bot webhook to the operator solely to respond to your request. Inquiries are never shared with external marketing parties or third-party ad networks, and are automatically purged after 90 days.",
+    "privacyNotice": "Inquiries are processed by James Henderson (operator), persisted in Neon Serverless PostgreSQL, and forwarded via Telegram Bot API webhook solely for inbound communication responses. Inquiries are never shared with external marketing parties or ad networks, and are automatically purged after 90 days.",
     "rolesHeader": "TARGET OPPORTUNITIES",
-    "rolesDescription": "Seeking high-growth, remote-first systems engineering teams tackling distributed backends, edge architectures, or modern full-stack web applications.",
-    "roleBadge1": "FULL-STACK SYSTEMS ENGINEER"
+    "rolesDescription": "Seeking high-growth, remote-first software engineering teams tackling distributed backends, robust APIs, or modern full-stack web applications.",
+    "roleBadge1": "FULL-STACK SOFTWARE ENGINEER"
   },
   "form": {
     "title": "INQUIRY_SUBMISSION",
@@ -32,7 +32,7 @@
     "buttonSubmitting": "DISPATCHING_INQUIRY...",
     "buttonSecured": "[ TRANSMISSION_CONFIRMED ]",
     "errorTitle": "[ ERROR: SUBMISSION_FAILED ]",
-    "errorFallback": "Direct edge submission timed out. Please reach out directly via",
+    "errorFallback": "Direct submission timed out. Please reach out directly via",
     "successTitle": "[ INQUIRY_RECEIVED ]",
     "successDesc": "Your message has been logged to Neon PostgreSQL and forwarded to the operator. Expect a reply within 24 hours."
   }

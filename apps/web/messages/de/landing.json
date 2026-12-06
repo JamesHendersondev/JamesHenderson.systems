@@ -1,14 +1,14 @@
 {
   "hero": {
     "headline": ["SYSTEME, DIE SKALIEREN", "BENUTZEROBERFLÄCHEN, DIE SICH", "RICHTIG ANFÜHLEN"],
-    "description": "Entwicklung verlässlicher Softwaresysteme mit strikten Typgrenzen, verteilten Backends und barrierefreien Web-Interfaces.",
+    "description": "Entwicklung verlässlicher Full-Stack-Software mit strikter TypeScript-Typsicherheit, resilienten Backend-Architekturen und barrierefreien Web-Interfaces.",
     "ctaExplore": "[ PROJEKTE ANSEHEN ]",
     "ctaContact": "[ KONTAKT AUFNEHMEN ]",
     "telemetry": {
       "initializing": "SYSTEMKERN",
       "status": "STATUS: STABIL",
       "logs": [
-        "ARCHITEKTUR: DISTRIBUTED_EDGE",
+        "ARCHITEKTUR: MODULARE_SYSTEME",
         "TYPSYSTEM: TYPESCRIPT_STRIKT",
         "FOKUS: ZUVERLÄSSIGE_SYSTEME"
       ]
@@ -23,7 +23,7 @@
       "backend": {
         "sysRef": "BACKEND_CORE_V1.0",
         "title": "VERTEILTE BACKENDS",
-        "description": "Entwicklung modularer Monolithen und edge-nativer APIs mit striktem TypeScript, Zod-Validierung und hexagonaler Domänentrennung."
+        "description": "Entwicklung modularer Monolithen und APIs mit striktem TypeScript, Zod-Validierung und hexagonaler Domänentrennung."
       },
       "security": {
         "sysRef": "SECURITY_LAYER_V1.0",
@@ -45,16 +45,16 @@
   "proofOfBuild": {
     "header": {
       "title": "PROJEKTNACHWEIS",
-      "subtitle": "[ OPEN_SOURCE // SYSTEMARCHITEKTUR ]"
+      "subtitle": "[ OPEN_SOURCE // FLAGGSCHIFF_PROJEKTE ]"
     },
-    "probeStatus": "ÖFFENTLICHE_REPOSITORIES",
+    "probeStatus": "AUSGEWÄHLTE_PROJEKTE",
     "viewCaseStudy": "[ FALLSTUDIE_ANSEHEN ]",
     "capabilitiesLabel": "Fähigkeiten",
     "projects": {
       "axiom": {
         "title": "AXIOM_AUTH",
         "log1Tag": "[ LOG_EINTRAG: ISOLAT_GRENZEN ]",
-        "log1Content": "Untersuchung von Edge-Laufzeiten unter strikten 128-MB-RAM-Limits, Anycast-Uhrendrift und Signaturprüfung.",
+        "log1Content": "Untersuchung von Laufzeiten unter strikten 128-MB-RAM-Limits, Anycast-Uhrendrift und Signaturprüfung.",
         "log2Tag": "[ LOG_EINTRAG: ISOLAT_LÖSUNG ]",
         "log2Content": "Asymmetrische PASETO-v4-Kryptografie auf Cloudflare Workers. Zustandslose Verifizierung über Web Crypto Ed25519."
       },
@@ -76,7 +76,7 @@
         "title": "JAMES_SYSTEMS",
         "log1Tag": "[ LOG_EINTRAG: ARCHITEKTUR_GRENZEN ]",
         "log1Content": "Monorepo zur strikten Trennung gemeinsamer Zod-Verträge, Drizzle-Schemas und Next.js-Servergrenzen.",
-        "log2Tag": "[ LOG_EINTRAG: EDGE_AUSFÜHRUNG ]",
+        "log2Tag": "[ LOG_EINTRAG: PRODUKTIONS_LAUFZEIT ]",
         "log2Content": "Next.js 16 + Tailwind v4 + Hono Edge Worker + Neon PostgreSQL, abgesichert durch Biome, Oxlint, Knip und Secretlint."
       }
     }
@@ -121,13 +121,13 @@
   "engineer": {
     "header": {
       "title": "DER INGENIEUR",
-      "subtitle": "[ JAMES_HENDERSON // SYSTEMS_ENGINEERING ]"
+      "subtitle": "[ JAMES_HENDERSON // SOFTWARE_ENGINEERING ]"
     },
     "logs": [
       {
         "subtitle": "[ 01 // ARCHITEKTUR_FOKUS ]",
-        "title": "VERTEILTE BACKENDS & EDGE-LAUFZEITEN",
-        "text": "Mein Schwerpunkt liegt auf <bold>TypeScript-Systementwicklung</bold>, <bold>modularen Monolithen, Cloudflare Workers Edge-Laufzeiten</bold> und <bold>strikter Datenintegrität</bold>.\n\nIch entwickle Backends von Grund auf und prüfe, wie Datenbanktransaktionen, Speichergrenzen und Netzwerklatenzen reale Stabilität beeinflussen."
+        "title": "VERTEILTE BACKENDS & RELATIONALE SYSTEME",
+        "text": "Mein Schwerpunkt liegt auf <bold>Full-Stack TypeScript Software Engineering</bold>, <bold>modularen Monolithen, asynchronen Service-Laufzeiten</bold> und <bold>strikter Datenintegrität</bold>.\n\nIch entwickle Systeme von Grund auf und prüfe, wie Datenbanktransaktionsgrenzen, Speichergrenzen und Netzwerklatenzen reale Stabilität beeinflussen."
       },
       {
         "subtitle": "[ 02 // GRENZ_DISZIPLIN ]",
@@ -153,7 +153,7 @@
     "tzLabel": "ZEITZONE",
     "retentionLabel": "DATENFRIST",
     "retentionValue": "90-TAGE-FRIST",
-    "privacyNotice": "Anfragen werden in Neon Serverless PostgreSQL gespeichert und per Telegram-Bot-Webhook ausschließlich zur Bearbeitung Ihrer Anfrage an den Betreiber weitergeleitet. Automatische Löschung nach 90 Tagen.",
+    "privacyNotice": "Anfragen werden direkt von James Henderson (Verantwortlicher) verarbeitet, in Neon Serverless PostgreSQL (Infrastruktur-Auftragsverarbeiter) gespeichert und per Telegram-Bot-API-Webhook ausschließlich zur Beantwortung Ihrer Anfrage weitergeleitet. Daten werden niemals verkauft, an Werbenetzwerke übertragen oder an unbefugte Dritte weitergegeben und nach 90 Tagen automatisch bereinigt.",
     "errorTitle": "[ FEHLER: ÜBERTRAGUNG_FEHLGESCHLAGEN ]",
     "errorFallback": "Direkte Edge-Übertragung fehlgeschlagen. Kontaktieren Sie mich direkt über",
     "successTitle": "[ ANFRAGE_EINGEGANGEN ]",

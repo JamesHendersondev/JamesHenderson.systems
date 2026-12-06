@@ -1,16 +1,16 @@
 {
   "hero": {
     "headline": ["SYSTEMS THAT SCALE", "INTERFACES THAT FEEL", "INEVITABLE"],
-    "description": "Engineering resilient software systems through strict type boundaries, distributed backends, and clean, accessible web interfaces.",
+    "description": "Engineering reliable full-stack applications with strict TypeScript type soundness, resilient backend architectures, and accessible web interfaces.",
     "ctaExplore": "[ EXPLORE BUILDS ]",
     "ctaContact": "[ GET IN TOUCH ]",
     "telemetry": {
       "initializing": "SYSTEM_CORE",
       "status": "STATUS: STABLE",
       "logs": [
-        "ARCHITECTURE: DISTRIBUTED_EDGE",
+        "ARCHITECTURE: MODULAR_SYSTEMS",
         "TYPE_SYSTEM: TYPESCRIPT_STRICT",
-        "FOCUS: RELIABLE_SYSTEMS"
+        "FOCUS: RELIABLE_SOFTWARE"
       ]
     }
   },
@@ -23,7 +23,7 @@
       "backend": {
         "sysRef": "BACKEND_CORE_V1.0",
         "title": "DISTRIBUTED BACKENDS",
-        "description": "Engineering modular monoliths and edge-native APIs with strict TypeScript boundaries, Zod validation, and hexagonal domain separation."
+        "description": "Engineering modular monoliths and APIs with strict TypeScript boundaries, Zod validation, and hexagonal domain separation."
       },
       "security": {
         "sysRef": "SECURITY_LAYER_V1.0",
@@ -33,7 +33,7 @@
       "infra": {
         "sysRef": "INFRA_OPS_V1.0",
         "title": "EDGE INFRA",
-        "description": "Automated verification gates, Turborepo monorepo caching, and Cloudflare Workers edge deployment."
+        "description": "Automated verification gates, Turborepo monorepo caching, and Cloudflare Workers deployment."
       },
       "interfaces": {
         "sysRef": "UI_SUBSYSTEM_V1.0",
@@ -45,16 +45,16 @@
   "proofOfBuild": {
     "header": {
       "title": "PROOF_OF_BUILD",
-      "subtitle": "[ OPEN_SOURCE // SYSTEMS_ARCHITECTURE ]"
+      "subtitle": "[ OPEN_SOURCE // FLAGSHIP_PROJECTS ]"
     },
-    "probeStatus": "PUBLIC_REPOSITORIES",
+    "probeStatus": "FEATURED_PROJECTS",
     "viewCaseStudy": "[ VIEW_CASE_STUDY ]",
     "capabilitiesLabel": "Capabilities",
     "projects": {
       "axiom": {
         "title": "AXIOM_AUTH",
         "log1Tag": "[ LOG_ENTRY: ISOLATE_CONSTRAINTS ]",
-        "log1Content": "Investigating edge runtimes under strict 128MB V8 memory caps, Anycast clock drift, and token tamper verification.",
+        "log1Content": "Investigating runtimes under strict 128MB V8 memory caps, Anycast clock drift, and token tamper verification.",
         "log2Tag": "[ LOG_ENTRY: ISOLATE_RESOLUTION ]",
         "log2Content": "PASETO v4 asymmetric cryptography on Cloudflare Workers. Stateless sessions verified via Web Crypto Ed25519."
       },
@@ -76,7 +76,7 @@
         "title": "JAMES_SYSTEMS",
         "log1Tag": "[ LOG_ENTRY: ARCHITECTURE_BOUNDARIES ]",
         "log1Content": "Monorepo separating shared Zod validation contracts, Drizzle ORM schemas, and Next.js server boundaries.",
-        "log2Tag": "[ LOG_ENTRY: EDGE_EXECUTION ]",
+        "log2Tag": "[ LOG_ENTRY: PRODUCTION_RUNTIME ]",
         "log2Content": "Next.js 16 + Tailwind v4 + Hono Edge Worker + Neon PostgreSQL gated by Biome, Oxlint, Knip, and Secretlint."
       }
     }
@@ -121,13 +121,13 @@
   "engineer": {
     "header": {
       "title": "THE ENGINEER",
-      "subtitle": "[ JAMES_HENDERSON // SYSTEMS_ENGINEERING ]"
+      "subtitle": "[ JAMES_HENDERSON // SOFTWARE_ENGINEERING ]"
     },
     "logs": [
       {
         "subtitle": "[ 01 // ARCHITECTURAL_FOCUS ]",
-        "title": "DISTRIBUTED BACKENDS & EDGE RUNTIMES",
-        "text": "I specialize in <bold>TypeScript systems engineering</bold>, focusing on <bold>modular monoliths, Cloudflare Workers edge runtimes</bold>, and <bold>strict data-integrity boundaries</bold>.\n\nI build backends from first principles, evaluating how database transaction limits, memory ceilings, and network jitter affect real application reliability."
+        "title": "DISTRIBUTED BACKENDS & RELATIONAL SYSTEMS",
+        "text": "I specialize in <bold>full-stack TypeScript software engineering</bold>, focusing on <bold>modular monoliths, asynchronous service runtimes</bold>, and <bold>strict data-integrity boundaries</bold>.\n\nI build systems from first principles, evaluating how database transaction boundaries, memory limits, and network latency affect application reliability."
       },
       {
         "subtitle": "[ 02 // BOUNDARY_DISCIPLINE ]",
@@ -153,7 +153,7 @@
     "tzLabel": "TIMEZONE",
     "retentionLabel": "DATA GOVERNANCE",
     "retentionValue": "90-DAY RETENTION",
-    "privacyNotice": "Inquiries are stored in Neon Serverless PostgreSQL and forwarded via Telegram Bot webhook to the operator solely to reply to your request. Purged automatically after 90 days.",
+    "privacyNotice": "Inquiries are processed by James Henderson (operator), persisted in Neon Serverless PostgreSQL, and forwarded via Telegram Bot API webhook solely for inbound communication responses. Data is never sold, shared with ad networks, or transferred to third parties, and is automatically purged after 90 days.",
     "errorTitle": "[ ERROR: SUBMISSION_FAILED ]",
     "errorFallback": "Direct edge submission timed out. Reach out directly via",
     "successTitle": "[ INQUIRY_RECEIVED ]",

@@ -1,18 +1,21 @@
 {
   "meta": {
-    "title": "About James Henderson | Systems Architect & Full-Stack Engineer",
-    "description": "Systems engineering dossier, independent study methodology, and proven problem-solving under real constraints."
+    "title": "About James Henderson | Full-Stack Software Engineer",
+    "description": "Full-stack software engineering dossier, independent study methodology, and proven problem-solving under real constraints."
   },
   "hero": {
-    "badgeSubject": "[ JAMES_HENDERSON // SYSTEMS_ENGINEER ]",
+    "badgeSubject": "[ JAMES_HENDERSON // SOFTWARE_ENGINEER ]",
     "downloadResume": "[ DOWNLOAD_RESUME ]",
     "resumeMeta": "// PDF DIRECT_STREAM",
     "title": "SYSTEMS_OVERVIEW",
-    "thesis": "I am a self-taught Full Stack Systems Engineer specializing in distributed backend architectures and strict TypeScript boundaries. My independent background forged proven self-reliance: the discipline to dissect unfamiliar codebases, isolate root causes, and ship clean, maintainable systems.",
+    "thesis": "I am a disciplined Full-Stack Software Engineer specializing in distributed TypeScript architectures, modular backend services, and relational data integrity. My independent background forged proven self-reliance: the discipline to dissect unfamiliar codebases, isolate root causes, and ship clean, maintainable systems.",
     "missionTag": "[ MISSION_FOCUS ]",
-    "missionText": "I thrive on solving foundational systems problems. I am seeking to join a high-growth, remote-first engineering team where I can contribute immediately to scalable backends and modern web applications.",
+    "missionText": "I thrive on solving foundational software engineering problems. I am seeking to join a high-growth, remote-first engineering team where I can contribute immediately to scalable backends and modern web applications.",
     "techThesisTag": "[ ARCHITECTURAL_PHILOSOPHY ]",
-    "techThesisText": "Axiom and Sonderix were designed to explore architectural boundaries: evaluating V8 isolate memory limits, outbox pattern intent guarantees, and end-to-end schema validation."
+    "techThesisText": "Axiom and Sonderix were designed to explore architectural boundaries: evaluating V8 isolate memory limits, outbox pattern intent guarantees, and end-to-end schema validation.",
+    "rolesHeader": "TARGET OPPORTUNITIES",
+    "rolesDescription": "Seeking high-growth, remote-first engineering teams tackling distributed backends, resilient APIs, or modern full-stack web applications.",
+    "roleBadge1": "FULL-STACK SOFTWARE ENGINEER"
   },
   "milestoneSpine": {
     "header": {
@@ -32,9 +35,9 @@
     "entry3Title": "SONDERIX: MODULAR MONOLITH",
     "entry3Desc": "Engineered a modular monolith using Hexagonal Architecture, Redis cache invalidation patterns, and transactional outbox intent durability.",
     "milestoneTag": "[ MILESTONE: AXIOM_RESEARCH ]",
-    "milestoneStatus": "[ STATUS: EDGE_TESTBED ]",
-    "milestoneTitle": "AXIOM: EDGE SECURITY RESEARCH",
-    "milestoneDesc": "Explored edge runtime boundaries using Cloudflare Workers, PASETO v4 asymmetric cryptography, and ClickHouse event ingestion patterns."
+    "milestoneStatus": "[ STATUS: OPEN_SOURCE_TESTBED ]",
+    "milestoneTitle": "AXIOM: IDENTITY RESEARCH TESTBED",
+    "milestoneDesc": "Explored runtime boundaries using Cloudflare Workers, PASETO v4 asymmetric cryptography, and ClickHouse event ingestion patterns."
   },
   "spark": {
     "header": {
@@ -46,7 +49,7 @@
     "coreTrait": "[ CORE_TRAIT: FIRST_PRINCIPLES_DISCIPLINE ]",
     "attributesTitle": "[ TECHNICAL_FOUNDATION_ATTRIBUTES ]",
     "attr1": "PRIMARY_RUNTIME: TYPESCRIPT // NODE_22",
-    "attr2": "ARCHITECTURE: DISTRIBUTED_EDGE_SYSTEMS",
+    "attr2": "ARCHITECTURE: MODULAR_BACKEND_SERVICES",
     "attr3": "PUBLIC_PROJECTS: OPEN_SOURCE_REPOSITORIES",
     "attr4": "OPERATIONAL_DISCIPLINE: ROOT_CAUSE_ISOLATION"
   },
@@ -55,7 +58,7 @@
       "title": "INDEPENDENT_LEARNING_VELOCITY",
       "subtitle": "[ EXECUTION_PHILOSOPHY // PROBLEM_SOLVING ]"
     },
-    "p1": "I paired foundational formal coursework with direct immersion in production source code, RFC specifications, and edge runtimes, forging my engineering habits through relentless building, profiling, and debugging.",
+    "p1": "I paired foundational formal coursework with direct immersion in production source code, RFC specifications, and runtime internals, forging my engineering habits through relentless building, profiling, and debugging.",
     "p2": "This self-directed approach enables me to unpack complex architectures rapidly, master unfamiliar tools independently, and write resilient, readable code.",
     "p3": "I examine how the runtime executes abstractions under real memory and network constraints.",
     "tag1": "[ STUDY_MODEL: STRUCTURED_SYSTEMS_TRACK ]",
@@ -93,7 +96,7 @@
     },
     "bus1": "[ BACKEND_CORE ]",
     "bus2": "[ SYSTEM_DESIGN ]",
-    "bus3": "[ EDGE_SECURITY ]",
+    "bus3": "[ CRYPTOGRAPHY_&_SECURITY ]",
     "bus4": "[ OBSERVABILITY ]"
   },
   "coursework": {
