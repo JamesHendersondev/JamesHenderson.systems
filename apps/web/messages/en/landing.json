@@ -1,7 +1,7 @@
 {
   "hero": {
     "headline": ["SYSTEMS THAT SCALE", "INTERFACES THAT FEEL", "INEVITABLE"],
-    "description": "Engineering high-performance systems through high-velocity backends and high-fidelity interfaces. Building the technical substrate of the 2026 web. Focused on execution, performance, and bulletproof reliability.",
+    "description": "Engineering high-performance systems through high-velocity backends and high-fidelity interfaces. Building the technical substrate of modern web applications with focus on execution, performance, and bulletproof reliability.",
     "telemetry": {
       "initializing": "INITIALIZING_SYSTEM_CORE",
       "status": "STATUS: STABLE",
@@ -17,6 +17,13 @@
     "header": {
       "title": "ARSENAL",
       "subtitle": "[STATUS: FULLY_OPERATIONAL]"
+    },
+    "metrics": {
+      "title": "STRESS LOAD BENCHMARK",
+      "peakThroughput": "PEAK THROUGHPUT",
+      "dbPool": "DB POOL",
+      "p95Latency": "P95 LATENCY",
+      "errorRate": "ERROR RATE"
     },
     "cards": {
       "backend": {
@@ -45,12 +52,71 @@
     "header": {
       "title": "PROOF_OF_BUILD",
       "subtitle": "[ INTEGRITY: PRODUCTION_READY // SPEC: 2026_V1 ]"
+    },
+    "probeStatus": "SYSTEM_PROBE: ACTIVE",
+    "viewCaseStudy": "[ VIEW_CASE_STUDY ]",
+    "capabilitiesLabel": "Capabilities",
+    "projects": {
+      "axiom": {
+        "title": "AXIOM_AUTH",
+        "log1Tag": "[ LOG_ENTRY: ISOLATE_CONSTRAINTS ]",
+        "log1Content": "Evaluating edge runtimes under strict 128MB V8 memory caps, Anycast latency jitter, and token tamper verification.",
+        "log2Tag": "[ LOG_ENTRY: ISOLATE_RESOLUTION ]",
+        "log2Content": "PASETO v4 asymmetric cryptography + Cloudflare Workers. Stateless sessions with cryptographic guarantees and verified <20ms validation."
+      },
+      "sonderix": {
+        "title": "SONDERIX_CORE",
+        "log1Tag": "[ LOG_ENTRY: DOMAIN_BOUNDARIES ]",
+        "log1Content": "Stateful monetization architecture requiring strict cache coherence and transactional outbox guarantees across billing events.",
+        "log2Tag": "[ LOG_ENTRY: PIPELINE_LOGIC ]",
+        "log2Content": "Modular monolith with Stripe subscriptions, usage tracking, and idempotent webhooks. Verified 85% test coverage mandate."
+      },
+      "aiCommit": {
+        "title": "AI_COMMIT_GEN",
+        "log1Tag": "[ LOG_ENTRY: CONVENTIONAL_STANDARDS ]",
+        "log1Content": "Eliminating inconsistent git messages and changelog noise through automated AST and diff analysis.",
+        "log2Tag": "[ LOG_ENTRY: LOCAL_FIRST_INFERENCE ]",
+        "log2Content": "Air-gapped local Ollama inference with automatic credential redaction and deterministic 50/72 Conventional Commit formatting."
+      },
+      "substrate": {
+        "title": "JAMES_SYSTEMS",
+        "log1Tag": "[ LOG_ENTRY: SUBSTRATE_VERIFICATION ]",
+        "log1Content": "Standard developer portfolios hide performance bottlenecks behind client spinners and layout shifts.",
+        "log2Tag": "[ LOG_ENTRY: EDGE_EXECUTION ]",
+        "log2Content": "Next.js 16 + Tailwind v4 + Hono Edge Worker + Drizzle Neon PostgreSQL. Zero CLS, sub-15ms TTFB, and verified 7-layer quality gates."
+      }
     }
   },
   "productionEngine": {
     "header": {
       "title": "THE PRODUCTION ENGINE",
       "subtitle": "DESIGN-TO-EDGE"
+    },
+    "status": "[ PIPELINE_STATUS: ACTIVE ]",
+    "speed": "[ SPEED: 8.00ms ]",
+    "step1": {
+      "step": "STEP_01",
+      "label": "COMPILE_DESIGN_VARIABLES",
+      "title": "COMPILING TOKENS TO VARIABLES",
+      "reading": "Reading design-tokens.json...",
+      "compiling": "Compiling variables to CSS...",
+      "exported": "Exported 48 semantic color keys to variables.css"
+    },
+    "step2": {
+      "step": "STEP_02",
+      "label": "SYSTEM_BUILD_OPTIMIZATION",
+      "title": "HYBRID RENDER PIPELINE",
+      "compiled": "// compiled successfully",
+      "wireframe": "[ WIREFRAME_LAYOUT ]",
+      "slotSystem": "SLOT_SYSTEM: ACTIVE"
+    },
+    "step3": {
+      "step": "STEP_03",
+      "label": "GLOBAL_EDGE_RESOLUTION",
+      "title": "ZERO-LATENCY GLOBAL EDGE",
+      "description": "Bundling UI layouts and database models into Cloudflare Edge Worker handlers. Real-time telemetry via structured edge logging.",
+      "chartTitle": "API_LATENCY (P95)",
+      "targetThreshold": "[ TARGET_THRESHOLD: 20ms ]"
     }
   },
   "engineer": {
@@ -78,29 +144,16 @@
   },
   "deployment": {
     "header": {
-      "title": "DEPLOYMENT_INITIATION",
-      "subtitle": "[ PROTOCOL: SECURE_HANDSHAKE ] [ STATUS: AWAITING_PAYLOAD ]"
-    },
-    "telemetry": {
-      "header": "[SYSTEM_TELEMETRIE]",
-      "online": "[ ONLINE ]",
-      "commits": "GITHUB_COMMITS_YTD",
-      "latency": "AVG_RESPONSE_TIME",
-      "alignment": "STACK_ALIGNMENT",
-      "status": "NODE_STATUS"
+      "title": "DIRECT_COMMUNICATION",
+      "subtitle": "[ PROTOCOL: SECURE_INGESTION ] [ STATUS: READY ]"
     },
     "form": {
       "identifier": "IDENTIFIER [ NAME / ORG ]",
-      "identifierPlaceholder": ">_ ENTER_CALLSIGN...",
+      "identifierPlaceholder": ">_ ENTER_YOUR_NAME_OR_ORG...",
       "returnAddress": "RETURN_ADDRESS [ EMAIL ]",
-      "returnAddressPlaceholder": ">_ AGENT@ORGANIZATION.COM...",
-      "payload": "ENCRYPTED_PAYLOAD [ MESSAGE ]",
-      "payloadPlaceholder": ">_ INPUT_MISSION_BRIEFING...",
-      "button": "[ EXECUTE_HANDSHAKE ]",
-      "buttonHolding": "TRANSMITTING_PAYLOAD...",
-      "buttonSub": "// HOLD TO EXECUTE (1.5S)",
-      "buttonSecured": "[ SECURED ] HANDSHAKE COMPLETED",
-      "buttonSecuredSub": "// MUTUAL_CONNECTION_CONFIRMED"
+      "returnAddressPlaceholder": ">_ YOUR_EMAIL@DOMAIN.COM...",
+      "payload": "MISSION_BRIEFING [ MESSAGE ]",
+      "payloadPlaceholder": ">_ INPUT_PROJECT_OR_ROLE_DETAILS..."
     }
   }
 }

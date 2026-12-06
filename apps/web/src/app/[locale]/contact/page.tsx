@@ -8,10 +8,10 @@ export const generateMetadata = async ({
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> => {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: 'site' });
+  const t = await getTranslations({ locale, namespace: 'contact.meta' });
 
   return {
-    title: `Deployment Initiation | ${t('title')}`,
+    title: t('title'),
     description: t('description'),
   };
 };

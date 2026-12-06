@@ -1,7 +1,7 @@
 {
   "hero": {
     "headline": ["SYSTEME, DIE SKALIEREN", "BENUTZEROBERFLÄCHEN, DIE SICH", "RICHTIG ANFÜHLEN"],
-    "description": "Entwicklung robuster Systeme durch hochperformante Backends und präzise Benutzerinterfaces. Ich baue das technische Fundament des Webs von 2026 – mit Fokus auf Ausführung, Geschwindigkeit und kompromisslose Zuverlässigkeit.",
+    "description": "Entwicklung robuster Systeme durch hochperformante Backends und präzise Benutzerinterfaces. Bau moderner Webanwendungen mit klarem Fokus auf Ausführung, Performance und verlässliche Stabilität.",
     "telemetry": {
       "initializing": "SYSTEMKERN_WIRD_INITIALISIERT",
       "status": "STATUS: HOCHLEISTUNGSBETRIEB",
@@ -17,6 +17,13 @@
     "header": {
       "title": "ARSENAL",
       "subtitle": "[STATUS: VOLL_BETRIEBSBEREIT]"
+    },
+    "metrics": {
+      "title": "LASTTEST_BENCHMARK",
+      "peakThroughput": "SPITZEN_DURCHSATZ",
+      "dbPool": "DB_POOL",
+      "p95Latency": "P95_LATENZ",
+      "errorRate": "FEHLERRATE"
     },
     "cards": {
       "backend": {
@@ -45,12 +52,71 @@
     "header": {
       "title": "PROJEKTNACHWEIS",
       "subtitle": "[ INTEGRITÄT: PRODUKTIONSREIF // SPEZ: 2026_V1 ]"
+    },
+    "probeStatus": "SYSTEM_SONDE: AKTIV",
+    "viewCaseStudy": "[ FALLSTUDIE_ANSEHEN ]",
+    "capabilitiesLabel": "Fähigkeiten",
+    "projects": {
+      "axiom": {
+        "title": "AXIOM_AUTH",
+        "log1Tag": "[ LOG_EINTRAG: ISOLAT_GRENZEN ]",
+        "log1Content": "Evaluierung von Edge-Laufzeiten unter strikten 128-MB-RAM-Limits, Anycast-Netzwerk-Jitter und kryptografischer Signaturprüfung.",
+        "log2Tag": "[ LOG_EINTRAG: ISOLAT_LÖSUNG ]",
+        "log2Content": "Asymmetrische PASETO-v4-Kryptografie + Cloudflare Workers. Zustandslos, manipulationssicher und mit verifizierter Latenz von unter 20ms."
+      },
+      "sonderix": {
+        "title": "SONDERIX_CORE",
+        "log1Tag": "[ LOG_EINTRAG: DOMÄNEN_GRENZEN ]",
+        "log1Content": "Zustandsbehaftete Abrechnungsarchitektur mit strikter Cache-Kohärenz und Transactional-Outbox-Garantien bei Zahlungsereignissen.",
+        "log2Tag": "[ LOG_EINTRAG: PIPELINE_LOGIK ]",
+        "log2Content": "Modularer Monolith mit Stripe-Abonnements, Nutzungsverfolgung und idempotenten Webhooks. Verifiziertes 85%-Testabdeckungs-Mandat."
+      },
+      "aiCommit": {
+        "title": "AI_COMMIT_GEN",
+        "log1Tag": "[ LOG_EINTRAG: CONVENTIONAL_STANDARDS ]",
+        "log1Content": "Beseitigung inkonsistenter Git-Nachrichten und Changelog-Rauschen durch automatisierte Diff- und Syntaxanalyse.",
+        "log2Tag": "[ LOG_EINTRAG: LOKALE_INFERENZ ]",
+        "log2Content": "Vollständig lokale, isolierte Ollama-Inferenz mit automatischer Geheimnisbereinigung und deterministischer 50/72-Formatierung."
+      },
+      "substrate": {
+        "title": "JAMES_SYSTEMS",
+        "log1Tag": "[ LOG_EINTRAG: SUBSTRAT_VERIFIKATION ]",
+        "log1Content": "Herkömmliche Entwickler-Portfolios verbergen Latenzengpässe hinter Client-Ladeanimationen und Layout-Verschiebungen.",
+        "log2Tag": "[ LOG_EINTRAG: EDGE_AUSFÜHRUNG ]",
+        "log2Content": "Next.js 16 + Tailwind v4 + Hono Edge Worker + Drizzle Neon PostgreSQL. Null CLS, unter 15ms TTFB und 7-Schichten-Qualitätsgate."
+      }
     }
   },
   "productionEngine": {
     "header": {
       "title": "DIE PRODUKTIONS-ENGINE",
       "subtitle": "VOM_DESIGN_BIS_ZUR_EDGE"
+    },
+    "status": "[ PIPELINE_STATUS: AKTIV ]",
+    "speed": "[ GESCHWINDIGKEIT: 8.00ms ]",
+    "step1": {
+      "step": "SCHRITT_01",
+      "label": "DESIGN_VARIABLEN_KOMPILIEREN",
+      "title": "TOKENS ZU VARIABLEN KOMPILIEREN",
+      "reading": "Lese design-tokens.json...",
+      "compiling": "Kompiliere Variablen zu CSS...",
+      "exported": "48 semantische Farbschlüssel in variables.css exportiert"
+    },
+    "step2": {
+      "step": "SCHRITT_02",
+      "label": "SYSTEM_BUILD_OPTIMIERUNG",
+      "title": "HYBRIDE RENDER-PIPELINE",
+      "compiled": "// erfolgreich kompiliert",
+      "wireframe": "[ WIREFRAME_LAYOUT ]",
+      "slotSystem": "SLOT_SYSTEM: AKTIV"
+    },
+    "step3": {
+      "step": "SCHRITT_03",
+      "label": "GLOBALE_EDGE_AUFLÖSUNG",
+      "title": "LATENZFREIE GLOBALE EDGE",
+      "description": "Bündelung von UI-Layouts und Datenbankmodellen in Cloudflare Edge Worker Handler. Echtzeit-Telemetrie über strukturierte Logs.",
+      "chartTitle": "API_LATENZ (P95)",
+      "targetThreshold": "[ SCHWELLENWERT: 20ms ]"
     }
   },
   "engineer": {
@@ -78,51 +144,16 @@
   },
   "deployment": {
     "header": {
-      "title": "DEPLOYMENT_START",
-      "subtitle": "[ PROTOKOLL: SICHERER_HANDSHAKE ] [ STATUS: WARTET_AUF_NUTZLAST ]"
-    },
-    "telemetry": {
-      "header": "[SYSTEM_TELEMETRIE]",
-      "online": "[ ONLINE ]",
-      "commits": "GITHUB_COMMITS_DIESES_JAHR",
-      "latency": "Ø_ANTWORTZEIT",
-      "alignment": "STACK_AUSRICHTUNG",
-      "status": "KNOTEN_STATUS"
+      "title": "DIREKTE_KOMMUNIKATION",
+      "subtitle": "[ PROTOKOLL: SICHERE_ÜBERTRAGUNG ] [ STATUS: BEREIT ]"
     },
     "form": {
       "identifier": "KENNUNG [ NAME / ORG ]",
-      "identifierPlaceholder": ">_ RUFZEICHEN_EINGEBEN...",
+      "identifierPlaceholder": ">_ NAME_ODER_ORGANISATION...",
       "returnAddress": "RÜCKADRESSE [ E-MAIL ]",
-      "returnAddressPlaceholder": ">_ AGENT@ORGANISATION.DE...",
-      "payload": "VERSCHLÜSSELTE_NUTZLAST [ NACHRICHT ]",
-      "payloadPlaceholder": ">_ EINSATZBRIEFING_EINGEBEN...",
-      "button": "[ HANDSHAKE_AUSFÜHREN ]",
-      "buttonHolding": "NUTZLAST_WIRD_ÜBERTRAGEN...",
-      "buttonSub": "// ZUM AUSFÜHREN HALTEN (1,5S)",
-      "buttonSecured": "[ GESICHERT ] HANDSHAKE_ABGESCHLOSSEN",
-      "buttonSecuredSub": "// VERBINDUNG BEIDSEITIG BESTÄTIGT"
-    },
-    "steps": [
-      {
-        "step": "01 // DRÜCKEN",
-        "title": "DRÜCKEN & HALTEN",
-        "description": "Zum Autorisieren berühren und halten"
-      },
-      {
-        "step": "02 // LADEN",
-        "title": "FORTSCHRITT (1,5S)",
-        "description": "Der kapazitive blaue Balken füllt sich auf 100 %"
-      },
-      {
-        "step": "03 // SENDEN",
-        "title": "ÜBERTRAGUNG",
-        "description": "Nutzlast wird verschlüsselt und übertragen"
-      },
-      {
-        "step": "04 // GESICHERT",
-        "title": "HANDSHAKE GESICHERT",
-        "description": "Verbindung beidseitig bestätigt"
-      }
-    ]
+      "returnAddressPlaceholder": ">_ IHRE_EMAIL@DOMAIN.DE...",
+      "payload": "EINSATZBRIEFING [ NACHRICHT ]",
+      "payloadPlaceholder": ">_ PROJEKT-_ODER_STELLENDETAILS..."
+    }
   }
 }
