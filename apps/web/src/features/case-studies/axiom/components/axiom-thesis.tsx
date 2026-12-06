@@ -90,7 +90,7 @@ export const AxiomThesisSection = () => {
   return (
     <section
       id="axiom-thesis"
-      aria-label="Axiom Technical Thesis"
+      aria-label="Axiom Technical Research Thesis"
       className="relative flex w-full flex-col gap-8 sm:gap-12 pt-4 sm:pt-8"
     >
       <Stagger trigger="view" className="flex flex-col gap-8 sm:gap-12">

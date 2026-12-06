@@ -3,6 +3,14 @@
     "title": "Command Terminal // Operator Console",
     "description": "Restricted access operator terminal for James.systems."
   },
+  "auth": {
+    "title": "[ OPERATOR_VERIFICATION ]",
+    "description": "Restricted single-operator terminal. Enter the clearance key configured in the edge environment to access lead records and session telemetry.",
+    "placeholder": ">_ ENTER_OPERATOR_PASSKEY...",
+    "error": "[ ERROR: INVALID_CLEARANCE_KEY ]",
+    "submit": "[ AUTHENTICATE_SESSION ]",
+    "logout": "[ DISCONNECT_SESSION ]"
+  },
   "nav": {
     "overview": "OVERVIEW",
     "leads": "LEADS_CRM",
@@ -12,16 +20,16 @@
   },
   "header": {
     "title": "OPERATOR_COMMAND_TERMINAL",
-    "subtitle": "[ LEVEL_01_RESTRICTED_ACCESS // PROTOCOL: ZERO_TRUST ]",
+    "subtitle": "[ LEVEL_01_RESTRICTED_ACCESS // PROTOCOL: SESSION_COOKIE ]",
     "callsign": "OPERATOR: JAMES_HENDERSON",
     "status": "STATUS: AUTHENTICATED_SESSION",
-    "nodeLoc": "NODE: CLOUDFLARE_EDGE_LHR"
+    "nodeLoc": "NODE: CLOUDFLARE_EDGE_WORKER"
   },
   "overview": {
     "systemStateTitle": "[ SYSTEM_INTEGRITY_READOUT ]",
     "dbStatus": "DATABASE: NEON_POSTGRES_UP",
     "edgeStatus": "RUNTIME: HONO_V8_ISOLATE",
-    "redisStatus": "RATE_LIMITER: UPSTASH_ACTIVE",
+    "redisStatus": "RATE_LIMITER: ACTIVE",
     "stats": {
       "leadsLabel": "CONTACT_SUBMISSIONS",
       "p95Label": "API_P95_LATENCY",

@@ -16,12 +16,20 @@
       "title": "ENTWICKLUNGSEVOLUTION",
       "subtitle": "[ CHRONOLOGISCHE_MEILENSTEINE // SYSTEM_SYNTHESE ]"
     },
+    "entry1Tag": "EINTRAG_01: [ 2012 // DER_FUNKE ]",
+    "entry1Status": "[ STATUS: INITIALE_BASIS ]",
     "entry1Title": "HARDWARE-GRUNDLAGEN & ZERLEGUNG",
     "entry1Desc": "Erste Neugier durch das Zerlegen eines Mini-Laptops geweckt. Vom reinen Nutzer zum System-Auditor gewechselt und das Prinzip des Verstehens von Grund auf verinnerlicht.",
+    "entry2Tag": "EINTRAG_02: KOMMERZIELLE_PRAXIS",
+    "entry2Status": "[ STATUS: FRÜHE_FREELANCE_ERFAHRUNG ]",
     "entry2Title": "FRÜHE KOMMERZIELLE ERFAHRUNG",
     "entry2Desc": "Selbstständige Videoproduktion im Freelance-Bereich. Früh gelernt, dass technische Initiative, Disziplin und Eigenverantwortung den primären Marktwert schaffen.",
+    "entry3Tag": "EINTRAG_03: BACKEND_KERN",
+    "entry3Status": "[ STATUS: MODULARER_MONOLITH ]",
     "entry3Title": "SONDERIX: MODULARER MONOLITH",
     "entry3Desc": "Einen produktionsreifen modularen Monolithen mit hexagonaler Architektur, Redis-Cache-Invalidierung und Transactional-Outbox-Muster konstruiert.",
+    "milestoneTag": "[ MEILENSTEIN: AXIOM_FORSCHUNG ]",
+    "milestoneStatus": "[ STATUS: EDGE_TESTFELD ]",
     "milestoneTitle": "AXIOM: EDGE-SICHERHEITSFORSCHUNG",
     "milestoneDesc": "Edge-Laufzeitgrenzen mit Cloudflare Workers, asymmetrischer PASETO-v4-Kryptografie und ClickHouse-Audit-Log-Ingestion erforscht."
   },
@@ -61,14 +69,15 @@
       "title": "PERSÖNLICHE_RESILIENZ",
       "subtitle": "DISZIPLIN_UNTER_DRUCK"
     },
-    "log1": "ÜBERWINDUNG EINES SCHWEREN KINDLICHEN STOTTERNS",
-    "log2": "VOLLE VERANTWORTUNG FÜR EIGENE KOMMUNIKATION ÜBERNOMMEN",
-    "log3": "SYSTEMATISCHE KONFRONTATIONSTHERAPIE IN ECHTEN GESPRÄCHEN",
-    "log4": "RATIONALE ANALYSE UND BEHEBUNG PERSÖNLICHER HÜRDEN",
-    "log5": "GEZIELTE PRAXIS IN ANSPRUCHSVOLLEN FACHAUSTAUSCHEN",
-    "log6": "HÜRDE IN PRÄZISE EMOTIONALE GELASSENHEIT VERWANDELT",
-    "log7": "EIGENVERANTWORTUNG GEFESTIGT // KLARE KOMMUNIKATION UNTER STRESS",
-    "description": "Die Überwindung einer persönlichen sprachlichen Herausforderung lehrte mich radikale Eigenverantwortung, eiserne Disziplin und Ruhe unter Druck. Genau diese Haltung wende ich heute auf verteilte Systeme an: Ursachen isolieren, keine Ausweichmanöver dulden und besonnen handeln, wenn Produktionsumgebungen fehlschlagen."
+    "description": "Die Überwindung einer persönlichen sprachlichen Hürde lehrte mich radikale Eigenverantwortung, eiserne Disziplin und Ruhe unter Druck. Das bewusste Lösen dieser Herausforderung in realen Situationen prägt heute meine Herangehensweise an verteilte Systeme: Ursachen methodisch isolieren, Ausweichmanöver vermeiden und besonnen handeln, wenn komplexe Umgebungen fehlschlagen.",
+    "pillar1Title": "RADIKALE EIGENVERANTWORTUNG",
+    "pillar1Desc": "Volle Verantwortung für Resultate übernehmen, ohne Ursachen auf äußere Umstände abzuschieben.",
+    "pillar2Title": "BEWUSSTE KONFRONTATION",
+    "pillar2Desc": "Anspruchsvolle Hürden gezielt im produktiven Umfeld anpacken, bis Reibungsverluste beseitigt sind.",
+    "pillar3Title": "KOMMUNIKATION UNTER STRESS",
+    "pillar3Desc": "Technische Zusammenhänge auch bei kritischen Vorfällen ruhig, präzise und transparent vermitteln.",
+    "pillar4Title": "URSACHEN-ISOLATION",
+    "pillar4Desc": "Menschliche und technische Herausforderungen gleichermaßen analysieren: Mechanismen verstehen und Lösungen umsetzen."
   },
   "technicalBus": {
     "header": {

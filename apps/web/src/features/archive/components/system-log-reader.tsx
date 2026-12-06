@@ -1,7 +1,7 @@
 'use client';
 
 import type { SystemLog } from '@acme/contracts';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { Stagger, StaggerItem } from '@/components/providers/motion-primitives';
 import { AnimatedBorder, Button, StatusBeacon } from '@/components/ui';
 import { Link } from '@/i18n/navigation';
@@ -12,6 +12,12 @@ interface SystemLogReaderProps {
 
 export const SystemLogReader = ({ log }: SystemLogReaderProps) => {
   const t = useTranslations('archive.reader');
+  const locale = useLocale();
+
+  const formattedDate = new Intl.DateTimeFormat(locale, {
+    dateStyle: 'long',
+    timeZone: 'UTC',
+  }).format(new Date(log.publishedAt));
 
   return (
     <article
@@ -37,7 +43,7 @@ export const SystemLogReader = ({ log }: SystemLogReaderProps) => {
             </h1>
             <div className="flex flex-wrap items-center gap-3 font-mono text-xs text-zinc-400 border-b border-white/10 pb-4 sm:pb-6">
               <span>
-                {t('date')} {new Date(log.publishedAt).toUTCString()}
+                {t('date')} {formattedDate}
               </span>
               <span>{'//'}</span>
               <span>

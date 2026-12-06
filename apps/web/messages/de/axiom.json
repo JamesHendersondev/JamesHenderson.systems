@@ -4,7 +4,7 @@
     "description": "Kryptografische Edge-Authentifizierungsarchitektur mit PASETO v4 und Cloudflare Workers."
   },
   "hero": {
-    "projectId": "PROJEKT_ID: AXIOM_CORE",
+    "projectId": "PROJEKT_ID: AX-01",
     "class": "KLASSE: IDaaS_EDGE_NATIV",
     "authLevel": "SICHERHEITSSTUFE: HOHE_BERECHTIGUNG",
     "ref": "REF: 1440_960_AXIOM_V1",
@@ -17,12 +17,12 @@
     "analytics": "ANALYTIK: CLICKHOUSE_SPALTENBASIERT"
   },
   "thesis": {
-    "eyebrow": "DIE TECHNISCHE THESE",
-    "headline": "Fähigkeit statt Notwendigkeit",
+    "eyebrow": "DIE FORSCHUNGS-THESE",
+    "headline": "Architektur unter realen Bedingungen",
     "intro": {
-      "p1": "Das Axiom-Projekt entstand, um eine konkrete Frage zu beantworten: <bold>Was passiert, wenn Standard-Infrastruktur unter Druck gerät?</bold>",
-      "p2": "Mein vorheriges Projekt, Sonderix, war ein modularer Monolith. Es bewies, dass ich eine sichere Enterprise-REST-API entwickeln kann. Doch es warf tiefere Fragen über verteilte Systeme auf: Was passiert mit der Datenkonsistenz bei Verbindungsabbrüchen? Wie validieren globale Systeme Sitzungen ohne Latenznachteil?",
-      "p3": "Um diese Fragen zu beantworten, verließ ich die Sicherheit des Monolithen und ging an die Edge."
+      "p1": "Das Axiom-Projekt entstand, um eine fundamentale Frage zu untersuchen: <bold>Wie verhalten sich verteilte Edge-Laufzeiten unter strikten Speicher- und Kaltstartgrenzen?</bold>",
+      "p2": "Mein vorheriges Projekt, Sonderix, bewies die Umsetzung eines robusten modularen Monolithen mit zustandsbehafteten Sitzungen. Der Wechsel zu verteilten V8-Edge-Isolaten brachte jedoch handfeste Systemgrenzen ans Licht: 128 MB RAM-Limit, keine nativen C++-Binärdateien und internationale Uhrenabweichungen auf Anycast-Knoten.",
+      "p3": "Um diese Grenzen empirisch zu messen und zu bewältigen, habe ich ein edge-natives Identitäts-Testbed von Grund auf entwickelt."
     },
     "migration": {
       "monolith": {
@@ -36,21 +36,21 @@
     },
     "comparisons": {
       "orm": {
-        "text": "Während Prisma eine unübertroffene Developer Experience (DX) bietet, kollidiert seine C++ Query-Engine mit V8-Isolat-Grenzen. Ich migrierte zu Drizzle ORM, um reine Abfrage-Performance zu maximieren und das 128-MB-Speicherlimit einzuhalten. Ich habe DX bewusst geopfert, um Ausführungsgeschwindigkeit zu priorisieren.",
-        "badge1": "DX: Prisma > Drizzle",
-        "badge2": "Performance: Drizzle > Prisma"
+        "text": "Während Prisma eine hervorragende DX für Prototypen bietet, kann seine C++ Query-Engine nicht in V8-Isolaten laufen. Ich entschied mich für Drizzle ORM, um pure Abfrageleistung ohne Kaltstarts zu erzielen und das 128-MB-Limit sicher einzuhalten.",
+        "badge1": "Prisma: C++ Binäroverhead",
+        "badge2": "Drizzle: Pures SQL ohne Engine"
       },
       "crypto": {
-        "text": "JWTs sind flexibel, aber diese Flexibilität ist eine Schwachstelle. Sie erfordern sorgfältige Konfiguration, um Angriffe wie 'alg: none' zu verhindern. Ich wählte PASETO v4 (Public), weil es durch sein Design sicher ist. Es erzwingt moderne Ed25519-Kryptografie und eliminiert Angriffsvektoren vollständig.",
+        "text": "JWTs bergen durch Algorithmen-Agilität Angriffsrisiken wie 'alg: none'. Ich wählte PASETO v4 (Public), weil es moderne Ed25519-Kryptografie auf Protokollebene erzwingt und manipulative Eingriffe der Gegenseite ausschließt.",
         "jwtTag": "[ VERALTET: JWT_STANDARD ]",
         "pasetoTag": "[ MODERN: PASETO_V4_PUBLIC ]",
         "status": "SICHERE_VERSION_GESPERRT_ED25519"
       }
     },
     "manifesto": {
-      "quote": "Bei diesem Projekt geht es nicht um Notwendigkeit. Es geht um Fähigkeit.",
-      "p1": "Ich weiß, dass eine typische SaaS-Anwendung kein WASM-optimiertes Argon2id an der Edge oder ein eigenes Key-Management mit Ed25519 benötigt. Viele dieser Implementierungen sind für den Standardfall bewusst überdimensioniert.",
-      "p2": "Aber Axiom wurde nicht als Standardlösung gebaut. Es ist eine technische These. Ich habe diese Muster von Grund auf entworfen, um meine Fähigkeit zu beweisen, mich in komplexe Paradigmen einzuarbeiten und auf Senior-Niveau abzuliefern. Es ist der greifbare Beweis meiner technischen Bandbreite."
+      "quote": "Herausragende Ingenieursarbeit besteht nicht im Anhäufen von Komplexität, sondern im Nachweis, wo Systeme unter realen Grenzen versagen.",
+      "p1": "Axiom entstand als exploratives Testfeld zur Messung von Edge-Laufzeitgrenzen: insbesondere das Verhalten von V8-Isolat-Speichergrenzen (128 MB), WASM-Kryptografie und verteilten Outbox-Pipelines bei Failovern.",
+      "p2": "Statt Hersteller-Versprechen ungeprüft zu übernehmen, habe ich diese Muster durchgängig implementiert und gemessen, um ein fundiertes Gespür für die realen Kompromisse zwischen Entwickler-Produktivität, Latenz und Sicherheit zu entwickeln."
     }
   },
   "motherboard": {
@@ -100,7 +100,7 @@
   "telemetry": {
     "header": {
       "title": "LIVE_EDGE_TELEMETRIE",
-      "subtitle": "[ DATENSTROM: ECHTZEIT_BEOBACHTBARKEIT // QUELLE: CLICKHOUSE ]"
+      "subtitle": "[ DATENSTROM: BENCHMARK_BEOBACHTBARKEIT // QUELLE: TESTS ]"
     },
     "latency": "GLOBALE_LATENZ_HERZSCHLAG",
     "velocity": "DATENAUFNAHME_GESCHWINDIGKEIT",

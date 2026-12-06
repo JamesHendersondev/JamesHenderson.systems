@@ -3,6 +3,14 @@
     "title": "Kommando-Terminal // Operator-Konsole",
     "description": "Zugriffsgeschütztes Operator-Terminal für James.systems."
   },
+  "auth": {
+    "title": "[ OPERATOR_VERIFIZIERUNG ]",
+    "description": "Geschütztes Einzel-Operator-Terminal. Geben Sie den in der Edge-Umgebung hinterlegten Sicherheitsschlüssel ein, um auf Leads und Telemetrie zuzugreifen.",
+    "placeholder": ">_ OPERATOR_PASSKEY_EINGEBEN...",
+    "error": "[ FEHLER: UNGÜLTIGER_SCHLÜSSEL ]",
+    "submit": "[ SITZUNG_AUTHENTIFIZIEREN ]",
+    "logout": "[ SITZUNG_TRENNEN ]"
+  },
   "nav": {
     "overview": "ÜBERSICHT",
     "leads": "LEADS_CRM",
@@ -12,16 +20,16 @@
   },
   "header": {
     "title": "OPERATOR_KOMMANDO_TERMINAL",
-    "subtitle": "[ STUFE_01_ZUGANGSBESCHRÄNKT // PROTOKOLL: ZERO_TRUST ]",
+    "subtitle": "[ STUFE_01_ZUGANGSBESCHRÄNKT // PROTOKOLL: SESSION_COOKIE ]",
     "callsign": "OPERATOR: JAMES_HENDERSON",
     "status": "STATUS: AUTHENTIFIZIERTE_SITZUNG",
-    "nodeLoc": "KNOTEN: CLOUDFLARE_EDGE_LHR"
+    "nodeLoc": "KNOTEN: CLOUDFLARE_EDGE_WORKER"
   },
   "overview": {
     "systemStateTitle": "[ SYSTEM_INTEGRITÄTS_ANZEIGE ]",
     "dbStatus": "DATENBANK: NEON_POSTGRES_AKTIV",
     "edgeStatus": "LAUFZEIT: HONO_V8_ISOLAT",
-    "redisStatus": "RATE_LIMITER: UPSTASH_AKTIV",
+    "redisStatus": "RATE_LIMITER: AKTIV",
     "stats": {
       "leadsLabel": "KONTAKT_ÜBERMITTLUNGEN",
       "p95Label": "API_P95_LATENZ",

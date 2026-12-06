@@ -126,7 +126,6 @@ export const CharacterMorph = ({
   const [index, setIndex] = useState(0);
   const reduceMotion = Boolean(useReducedMotion());
   const current = texts[index] ?? '';
-  const maxLength = Math.max(...texts.map((t) => t.length));
 
   const seen: Record<string, number> = {};
   const chars = current.split('').map((char) => {
@@ -156,9 +155,6 @@ export const CharacterMorph = ({
           />
         ))}
       </AnimatePresence>
-      <span className="invisible absolute" aria-hidden="true">
-        {'M'.repeat(maxLength)}
-      </span>
     </span>
   );
 };

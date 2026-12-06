@@ -20,13 +20,13 @@
   "capabilities": {
     "eyebrow": "02 // SYSTEM_FÄHIGKEITEN",
     "titleLine1": "DER",
-    "titleLine2": "ENTERPRISE",
+    "titleLine2": "MODULARE",
     "titleLine3": "MONOLITH",
-    "description": "Sonderix ist ein produktionsreifes, modulares Backend für anspruchsvolle SaaS-Anwendungen. Bevor ich an die Edge ging, musste ich die Grundlagen einer robusten, zustandsbehafteten Architektur meistern. Es steuert gehärtete Authentifizierung, Abo-Abrechnungen und Transaktionsintegrität mühelos.",
+    "description": "Sonderix ist ein modulares Backend-System für komplexe SaaS-Anforderungen. Vor dem Wechsel an die Edge diente dieses Projekt zur Vertiefung zustandsbehafteter Architekturen mit gehärteter Authentifizierung, Abrechnungslogik und Transaktionsintegrität.",
     "cards": {
       "auth": {
         "title": "SICHERE_AUTH",
-        "items": ["JWT + Zustandsvoll", "Sitzungen", "Double-Submit CSRF", "TOTP 2FA"]
+        "items": ["JWT & zustandsbehaftete Sitzungen", "Double-Submit CSRF", "TOTP 2FA"]
       },
       "stripe": {
         "title": "STRIPE_ENGINE",
@@ -45,7 +45,7 @@
   "outbox": {
     "eyebrow": "03 // RESILIENZ_PROTOKOLL",
     "title": "DIE ATOMARE OUTBOX",
-    "description": "Verteilte Systeme scheitern auf Netzwerkebene. Sonderix eliminiert das 'Dual-Write'-Problem, indem Datenbanktransaktionen und Cache-Invalidierung in einer einzigen atomaren Operation verknüpft werden. Bei erfolgreichem Commit wird das Invalidierungsereignis garantiert ausgelöst.",
+    "description": "Verteilte Systeme scheitern auf Netzwerkebene. Sonderix eliminiert das 'Dual-Write'-Problem, indem Datenbanktransaktionen und Ereignisaufzeichnung innerhalb einer einzigen Transaktion gekoppelt und anschließend asynchron per Relay verarbeitet werden.",
     "bus1": "BUS_01: POSTGRES_TX",
     "bus2": "BUS_02: REDIS_INVALIDIERUNG",
     "txInit": "TX_INIT",

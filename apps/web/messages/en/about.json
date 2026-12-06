@@ -16,12 +16,20 @@
       "title": "ENGINEERING_EVOLUTION",
       "subtitle": "[ CHRONOLOGICAL_MILESTONES // SYSTEMS_SYNTHESIS ]"
     },
+    "entry1Tag": "ENTRY_01: [ 2012 // THE_SPARK ]",
+    "entry1Status": "[ STATUS: INITIAL_FOUNDATION ]",
     "entry1Title": "HARDWARE FOUNDATIONS & DISSECTION",
     "entry1Desc": "Kernel-level curiosity sparked by mini-laptop disassembly. Transitioned from consumer to system auditor, establishing the habit of understanding systems from first principles.",
+    "entry2Tag": "ENTRY_02: COMMERCIAL_EXECUTION",
+    "entry2Status": "[ STATUS: EARLY_FREELANCE ]",
     "entry2Title": "EARLY COMMERCIAL EXECUTION",
     "entry2Desc": "Independent commercial deployment on freelance video production. Proved early that technical self-direction and grit drive market value.",
+    "entry3Tag": "ENTRY_03: BACKEND_CORE",
+    "entry3Status": "[ STATUS: MODULAR_MONOLITH ]",
     "entry3Title": "SONDERIX: MODULAR MONOLITH",
     "entry3Desc": "Engineered a production-ready Modular Monolith using Hexagonal Architecture, Redis cache invalidation, and transactional outbox patterns.",
+    "milestoneTag": "[ MILESTONE: AXIOM_RESEARCH ]",
+    "milestoneStatus": "[ STATUS: EDGE_TESTBED ]",
     "milestoneTitle": "AXIOM: EDGE SECURITY RESEARCH",
     "milestoneDesc": "Explored edge runtime boundaries using Cloudflare Workers, PASETO v4 asymmetric cryptography, and ClickHouse audit log ingestion."
   },
@@ -61,14 +69,15 @@
       "title": "PERSONAL_RESILIENCE",
       "subtitle": "DISCIPLINE_UNDER_PRESSURE"
     },
-    "log1": "OVERCOMING A CHILDHOOD SPEECH IMPEDIMENT",
-    "log2": "TAKING EXTREME OWNERSHIP OF COMMUNICATION",
-    "log3": "RELENTLESS EXPOSURE THERAPY IN PRODUCTION ENVIRONMENTS",
-    "log4": "SYSTEMATIC REVERSE-ENGINEERING OF PERSONAL OBSTACLES",
-    "log5": "DELIBERATE PRACTICE ACROSS PUBLIC TECHNICAL EXCHANGES",
-    "log6": "TURNING VULNERABILITY INTO EMOTIONAL COMPOSURE",
-    "log7": "OWNERSHIP ESTABLISHED // CLEAR COMMUNICATION UNDER STRESS",
-    "description": "Overcoming a severe childhood speech impediment taught me extreme ownership, discipline, and emotional composure under pressure. Dismantling that impediment through relentless real-world exposure directly informed how I debug distributed systems: isolate root causes, refuse avoidance, and remain calm when production environments fail."
+    "description": "Overcoming a severe childhood speech impediment taught me extreme ownership, discipline, and emotional composure under pressure. Dismantling that challenge through relentless, deliberate real-world communication directly informed how I approach systems engineering: isolate the root cause, refuse avoidance, and remain calm when complex environments degrade.",
+    "pillar1Title": "EXTREME OWNERSHIP",
+    "pillar1Desc": "Taking full personal responsibility for outcomes without shifting blame to external circumstances or background.",
+    "pillar2Title": "DELIBERATE EXPOSURE",
+    "pillar2Desc": "Confronting difficult challenges repeatedly in real environments until friction is systematically eliminated.",
+    "pillar3Title": "COMMUNICATION UNDER STRESS",
+    "pillar3Desc": "Translating technical constraints clearly and calmly to stakeholders during high-stakes debugging sessions.",
+    "pillar4Title": "ROOT-CAUSE ISOLATION",
+    "pillar4Desc": "Treating human and software impediments identically: diagnose mechanics, test hypotheses, and execute the fix."
   },
   "technicalBus": {
     "header": {
