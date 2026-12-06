@@ -56,7 +56,7 @@
       "subtitle": "[ UMSETZUNGS_PHILOSOPHIE // PROBLEMLÖSUNG ]"
     },
     "p1": "Ich kombinierte formale Grundlagenkurse mit intensiver Arbeit an realem Quellcode, RFC-Spezifikationen und Edge-Laufzeiten – durch konsequentes Bauen, Messen und Debuggen.",
-    "p2": "Dieser selbstgesteuerte Ansatz erlaubt es mir, komplexe Architekturen zügig zu erschließen, neue Werkzeuge eigenständig zu meistern und lesbaren, robusten Code zu schreiben.",
+    "p2": "Diese Eigenständigkeit ermöglicht es mir, komplexe Architekturen zügig zu erschließen, neue Werkzeuge eigenständig zu meistern und lesbaren, robusten Code zu schreiben.",
     "p3": "Ich untersuche, wie Laufzeiten Abstraktionen unter realen Speicher- und Netzwerkgrenzen ausführen.",
     "tag1": "[ STUDIEN_MODELL: STRUKTURIERTER_SYSTEM_TRACK ]",
     "tag2": "[ EIGENVERANTWORTUNG: ÖFFENTLICHE_REPOS ]",
@@ -64,7 +64,9 @@
     "chartY": "SYSTEM_KOMPLEXITÄT",
     "chartX": "INVESTIERTE_ZEIT",
     "chartAcademic": "[ LINEARER_LEHRPLAN ]",
+    "chartAcademicDesc": "RFC-Spezifikationen, offizielle Laufzeitdokumentationen & TypeScript-Compiler-Interna",
     "chartVector": "[ PROJEKTORIENTIERTES_SELBSTSTUDIUM ]",
+    "chartVectorDesc": "Bauen, Profiling, Debugging & Bereitstellen öffentlicher Open-Source-Repositories",
     "chartStatus": "[ STATUS: KONZEPTUELLER_LERNVERLAUF ]"
   },
   "recovery": {

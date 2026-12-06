@@ -42,15 +42,11 @@ export const AboutAutodidactMoat = () => {
               <div className="flex flex-col gap-3">
                 <div className="flex flex-col gap-1 rounded-xl border border-white/10 bg-black/80 p-4">
                   <span className="text-xs text-zinc-400">{t('chartAcademic')}</span>
-                  <span className="font-sans text-xs text-zinc-300">
-                    RFC Specifications, Official Runtime Docs &amp; TypeScript Compiler Internals
-                  </span>
+                  <span className="font-sans text-xs text-zinc-300">{t('chartAcademicDesc')}</span>
                 </div>
                 <div className="flex flex-col gap-1 rounded-xl border border-primary-signal/40 bg-primary-signal/10 p-4">
                   <span className="text-xs text-primary-signal font-bold">{t('chartVector')}</span>
-                  <span className="font-sans text-xs text-zinc-200">
-                    Building, Profiling, Debugging &amp; Shipping Public Open-Source Repositories
-                  </span>
+                  <span className="font-sans text-xs text-zinc-200">{t('chartVectorDesc')}</span>
                 </div>
               </div>
             </AnimatedBorder>

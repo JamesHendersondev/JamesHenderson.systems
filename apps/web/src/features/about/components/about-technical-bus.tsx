@@ -19,13 +19,13 @@ export const AboutTechnicalBus = () => {
           <StaggerItem variant="rise">
             <AnimatedBorder
               duration={5}
-              color="#2E5BFF"
+              color="#4D73FF"
               className="h-full"
               contentClassName="p-6 font-mono text-xs flex flex-col gap-3"
             >
               <span className="font-bold text-primary-signal">{t('bus1')}</span>
               <span className="text-white">TypeScript (Strict) {'//'} Hono (Edge)</span>
-              <span className="text-zinc-400">Node.js (V8) {'//'} WebSockets</span>
+              <span className="text-zinc-300">Node.js (V8) {'//'} Serverless Workers</span>
             </AnimatedBorder>
           </StaggerItem>
 
@@ -38,20 +38,20 @@ export const AboutTechnicalBus = () => {
             >
               <span className="font-bold text-primary-signal">{t('bus2')}</span>
               <span className="text-white">Hexagonal Architecture {'//'} Outbox Pattern</span>
-              <span className="text-zinc-400">Domain-Driven Design {'//'} DI Containers</span>
+              <span className="text-zinc-300">Domain-Driven Design {'//'} DI Containers</span>
             </AnimatedBorder>
           </StaggerItem>
 
           <StaggerItem variant="rise">
             <AnimatedBorder
               duration={5}
-              color="#2E5BFF"
+              color="#4D73FF"
               className="h-full"
               contentClassName="p-6 font-mono text-xs flex flex-col gap-3"
             >
               <span className="font-bold text-primary-signal">{t('bus3')}</span>
               <span className="text-white">PASETO v4 (Ed25519) {'//'} ClickHouse</span>
-              <span className="text-zinc-400">Argon2id (WASM) {'//'} Drizzle ORM</span>
+              <span className="text-zinc-300">Fail-Closed Verification {'//'} Drizzle ORM</span>
             </AnimatedBorder>
           </StaggerItem>
 
@@ -63,8 +63,8 @@ export const AboutTechnicalBus = () => {
               contentClassName="p-6 font-mono text-xs flex flex-col gap-3"
             >
               <span className="font-bold text-status-success">{t('bus4')}</span>
-              <span className="text-white">OpenTelemetry {'//'} Docker Containerization</span>
-              <span className="text-zinc-400">CI/CD Quality Gates {'//'} Cloudflare Workers</span>
+              <span className="text-white">Structured Telemetry {'//'} Automated CI Gates</span>
+              <span className="text-zinc-300">Deterministic Gates {'//'} Cloudflare Workers</span>
             </AnimatedBorder>
           </StaggerItem>
         </div>

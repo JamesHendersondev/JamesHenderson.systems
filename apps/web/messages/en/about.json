@@ -64,7 +64,9 @@
     "chartY": "SYSTEM_COMPLEXITY",
     "chartX": "TIME_INVESTED",
     "chartAcademic": "[ LINEAR_CURRICULUM_PACE ]",
+    "chartAcademicDesc": "RFC Specifications, Official Runtime Docs & TypeScript Compiler Internals",
     "chartVector": "[ SELF_DIRECTED_PROJECT_BASED_PROGRESSION ]",
+    "chartVectorDesc": "Building, Profiling, Debugging & Shipping Public Open-Source Repositories",
     "chartStatus": "[ STATUS: CONCEPTUAL_PROGRESSION_MODEL ]"
   },
   "recovery": {
