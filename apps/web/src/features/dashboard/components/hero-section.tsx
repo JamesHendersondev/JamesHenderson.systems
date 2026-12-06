@@ -47,11 +47,11 @@ const HeroCornerTelemetry = () => {
       >
         <span className="flex items-center gap-1.5">
           <StatusBeacon variant="primary" size="sm" pulse />
-          [SYS_LOAD: {siteConfig.systemMetadata.sysLoad}]
+          [EDGE_RUNTIME: CLOUDFLARE]
         </span>
         <span>[BUFFER: {tSite('buffer')}]</span>
         <span className="hidden sm:inline">
-          [ENCRYPTION: {siteConfig.systemMetadata.encryption}]
+          [AUTH_SPEC: {siteConfig.systemMetadata.encryption}]
         </span>
       </Reveal>
       <Reveal
@@ -60,7 +60,7 @@ const HeroCornerTelemetry = () => {
         delay={0.55}
         className="absolute bottom-4 right-4 hidden font-mono text-[9px] text-text-dim sm:right-6 lg:block"
       >
-        [LATENCY: {siteConfig.systemMetadata.latency} {'//'} SCALE:{' '}
+        [TARGET_TTFB: {siteConfig.systemMetadata.latency} {'//'} SCALE:{' '}
         {siteConfig.systemMetadata.scale}]
       </Reveal>
     </>
@@ -126,7 +126,7 @@ export const HeroSection = () => {
   return (
     <section
       id="biometric-overview"
-      aria-label="Biometric Overview and Engineering Thesis"
+      aria-label="Systems Engineering Overview"
       className="relative mx-auto flex min-h-110 w-full max-w-340 flex-col justify-center overflow-hidden rounded-2xl bg-black px-5 pb-8 pt-14 shadow-[0_8px_32px_rgba(0,0,0,0.8)] sm:px-8 sm:pt-14 lg:h-180 lg:p-0"
     >
       <HeroBackground />
@@ -140,8 +140,8 @@ export const HeroSection = () => {
       >
         <div className="absolute left-0 top-1/2 -translate-y-1/2">
           <div className="rotate-180 font-mono text-[8px] tracking-widest text-text-dim uppercase [writing-mode:vertical-rl]">
-            {t('telemetry.initializing')} {'//'} {t('telemetry.status')} {'//'} LOC:{' '}
-            {siteConfig.coordinates}
+            {t('telemetry.initializing')} {'//'} {t('telemetry.status')} {'//'} BASE:{' '}
+            {siteConfig.location}
           </div>
         </div>
         <div className="absolute left-12 top-4/12 -translate-y-1/2">

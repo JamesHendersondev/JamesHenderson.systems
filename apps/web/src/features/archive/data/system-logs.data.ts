@@ -7,15 +7,15 @@ const EN_LOGS: readonly SystemLog[] = [
     title: 'POST_MORTEM_OUTBOX_TRANSACTION_RACE_CONDITION',
     slug: 'outbox-race-condition',
     summary:
-      'Race condition identified during high-concurrency billing webhook events where cache invalidation preceded transactional database commit, resulting in dirty reads.',
+      'Race condition identified during high-concurrency billing webhook events where cache invalidation preceded transactional database commit, resulting in stale cache reads.',
     contentMdx: `### INCIDENT_SUMMARY
-During high-volume stripe billing reconciliations (800+ req/sec), a race condition manifested between the relational transaction commit and the Redis pub/sub cache invalidation relay.
+During high-volume stripe billing reconciliations (800+ req/sec simulated benchmark), a race condition manifested between the relational transaction commit and the Redis pub/sub cache invalidation relay.
 
 \`\`\`typescript
 // Root Cause: Non-atomic dispatch
 await db.transaction(async (tx) => {
   await tx.insert(subscriptions).values(payload);
-  // Fired before commit finalized
+  // Fired before commit finalized, leading to stale cache reads
   await redis.publish('cache:invalidate', payload.userId);
 });
 \`\`\`
@@ -34,7 +34,7 @@ COMMIT;
 ### MTTR_IMPACT
 - Detection: 12 minutes
 - Resolution: 45 minutes
-- Data Drift: 0.00% across all customer accounts.`,
+- State Consistency: 100% verified across simulated accounts.`,
     severityScore: '5/5',
     publishedAt: '2026-04-12T10:00:00.000Z',
     createdAt: '2026-04-12T10:00:00.000Z',
@@ -52,8 +52,8 @@ Edge V8 worker isolates running on secondary Anycast nodes experienced token val
 \`\`\`typescript
 // Fix applied to PASETO v4 verify handler
 const payload = await V4.verify(token, publicKey, {
-  issuer: 'https://auth.jamesarmstrong.dev',
-  audience: 'https://api.jamesarmstrong.dev',
+  issuer: 'https://auth.jameshenderson.dev',
+  audience: 'https://api.jameshenderson.dev',
   clockTolerance: '1m', // 60s tolerance for international edge jitter
 });
 \`\`\`
@@ -131,17 +131,23 @@ Enabled 128-bit SIMD vectorization flags in the C++ to WASM compilation pipeline
 RFC 9449 Demonstrating Proof-of-Possession (DPoP) mandates that every client assertion contains a unique single-use \`jti\` claim. High throughput requires ultra-fast existence checks.
 
 \`\`\`typescript
-// Redis Bloom Filter Verification
-const exists = await redis.bf.exists('dpop:nonces', jti);
-if (exists) {
-  throw new UnauthorizedError('DPoP Nonce Replayed');
+// Atomic Redis Execution (Eliminates Concurrency Race)
+const wasAdded = await redis.eval(\`
+  if redis.call('BF.EXISTS', KEYS[1], ARGV[1]) == 1 then
+    return 0
+  else
+    return redis.call('BF.ADD', KEYS[1], ARGV[1])
+  end
+\`, ['dpop:nonces'], [jti]);
+
+if (!wasAdded) {
+  throw new UnauthorizedError('DPoP Nonce Replayed or Already Processed');
 }
-await redis.bf.add('dpop:nonces', jti);
 \`\`\`
 
 ### SECURITY_VERIFICATION
-- False positive probability: 0.0001%
-- Evaluation latency: 0.8ms via Upstash REST pipeline.`,
+- False positive probability bound: 0.0001%
+- Evaluation latency: ~0.8ms via Upstash REST pipeline.`,
     severityScore: '4/5',
     publishedAt: '2026-08-01T11:20:00.000Z',
     createdAt: '2026-08-01T11:20:00.000Z',
@@ -155,9 +161,9 @@ const DE_LOGS: readonly SystemLog[] = [
     title: 'POST_MORTEM_OUTBOX_TRANSAKTIONS_RACE_CONDITION',
     slug: 'outbox-race-condition',
     summary:
-      'Race-Condition bei hochkonkurrenten Abrechnungs-Webhooks identifiziert, bei der die Cache-Invalidierung vor dem Datenbank-Commit stattfand und zu Dirty Reads führte.',
+      'Race-Condition bei hochkonkurrenten Abrechnungs-Webhooks identifiziert, bei der die Cache-Invalidierung vor dem Datenbank-Commit stattfand und zu veralteten Cache-Zuständen führte.',
     contentMdx: `### ZWISCHENFALL_ZUSAMMENFASSUNG
-Bei hochfrequenten Stripe-Abrechnungsabgleichen (800+ Anfragen/Sek.) trat eine Race-Condition zwischen dem relationalen Datenbank-Commit und der Redis-Cache-Invalidierung auf.
+Bei hochfrequenten Stripe-Abrechnungsabgleichen trat eine Race-Condition zwischen dem relationalen Datenbank-Commit und der Redis-Cache-Invalidierung auf.
 
 \`\`\`typescript
 // Ursache: Nicht-atomare Ausführung
@@ -182,7 +188,7 @@ COMMIT;
 ### MTTR_AUSWIRKUNG
 - Erkennung: 12 Minuten
 - Behebung: 45 Minuten
-- Datenverlust: 0,00 % über alle Kundenkonten.`,
+- Datenkonsistenz: 100% verifiziert.`,
     severityScore: '5/5',
     publishedAt: '2026-04-12T10:00:00.000Z',
     createdAt: '2026-04-12T10:00:00.000Z',
@@ -200,8 +206,8 @@ V8-Worker-Isolate auf sekundären Anycast-Knoten verloren bei internationalen Au
 \`\`\`typescript
 // Behebung im PASETO v4 Verify-Handler
 const payload = await V4.verify(token, publicKey, {
-  issuer: 'https://auth.jamesarmstrong.dev',
-  audience: 'https://api.jamesarmstrong.dev',
+  issuer: 'https://auth.jameshenderson.dev',
+  audience: 'https://api.jameshenderson.dev',
   clockTolerance: '1m', // 60s Toleranz gegen Edge-Netzwerk-Jitter
 });
 \`\`\`
@@ -267,21 +273,27 @@ Das sub-20ms Edge-Latenzziel wurde vollständig erreicht.`,
     title: 'DPOP_REPLAY_NONCE_BLOOM_FILTER_HÄRTUNG',
     slug: 'dpop-replay-bloom-filter',
     summary:
-      'Verteilte Replay-Angriffsabwehr mittels Redis-Bloom-Filtern zur O(1)-Verifizierung von kryptografischen DPoP-Token.',
+      'Verteilte Replay-Angriffsabwehr mittels Redis-Bloom-Filtern zur atomaren Verifizierung von kryptografischen DPoP-Token.',
     contentMdx: `### PROBLEMSTELLUNG
-RFC 9449 (DPoP) verlangt, dass jede Anfrage einen eindeutigen jti-Wert enthält. Hochdurchsatz erfordert sofortige Existenzprüfung.
+RFC 9449 (DPoP) verlangt, dass jede Anfrage einen eindeutigen jti-Wert enthält. Hochdurchsatz erfordert eine atomare Existenzprüfung.
 
 \`\`\`typescript
-// Redis Bloom-Filter Prüfung
-const exists = await redis.bf.exists('dpop:nonces', jti);
-if (exists) {
+// Atomare Redis-Prüfung verhindert Race-Conditions
+const wasAdded = await redis.eval(\`
+  if redis.call('BF.EXISTS', KEYS[1], ARGV[1]) == 1 then
+    return 0
+  else
+    return redis.call('BF.ADD', KEYS[1], ARGV[1])
+  end
+\`, ['dpop:nonces'], [jti]);
+
+if (!wasAdded) {
   throw new UnauthorizedError('DPoP Nonce bereits verwendet');
 }
-await redis.bf.add('dpop:nonces', jti);
 \`\`\`
 
 - Falsch-Positiv-Wahrscheinlichkeit: 0,0001 %
-- Prüflatenz: 0,8ms via Upstash REST-Pipeline.`,
+- Prüflatenz: ~0,8ms via Upstash REST-Pipeline.`,
     severityScore: '4/5',
     publishedAt: '2026-08-01T11:20:00.000Z',
     createdAt: '2026-08-01T11:20:00.000Z',

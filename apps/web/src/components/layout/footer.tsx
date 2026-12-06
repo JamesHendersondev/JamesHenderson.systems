@@ -67,18 +67,16 @@ export const Footer = () => {
 
               <dl className="flex flex-col gap-2.5 text-xs tracking-wide md:text-sm">
                 <div className="flex flex-col gap-0.5 sm:flex-row sm:gap-2">
-                  <dt className="text-text-muted">IP_ADDR:</dt>
-                  <dd className="break-all text-text-high">
-                    {siteConfig.systemMetadata.ipAddress}
-                  </dd>
+                  <dt className="text-text-muted">EDGE_ROUTING:</dt>
+                  <dd className="break-all text-text-high">{siteConfig.systemMetadata.routing}</dd>
                 </div>
                 <div className="flex flex-col gap-0.5 sm:flex-row sm:gap-2">
                   <dt className="text-text-muted">DNS_RESOLUTION:</dt>
                   <dd className="text-text-high">{t('dnsResolution')}</dd>
                 </div>
                 <div className="flex flex-col gap-0.5 sm:flex-row sm:gap-2">
-                  <dt className="text-text-muted">CERTIFICATE:</dt>
-                  <dd className="text-text-high">{t('certificate')}</dd>
+                  <dt className="text-text-muted">TRANSPORT:</dt>
+                  <dd className="text-text-high">TLS_1.3_STRICT</dd>
                 </div>
                 <div className="flex flex-col gap-0.5 sm:flex-row sm:gap-2">
                   <dt className="text-text-muted">GATEWAY_STATUS:</dt>
@@ -93,8 +91,8 @@ export const Footer = () => {
               </h4>
               <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs">
                 <span className="h-2 w-2 shrink-0 rounded-full bg-status-success shadow-[0_0_8px_rgba(16,185,129,0.6)]" />
-                <span className="font-medium text-text-high">SYSTEM_INTEGRITY:</span>
-                <span className="font-bold text-status-success">[ {t('systemIntegrity')} ]</span>
+                <span className="font-medium text-text-high">SYSTEM_STATUS:</span>
+                <span className="font-bold text-status-success">[ OPERATIONAL ]</span>
               </div>
             </div>
           </StaggerItem>
@@ -138,11 +136,10 @@ export const Footer = () => {
         >
           <div className="flex items-center gap-2.5">
             <div className="relative flex h-2.5 w-2.5 shrink-0 items-center justify-center">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-amber-500 opacity-75 motion-reduce:animate-none" />
-              <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-amber-500" />
+              <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-status-success" />
             </div>
             <span className="text-[11px] uppercase tracking-wider text-text-dim">
-              {t('systemCoreOffline')}
+              [ EDGE_DEPLOYMENT: LIVE ]
             </span>
           </div>
 

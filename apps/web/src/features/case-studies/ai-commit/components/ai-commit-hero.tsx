@@ -1,8 +1,11 @@
+'use client';
+
 import * as m from 'motion/react-m';
 import Image from 'next/image';
 import { useTranslations } from 'next-intl';
 import { MOTION_EASE, Stagger, StaggerItem } from '@/components/providers/motion-primitives';
 import { StatusBeacon } from '@/components/ui';
+import { siteConfig } from '@/config/site';
 
 const CornerBrackets = () => (
   <div aria-hidden="true" className="pointer-events-none absolute inset-0 select-none">
@@ -28,15 +31,27 @@ const StackBadge = () => {
   const t = useTranslations('aiCommit.hero');
 
   return (
-    <StaggerItem variant="rise" className="relative z-10 sm:self-end">
+    <StaggerItem variant="rise" className="relative z-10 flex flex-col gap-3 sm:self-end">
       <m.div
         whileHover={{ y: -4 }}
         transition={{ duration: 0.2, ease: MOTION_EASE }}
         className="flex flex-col gap-2 rounded-2xl border border-white/10 bg-black/95 p-4 sm:p-5 font-mono text-xs text-white shadow-[0_0_24px_rgba(0,0,0,0.8)] backdrop-blur-md"
       >
-        <div className="flex items-center gap-2 border-b border-white/5 pb-2">
-          <StatusBeacon variant="success" size="sm" pulse />
-          <span className="font-bold text-primary-signal uppercase">[ {t('stackAlignment')} ]</span>
+        <div className="flex items-center justify-between gap-3 border-b border-white/5 pb-2">
+          <div className="flex items-center gap-2">
+            <StatusBeacon variant="success" size="sm" pulse />
+            <span className="font-bold text-primary-signal uppercase">
+              [ {t('stackAlignment')} ]
+            </span>
+          </div>
+          <a
+            href={siteConfig.projects.aiCommitGen.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-[10px] text-zinc-400 hover:text-white transition-colors"
+          >
+            [ REPO ↗ ]
+          </a>
         </div>
         <div className="flex flex-col gap-1 text-[11px] text-zinc-400">
           <span>&gt; {t('runtime')}</span>

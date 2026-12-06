@@ -5,6 +5,7 @@ import Image from 'next/image';
 import { useTranslations } from 'next-intl';
 import { MOTION_EASE, Stagger, StaggerItem } from '@/components/providers/motion-primitives';
 import { StatusBeacon } from '@/components/ui';
+import { siteConfig } from '@/config/site';
 
 const BlueprintGrid = () => (
   <div
@@ -37,9 +38,17 @@ const FoundationStackCard = () => {
       whileHover={{ y: -4 }}
       className="relative z-20 flex flex-col gap-2 rounded-2xl border border-white/10 bg-black/95 p-4 sm:p-6 font-mono text-xs text-white shadow-2xl backdrop-blur-md lg:absolute lg:bottom-16 lg:left-12 lg:w-72"
     >
-      <span className="border-b border-white/5 pb-2 font-bold text-primary-signal uppercase">
-        [ {t('foundationStack')} ]
-      </span>
+      <div className="flex items-center justify-between border-b border-white/5 pb-2">
+        <span className="font-bold text-primary-signal uppercase">[ {t('foundationStack')} ]</span>
+        <a
+          href={siteConfig.projects.sonderixCore.github}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-[10px] text-zinc-400 hover:text-white transition-colors"
+        >
+          [ REPO ↗ ]
+        </a>
+      </div>
       <div className="flex flex-col gap-1.5 pt-1 text-[11px] text-zinc-300">
         <span>&gt; {t('runtime')}</span>
         <span>&gt; {t('framework')}</span>
