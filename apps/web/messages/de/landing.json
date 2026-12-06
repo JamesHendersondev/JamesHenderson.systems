@@ -53,31 +53,31 @@
     "projects": {
       "axiom": {
         "title": "AXIOM_AUTH",
-        "log1Tag": "[ LOG_EINTRAG: ISOLAT_GRENZEN ]",
-        "log1Content": "Untersuchung von Laufzeiten unter strikten 128-MB-RAM-Limits, Anycast-Uhrendrift und Signaturprüfung.",
-        "log2Tag": "[ LOG_EINTRAG: ISOLAT_LÖSUNG ]",
-        "log2Content": "Asymmetrische PASETO-v4-Kryptografie auf Cloudflare Workers. Zustandslose Verifizierung über Web Crypto Ed25519."
+        "log1Tag": "[ NACHWEIS: 53 VITEST-DATEIEN // 147 TESTS ]",
+        "log1Content": "Mandantenfähiges IDaaS-Monorepo mit dependency-cruiser Edge-Isolation, atomaren Redis-Lua-Nonces und Streaming-Exporten unter 30 MB Heap.",
+        "log2Tag": "[ ARCHITEKTUR: SPLIT-TOKEN PASETO V4 + FINGERPRINT ]",
+        "log2Content": "Zustandslose Ed25519-Zugriffstoken mit SHA-256 __Host-refresh_token Cookies, TOTP-MFA, M2M-Agenten und ClickHouse-Audit-Batching."
       },
       "sonderix": {
         "title": "SONDERIX_CORE",
-        "log1Tag": "[ LOG_EINTRAG: DOMÄNEN_GRENZEN ]",
-        "log1Content": "Zustandsbehaftete Backend-Architektur mit Fokus auf Cache-Kohärenz und transaktionale Outbox-Persistenz.",
-        "log2Tag": "[ LOG_EINTRAG: PIPELINE_LOGIK ]",
-        "log2Content": "Modularer Monolith mit Stripe-Abonnement-Webhooks, Singleflight-Koaleszenz und Vitest-Absicherung."
+        "log1Tag": "[ NACHWEIS: 32 VITEST-DATEIEN // 187 TESTS ]",
+        "log1Content": "Modularer Express-Monolith getestet über 14 Unit- (64), 5 Integrations- (9) und 13 E2E-Suites (114) mit 16-Schema-Zod-Orakel.",
+        "log2Tag": "[ FEHLERMODI: OUTBOX + CIRCUIT BREAKER + SINGLEFLIGHT ]",
+        "log2Content": "CacheInvalidationEvent-Outbox-Worker, 3-Zustands-Redis-Circuit-Breaker, Stripe-Webhook-Abgleich und 10s-Refresh-Kulanzfenster."
       },
       "aiCommit": {
         "title": "AI_COMMIT_GEN",
-        "log1Tag": "[ LOG_EINTRAG: CONVENTIONAL_STANDARDS ]",
-        "log1Content": "Beseitigung inkonsistenter Git-Nachrichten durch automatisierte Diff-Analyse und strikte Formatierung.",
-        "log2Tag": "[ LOG_EINTRAG: LOKALE_INFERENZ ]",
-        "log2Content": "Local-First Ollama-Inferenz mit Regex-Geheimnisbereinigung und deterministischem Commit-Linting."
+        "log1Tag": "[ NACHWEIS: 9 VITEST-DATEIEN // 29 TESTS ]",
+        "log1Content": "Local-First Ollama-CLI mit echten git-init-Integrationstests, 6-Muster-Geheimnisbereinigung, 60k-Zeichen-Budget und 50/72-Linter.",
+        "log2Tag": "[ FEHLERMODI: WRITE-TREE-WÄCHTER + STDIN-SICHERHEIT ]",
+        "log2Content": "Bricht ab bei Index-Änderungen via git write-tree, nutzt NUL-getrennte -z-Pfade und übergibt Commits per stdin (-F -)."
       },
       "substrate": {
         "title": "JAMES_SYSTEMS",
-        "log1Tag": "[ LOG_EINTRAG: ARCHITEKTUR_GRENZEN ]",
-        "log1Content": "Monorepo zur strikten Trennung gemeinsamer Zod-Verträge, Drizzle-Schemas und Next.js-Servergrenzen.",
-        "log2Tag": "[ LOG_EINTRAG: PRODUKTIONS_LAUFZEIT ]",
-        "log2Content": "Next.js 16 + Tailwind v4 + Hono Edge Worker + Neon PostgreSQL, abgesichert durch Biome, Oxlint, Knip und Secretlint."
+        "log1Tag": "[ NACHWEIS: 7 VITEST-DATEIEN // 28 TESTS ]",
+        "log1Content": "Monorepo zur Trennung von @acme/contracts, @acme/db, @acme/utils, Next.js 16 OpenNext Web-App und Hono Workers API.",
+        "log2Tag": "[ QUALITÄTS_GATE: 7-SCHICHTEN-PRÜFUNG ]",
+        "log2Content": "Bei jedem Commit geprüft durch TypeScript 7 strikt, Vitest, Biome 2.6, Oxlint 1.96, Sherif, Knip 6.51 und Secretlint."
       }
     }
   },

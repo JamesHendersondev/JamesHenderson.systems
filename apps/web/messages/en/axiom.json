@@ -41,16 +41,16 @@
         "badge2": "Drizzle: Pure SQL Zero-Engine"
       },
       "crypto": {
-        "text": "JWTs require careful configuration to prevent algorithm confusion attacks like 'alg: none'. I replaced general bearer JWTs with asymmetric PASETO v4 (Public) tokens enforcing Ed25519 at the protocol level, reserving JWT structures strictly for standardized RFC 9449 DPoP sender-constrained proofs.",
+        "text": "JWTs require careful configuration to prevent algorithm confusion attacks like 'alg: none'. I implemented a split-token architecture: stateless asymmetric PASETO v4 (Public, Ed25519) 15-minute access tokens paired with opaque SHA-256 __Host-refresh_token cookies bound to IP and User-Agent device fingerprints.",
         "jwtTag": "[ BEARER: JWT_STANDARD ]",
-        "pasetoTag": "[ SESSION: PASETO_V4_PUBLIC ]",
-        "status": "SECURE_VERSION_LOCKED_ED25519"
+        "pasetoTag": "[ SESSION: PASETO_V4 + __Host-COOKIE ]",
+        "status": "ED25519_PASETO_V4_&_DEVICE_FINGERPRINTING"
       }
     },
     "manifesto": {
       "quote": "Engineering excellence is not about adding complexity; it is about proving where systems break under real constraints.",
-      "p1": "Axiom was built as an exploratory systems testbed to measure edge runtime constraints: specifically profiling how V8 isolate memory boundaries (128MB ceiling), WASM cryptographic execution, and distributed outbox pipelines behave under edge failover.",
-      "p2": "Rather than accepting vendor marketing at face value, I implemented and benchmarked these patterns end-to-end to develop verified intuition for the real trade-offs between Developer Experience, latency budgets, and security guarantees."
+      "p1": "Axiom was built as an exploratory systems testbed to measure edge runtime constraints: specifically profiling how V8 isolate memory boundaries (128MB ceiling), WASM Argon2id cryptographic execution, and distributed outbox pipelines behave under concurrency and failover.",
+      "p2": "Rather than accepting vendor marketing at face value, I implemented and tested these patterns across 53 Vitest suites and Dependency Cruiser rules to develop verified intuition for real trade-offs between DX, memory budgets, and security."
     }
   },
   "motherboard": {
@@ -99,18 +99,37 @@
   },
   "telemetry": {
     "header": {
-      "title": "VERIFIABLE PROOF & TEST SUITES",
-      "subtitle": "[ EMPIRICAL EVIDENCE // REPRODUCIBLE BENCHMARKS ]"
+      "title": "VERIFIABLE REPOSITORY EVIDENCE",
+      "subtitle": "[ 53 VITEST FILES // 147 TEST SPECS // CONCRETE OUTCOMES ]"
     },
-    "isolateTitle": "V8 ISOLATE COMPLIANCE",
-    "isolateDesc": "Tested against Cloudflare Workers 128MB memory ceiling using Drizzle ORM and Neon HTTP serverless pooling. Zero native C++ engine binary bindings.",
-    "isolateMetric": "TESTED: 128MB HEAP CAP",
-    "cryptoTitle": "ED25519 CRYPTOGRAPHIC SUITE",
-    "cryptoDesc": "Stateless PASETO v4.public tokens verified via Web Crypto API with strict 60-second clock tolerance window and isolated test fixtures.",
-    "cryptoMetric": "TEST SUITE: VITEST 100% PASSING",
-    "auditTitle": "TRANSACTIONAL OUTBOX RELAY",
-    "auditDesc": "Asynchronous event ingestion pipeline evaluated against connection pool timeouts and concurrent table locking.",
-    "auditMetric": "RELIABILITY: AT-LEAST-ONCE DELIVERY"
+    "isolateTitle": "V8 ISOLATE & STREAM BOUNDARY",
+    "isolateDesc": "dependency-cruiser forbids Node core modules in apps/auth-edge, while ExportStreamService streams 1,500 users as JSONL under a 30MB heap growth cap in export-stream.test.ts.",
+    "isolateMetric": "BOUND: <30MB HEAP DELTA",
+    "cryptoTitle": "53 TEST SUITES / 147 SPECS",
+    "cryptoDesc": "Vitest suites span apps/auth-edge (20 files, 72 specs), packages/core (17 files, 37 specs), control-plane, workers, database, and @axiom/node SDK.",
+    "cryptoMetric": "SOURCE: VITEST.CONFIG.TS",
+    "auditTitle": "ATOMIC LUA & KMS RESILIENCE",
+    "auditDesc": "GET_AND_DEL_LUA enforces 1-of-20 concurrency atomicity for email/magic tokens, while KeyService falls back to PostgreSQL if Redis SETNX fails.",
+    "auditMetric": "TESTS: KMS & LUA CONCURRENCY",
+    "suitesTitle": "TEST_SUITE_BREAKDOWN (53 FILES // 147 SPECS)",
+    "suitesBadge": "VITEST + DEPENDENCY_CRUISER",
+    "suites": [
+      "apps/auth-edge (20 files, 72 specs): user-self-service (13), m2m-auth (6), verification-gate (6), auth-flow (5), magic-flow (5), mfa-enforcement (4), avatar-management (4), index (7), rbac, admin, billing, oidc, org-isolation, recovery, social, token-reminting, observability, pages.",
+      "packages/core (17 files, 37 specs): crypto & key rotation (10), rate-limit Lua sliding window (5), password Argon2id parameters (3), Resend/Console email (4), Redis cache/streams (3), auth lockout/travel/race (4), email-verification/magic-link/session/export-stream (7), s3-storage (1).",
+      "apps/control-plane & workers (8 files, 17 specs): ClickHouse BatchProcessor (4), webhook dispatcher backoff & HMAC signer (6), CommandBus rollback & tenant uniqueness (4), ApiKeyService SHA-256 (2), admin ban session revocation (1).",
+      "packages/axiom-node, database, protos, utils & root (8 files, 21 specs): SDK Express/Fastify middleware & JWKS LRU cache (9), TenantScope isolation & UnitOfWork rollback (4), gRPC client factory (1), fingerprint SHA-256 (2), PG/Redis isolation & KMS resilience (3), axiom-console UI (2)."
+    ],
+    "failuresTitle": "CONCRETE_FAILURE_MODES_SOLVED",
+    "failuresBadge": "VERIFIED_IN_SOURCE",
+    "failures": [
+      "Concurrent Token Double-Spend -> Solved with Redis GET_AND_DEL_LUA atomic burn (email-verification.service.test.ts verifies 1 fulfilled / 19 rejected across 20 concurrent calls).",
+      "128MB Worker Export OOM -> Replaced full-array buffering with Drizzle keyset pagination + TransformStream JSONL pipeline (<30MB heap delta on 1,500 users in export-stream.test.ts).",
+      "Redis Stream Poison-Pill Loop -> StreamConsumer catches malformed JSON payloads, logs trace context, and XACKs bad entries instead of blocking XPENDING (stream-resilience.test.ts).",
+      "Avatar URL SSRF & Cross-Tenant Reads -> PATCH /v1/user/me/avatar rejects external non-STORAGE_PUBLIC_URL domains and TenantScope overrides malicious tenantId inputs (avatar-management.test.ts, tenant-access.test.ts)."
+    ],
+    "repoLinkLabel": "[ SOURCE: AXIOM-AUTH ↗ ]",
+    "specLinkLabel": "[ OPENAPI SPEC (auth-v1.yaml) ↗ ]",
+    "docsLinkLabel": "[ TESTING & ARCHITECTURE DOCS ↗ ]"
   },
   "defense": {
     "header": {
@@ -128,7 +147,7 @@
       "status": "ALERT_TRIGGERED // OUTBOX_DISPATCHED"
     },
     "breach": {
-      "tag": "k-ANONYMITY // CREDENTIAL_INTELLIGENCE",
+      "tag": "k-ANONYMITÄT // CREDENTIAL_INTELLIGENCE",
       "title": "HIBP_SHA1_PREFIX_SCANNER",
       "prefixLabel": "TRANSMITTED_PREFIX (5 HEX CHARS):",
       "prefixVal": "E22E9 (SHA-1 PREFIX)",

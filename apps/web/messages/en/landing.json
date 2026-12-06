@@ -10,7 +10,7 @@
       "logs": [
         "ARCHITECTURE: MODULAR_SYSTEMS",
         "TYPE_SYSTEM: TYPESCRIPT_STRICT",
-        "FOKUS: RELIABLE_SOFTWARE"
+        "FOCUS: RELIABLE_SOFTWARE"
       ]
     }
   },
@@ -53,31 +53,31 @@
     "projects": {
       "axiom": {
         "title": "AXIOM_AUTH",
-        "log1Tag": "[ LOG_ENTRY: ISOLATE_CONSTRAINTS ]",
-        "log1Content": "Investigating runtimes under strict 128MB V8 memory caps, Anycast clock drift, and token tamper verification.",
-        "log2Tag": "[ LOG_ENTRY: ISOLATE_RESOLUTION ]",
-        "log2Content": "PASETO v4 asymmetric cryptography on Cloudflare Workers. Stateless sessions verified via Web Crypto Ed25519."
+        "log1Tag": "[ EVIDENCE: 53 VITEST FILES // 147 SPECS ]",
+        "log1Content": "Multi-tenant IDaaS monorepo enforcing edge isolation via dependency-cruiser, atomic Redis Lua verification nonces, and <30MB streaming exports.",
+        "log2Tag": "[ ARCHITECTURE: SPLIT-TOKEN PASETO V4 + FINGERPRINTING ]",
+        "log2Content": "Ed25519 stateless access tokens paired with SHA-256 __Host-refresh_token cookies, TOTP MFA, M2M agent credentials, and ClickHouse batch auditing."
       },
       "sonderix": {
         "title": "SONDERIX_CORE",
-        "log1Tag": "[ LOG_ENTRY: DOMAIN_BOUNDARIES ]",
-        "log1Content": "Stateful backend architecture focusing on cache coherence and transactional outbox intent durability.",
-        "log2Tag": "[ LOG_ENTRY: PIPELINE_LOGIC ]",
-        "log2Content": "Modular monolith with Stripe subscription lifecycle hooks, singleflight request coalescing, and Vitest verification."
+        "log1Tag": "[ EVIDENCE: 32 VITEST FILES // 187 SPECS ]",
+        "log1Content": "Modular Express monolith verified across 14 unit (64), 5 integration (9), and 13 E2E suites (114) using a 16-schema Zod response oracle.",
+        "log2Tag": "[ FAILURE_MODES: OUTBOX + CIRCUIT BREAKER + SINGLEFLIGHT ]",
+        "log2Content": "CacheInvalidationEvent outbox worker, 3-state Redis circuit breaker fallback, Stripe webhook reconciliation, and 10s refresh rotation grace window."
       },
       "aiCommit": {
         "title": "AI_COMMIT_GEN",
-        "log1Tag": "[ LOG_ENTRY: CONVENTIONAL_STANDARDS ]",
-        "log1Content": "Eliminating inconsistent git messages and changelog noise through automated diff parsing and strict formatting.",
-        "log2Tag": "[ LOG_ENTRY: LOCAL_FIRST_INFERENCE ]",
-        "log2Content": "Local-first Ollama inference with regex credential redaction and deterministic commit message linting."
+        "log1Tag": "[ EVIDENCE: 9 VITEST FILES // 29 SPECS ]",
+        "log1Content": "Local-first Ollama CLI with real git init integration tests, 6-pattern secret redaction, 60k-char diff budgeting, and 50/72 commit linting.",
+        "log2Tag": "[ FAILURE_MODES: WRITE-TREE DRIFT + STDIN SAFETY ]",
+        "log2Content": "Aborts if git write-tree changes mid-generation, parses NUL-delimited -z paths, and commits via stdin (-F -) to eliminate shell injection."
       },
       "substrate": {
         "title": "JAMES_SYSTEMS",
-        "log1Tag": "[ LOG_ENTRY: ARCHITECTURE_BOUNDARIES ]",
-        "log1Content": "Monorepo separating shared Zod validation contracts, Drizzle ORM schemas, and Next.js server boundaries.",
-        "log2Tag": "[ LOG_ENTRY: PRODUCTION_RUNTIME ]",
-        "log2Content": "Next.js 16 + Tailwind v4 + Hono Edge Worker + Neon PostgreSQL gated by Biome, Oxlint, Knip, and Secretlint."
+        "log1Tag": "[ EVIDENCE: 7 VITEST FILES // 28 SPECS ]",
+        "log1Content": "Monorepo decoupling @acme/contracts, @acme/db, @acme/utils, Next.js 16 OpenNext web app, and Hono Cloudflare Workers edge API.",
+        "log2Tag": "[ QUALITY_GATE: 7-LAYER VERIFY PIPELINE ]",
+        "log2Content": "Enforced on every commit via TypeScript 7 strict, Vitest, Biome 2.6, Oxlint 1.96, Sherif, Knip 6.51, and Secretlint."
       }
     }
   },

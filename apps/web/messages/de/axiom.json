@@ -41,16 +41,16 @@
         "badge2": "Drizzle: Pures SQL ohne Engine"
       },
       "crypto": {
-        "text": "JWTs bergen durch Algorithmen-Agilität Risiken wie 'alg: none'. Ich habe allgemeine Bearer-JWTs durch asymmetrische PASETO-v4-Token (Public, Ed25519) ersetzt und JWT-Strukturen ausschließlich für standardisierte RFC-9449-DPoP-Nachweise genutzt.",
+        "text": "JWTs bergen durch Algorithmen-Agilität Risiken wie 'alg: none'. Ich implementierte eine Split-Token-Architektur: zustandslose asymmetrische PASETO-v4-Zugriffstoken (Public, Ed25519, 15 Min.) kombiniert mit opaken SHA-256-__Host-refresh_token-Cookies, die an IP-/User-Agent-Fingerprints gebunden sind.",
         "jwtTag": "[ BEARER: JWT_STANDARD ]",
-        "pasetoTag": "[ SITZUNG: PASETO_V4_PUBLIC ]",
-        "status": "SICHERE_VERSION_GESPERRT_ED25519"
+        "pasetoTag": "[ SITZUNG: PASETO_V4 + __Host-COOKIE ]",
+        "status": "ED25519_PASETO_V4_&_GERÄTE_FINGERPRINTING"
       }
     },
     "manifesto": {
       "quote": "Herausragende Ingenieursarbeit besteht nicht im Anhäufen von Komplexität, sondern im Nachweis, wo Systeme unter realen Grenzen versagen.",
-      "p1": "Axiom entstand als exploratives Testfeld zur Messung von Edge-Laufzeitgrenzen: insbesondere das Verhalten von V8-Isolat-Speichergrenzen (128 MB), WASM-Kryptografie und verteilten Outbox-Pipelines bei Failovern.",
-      "p2": "Statt Hersteller-Versprechen ungeprüft zu übernehmen, habe ich diese Muster durchgängig implementiert und gemessen, um ein fundiertes Gespür für die realen Kompromisse zwischen Entwickler-Produktivität, Latenz und Sicherheit zu entwickeln."
+      "p1": "Axiom entstand als exploratives Testfeld zur Messung von Edge-Laufzeitgrenzen: insbesondere das Verhalten von V8-Isolat-Speichergrenzen (128 MB), WASM-Argon2id-Kryptografie und verteilten Outbox-Pipelines unter Last.",
+      "p2": "Statt Hersteller-Versprechen ungeprüft zu übernehmen, habe ich diese Muster über 53 Vitest-Testsuiten und Dependency-Cruiser-Regeln implementiert, um reale Kompromisse zwischen DX, Speicherlimits und Sicherheit messbar zu machen."
     }
   },
   "motherboard": {
@@ -99,18 +99,37 @@
   },
   "telemetry": {
     "header": {
-      "title": "LAUFZEIT_GRENZEN",
-      "subtitle": "[ ARCHITEKTUR_SCHRANKEN // V8_ISOLAT_LIMITS ]"
+      "title": "VERIFIZIERBARE REPOSITORY-NACHWEISE",
+      "subtitle": "[ 53 VITEST-DATEIEN // 147 TESTS // KONKRETE ERGEBNISSE ]"
     },
-    "isolateTitle": "ISOLAT_SPEICHERBUDGET",
-    "isolateDesc": "Cloudflare Workers erzwingen ein striktes 128-MB-Speicherlimit pro V8-Isolat. Drizzle ORM vermeidet schwere native C++-Engines.",
-    "isolateMetric": "GRENZE: 128 MB HARTES LIMIT",
-    "cryptoTitle": "KRYPTOGRAFISCHE_GRENZE",
-    "cryptoDesc": "Tokens werden per Ed25519 Web Crypto API mit einem 60-Sekunden-Zeitfenster validiert; gefälschte oder abgelaufene Claims werden deterministisch abgelehnt.",
-    "cryptoMetric": "SPEZ: PASETO V4.PUBLIC",
-    "auditTitle": "ASYNCHRONER_VERSANDPFAD",
-    "auditDesc": "Nicht-kritische Audit- und Benachrichtigungs-Hooks laufen innerhalb von executionCtx.waitUntil ohne Blockierung von HTTP-Antworten.",
-    "auditMetric": "AUSFÜHRUNG: NICHT_BLOCKIEREND"
+    "isolateTitle": "V8-ISOLAT- & STREAM-GRENZE",
+    "isolateDesc": "dependency-cruiser verbietet Node-Core-Module in apps/auth-edge; ExportStreamService streamt 1.500 Nutzer als JSONL unter 30 MB Heap-Zuwachs (export-stream.test.ts).",
+    "isolateMetric": "GRENZE: <30 MB HEAP-ZUWAXHS",
+    "cryptoTitle": "53 TESTSUITEN / 147 TESTS",
+    "cryptoDesc": "Vitest-Suiten umfassen apps/auth-edge (20 Dateien, 72 Tests), packages/core (17 Dateien, 37 Tests), Control Plane, Worker, Datenbank und @axiom/node SDK.",
+    "cryptoMetric": "QUELLE: VITEST.CONFIG.TS",
+    "auditTitle": "ATOMARES LUA & KMS-RESILIENZ",
+    "auditDesc": "GET_AND_DEL_LUA erzwingt Atomarität bei 20 parallelen Verifizierungsanfragen; KeyService fällt bei Redis-Fehlern auf PostgreSQL zurück (kms-resilience.spec.ts).",
+    "auditMetric": "TESTS: KMS & LUA NEBENLÄUFIGKEIT",
+    "suitesTitle": "TESTSUITEN_AUFSCHLÜSSELUNG (53 DATEIEN // 147 TESTS)",
+    "suitesBadge": "VITEST + DEPENDENCY_CRUISER",
+    "suites": [
+      "apps/auth-edge (20 Dateien, 72 Tests): user-self-service (13), m2m-auth (6), verification-gate (6), auth-flow (5), magic-flow (5), mfa-enforcement (4), avatar-management (4), index (7), rbac, admin, billing, oidc, org-isolation, recovery, social, token-reminting, observability, pages.",
+      "packages/core (17 Dateien, 37 Tests): Krypto & Key-Rotation (10), Redis-Lua-Rate-Limiter (5), Argon2id-Parameter (3), Resend/Console-Mail (4), Cache/Streams (3), Lockout/Travel/Race (4), Verification/Magic/Session/Export-Stream (7), S3-Storage (1).",
+      "apps/control-plane & Worker (8 Dateien, 17 Tests): ClickHouse BatchProcessor (4), Webhook Dispatcher & HMAC Signer (6), CommandBus Rollback & Tenant-Eindeutigkeit (4), ApiKeyService SHA-256 (2), Ban-Widerruf (1).",
+      "packages/axiom-node, database, protos, utils & Root (8 Dateien, 21 Tests): SDK Middleware & JWKS-LRU-Cache (9), TenantScope-Isolation & UnitOfWork (4), gRPC-Client (1), Fingerprint (2), Isolation & KMS-Resilienz (3), axiom-console UI (2)."
+    ],
+    "failuresTitle": "GELÖSTE_FEHLERMODI_AUS_DEM_QUELLCODE",
+    "failuresBadge": "IM_CODE_VERIFIZIERT",
+    "failures": [
+      "Parallele Token-Mehrfachnutzung -> Gelöst über atomares Redis GET_AND_DEL_LUA (email-verification.service.test.ts prüft 1 Erfolg / 19 Ablehnungen bei 20 parallelen Aufrufen).",
+      "128-MB-Worker-OOM bei Exporten -> Vollständige Pufferung ersetzt durch Keyset-Pagination + TransformStream JSONL (<30 MB Heap-Delta für 1.500 Nutzer in export-stream.test.ts).",
+      "Redis-Stream-Giftpillen -> StreamConsumer fängt ungültige JSON-Nachrichten ab, protokolliert Trace-Kontext und führt XACK aus, ohne XPENDING zu blockieren (stream-resilience.test.ts).",
+      "Avatar-SSRF & Mandanten-Lecks -> PATCH /v1/user/me/avatar blockiert fremde URLs außerhalb STORAGE_PUBLIC_URL; TenantScope überschreibt manipulierte tenantId-Werte (avatar-management.test.ts)."
+    ],
+    "repoLinkLabel": "[ QUELLCODE: AXIOM-AUTH ↗ ]",
+    "specLinkLabel": "[ OPENAPI-SPEZ (auth-v1.yaml) ↗ ]",
+    "docsLinkLabel": "[ TEST- & ARCHITEKTUR-DOKU ↗ ]"
   },
   "defense": {
     "header": {
