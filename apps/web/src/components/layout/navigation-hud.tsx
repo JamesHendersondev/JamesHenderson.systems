@@ -269,11 +269,11 @@ export const NavigationHud = () => {
             <a
               href={siteConfig.links.resume}
               download="James_Henderson_Resume.pdf"
-              aria-label="Download Resume PDF"
+              aria-label={t('downloadResume')}
               className="hidden sm:inline-flex items-center gap-1.5 rounded-xl border border-primary-signal/40 bg-primary-signal/10 px-2.5 py-1.5 font-mono text-[11px] font-bold text-primary-signal uppercase transition-all duration-150 hover:border-primary-signal hover:bg-primary-signal/20 hover:text-white hover:shadow-[0_0_16px_rgba(46,91,255,0.25)] active:scale-95"
             >
               <Download aria-hidden="true" className="size-3" />
-              <span>RESUME</span>
+              <span>{t('resume')}</span>
             </a>
 
             <a
@@ -362,7 +362,7 @@ export const NavigationHud = () => {
                   className="flex items-center justify-center gap-1.5 rounded-xl border border-primary-signal/40 bg-primary-signal/15 px-3 py-2 text-center font-mono text-xs font-bold text-primary-signal uppercase"
                 >
                   <Download aria-hidden="true" className="size-3.5" />
-                  <span>[ DOWNLOAD_RESUME ]</span>
+                  <span>{t('downloadResume')}</span>
                 </a>
               </m.div>
             </m.nav>
