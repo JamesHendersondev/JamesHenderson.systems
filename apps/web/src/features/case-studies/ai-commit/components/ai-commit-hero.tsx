@@ -48,12 +48,12 @@ const StackBadge = () => {
             href={siteConfig.projects.aiCommitGen.github}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-[10px] text-zinc-400 hover:text-white transition-colors"
+            className="text-xs text-zinc-300 hover:text-white transition-colors"
           >
             [ REPO ↗ ]
           </a>
         </div>
-        <div className="flex flex-col gap-1 text-[11px] text-zinc-400">
+        <div className="flex flex-col gap-1 text-xs text-zinc-300">
           <span>&gt; {t('runtime')}</span>
           <span>&gt; {t('models')}</span>
           <span>&gt; {t('cloud')}</span>
@@ -77,14 +77,14 @@ export const AiCommitHero = () => {
 
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute left-6 top-16 z-10 hidden font-mono text-xs font-semibold tracking-wider text-zinc-500 uppercase lg:block"
+        className="pointer-events-none absolute left-6 top-16 z-10 hidden font-mono text-xs font-semibold tracking-wider text-zinc-400 uppercase lg:block"
       >
         <span className="rotate-180 [writing-mode:vertical-rl]">
           [ {t('projectId')} ] {'//'} [ {t('class')} ] {'//'} [ {t('spec')} ]
         </span>
       </div>
 
-      <div className="absolute right-4 top-4 z-10 font-mono text-[10px] text-zinc-600 sm:right-6 sm:top-6 sm:text-xs">
+      <div className="absolute right-4 top-4 z-10 font-mono text-xs text-zinc-400 sm:right-6 sm:top-6">
         <span>[ {t('ref')} ]</span>
       </div>
 
@@ -101,7 +101,8 @@ export const AiCommitHero = () => {
             <span className="drop-shadow-[0_2px_12px_rgba(255,255,255,0.15)]">
               {t('titleMain')}
             </span>
-            <span className="bg-linear-to-r from-blue-700 via-primary-signal to-sky-400 bg-clip-text text-transparent drop-shadow-[0_0_35px_rgba(46,91,255,0.4)]">
+            <span className="sr-only"> </span>
+            <span className="bg-linear-to-r from-blue-600 via-primary-signal to-sky-400 bg-clip-text text-transparent drop-shadow-[0_0_35px_rgba(77,115,255,0.4)]">
               {t('titleSub')}
             </span>
           </h1>

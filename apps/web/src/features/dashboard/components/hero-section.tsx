@@ -73,21 +73,23 @@ export const HeroSection = () => {
           <span className="text-primary-signal font-semibold">{siteConfig.location}</span>
         </div>
 
-        <div className="flex select-none flex-col items-start font-clash text-[clamp(1.4rem,6vw,2.5rem)] uppercase sm:text-4xl md:text-5xl lg:text-6xl leading-tight">
+        <h1 className="flex select-none flex-col items-start font-clash text-[clamp(1.4rem,6vw,2.5rem)] uppercase sm:text-4xl md:text-5xl lg:text-6xl leading-tight">
           <StaggerItem variant="slide" className="whitespace-nowrap font-extrabold text-text-high">
             {headline[0]}
           </StaggerItem>
+          <span className="sr-only"> </span>
           <StaggerItem variant="slide" className="whitespace-nowrap font-extralight">
             <ShinyText color="#9a9aa5" shineColor="#ffffff" speed={3} delay={2.5}>
               {headline[1]}
             </ShinyText>
           </StaggerItem>
+          <span className="sr-only"> </span>
           <StaggerItem variant="slide" className="whitespace-nowrap font-extrabold text-text-high">
             <HighlightText variant="underline" color="#4d73ff" delay={0.9} duration={0.9}>
               {headline[2]}
             </HighlightText>
           </StaggerItem>
-        </div>
+        </h1>
 
         <StaggerItem variant="fade">
           <p className="max-w-xl font-sans text-sm leading-relaxed text-text-muted sm:text-base">
@@ -95,7 +97,6 @@ export const HeroSection = () => {
           </p>
         </StaggerItem>
 
-        {/* Clear Above-the-Fold Call-To-Action Buttons */}
         <StaggerItem variant="rise" className="flex flex-wrap items-center gap-3 pt-2">
           <Link
             href="/#proof-of-build"
