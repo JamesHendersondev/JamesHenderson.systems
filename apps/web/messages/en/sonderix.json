@@ -15,7 +15,7 @@
     "testRunner": "TEST_RUNNER: VITEST",
     "coverage": "TARGET_GATE: 85%_COVERAGE",
     "ciCd": "CI_CD: GITHUB_ACTIONS",
-    "logs": "LOGS: PINO_STRUCTURED"
+    "logs": "LOGS: PINO_STRUKTURED"
   },
   "capabilities": {
     "eyebrow": "02 // SYSTEM_CAPABILITIES",
@@ -37,7 +37,7 @@
         "items": ["Transactional Outbox pattern", "Cache invalidation workers"]
       },
       "telemetry": {
-        "title": "SYSTEM_TELEMETRY",
+        "title": "SYSTEM_TELEMETRIE",
         "items": ["OpenTelemetry Tracing", "Prometheus Metrics", "Pino Structured Logging"]
       }
     }
@@ -114,11 +114,11 @@
   "architecture": {
     "eyebrow": "06 // ENGINEERING_RIGOR",
     "title": "HEXAGONAL BOUNDARIES & QA",
-    "description": "Strict domain isolation powered by tsyringe IoC, OpenTelemetry trace correlation injected into redacted Pino logs, and a 3-tier Vitest verification structure.",
+    "description": "Strict domain isolation powered by tsyringe IoC, OpenTelemetry trace correlation injected into redacted Pino logs, and 32 Vitest suites (187 test specs) verified against live PostgreSQL 16 and Redis 7 containers in CI.",
     "hexTitle": "HEXAGONAL_LAYERS",
     "hexBadge": "TSYRINGE_IOC",
     "hexLayers": [
-      "01 // TRANSPORT: Express Controllers + Zod",
+      "01 // TRANSPORT: Express Controller + Zod",
       "02 // APPLICATION: Pure Domain Services",
       "03 // INFRASTRUCTURE: Prisma + Redis + BullMQ"
     ],
@@ -128,13 +128,24 @@
     "obsRedact": "12 REDACT_PATHS -> [REDACTED]",
     "obsMetrics": "POOL: db_pool_connections_active + bullmq_queue",
     "qaTitle": "VERIFICATION_PYRAMID",
-    "qaBadge": "TARGET_GATE: 85%",
+    "qaBadge": "32 FILES // 187 SPECS",
     "qaSuites": [
-      "UNIT: crypto, jwt, circuit-breaker, cache",
-      "INTEGRATION: cache-outbox, rate-limit-loop, audit",
-      "E2E: validateResponse() SCHEMA_MAP assertions"
+      "UNIT (14 files, 64 specs): rateLimit (17), timeout (8), auth.service (7), cache/breaker (7), social auth (5), tracing (5), jwt (3), authz/auth middlewares, password, logger, worker, users, crypto",
+      "INTEGRATION (5 files, 9 specs): rate-limit-loop (4), cache-outbox (2), caching-behavior (1), auth persistence (1), audit logs (1)",
+      "E2E (13 files, 114 specs): auth.flow (26), users.flow (16), admin.flow (14), billing.flow (11), magic-link (10), health (7), idempotency (7), security.headers (7), auth.security (5), account/csrf/tfa/edge-cases (11)"
     ],
-    "qaFooter": "GATED_VIA: VITEST + BIOME CI CHECKS"
+    "qaFooter": "CI SERVICES: POSTGRES 16 + REDIS 7 + ESLINT STRICT",
+    "failuresTitle": "CONCRETE_FAILURE_MODES_SOLVED",
+    "failuresBadge": "VERIFIED_IN_SOURCE",
+    "failures": [
+      "Dual-Write Stale Cache -> UserRepository writes CacheInvalidationEvent inside the Prisma $transaction and cache-invalidation.worker.ts polls every 2000ms (batch 50) to unlink keys & publish updates (cache-outbox.test.ts).",
+      "Cross-Purpose Token Reuse -> VerificationToken rows enforce explicit purpose enums so password reset tokens are rejected on magic-link endpoints (auth.magic-link.test.ts).",
+      "Last-Admin Self-Lockout -> AdminService counts remaining ADMIN records and throws CANNOT_REMOVE_LAST_ADMIN before demoting or deleting the final admin (admin.flow.test.ts).",
+      "Response Contract Drift -> Every E2E assertion calls validateResponse(res, code) against SCHEMA_MAP across 16 Zod schemas so silent DTO drift fails tests immediately (tests/utils/responseValidate.ts)."
+    ],
+    "repoLinkLabel": "[ SOURCE: SONDERIX-BACKEND ↗ ]",
+    "adrLinkLabel": "[ ADRS (001–003) ↗ ]",
+    "oracleLinkLabel": "[ SCHEMA ORACLE (responseValidate.ts) ↗ ]"
   },
   "idempotency": {
     "header": {
@@ -160,8 +171,8 @@
       "tier3Label": "TIER_03 (AUTH)",
       "tier3": "AUTH_TIER: 10 REQ / 15M",
       "tier4Label": "TIER_04 (SENSITIVE)",
-      "tier4": "SENSITIVE_ACTION_TIER: 5 REQ / 15M",
-      "headersFooter": "HEADERS: RateLimit-Limit // RateLimit-Remaining // Retry-After"
+      "tier4": "SENSIBLE_TIER: 5 REQ / 15M",
+      "headersFooter": "HEADER: RateLimit-Limit // RateLimit-Remaining // Retry-After"
     },
     "webhook": {
       "label": "STRIPE_WEBHOOK_HMAC_VALIDATION",

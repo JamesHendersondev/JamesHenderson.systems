@@ -31,36 +31,57 @@
       "redact": {
         "tag": "SÄULE_02 // GEHEIMNIS_SCHUTZ",
         "title": "SCHLÜSSEL- & TOKEN-BEREINIGUNG",
-        "desc": "6-Muster-Regex-Bereiniger entfernt bekannte AWS-, GitHub-, Google-API-, Slack-Tokens, private Schlüssel und Umgebungszuweisungen als Tiefenschutz.",
+        "desc": "6-Muster-Regex-Bereiniger entfernt private Schlüssel, GitHub-PATs, Google-API-, AWS-, Slack-Tokens und Secret-Zuweisungen (außer ${...}-Vorlagen).",
         "metric": "SCHUTZ: 6_REGEX_MUSTER"
       },
       "budget": {
         "tag": "SÄULE_03 // TOKEN_BUDGET",
         "title": "TOKEN-BEWUSSTER DIFF-KONTEXT",
-        "desc": "Binärdateien werden zu Metadaten-Tokens reduziert, Lockfiles auf 100 Zeilen begrenzt und Zeichenbudgets zur Vermeidung von Kontextüberläufen durchgesetzt.",
-        "metric": "BUDGET: 60.000_ZEICHEN"
+        "desc": "19 Binär-/Asset-Endungen werden zu Metadaten-Tokens reduziert, Lockfiles auf 100 Zeilen begrenzt und Zeichenbudgets von 60k bzw. 200k durchgesetzt.",
+        "metric": "BUDGET: 60K / 200K ZEICHEN"
       }
     }
   },
   "pipeline": {
     "header": {
-      "title": "STRIKTER_LINTER",
-      "subtitle": "[ LINTER_REGELN // REKURSIONSFREIER_HOOK ]"
+      "title": "CLI_PIPELINE_&_TESTNACHWEISE",
+      "subtitle": "[ 9 VITEST-DATEIEN (29 TESTS) // ECHTE CLI-VORSCHAU ]"
     },
     "treeLock": {
       "tag": "SICHERHEIT // INDEX_INTEGRITÄT",
       "title": "WRITE-TREE-HASH-WÄCHTER",
-      "desc": "Ermittelt git.getWriteTree() vor der Generierung und validiert die Hash-Integrität vor dem Commit zur Vermeidung von Index-Konflikten."
+      "desc": "Ermittelt git.getWriteTree() vor der Generierung und bricht ab, falls sich der Staging-Index währenddessen ändert."
     },
     "linter": {
       "tag": "REGELN // 50_72_FORMAT",
       "title": "STRIKTER COMMIT-FORMATIERER",
-      "desc": "Erweitert den Conventional-Commits-Standard um eigene Stilregeln: Kleinschreibung im Betreff (<= 50 Zeichen), Imperativ, ohne Punkt am Ende und Umbruch bei 72 Zeichen."
+      "desc": "Erzwingt Conventional Commits: Kleinschreibung im Betreff (<= 50 Zeichen), Imperativ, ohne Punkt am Ende und Umbruch bei 72 Zeichen."
     },
     "hook": {
       "tag": "HOOK // REKURSIONSFREI",
       "title": "PREPARE-COMMIT-MSG ENGINE",
-      "desc": "Installiert eine saubere Shell-Integration, die rekursive Commit-Schleifen bei Amends oder Merges ausschließt."
-    }
+      "desc": "Installiert einen durch if [ -z \"$2\" ] geschützten Hook, der rekursive Schleifen bei Merges oder Amends verhindert."
+    },
+    "cliTitle": "CLI_AUSGABE_VORSCHAU (ECHTE_AIC_AUSFÜHRUNG)",
+    "cliBadge": "SRC/UI/PROMPTS.TS + DOCTOR",
+    "suitesTitle": "VITEST_PRÜFSUITE (9 DATEIEN // 29 TESTS)",
+    "suitesBadge": "UNIT_+_GIT_INTEGRATION",
+    "suites": [
+      "tests/context.test.ts (5 Tests): Binär-/Asset-Erkennung, Lockfile-Filter, Scope-Analyse und Test-Typ-Erkennung.",
+      "tests/lint.test.ts (5 Tests): Conventional-Commit-Regex, 50-Zeichen-Limit, Punkt-Prüfung, 72-Spalten-Umbruch und autofixCommit.",
+      "tests/redact.test.ts (4 Tests): Google AIza-Keys, GitHub ghp_-PATs, mehrzeilige Private Keys und unveränderter Normalcode.",
+      "tests/git.test.ts (3 Tests): Echte git-init-Integration, NUL-getrenntes -z-Staging und stdin git commit -F -.",
+      "tests/ai.test.ts, prompts.test.ts, schemas.test.ts (9 Tests) & rules.test.ts, changelog.test.ts (3 Tests): JSON-Fences, Untrusted-Data-Schutz und Commitlint-Erkennung."
+    ],
+    "failuresTitle": "GELÖSTE_FEHLERMODI_AUS_DEM_QUELLCODE",
+    "failuresBadge": "IM_CODE_VERIFIZIERT",
+    "failures": [
+      "Staging-Index-Rennen -> Speichert initialTreeHash = git write-tree vor der Inferenz und bricht ab, wenn sich der Index zwischenzeitlich ändert (src/commands/commit.ts).",
+      "Dateinamen- & Shell-Injection-Schutz -> Nutzt NUL-getrenntes git diff --cached --name-status -z und übergibt Commit-Texte über stdin (git commit -F -) (src/infrastructure/git.ts).",
+      "Schutz vor Fehlalarmen bei ${...} -> GENERIC_SECRET_ASSIGNMENT schließt ${...}-Template-Platzhalter explizit per Lookahead aus (src/core/redact.ts).",
+      "Kontext-Überlauf-Schutz -> Reduziert 19 Binär-/Font-Endungen auf Metadaten-Zeilen und begrenzt Lockfile-Diffs auf 100 Zeilen (src/core/context.ts)."
+    ],
+    "repoLinkLabel": "[ QUELLCODE: AI-COMMIT-GENERATOR ↗ ]",
+    "docsLinkLabel": "[ CLI- & HOOK-BEFEHLE (README) ↗ ]"
   }
 }

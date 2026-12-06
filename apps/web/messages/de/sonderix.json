@@ -114,7 +114,7 @@
   "architecture": {
     "eyebrow": "06 // ENGINEERING_STÄRKE",
     "title": "HEXAGONALE GRENZEN & QA",
-    "description": "Strikte Domänenisolierung durch tsyringe IoC, OpenTelemetry-Trace-Korrelation in redigierten Pino-Logs und eine dreistufige Vitest-Verifizierungsstruktur.",
+    "description": "Strikte Domänenisolierung durch tsyringe IoC, OpenTelemetry-Trace-Korrelation in redigierten Pino-Logs sowie 32 Vitest-Dateien (187 Tests) gegen echte PostgreSQL-16- und Redis-7-Container in CI.",
     "hexTitle": "HEXAGONALE_SCHICHTEN",
     "hexBadge": "TSYRINGE_IOC",
     "hexLayers": [
@@ -128,13 +128,24 @@
     "obsRedact": "12 REDACT_PFADE -> [REDACTED]",
     "obsMetrics": "POOL: db_pool_connections_active + bullmq_queue",
     "qaTitle": "TEST_PYRAMIDE",
-    "qaBadge": "ZIELGRENZE: 85%",
+    "qaBadge": "32 DATEIEN // 187 TESTS",
     "qaSuites": [
-      "UNIT: crypto, jwt, circuit-breaker, cache",
-      "INTEGRATION: cache-outbox, rate-limit-loop, audit",
-      "E2E: validateResponse() SCHEMA_MAP Prüfungen"
+      "UNIT (14 Dateien, 64 Tests): rateLimit (17), timeout (8), auth.service (7), cache/breaker (7), social auth (5), tracing (5), jwt (3), middlewares, password, logger, worker, users, crypto",
+      "INTEGRATION (5 Dateien, 9 Tests): rate-limit-loop (4), cache-outbox (2), caching-behavior (1), auth-Persistenz (1), audit-Logs (1)",
+      "E2E (13 Dateien, 114 Tests): auth.flow (26), users.flow (16), admin.flow (14), billing.flow (11), magic-link (10), health (7), idempotency (7), security.headers (7), auth.security (5), account/csrf/tfa/edge-cases (11)"
     ],
-    "qaFooter": "ABGESICHERT: VITEST + BIOME CI PRÜFUNGEN"
+    "qaFooter": "CI DIENSTE: POSTGRES 16 + REDIS 7 + ESLINT STRICT",
+    "failuresTitle": "GELÖSTE_FEHLERMODI_AUS_DEM_QUELLCODE",
+    "failuresBadge": "IM_CODE_VERIFIZIERT",
+    "failures": [
+      "Dual-Write-Cache-Drift -> UserRepository schreibt CacheInvalidationEvent in dieselbe Prisma-$transaction; cache-invalidation.worker.ts pollt alle 2000ms (Batch 50) (cache-outbox.test.ts).",
+      "Zweckfremder Token-Missbrauch -> VerificationToken erzwingt explizite Purpose-Enums, sodass Passwort-Reset-Tokens bei Magic-Link-Endpunkten abgelehnt werden (auth.magic-link.test.ts).",
+      "Letzter-Admin-Aussperrung -> AdminService zählt aktive ADMIN-Konten und wirft CANNOT_REMOVE_LAST_ADMIN vor Herabstufung oder Löschung (admin.flow.test.ts).",
+      "Antwort-Schema-Drift -> Jeder E2E-Test prüft validateResponse(res, code) gegen SCHEMA_MAP über 16 Zod-Schemas (tests/utils/responseValidate.ts)."
+    ],
+    "repoLinkLabel": "[ QUELLCODE: SONDERIX-BACKEND ↗ ]",
+    "adrLinkLabel": "[ ADRS (001–003) ↗ ]",
+    "oracleLinkLabel": "[ SCHEMA-ORAKEL (responseValidate.ts) ↗ ]"
   },
   "idempotency": {
     "header": {

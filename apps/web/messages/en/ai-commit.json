@@ -31,36 +31,57 @@
       "redact": {
         "tag": "PILLAR_02 // REDACTION_SHIELD",
         "title": "SECRETS & TOKEN STRIPPER",
-        "desc": "6-pattern regex redaction engine scrubs common AWS, GitHub, Google API, Slack tokens, private keys, and env assignments prior to model input as defense-in-depth.",
+        "desc": "6-pattern regex engine scrubs private keys, GitHub PATs, Google API keys, AWS keys, Slack tokens, and secret assignments (excluding ${...} templates) before prompt dispatch.",
         "metric": "DEFENSE: 6_REGEX_PATTERNS"
       },
       "budget": {
         "tag": "PILLAR_03 // TOKEN_BUDGET",
         "title": "TOKEN-AWARE CONTEXT ASSEMBLY",
-        "desc": "Binary files are collapsed to metadata tokens, lockfiles capped at 100 lines, and character limits enforced to prevent context window exhaustion.",
-        "metric": "BUDGET: 60K_CHARS"
+        "desc": "19 asset/binary extensions collapse to metadata lines, lockfiles cap at 100 lines, and character budgets enforce 60k chars for commits and 200k chars for PR summaries.",
+        "metric": "BUDGET: 60K / 200K CHARS"
       }
     }
   },
   "pipeline": {
     "header": {
-      "title": "OPINIONATED_LINTER",
-      "subtitle": "[ LINTER_RULES // NON_RECURSIVE_HOOK ]"
+      "title": "CLI_PIPELINE_&_TEST_EVIDENCE",
+      "subtitle": "[ 9 VITEST SUITES (29 SPECS) // REAL CLI PREVIEW ]"
     },
     "treeLock": {
       "tag": "SAFETY // INDEX_INTEGRITY",
       "title": "WRITE-TREE DRIFT GUARD",
-      "desc": "Computes git.getWriteTree() before generation and verifies hash integrity before committing to avoid stale index races."
+      "desc": "Computes git.getWriteTree() before generation and aborts if the staged index changes mid-generation, avoiding stale or split-index commits."
     },
     "linter": {
       "tag": "RULES // 50_72_FORMAT",
       "title": "OPINIONATED COMMIT FORMATTER",
-      "desc": "Builds on Conventional Commits structure with opinionated style rules: lowercase subject (<= 50 chars), imperative mood, no trailing period, and 72-character body wrapping."
+      "desc": "Enforces Conventional Commits structure: lowercase subject (<= 50 chars), imperative mood, no trailing period, and 72-character body wrapping via autofixCommit()."
     },
     "hook": {
       "tag": "HOOK // NON_RECURSIVE",
       "title": "PREPARE-COMMIT-MSG ENGINE",
-      "desc": "Installs clean shell integration bypassing recursive git commit execution on amends or merges."
-    }
+      "desc": "Installs a prepare-commit-msg hook guarded by if [ -z \"$2\" ] so interactive commits auto-populate without looping on merges or amends."
+    },
+    "cliTitle": "CLI_OUTPUT_PREVIEW (LIVE_AIC_EXECUTION)",
+    "cliBadge": "SRC/UI/PROMPTS.TS + DOCTOR",
+    "suitesTitle": "VITEST_VERIFICATION_SUITE (9 FILES // 29 SPECS)",
+    "suitesBadge": "UNIT_+_GIT_INTEGRATION",
+    "suites": [
+      "tests/context.test.ts (5 specs): binary/asset detection, lockfile filtering, omission headers, scope extraction, test-only commit inference.",
+      "tests/lint.test.ts (5 specs): Conventional Commit regex, 50-char title limit, trailing period error, 72-col word wrap, autofixCommit.",
+      "tests/redact.test.ts (4 specs): Google AIza keys, GitHub ghp_ PATs, multi-line RSA PRIVATE KEY blocks, non-secret passthrough.",
+      "tests/git.test.ts (3 specs): live git init repo detection, -z NUL staged parsing, stdin git commit -F - integration.",
+      "tests/ai.test.ts, prompts.test.ts, schemas.test.ts (9 specs) & rules.test.ts, changelog.test.ts (3 specs): fenced JSON stripping, untrusted-data prompt fencing, commitlint detection."
+    ],
+    "failuresTitle": "CONCRETE_FAILURE_MODES_SOLVED",
+    "failuresBadge": "VERIFIED_IN_SOURCE",
+    "failures": [
+      "Staged Index Race -> Captures initialTreeHash = git write-tree before model inference and aborts if currentTreeHash differs on commit (src/commands/commit.ts).",
+      "Special-Character Filename & Injection Bugs -> Uses git diff --cached --name-status -z NUL delimiters and passes commit messages over stdin (git commit -F -) instead of shell arguments (src/infrastructure/git.ts).",
+      "False-Positive Env Template Redaction -> GENERIC_SECRET_ASSIGNMENT lookbehind excludes ${...} template placeholders so code snippets survive redaction (src/core/redact.ts).",
+      "Context Window Blowout -> Collapses 19 binary/font/media extensions into 1-line metadata stubs and truncates lockfile diffs at 100 lines (src/core/context.ts)."
+    ],
+    "repoLinkLabel": "[ SOURCE: AI-COMMIT-GENERATOR ↗ ]",
+    "docsLinkLabel": "[ CLI & HOOK COMMANDS (README) ↗ ]"
   }
 }

@@ -4,6 +4,7 @@ import * as m from 'motion/react-m';
 import { useTranslations } from 'next-intl';
 import { MOTION_EASE, Stagger, StaggerItem } from '@/components/providers/motion-primitives';
 import { AnimatedBorder, BreakableHeading, StatusBeacon } from '@/components/ui';
+import { siteConfig } from '@/config/site';
 
 const HexagonalPanel = () => {
   const t = useTranslations('sonderix.architecture');
@@ -128,6 +129,81 @@ const VerificationPyramidPanel = () => {
   );
 };
 
+const FailureModesPanel = () => {
+  const t = useTranslations('sonderix.architecture');
+  const failures = t.raw('failures') as readonly string[];
+
+  return (
+    <StaggerItem variant="rise" className="min-w-0">
+      <AnimatedBorder
+        duration={5}
+        color="#4D73FF"
+        className="w-full"
+        contentClassName="flex flex-col gap-4 rounded-2xl border border-white/10 bg-black p-5 sm:p-7 font-mono text-xs shadow-2xl"
+      >
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3">
+          <span className="min-w-0 font-bold text-white uppercase tracking-wider wrap-anywhere">
+            {'//'} <BreakableHeading text={t('failuresTitle')} />
+          </span>
+          <span className="shrink-0 rounded-md border border-status-success/40 bg-status-success/10 px-2.5 py-0.5 text-xs font-bold text-status-success">
+            {t('failuresBadge')}
+          </span>
+        </div>
+
+        <ul className="grid grid-cols-1 gap-3 lg:grid-cols-2">
+          {failures.map((item) => (
+            <li
+              key={item}
+              className="flex items-start gap-2.5 rounded-xl border border-white/5 bg-white/2 p-3.5 font-sans text-xs leading-relaxed text-zinc-300"
+            >
+              <span className="mt-1.5 size-1.5 shrink-0 rounded-full bg-primary-signal" />
+              <span className="min-w-0 wrap-break-word">{item}</span>
+            </li>
+          ))}
+        </ul>
+      </AnimatedBorder>
+    </StaggerItem>
+  );
+};
+
+const SonderixEvidenceLinks = () => {
+  const t = useTranslations('sonderix.architecture');
+  const repoUrl = siteConfig.projects.sonderixCore.github;
+
+  return (
+    <StaggerItem variant="fade">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/10 bg-black p-4 sm:px-6 font-mono text-xs">
+        <a
+          href={repoUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="font-bold text-primary-signal hover:underline"
+        >
+          {t('repoLinkLabel')}
+        </a>
+        <div className="flex flex-wrap items-center gap-4">
+          <a
+            href={`${repoUrl}/tree/main/docs/adr`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-zinc-300 hover:text-white hover:underline"
+          >
+            {t('adrLinkLabel')}
+          </a>
+          <a
+            href={`${repoUrl}/blob/main/tests/utils/responseValidate.ts`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-zinc-300 hover:text-white hover:underline"
+          >
+            {t('oracleLinkLabel')}
+          </a>
+        </div>
+      </div>
+    </StaggerItem>
+  );
+};
+
 export const SonderixArchitectureSection = () => {
   const t = useTranslations('sonderix.architecture');
 
@@ -155,6 +231,9 @@ export const SonderixArchitectureSection = () => {
           <ObservabilityPanel />
           <VerificationPyramidPanel />
         </div>
+
+        <FailureModesPanel />
+        <SonderixEvidenceLinks />
       </Stagger>
     </section>
   );
