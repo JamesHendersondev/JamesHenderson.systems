@@ -23,7 +23,7 @@ const CornerBrackets = () => (
     <div className="absolute bottom-0 left-0 h-6 w-1 bg-white" />
     <div className="absolute bottom-0 left-0 h-1 w-6 bg-white" />
     <div className="absolute bottom-0 right-0 h-6 w-1 bg-white" />
-    <div className="absolute bottom-0 right-0 h-1 w-6 bg-white" />
+    <div className="absolute bottom-0 right-0 h-6 w-1 bg-white" />
   </div>
 );
 
@@ -94,6 +94,15 @@ export const SonderixHero = () => {
       className="relative flex min-h-180 w-full flex-col justify-between overflow-hidden rounded-3xl border border-white/10 bg-black p-4 sm:p-10 lg:p-16"
     >
       <BlueprintGrid />
+
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute left-6 top-16 z-10 hidden font-mono text-xs font-semibold tracking-wider text-zinc-500 uppercase lg:block"
+      >
+        <span className="rotate-180 [writing-mode:vertical-rl]">
+          [ PROJECT_ID: SX-01 ] {'//'} [ CLASS: ENTERPRISE_MONOLITH ] {'//'} [ SPEC: 2026_NODE_LTS ]
+        </span>
+      </div>
 
       <div className="absolute right-4 top-4 z-10 font-mono text-[10px] text-zinc-500 sm:right-6 sm:top-6 sm:text-xs">
         <span>[ {t('ref')} ]</span>
