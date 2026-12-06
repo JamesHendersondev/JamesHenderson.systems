@@ -14,7 +14,7 @@
     "baseLabel": "LOCATION & TIMEZONE",
     "privacyLabel": "DATA RETENTION",
     "privacyValue": "90-DAY RETENTION",
-    "privacyNotice": "Inquiries are persisted in Neon Serverless PostgreSQL and forwarded via Telegram Bot webhook to the operator solely to reply to your request. Data is purged automatically after 90 days.",
+    "privacyNotice": "Inquiries are stored in Neon Serverless PostgreSQL and forwarded via Telegram Bot webhook to the operator solely to respond to your request. Inquiries are never shared with external marketing parties or third-party ad networks, and are automatically purged after 90 days.",
     "rolesHeader": "TARGET OPPORTUNITIES",
     "rolesDescription": "Seeking high-growth, remote-first systems engineering teams tackling distributed backends, edge architectures, or modern full-stack web applications.",
     "roleBadge1": "FULL-STACK SYSTEMS ENGINEER"

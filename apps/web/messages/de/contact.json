@@ -14,7 +14,7 @@
     "baseLabel": "STANDORT & ZEITZONE",
     "privacyLabel": "DATENSPEICHERUNG",
     "privacyValue": "90-TAGE-FRIST",
-    "privacyNotice": "Anfragen werden in Neon Serverless PostgreSQL gespeichert und per Telegram-Bot-Webhook ausschließlich zur Bearbeitung Ihrer Anfrage an den Betreiber weitergeleitet. Automatische Löschung nach 90 Tagen.",
+    "privacyNotice": "Anfragen werden in Neon Serverless PostgreSQL gespeichert und per Telegram-Bot-Webhook ausschließlich zur Bearbeitung Ihrer Anfrage an den Betreiber weitergeleitet. Daten werden niemals an Werbepartner oder Dritte weitergegeben und nach 90 Tagen automatisch bereinigt.",
     "rolesHeader": "ZIELPOSITIONEN",
     "rolesDescription": "Interessiert an anspruchsvollen Remote-Systems-Engineering-Teams mit Fokus auf verteilte Backends, Edge-Architektur oder moderne Full-Stack-Webanwendungen.",
     "roleBadge1": "FULL-STACK-SYSTEMINGENIEUR"

@@ -85,40 +85,39 @@ const BackgroundCodeWatermark = () => (
     className="pointer-events-none absolute left-6 top-24 z-0 hidden select-none font-mono text-xs leading-5 text-white opacity-10 blur-[0.5px] lg:left-28 lg:block"
   >
     <pre className="font-mono">
-      {`// [01] SYSTEM_CORE: DATA_MODELING (DRIZZLE ORM)
-// Location: packages/db/src/schema/contact.ts
+      {`// [01] ATOMIC INTENT COMMIT (TRANSACTIONAL OUTBOX PATTERN)
+// Location: packages/db/src/schema/outbox.ts
 
-export const contactSubmissions = pgTable("contact_submissions", {
-  id: uuid("id").defaultRandom().primaryKey(),
-  identifier: varchar("identifier", { length: 255 }).notNull(),
-  returnAddress: varchar("return_address", { length: 255 }).notNull(),
-  encryptedPayload: text("encrypted_payload").notNull(),
-  ipAddressHash: varchar("ip_address_hash", { length: 64 }).notNull(),
-  createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
-});
-
-// [02] ASYNC_PIPELINE: TRANSACTIONAL_OUTBOX (SKIP LOCKED)
-// Location: apps/webhook-worker/src/index.ts
-
-export async function processOutbox(db: Database) {
+export async function createSubscriptionWithOutbox(db: Database, data: SubscriptionInput) {
   return db.transaction(async (tx) => {
-    const events = await tx.execute(sql\`
-      SELECT id, event_name, payload FROM outbox_events
-      WHERE status = 'PENDING'
-      ORDER BY created_at ASC LIMIT 50
-      FOR UPDATE SKIP LOCKED
-    \`);
-    for (const event of events) {
-      await producer.publish('stream:events', event.event_name, event.payload);
-      await tx.update(outboxEvents).set({ status: 'PROCESSED' }).where(eq(outboxEvents.id, event.id));
-    }
+    const [sub] = await tx.insert(subscriptions).values(data).returning();
+    await tx.insert(outboxEvents).values({
+      aggregateId: sub.id,
+      eventType: 'SUBSCRIPTION_CREATED',
+      payload: sub,
+      status: 'PENDING',
+    });
+    return sub;
   });
 }
 
-// [03] EDGE_SECURITY: V8_ISOLATE_MIDDLEWARE
-// Location: apps/api/src/middleware/paseto.ts
+// [02] ASYNC RELAY DISPATCHER (AT-LEAST-ONCE DELIVERY WITH ROW LOCKS)
+// Location: apps/worker/src/relay.ts
 
-app.use('/v1/protected/*', verifyPasetoMiddleware);`}
+export async function processOutboxQueue(db: Database, publisher: EventPublisher) {
+  const events = await db.execute(sql\`
+    SELECT id, event_type, payload FROM outbox_events
+    WHERE status = 'PENDING'
+    ORDER BY created_at ASC LIMIT 50
+    FOR UPDATE SKIP LOCKED
+  \`);
+  for (const event of events) {
+    await publisher.emit(event.event_type, event.payload);
+    await db.update(outboxEvents)
+      .set({ status: 'PUBLISHED', processedAt: sql\`NOW()\` })
+      .where(eq(outboxEvents.id, event.id));
+  }
+}`}
     </pre>
   </div>
 );
