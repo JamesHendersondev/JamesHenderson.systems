@@ -1,17 +1,11 @@
 import { Hono } from 'hono';
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { AppContext } from '../types';
 import { verifyPasetoMiddleware } from './paseto';
 
 describe('verifyPasetoMiddleware', () => {
-  const originalKey = process.env.ED25519_PUBLIC_KEY;
-
   afterEach(() => {
-    if (originalKey === undefined) {
-      process.env.ED25519_PUBLIC_KEY = undefined;
-    } else {
-      process.env.ED25519_PUBLIC_KEY = originalKey;
-    }
+    vi.unstubAllEnvs();
   });
 
   it('rejects requests missing the Authorization header with 401', async () => {
@@ -24,7 +18,7 @@ describe('verifyPasetoMiddleware', () => {
   });
 
   it('fails closed with 500 if ED25519_PUBLIC_KEY is missing', async () => {
-    process.env.ED25519_PUBLIC_KEY = undefined;
+    vi.stubEnv('ED25519_PUBLIC_KEY', '');
 
     const app = new Hono<AppContext>();
     app.use('/*', verifyPasetoMiddleware);
@@ -38,7 +32,7 @@ describe('verifyPasetoMiddleware', () => {
   });
 
   it('rejects malformed PASETO tokens with 403 when key is configured', async () => {
-    process.env.ED25519_PUBLIC_KEY = '0'.repeat(64);
+    vi.stubEnv('ED25519_PUBLIC_KEY', '0'.repeat(64));
 
     const app = new Hono<AppContext>();
     app.use('/*', verifyPasetoMiddleware);
