@@ -22,7 +22,7 @@ const CapabilityCard = ({ title, items, highlighted = false, children }: Capabil
       transition={{ duration: 0.25, ease: MOTION_EASE }}
       className={`relative flex min-h-72 w-full flex-col justify-between overflow-hidden rounded-2xl border bg-black p-6 shadow-2xl transition-colors duration-200 ${
         highlighted
-          ? 'border-primary-signal/70 shadow-[0_0_24px_rgba(46,91,255,0.15)]'
+          ? 'border-primary-signal/70 shadow-[0_0_24px_rgba(77,115,255,0.15)]'
           : 'border-white/10 hover:border-white/20'
       }`}
     >
@@ -47,7 +47,7 @@ const CapabilityCard = ({ title, items, highlighted = false, children }: Capabil
 const CsrfCodeBackdrop = () => (
   <pre
     aria-hidden="true"
-    className="pointer-events-none absolute right-2 bottom-2 z-0 select-none font-mono text-[7px] leading-tight text-zinc-600 opacity-40"
+    className="pointer-events-none absolute right-2 bottom-2 z-0 select-none font-mono text-[8px] leading-tight text-zinc-500 opacity-35"
   >
     {`import { doubleCsrf } from 'csrf-csrf';
 const { doubleCsrfProtection } = doubleCsrf({
@@ -85,14 +85,16 @@ export const SonderixCapabilitiesSection = () => {
             </span>
             <h2 className="font-clash text-4xl font-bold leading-none text-white uppercase sm:text-6xl">
               {t('titleLine1')}
+              <span className="sr-only"> </span>
               <br />
               {t('titleLine2')}
+              <span className="sr-only"> </span>
               <br />
               {t('titleLine3')}
             </h2>
           </div>
 
-          <p className="font-sans text-sm leading-relaxed text-zinc-400 sm:text-base">
+          <p className="font-sans text-sm leading-relaxed text-zinc-300 sm:text-base">
             {t('description')}
           </p>
 
