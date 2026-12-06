@@ -1,39 +1,30 @@
 {
   "meta": {
-    "title": "Deployment Initiation | Secure Contact Handshake",
-    "description": "Establish a secure cryptographic handshake with James Henderson. 1.5s Hold-to-Execute contact transmission."
+    "title": "Contact James Henderson | Direct Engineering Channel",
+    "description": "Direct communication and engineering inquiry channel for James Henderson. Responses within 24 hours."
   },
   "hero": {
-    "title": "DEPLOYMENT_INITIATION",
-    "subtitle": "[ PROTOCOL: SECURE_HANDSHAKE ] [ STATUS: AWAITING_PAYLOAD ]",
-    "terminalHeader": "[ SYSTEM_TELEMETRY ]",
-    "statusOnline": "[ ONLINE ]",
-    "commitsLabel": "GITHUB_COMMITS_YTD",
-    "latencyLabel": "AVG_RESPONSE_TIME",
-    "alignmentLabel": "STACK_ALIGNMENT",
-    "nodeStatusLabel": "NODE_STATUS",
-    "carrierFrequency": "FREQ: 142.8MHZ",
-    "carrierLock": "CARRIER_SIGNAL: LOCKED",
-    "gain": "GAIN: +12DB",
-    "sampling": "SAMPLING: 96KHZ"
+    "title": "DIRECT_COMMUNICATION",
+    "subtitle": "[ DIRECT_INQUIRY // RESPONSE_WINDOW: <24H ]",
+    "statusActive": "ONLINE",
+    "emailLabel": "DIRECT EMAIL",
+    "responseLabel": "RESPONSE SLA",
+    "baseLabel": "LOCATION & TIMEZONE",
+    "privacyLabel": "DATA RETENTION",
+    "privacyNotice": "Inquiries are encrypted in transit, stored in Neon Serverless PostgreSQL, and automatically purged after 90 days. Never shared with third parties.",
+    "rolesHeader": "TARGET OPPORTUNITIES",
+    "rolesDescription": "Seeking high-growth, remote-first systems engineering teams tackling distributed backends, edge architectures, or modern full-stack web applications."
   },
   "form": {
-    "title": "HANDSHAKE_TRANSMISSION_BAY",
+    "title": "TRANSMISSION_BAY",
     "identifier": "IDENTIFIER [ NAME / ORG ]",
-    "identifierPlaceholder": ">_ ENTER_CALLSIGN...",
+    "identifierPlaceholder": ">_ ENTER_YOUR_NAME_OR_ORG...",
     "returnAddress": "RETURN_ADDRESS [ EMAIL ]",
-    "returnAddressPlaceholder": ">_ AGENT@ORGANIZATION.COM...",
-    "payload": "ENCRYPTED_PAYLOAD [ MISSION_BRIEF ]",
-    "payloadPlaceholder": ">_ INPUT_MISSION_BRIEFING...",
-    "buttonIdle": "[ EXECUTE_HANDSHAKE ]",
-    "buttonHolding": "TRANSMITTING_PAYLOAD...",
-    "buttonSubIdle": "// HOLD TO EXECUTE (1.5S)",
-    "buttonSubInvalid": "// COMPLETE REQUIRED FIELDS",
-    "buttonSecured": "[ SECURED ] HANDSHAKE COMPLETED",
-    "buttonSecuredSub": "// MUTUAL_CONNECTION_CONFIRMED",
-    "errorTitle": "TRANSMISSION_FAILURE",
-    "errorFallback": "Direct edge transmission timed out. Secure fallback channel:",
-    "successTitle": "HANDSHAKE_SECURED",
-    "successDesc": "Payload encrypted and dispatched to edge ingestion cluster. Transmission verified."
+    "returnAddressPlaceholder": ">_ YOUR_EMAIL@DOMAIN.COM...",
+    "payload": "MISSION_BRIEFING [ MESSAGE ]",
+    "payloadPlaceholder": ">_ INPUT_PROJECT_OR_ROLE_DETAILS...",
+    "buttonIdle": "[ TRANSMIT_PAYLOAD ]",
+    "buttonSubmitting": "DISPATCHING_INQUIRY...",
+    "buttonSecured": "[ TRANSMISSION_CONFIRMED ]"
   }
 }

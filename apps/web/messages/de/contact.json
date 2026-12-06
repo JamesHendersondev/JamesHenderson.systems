@@ -1,61 +1,30 @@
 {
   "meta": {
-    "title": "Deployment Start | Sicherer Kontakt-Handshake",
-    "description": "Aufbau eines sicheren kryptografischen Handshakes mit James Henderson. 1,5s Hold-to-Execute Kontaktübertragung."
+    "title": "Kontakt zu James Henderson | Direkter Ingenieurkanal",
+    "description": "Direkter Kommunikationskanal für James Henderson. Rückmeldung innerhalb von 24 Stunden."
   },
   "hero": {
-    "title": "DEPLOYMENT_START",
-    "subtitle": "[ PROTOKOLL: SICHERER_HANDSHAKE ] [ STATUS: WARTET_AUF_NUTZLAST ]",
-    "terminalHeader": "[ SYSTEM_TELEMETRIE ]",
-    "statusOnline": "[ ONLINE ]",
-    "commitsLabel": "GITHUB_COMMITS_DIESES_JAHR",
-    "latencyLabel": "Ø_ANTWORTZEIT",
-    "alignmentLabel": "STACK_AUSRICHTUNG",
-    "nodeStatusLabel": "KNOTEN_STATUS",
-    "carrierFrequency": "FREQUENZ: 142,8 MHZ",
-    "carrierLock": "TRÄGERSIGNAL: VERRIEGELT",
-    "gain": "VERSTÄRKUNG: +12DB",
-    "sampling": "ABTASTUNG: 96KHZ"
+    "title": "DIREKTE_KOMMUNIKATION",
+    "subtitle": "[ DIREKTANFRAGE // RÜCKMELDUNG: <24H ]",
+    "statusActive": "ONLINE",
+    "emailLabel": "DIREKTE E-MAIL",
+    "responseLabel": "ANTWORT-SLA",
+    "baseLabel": "STANDORT & ZEITZONE",
+    "privacyLabel": "DATENSPEICHERUNG",
+    "privacyNotice": "Anfragen werden bei der Übertragung verschlüsselt, in Neon Serverless PostgreSQL gespeichert und nach 90 Tagen automatisch bereinigt. Keine Weitergabe an Dritte.",
+    "rolesHeader": "ZIELPOSITIONEN",
+    "rolesDescription": "Interessiert an anspruchsvollen Remote-Systems-Engineering-Teams mit Fokus auf verteilte Backends, Edge-Architektur oder moderne Full-Stack-Webanwendungen."
   },
   "form": {
-    "title": "HANDSHAKE_ÜBERTRAGUNGSBUCHT",
+    "title": "NACHRICHTEN_TERMINAL",
     "identifier": "KENNUNG [ NAME / ORG ]",
-    "identifierPlaceholder": ">_ RUFZEICHEN_EINGEBEN...",
+    "identifierPlaceholder": ">_ NAME_ODER_ORGANISATION...",
     "returnAddress": "RÜCKADRESSE [ E-MAIL ]",
-    "returnAddressPlaceholder": ">_ AGENT@ORGANISATION.DE...",
-    "payload": "VERSCHLÜSSELTE_NUTZLAST [ NACHRICHT ]",
-    "payloadPlaceholder": ">_ EINSATZBRIEFING_EINGEBEN...",
-    "buttonIdle": "[ HANDSHAKE_AUSFÜHREN ]",
-    "buttonHolding": "NUTZLAST_WIRD_ÜBERTRAGEN...",
-    "buttonSubIdle": "// ZUM AUSFÜHREN HALTEN (1,5S)",
-    "buttonSubInvalid": "// PFLICHTFELDER AUSFÜLLEN",
-    "buttonSecured": "[ GESICHERT ] HANDSHAKE_ABGESCHLOSSEN",
-    "buttonSecuredSub": "// VERBINDUNG BEIDSEITIG BESTÄTIGT",
-    "errorTitle": "ÜBERTRAGUNGSFEHLER",
-    "errorFallback": "Direkte Edge-Übertragung fehlgeschlagen. AUSWEICHKANAL:",
-    "successTitle": "HANDSHAKE_GESICHERT",
-    "successDesc": "Nutzlast verschlüsselt und an Edge-Cluster übermittelt. Übertragung verifiziert."
-  },
-  "steps": [
-    {
-      "step": "01 // DRÜCKEN",
-      "title": "DRÜCKEN & HALTEN",
-      "description": "Zum Autorisieren berühren und halten"
-    },
-    {
-      "step": "02 // LADEN",
-      "title": "FORTSCHRITT (1,5S)",
-      "description": "Der kapazitive blaue Balken füllt sich auf 100 %"
-    },
-    {
-      "step": "03 // SENDEN",
-      "title": "ÜBERTRAGUNG",
-      "description": "Nutzlast wird verschlüsselt und übertragen"
-    },
-    {
-      "step": "04 // GESICHERT",
-      "title": "HANDSHAKE GESICHERT",
-      "description": "Verbindung beidseitig bestätigt"
-    }
-  ]
+    "returnAddressPlaceholder": ">_ IHRE_EMAIL@DOMAIN.DE...",
+    "payload": "EINSATZBRIEFING [ NACHRICHT ]",
+    "payloadPlaceholder": ">_ PROJEKT-_ODER_STELLENDETAILS...",
+    "buttonIdle": "[ NACHRICHT_SENDEN ]",
+    "buttonSubmitting": "ÜBERTRAGUNG_LÄUFT...",
+    "buttonSecured": "[ ÜBERTRAGUNG_BESTÄTIGT ]"
+  }
 }
