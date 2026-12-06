@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "Sonderix Core Case Study | Enterprise Monolith Architecture",
-    "description": "Production-ready modular backend architecture built with Node.js, Express, Prisma, and Transactional Outbox pattern."
+    "title": "Sonderix Core Case Study | Modular Monolith Architecture",
+    "description": "Modular backend architecture built with Node.js, Express, Prisma, and Transactional Outbox pattern."
   },
   "hero": {
     "ref": "REF: 1440_960_SONDERIX_V1",
@@ -13,20 +13,20 @@
     "data": "DATA: POSTGRES_V16",
     "systemIntegrity": "SYSTEM_INTEGRITY",
     "testRunner": "TEST_RUNNER: VITEST",
-    "coverage": "COVERAGE: 85%_MANDATE",
+    "coverage": "TARGET_GATE: 85%_COVERAGE",
     "ciCd": "CI_CD: GITHUB_ACTIONS",
     "logs": "LOGS: PINO_STRUCTURED"
   },
   "capabilities": {
     "eyebrow": "02 // SYSTEM_CAPABILITIES",
     "titleLine1": "THE",
-    "titleLine2": "ENTERPRISE",
+    "titleLine2": "MODULAR",
     "titleLine3": "MONOLITH",
-    "description": "Sonderix is a production-ready, modular backend built to power high-stakes SaaS applications. Before moving to the Edge, I needed to master the fundamentals of a resilient, stateful architecture. It handles hardened authentication, subscription billing orchestration, and transactional integrity without breaking a sweat.",
+    "description": "Sonderix is a modular backend architecture designed around SaaS workflows. Before moving to distributed edge runtimes, I explored stateful monolithic engineering: hardened session authentication, subscription billing orchestration, and transactional intent durability.",
     "cards": {
       "auth": {
         "title": "SECURE_AUTH",
-        "items": ["JWT + Stateful", "Sessions", "Double-Submit CSRF", "TOTP 2FA"]
+        "items": ["JWT + Stateful Sessions", "Double-Submit CSRF", "TOTP 2FA"]
       },
       "stripe": {
         "title": "STRIPE_ENGINE",
@@ -44,63 +44,77 @@
   },
   "outbox": {
     "eyebrow": "03 // RESILIENCE_PROTOCOL",
-    "title": "THE ATOMIC OUTBOX",
-    "description": "Distributed systems fail at the network layer. Sonderix eliminates the 'Dual-Write' problem by linking Database transactions and Cache invalidation into a single atomic operation. If the DB commit succeeds, the Invalidation Event is guaranteed to fire.",
+    "title": "THE TRANSACTIONAL OUTBOX",
+    "description": "Distributed writes fail across network boundaries. Sonderix mitigates the 'Dual-Write' problem by committing database state and event records atomically inside one transaction, then relying on a separate relay worker with idempotent consumers for at-least-once Redis invalidation.",
     "bus1": "BUS_01: POSTGRES_TX",
     "bus2": "BUS_02: REDIS_INVALIDATION",
     "txInit": "TX_INIT",
-    "eventLogged": "EVENT_LOGGED",
-    "cachePurged": "CACHE_PURGED",
-    "liveTelemetry": "LIVE_TELEMETRY",
-    "outboxId": "ID: 0xOUTBOX_77",
-    "latency": "LATENCY: 12ms",
-    "syncLabel": "SYNC:",
-    "syncStatus": "VERIFIED"
+    "eventLogged": "INTENT_COMMITTED",
+    "cachePurged": "CACHE_INVALIDATED",
+    "liveTelemetry": "OUTBOX_SPECIFICATION",
+    "outboxId": "PATTERN: ATOMIC_INTENT_PERSISTENCE",
+    "latency": "DELIVERY: AT_LEAST_ONCE_RELAY",
+    "syncLabel": "CONSISTENCY:",
+    "syncStatus": "IDEMPOTENT_CONSUMERS"
   },
   "security": {
     "eyebrow": "04 // DEFENSE_IN_DEPTH",
     "title": "ADAPTIVE SECURITY & ROTATION",
-    "description": "Hybrid stateful authentication combines short-lived RS256 access tokens with rotating HttpOnly refresh cookies, 10-second concurrent grace windows, GeoIP anomaly checks, and two-stage account lockouts.",
+    "description": "Hybrid stateful authentication combines short-lived RS256 access tokens with rotating HttpOnly refresh cookies, 10-second concurrent grace windows, GeoIP anomaly checks, and rate-limited lockouts.",
     "rotationTitle": "REFRESH_TOKEN_ROTATION",
     "rotationBadge": "GRACE_WINDOW: 10S",
     "step1Label": "01 // HASH_CHECK",
     "step1Val": "HMAC-SHA256 + PEPPER",
     "step2Label": "02 // CONCURRENCY_GRACE",
     "step2Val": "previousTokenGraceUntil (10s)",
+    "activeGrace": "[ ACTIVE // 10.00S ]",
     "step3Label": "03 // REPLAY_REVOKE",
-    "step3Val": "INVALIDATE_SESSION_FAMILY",
+    "step3Meta": "FAMILY_REVOCATION: CASCADE_INVALIDATION",
+    "step3Status": "REVOKED",
+    "atomicFooter": "MITIGATION: CONCURRENT REFRESH GRACE WINDOW",
     "adaptiveTitle": "GEOIP_&_LOCK_ESCALATION",
     "adaptiveBadge": "GEOIP_LITE // 5_SESSIONS",
     "geoLabel": "COUNTRY_MISMATCH",
     "geoVal": "TRIGGERS ADAPTIVE_OTP",
     "lock1Label": "STAGE_1 (5 FAILS)",
     "lock1Val": "TEMP_LOCKED (10 MIN)",
+    "lock1Meta": "IP_RATE_LIMITED",
     "lock2Label": "STAGE_2 (ESCALATION)",
     "lock2Val": "LOCKED + FORCED passwordReset JWT",
+    "lock2Meta": "CRITICAL_REVOKE",
+    "burstProtection": "BURST_PROTECTION: SLIDING_WINDOW_REDIS_LUA",
+    "defenseFooter": "DEFENSE_IN_DEPTH: SLIDING WINDOW RATE LIMITER",
     "jwksLabel": "JWKS_ENDPOINT: /auth/.well-known/jwks.json",
     "jwksMeta": "ALG: RS256 // USE: sig // KEY_FORMAT: JWK"
   },
   "resilience": {
     "eyebrow": "05 // FAULT_TOLERANCE",
     "title": "STAMPEDE DEFENSE & BREAKER",
-    "description": "Cache misses under high concurrency collapse into a single database read via in-flight request coalescing, while a 3-state Redis circuit breaker guarantees clean degradation to PostgreSQL if the cache layer fails.",
+    "description": "Concurrent cache misses coalesce into a single database read via in-flight promise deduplication, while a 3-state Redis circuit breaker falls back directly to PostgreSQL if the cache layer degrades.",
     "sfTitle": "SINGLEFLIGHT_COALESCING",
     "sfBadge": "CacheService.getOrSet()",
-    "sfIngress": "100 CONCURRENT MISSES",
+    "sfIngressLabel": "CONCURRENT_INGRESS",
+    "sfIngress": "N CONCURRENT MISSES",
+    "sfMutexLabel": "COALESCING_MUTEX_MAP",
     "sfMap": "inflightRequests Map<key, Promise>",
+    "sfSubNote": "CALLERS SUBSCRIBE TO SHARED IN-FLIGHT PROMISE",
+    "sfReadLabel": "DISPATCHED_READ",
     "sfDb": "1 POSTGRES_QUERY -> SHARED_RESOLVE",
+    "sfSavings": "PATTERN: IN-FLIGHT CACHE STAMPEDE COALESCING",
     "cbTitle": "REDIS_CIRCUIT_BREAKER",
     "cbBadge": "THRESHOLD: 5_FAILS // 10S",
+    "cbState": "STATE",
     "cbClosed": "CLOSED (NORMAL)",
     "cbOpen": "OPEN (FAST-FAIL -> DB)",
     "cbHalf": "HALF_OPEN (PROBE)",
+    "cbFallback": "FALLBACK_STRATEGY: GRACEFUL DEGRADATION TO POSTGRES",
     "hygieneWarm": "STARTUP_WARM: warmSessionCache() [1000-ROW CURSOR]",
     "hygienePurge": "SAFE_PURGE: smartPurge() [SCAN 500 + UNLINK]"
   },
   "architecture": {
     "eyebrow": "06 // ENGINEERING_RIGOR",
     "title": "HEXAGONAL BOUNDARIES & QA",
-    "description": "Strict domain isolation powered by tsyringe IoC, OpenTelemetry trace correlation injected into redacted Pino logs, and a 3-tier Vitest verification pyramid enforced before every commit.",
+    "description": "Strict domain isolation powered by tsyringe IoC, OpenTelemetry trace correlation injected into redacted Pino logs, and a 3-tier Vitest verification structure.",
     "hexTitle": "HEXAGONAL_LAYERS",
     "hexBadge": "TSYRINGE_IOC",
     "hexLayers": [
@@ -114,12 +128,13 @@
     "obsRedact": "12 REDACT_PATHS -> [REDACTED]",
     "obsMetrics": "POOL: db_pool_connections_active + bullmq_queue",
     "qaTitle": "VERIFICATION_PYRAMID",
-    "qaBadge": "COVERAGE: 85%_GATE",
+    "qaBadge": "TARGET_GATE: 85%",
     "qaSuites": [
       "UNIT: crypto, jwt, circuit-breaker, cache",
       "INTEGRATION: cache-outbox, rate-limit-loop, audit",
       "E2E: validateResponse() SCHEMA_MAP assertions"
-    ]
+    ],
+    "qaFooter": "GATED_VIA: VITEST + BIOME CI CHECKS"
   },
   "idempotency": {
     "header": {
@@ -132,15 +147,21 @@
       "headerLabel": "IDEMPOTENCY-KEY: UUID_V4_HEADER",
       "firstReq": "REQ_01: 201 CREATED (PERSISTED)",
       "retryReq": "REQ_02 (RETRY): 200 OK (X-CACHE: HIT)",
-      "guarantee": "ZERO_DOUBLE_CHARGE_GUARANTEE"
+      "retryBadge": "CACHE_HIT",
+      "guarantee": "IDEMPOTENT_RETRY_PROTECTION"
     },
     "ratelimit": {
       "tag": "SLIDING_WINDOW_LOG // TOKEN_BUCKET",
       "title": "4-TIER_RATE_LIMITING_MATRIX",
+      "tier1Label": "TIER_01 (GLOBAL)",
       "tier1": "GLOBAL_TIER: 1000 REQ / 15M",
+      "tier2Label": "TIER_02 (IDENTITY)",
       "tier2": "IDENTITY_TIER: 100 REQ / 15M",
+      "tier3Label": "TIER_03 (AUTH)",
       "tier3": "AUTH_TIER: 10 REQ / 15M",
-      "tier4": "SENSITIVE_ACTION_TIER: 5 REQ / 15M"
+      "tier4Label": "TIER_04 (SENSITIVE)",
+      "tier4": "SENSITIVE_ACTION_TIER: 5 REQ / 15M",
+      "headersFooter": "HEADERS: RateLimit-Limit // RateLimit-Remaining // Retry-After"
     },
     "webhook": {
       "label": "STRIPE_WEBHOOK_HMAC_VALIDATION",

@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "Sonderix-Core-Fallstudie | Enterprise-Monolith-Architektur",
-    "description": "Produktionsreife modulare Backend-Architektur mit Node.js, Express, Prisma und Transactional-Outbox-Muster."
+    "title": "Sonderix-Core-Fallstudie | Modulare Monolith-Architektur",
+    "description": "Modulare Backend-Architektur mit Node.js, Express, Prisma und Transactional-Outbox-Muster."
   },
   "hero": {
     "ref": "REF: 1440_960_SONDERIX_V1",
@@ -13,7 +13,7 @@
     "data": "DATEN: POSTGRES_V16",
     "systemIntegrity": "SYSTEM_INTEGRITÄT",
     "testRunner": "TEST_RUNNER: VITEST",
-    "coverage": "ABDECKUNG: 85%_ZIEL",
+    "coverage": "ZIELGRENZE: 85%_ABDECKUNG",
     "ciCd": "CI_CD: GITHUB_ACTIONS",
     "logs": "LOGS: PINO_STRUKTURIERT"
   },
@@ -44,63 +44,77 @@
   },
   "outbox": {
     "eyebrow": "03 // RESILIENZ_PROTOKOLL",
-    "title": "DIE ATOMARE OUTBOX",
-    "description": "Verteilte Systeme scheitern auf Netzwerkebene. Sonderix eliminiert das 'Dual-Write'-Problem, indem Datenbanktransaktionen und Ereignisaufzeichnung innerhalb einer einzigen Transaktion gekoppelt und anschließend asynchron per Relay verarbeitet werden.",
+    "title": "DIE TRANSAKTIONALE OUTBOX",
+    "description": "Verteilte Schreibzugriffe scheitern an Netzwerkgrenzen. Sonderix vermeidet das 'Dual-Write'-Problem durch atomares Speichern von Zustand und Ereignisabsicht in einer Transaktion, gefolgt von einem separaten Relay-Worker mit idempotenten Konsumenten.",
     "bus1": "BUS_01: POSTGRES_TX",
     "bus2": "BUS_02: REDIS_INVALIDIERUNG",
     "txInit": "TX_INIT",
-    "eventLogged": "EREIGNIS_ERFASST",
-    "cachePurged": "CACHE_GELEERT",
-    "liveTelemetry": "LIVE_TELEMETRIE",
-    "outboxId": "ID: 0xOUTBOX_77",
-    "latency": "LATENZ: 12ms",
-    "syncLabel": "SYNC:",
-    "syncStatus": "VERIFIZIERT"
+    "eventLogged": "ABSICHT_GESPEICHERT",
+    "cachePurged": "CACHE_INVALIDIERT",
+    "liveTelemetry": "OUTBOX_SPEZIFIKATION",
+    "outboxId": "MUSTER: ATOMARE_ABSICHTS_PERSISTENZ",
+    "latency": "ZUSTELLUNG: AT_LEAST_ONCE_RELAY",
+    "syncLabel": "KONSISTENZ:",
+    "syncStatus": "IDEMPOTENTE_KONSUMENTEN"
   },
   "security": {
     "eyebrow": "04 // TIEFENVERTEIDIGUNG",
     "title": "ADAPTIVE SICHERHEIT & ROTATION",
-    "description": "Hybride zustandsbehaftete Authentifizierung kombiniert kurzlebige RS256-Zugriffstoken mit rotierenden HttpOnly-Cookies, 10s-Kulanzfenstern, GeoIP-Anomalieerkennung und zweistufiger Kontosperrung.",
+    "description": "Hybride zustandsbehaftete Authentifizierung kombiniert kurzlebige RS256-Zugriffstoken mit rotierenden HttpOnly-Cookies, 10s-Kulanzfenstern, GeoIP-Anomalieerkennung und ratenbegrenzten Sperren.",
     "rotationTitle": "REFRESH_TOKEN_ROTATION",
     "rotationBadge": "KULANZFENSTER: 10S",
     "step1Label": "01 // HASH_PRÜFUNG",
     "step1Val": "HMAC-SHA256 + PEPPER",
     "step2Label": "02 // NEBENLÄUFIGKEIT",
     "step2Val": "previousTokenGraceUntil (10s)",
+    "activeGrace": "[ AKTIV // 10,00S ]",
     "step3Label": "03 // REPLAY_SPERRE",
-    "step3Val": "SITZUNGSFAMILIE_UNGÜLTIG",
+    "step3Meta": "SITZUNGSFAMILIE: KASKADIERENDE_UNGÜLTIGKEIT",
+    "step3Status": "WIDERRUFEN",
+    "atomicFooter": "SCHUTZ: PARALLELES REFRESH-KULANZFENSTER",
     "adaptiveTitle": "GEOIP_&_SPERRESKALATION",
     "adaptiveBadge": "GEOIP_LITE // 5_SITZUNGEN",
     "geoLabel": "LANDESWECHSEL",
     "geoVal": "LÖST ADAPTIVE_OTP AUS",
     "lock1Label": "STUFE_1 (5 FEHLER)",
     "lock1Val": "TEMP_LOCKED (10 MIN)",
+    "lock1Meta": "IP_RATENBEGRENZT",
     "lock2Label": "STUFE_2 (ESKALATION)",
     "lock2Val": "GESPERRT + ERZWUNGENES passwordReset JWT",
+    "lock2Meta": "KRITISCHER_WIDERRUF",
+    "burstProtection": "BURST_SCHUTZ: GLEITFENSTER_REDIS_LUA",
+    "defenseFooter": "TIEFENVERTEIDIGUNG: VERTEILTER RATE-LIMITER",
     "jwksLabel": "JWKS_ENDPUNKT: /auth/.well-known/jwks.json",
     "jwksMeta": "ALG: RS256 // NUTZUNG: sig // FORMAT: JWK"
   },
   "resilience": {
     "eyebrow": "05 // FEHLERTOLERANZ",
     "title": "STAMPEDE-SCHUTZ & BREAKER",
-    "description": "Cache-Misses unter hoher Last werden durch In-Flight-Koaleszenz auf eine einzige Datenbankabfrage gebündelt, während ein 3-Zustands-Circuit-Breaker bei Redis-Ausfall sauber auf PostgreSQL zurückfällt.",
+    "description": "Gleichzeitige Cache-Misses werden per In-Flight-Koaleszenz auf eine einzige Datenbankabfrage gebündelt, während ein 3-Zustands-Circuit-Breaker bei Redis-Ausfall sauber auf PostgreSQL zurückfällt.",
     "sfTitle": "SINGLEFLIGHT_KOALESZENZ",
     "sfBadge": "CacheService.getOrSet()",
-    "sfIngress": "100 PARALLELE MISSES",
+    "sfIngressLabel": "PARALLELER_EINGANG",
+    "sfIngress": "N PARALLELE MISSES",
+    "sfMutexLabel": "KOALESZENZ_MUTEX_MAP",
     "sfMap": "inflightRequests Map<key, Promise>",
+    "sfSubNote": "AUFRUFER TEILEN EIN GEMEINSAMES IN-FLIGHT-PROMISE",
+    "sfReadLabel": "ABGESETZTE_ABFRAGE",
     "sfDb": "1 POSTGRES_ABFRAGE -> GETEILTES_ERGEBNIS",
+    "sfSavings": "MUSTER: IN-FLIGHT CACHE-STAMPEDE-KOALESZENZ",
     "cbTitle": "REDIS_CIRCUIT_BREAKER",
     "cbBadge": "SCHWELLE: 5_FEHLER // 10S",
+    "cbState": "ZUSTAND",
     "cbClosed": "GESCHLOSSEN (NORMAL)",
     "cbOpen": "OFFEN (SCHNELL-FEHLER -> DB)",
     "cbHalf": "HALB_OFFEN (SONDE)",
+    "cbFallback": "FALLBACK_STRATEGIE: SAUBERER RÜCKFALL AUF POSTGRES",
     "hygieneWarm": "START_AUFWÄRMUNG: warmSessionCache() [CURSOR: 1000 ZEILEN]",
     "hygienePurge": "SICHERE_BEREINIGUNG: smartPurge() [SCAN 500 + UNLINK]"
   },
   "architecture": {
     "eyebrow": "06 // ENGINEERING_STÄRKE",
     "title": "HEXAGONALE GRENZEN & QA",
-    "description": "Strikte Domänenisolierung durch tsyringe IoC, OpenTelemetry-Trace-Korrelation in redigierten Pino-Logs und eine dreistufige Vitest-Verifizierungspyramide vor jedem Commit.",
+    "description": "Strikte Domänenisolierung durch tsyringe IoC, OpenTelemetry-Trace-Korrelation in redigierten Pino-Logs und eine dreistufige Vitest-Verifizierungsstruktur.",
     "hexTitle": "HEXAGONALE_SCHICHTEN",
     "hexBadge": "TSYRINGE_IOC",
     "hexLayers": [
@@ -114,12 +128,13 @@
     "obsRedact": "12 REDACT_PFADE -> [REDACTED]",
     "obsMetrics": "POOL: db_pool_connections_active + bullmq_queue",
     "qaTitle": "TEST_PYRAMIDE",
-    "qaBadge": "ABDECKUNG: 85%_ZIEL",
+    "qaBadge": "ZIELGRENZE: 85%",
     "qaSuites": [
       "UNIT: crypto, jwt, circuit-breaker, cache",
       "INTEGRATION: cache-outbox, rate-limit-loop, audit",
       "E2E: validateResponse() SCHEMA_MAP Prüfungen"
-    ]
+    ],
+    "qaFooter": "ABGESICHERT: VITEST + BIOME CI PRÜFUNGEN"
   },
   "idempotency": {
     "header": {
@@ -132,15 +147,21 @@
       "headerLabel": "IDEMPOTENCY-KEY: UUID_V4_HEADER",
       "firstReq": "REQ_01: 201 ERSTELLT (PERSISTIERT)",
       "retryReq": "REQ_02 (ERNEUT): 200 OK (X-CACHE: TREFFER)",
-      "guarantee": "GARANTIE_GEGEN_DOPPELABRECHNUNG"
+      "retryBadge": "CACHE_TREFFER",
+      "guarantee": "IDEMPOTENTER_WIEDERHOLUNGSSCHUTZ"
     },
     "ratelimit": {
       "tag": "GLEITFENSTER_PROTOKOLL // TOKEN_BUCKET",
       "title": "4-STUFIGE_RATE_LIMITING_MATRIX",
+      "tier1Label": "STUFE_01 (GLOBAL)",
       "tier1": "GLOBALE_STUFE: 1000 ANFRAGEN / 15M",
+      "tier2Label": "STUFE_02 (IDENTITÄT)",
       "tier2": "IDENTITÄTS_STUFE: 100 ANFRAGEN / 15M",
+      "tier3Label": "STUFE_03 (AUTH)",
       "tier3": "AUTH_STUFE: 10 ANFRAGEN / 15M",
-      "tier4": "SENSIBLE_STUFE: 5 ANFRAGEN / 15M"
+      "tier4Label": "STUFE_04 (SENSIBEL)",
+      "tier4": "SENSIBLE_STUFE: 5 ANFRAGEN / 15M",
+      "headersFooter": "HEADER: RateLimit-Limit // RateLimit-Remaining // Retry-After"
     },
     "webhook": {
       "label": "STRIPE_WEBHOOK_HMAC_VALIDIERUNG",

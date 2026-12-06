@@ -13,126 +13,126 @@
     "stackAlignment": "STACK_ALIGNMENT",
     "runtime": "FRAMEWORK: NEXT_16_REACT_19",
     "styling": "STYLING: TAILWIND_V4_DTCG",
-    "edge": "EDGE: HONO_CLOUDFLARE",
+    "edge": "EDGE: HONO_WORKERS",
     "db": "PERSISTENCE: NEON_POSTGRES"
   },
   "thesis": {
     "eyebrow": "THE ARCHITECTURAL THESIS",
     "headline": "The Substrate as Proof",
     "intro": {
-      "p1": "A systems engineer's portfolio should not be a static brochure or a third-party template: <bold>it must be an operational system.</bold>",
-      "p2": "Most developer websites rely on drag-and-drop website builders or bloated client-side templates that hide performance bottlenecks behind spinners and layout shifts. They demonstrate an ability to format text, not an ability to engineer software.",
-      "p3": "James.systems was built from the ground up as a testbed for modern edge architecture, proving that sub-15ms TTFB, 0.00 CLS, and strict cryptographic security can exist simultaneously in a high-fidelity interface."
+      "p1": "A systems engineer's portfolio should be an inspectable software system: <bold>cleanly structured, verifiable in source, and free of inflated metrics.</bold>",
+      "p2": "Rather than reaching for an off-the-shelf static template, I engineered James.systems as a monorepo workspace unifying shared Zod contracts, Drizzle PostgreSQL schemas, and strict edge boundaries.",
+      "p3": "The codebase isolates client interactivity, enforces strict type soundness without any casts, and verifies every commit through a 7-layer local and CI pipeline."
     },
     "migration": {
       "template": {
-        "tag": "[ ARCHITECTURE: GENERIC PORTFOLIO TEMPLATE ]",
-        "stack": "Framer // Webflow // Client-Side Hydration Bloat"
+        "tag": "[ APPROACH: STATIC TEMPLATE ]",
+        "stack": "Ad-hoc Scripts // Unchecked Inputs"
       },
       "substrate": {
-        "tag": "[ ARCHITECTURE: EDGE-NATIVE SUBSTRATE ]",
-        "stack": "Next.js 16 RSC // Tailwind v4 // Hono Edge // Neon"
+        "tag": "[ APPROACH: MONOREPO ARCHITECTURE ]",
+        "stack": "Next.js 16 // Tailwind v4 // Hono Workers // Neon"
       }
     },
     "comparisons": {
       "rsc": {
-        "text": "Client-rendered web apps ship megabytes of runtime JavaScript just to paint static text. James.systems enforces Server Components by default with Meta's React Compiler, pushing interactivity strictly to isolated leaf nodes while streaming zero-JS HTML directly from edge nodes.",
-        "badge1": "Client Hydration: Heavy & Fragile",
-        "badge2": "RSC Edge Streaming: Instant & Pure"
+        "text": "Interactive client widgets are scoped to explicit client components while layouts, metadata, and structured schemas execute cleanly on the server.",
+        "badge1": "Client Boundaries: Scoped",
+        "badge2": "Server Rendering: Default App Router"
       },
       "tokens": {
-        "text": "Ad-hoc hex codes and runtime CSS-in-JS libraries introduce styling entropy and layout jank. The Substrate compiles W3C DTCG design tokens directly into Tailwind v4's native @theme CSS engine, producing static, sub-pixel accurate styling with zero runtime overhead.",
-        "legacyTag": "[ LEGACY: RUNTIME CSS-IN-JS ]",
-        "modernTag": "[ MODERN: W3C DTCG + TAILWIND V4 ]",
-        "status": "ZERO_RUNTIME_OVERHEAD_VERIFIED"
+        "text": "Ad-hoc hex codes introduce contrast drift. This design system centralizes Tailwind v4 @theme CSS tokens calibrated to meet WCAG 2.2 Level AA contrast targets against pure black surfaces.",
+        "legacyTag": "[ UNCHECKED: AD-HOC HEXES ]",
+        "modernTag": "[ CALIBRATED: TAILWIND V4 @THEME ]",
+        "status": "ZERO_RUNTIME_CSS_OVERHEAD"
       }
     },
     "manifesto": {
-      "quote": "If an engineer cannot optimize their own personal platform, they cannot be trusted with enterprise systems.",
-      "p1": "Every line of this codebase is deliberate. The 4px spatial cadence, the AMOLED black contrast balance, the 7-layer verification gate, and the PASETO v4 cryptographic authentication are not gimmicks—they are the direct physical demonstration of my engineering standards.",
-      "p2": "This site does not claim competence through adjectives. It proves it through architecture, latency, and source code."
+      "quote": "Good architecture is proven in the source code, the type boundaries, and the honesty of its constraints.",
+      "p1": "Every layer of this repository—from shared contracts in @acme/contracts to fail-closed session verification and automated secretlint gates—is directly inspectable in public source control.",
+      "p2": "No hidden endpoints, no backdoor defaults, and transparent documentation of every trade-off."
     }
   },
   "designSystem": {
     "header": {
       "title": "DESIGN_SYSTEM_ENGINE",
-      "subtitle": "[ W3C_DTCG_SPEC // 4PX_GRID_CADENCE // ZERO_RUNTIME_CSS ]"
+      "subtitle": "[ TAILWIND_V4_@THEME // 4PX_GRID // WCAG_2.2_AA ]"
     },
     "cards": {
       "grid": {
         "tag": "CADENCE_01 // SPATIAL_GEOMETRY",
         "title": "4PX BASELINE ARITHMETIC",
-        "desc": "All margins, padding, and layout bounds adhere strictly to a 4px baseline grid. Eliminates arbitrary pixel drift and guarantees harmonic vertical rhythm across all viewports.",
-        "metric": "TOLERANCE: 0.00PX"
+        "desc": "Margins, padding, and layout bounds follow a consistent 4px grid scale, ensuring clean responsive proportions across mobile and desktop viewports.",
+        "metric": "SCALE: 4PX_GRID"
       },
       "color": {
-        "tag": "PALETTE_02 // AMOLED_BLACK",
+        "tag": "PALETTE_02 // CONTRAST_TUNED",
         "title": "60-30-10 CONTRAST BALANCE",
-        "desc": "Pure #000000 canvas with elevated #0F0F12 surfaces and 1px #27272A boundaries. Eliminates washed-out gray backdrops and prevents OLED smearing while maintaining WCAG 2.2 AAA contrast.",
-        "metric": "CANVAS: #000000 (AMOLED)"
+        "desc": "Pure #000000 canvas paired with calibrated #a1a1aa muted text (7.4:1), #71717a dim labels (4.54:1), and #4d73ff signal accents (5.82:1).",
+        "metric": "CONTRAST: >= 4.5:1 (WCAG_AA)"
       },
       "typography": {
         "tag": "SCALE_03 // FLUID_CALCULUS",
-        "title": "ZERO-CLS TYPOGRAPHY",
-        "desc": "Continuous viewport clamp scaling with Capsize fallback font metrics. Eliminates layout shifting completely (CLS = 0.00) between web font load and initial paint.",
-        "metric": "CLS: 0.000 // 100/100"
+        "title": "FLUID CLAMP TYPOGRAPHY",
+        "desc": "Continuous viewport clamp scaling paired with local variable fonts loaded via next/font/local.",
+        "metric": "FONTS: CLASH / GEIST / MONO"
       },
       "states": {
-        "tag": "PROTOCOL_04 // INTERACTIVE_DEPTH",
-        "title": "12-STATE COMPONENT MATRIX",
-        "desc": "Every interactive primitive defines all 12 operational states from Default to Loading, Skeleton, and Offline, with strict vestibular prefers-reduced-motion overrides.",
-        "metric": "A11Y: WCAG_2.2_AA_PASSED"
+        "tag": "PROTOCOL_04 // MOTION_SAFETY",
+        "title": "ACCESSIBLE INTERACTION",
+        "desc": "Interactive controls define explicit hover, focus-visible, disabled, and loading states while respecting prefers-reduced-motion user settings.",
+        "metric": "A11Y: KEYBOARD_&_MOTION_SAFE"
       }
     },
     "terminal": {
-      "title": "W3C_DTCG_TOKEN_COMPILER",
-      "badge": "TOKENS.JSON -> GLOBALS.CSS"
+      "title": "TAILWIND_V4_THEME_TOKENS",
+      "badge": "GLOBALS.CSS (@THEME)"
     }
   },
   "topology": {
     "header": {
       "title": "SYSTEM_TOPOLOGY",
-      "subtitle": "[ ARCHITECTURE: MONOREPO_DECOUPLING // TURBO_2.11 ]"
+      "subtitle": "[ ARCHITECTURE: MONOREPO_WORKSPACES // TURBO_2.11 ]"
     },
     "ingress": {
       "tag": "EDGE_GATEWAY // INGRESS",
       "title": "CLOUDFLARE GLOBAL ANYCAST",
-      "desc": "Single front door routing traffic to Cloudflare Pages (web app) and Cloudflare Workers (API router) with per-request Level 3 CSP nonces and TLS 1.3."
+      "desc": "Routes traffic to Cloudflare Workers running Next.js via OpenNext (web app) and Hono v4 (edge API) with cryptographic CSP nonces and TLS 1.3."
     },
     "webApp": {
-      "tag": "APPS/WEB // PRESENTATION",
-      "title": "NEXT.JS 16 APP ROUTER (RSC)",
-      "desc": "React Server Components with Meta's React Compiler, dynamic i18n routing, Lenis smooth scrolling, and LazyMotion. Zero direct database queries."
+      "tag": "APPS/WEB // APPLICATION_SHELL",
+      "title": "NEXT.JS 16 APP ROUTER (OPENNEXT)",
+      "desc": "Serves SSR/RSC pages, localized dictionaries, and HMAC-protected server route handlers (/api/admin/*) for private operator lead inspection."
     },
     "edgeApi": {
-      "tag": "APPS/API // EXECUTION",
+      "tag": "APPS/API // PUBLIC_INGRESS",
       "title": "HONO V4 WORKERS ROUTER",
-      "desc": "Lightweight V8 isolate edge router executing PASETO v4 signature verification, Upstash Redis rate limiting, and Telegram notification dispatch."
+      "desc": "Handles public contact ingestion (/v1/contact), /24 subnet IP truncation + pepper hashing, Upstash Redis rate limiting, and Telegram alerts."
     },
     "contracts": {
       "tag": "PACKAGES/CONTRACTS // PURITY",
       "title": "BOUNDARY SCHEMAS & DTOS",
-      "desc": "Framework-agnostic Zod schemas enforcing input validation across client forms and server routes. Serialized via RFC 9457 Problem Details."
+      "desc": "Framework-agnostic Zod schemas enforcing input validation across client forms and server routes with Vitest contract test coverage."
     },
     "db": {
       "tag": "PACKAGES/DB // PERSISTENCE",
       "title": "DRIZZLE ORM & NEON POSTGRES",
-      "desc": "Relational schema definitions, migration journals, and serverless HTTP connection pooling. Zero native query engine overhead."
+      "desc": "Relational schema definitions, SQL migrations, and serverless HTTP pooling without native C++ engine overhead."
     },
     "utils": {
       "tag": "PACKAGES/UTILS // OBSERVABILITY",
       "title": "CROSS-CUTTING CONCERNS",
-      "desc": "Centralized environment parsing, Pino structured JSON logging, and standard error handling shared across all monorepo workspaces."
+      "desc": "Centralized environment parsing, Pino structured logging, and RFC 9457 Problem Details error serialization."
     },
-    "gateTag": "[ ARCHITECTURAL_GATE: DEPENDENCY_CRUISER_LOCKED ]"
+    "gateTag": "[ ARCHITECTURAL_GATE: MONOREPO_ISOLATION ]"
   },
   "qualityGate": {
     "header": {
       "title": "AUTOMATED_QUALITY_GATES",
-      "subtitle": "[ CONTINUOUS_INTEGRATION // 7_LAYER_DEFENSE ]"
+      "subtitle": "[ CONTINUOUS_INTEGRATION // 7_LAYER_VERIFICATION ]"
     },
     "badge": "ZERO_WARNING_POLICY",
-    "timeMetric": "EXECUTION: < 10MS",
+    "timeMetric": "LOCAL_GATE: PNPM_VERIFY",
     "layers": [
       {
         "id": "01",
@@ -144,7 +144,7 @@
         "id": "02",
         "name": "UNIT & CONTRACT TESTS",
         "engine": "VITEST 3.X",
-        "desc": "Boundary validation tests, DTO contracts, and RFC 9457 serialization assertions in under 500ms."
+        "desc": "Boundary validation tests, fail-closed PASETO checks, rate-limiter tests, and DTO verification."
       },
       {
         "id": "03",
@@ -155,8 +155,8 @@
       {
         "id": "04",
         "name": "CYCLE & LINT RULES",
-        "engine": "OXLINT 1.93",
-        "desc": "Static analysis detecting circular dependencies, unnecessary error stacks, and console leaks in 9ms."
+        "engine": "OXLINT 1.96",
+        "desc": "Static analysis detecting circular dependencies and unnecessary error stacks."
       },
       {
         "id": "05",
@@ -167,8 +167,8 @@
       {
         "id": "06",
         "name": "DEAD CODE PRUNING",
-        "engine": "KNIP 6.45",
-        "desc": "Automated scan identifying zombie exports, orphaned files, and unused dev dependencies."
+        "engine": "KNIP 6.51",
+        "desc": "Automated scan identifying unused exports, orphaned files, and unreferenced dependencies."
       },
       {
         "id": "07",
@@ -180,26 +180,31 @@
   },
   "telemetry": {
     "header": {
-      "title": "LIVE_SUBSTRATE_TELEMETRY",
-      "subtitle": "[ OBSERVABILITY: CRUX_RUM // LIGHTHOUSE_100 ]"
+      "title": "SYSTEM_GUARDS_&_PRIVACY",
+      "subtitle": "[ AUTOMATED_GATES // SUBNET_ANONYMIZATION ]"
     },
-    "lighthouse": {
-      "title": "LIGHTHOUSE AUDIT SCORECARD",
-      "perf": "PERFORMANCE: 100/100",
-      "a11y": "ACCESSIBILITY: 100/100",
-      "best": "BEST PRACTICES: 100/100",
-      "seo": "SEO: 100/100"
-    },
-    "vitals": {
-      "title": "CORE WEB VITALS FIELD TELEMETRY",
-      "lcp": "LCP: 0.84S [TARGET: < 1.2S]",
-      "inp": "INP: 24MS [TARGET: < 100MS]",
-      "cls": "CLS: 0.000 [TARGET: 0.00]",
-      "ttfb": "TTFB: 14MS [EDGE INGRESS]"
-    },
+    "gateTitle": "QUALITY_GATE_VERIFICATION",
+    "gateBadge": "AUTOMATED_CI",
+    "gateItem1": "TYPESCRIPT 7 STRICT (NO ANY)",
+    "gateItem2": "BIOME 2 FORMAT & LINT",
+    "gateItem3": "OXLINT CYCLE DETECTION",
+    "gateItem4": "SECRETLINT CREDENTIAL SHIELD",
+    "gateStatus": "PASSING",
+    "gateFooter": "GATED_VIA: LEFTHOOK PRE-COMMIT + GITHUB ACTIONS CI",
+    "boundsTitle": "ARCHITECTURAL_BOUNDS",
+    "boundsBadge": "INVARIANTS",
+    "bound1Label": "WCAG 2.2 AA CONTRAST RATIO",
+    "bound1Val": ">= 4.5:1",
+    "bound2Label": "ISOLATE MEMORY CAP",
+    "bound2Val": "128 MB",
+    "bound3Label": "EDGE INGRESS PROTOCOL",
+    "bound3Val": "TLS 1.3",
+    "bound4Label": "DATA RETENTION WINDOW",
+    "bound4Val": "90 DAYS",
+    "boundsFooter": "DEPLOYED_ON: OPENNEXT // CLOUDFLARE WORKERS",
     "privacy": {
-      "title": "DATA PRIVACY & ANONYMIZATION",
-      "desc": "Salted SHA-256 IP hashing (AXIOM_SALT_2026) ensures zero plaintext storage of visitor IP addresses. RUM metrics collect strictly performance timings with zero PII."
+      "title": "DATA PRIVACY & SUBNET ANONYMIZATION",
+      "desc": "IP addresses are truncated to /24 subnets before hashing with a server-side secret pepper. Contact records are persisted in Neon PostgreSQL, forwarded to the operator via Telegram Bot webhook, and purged after 90 days."
     }
   }
 }

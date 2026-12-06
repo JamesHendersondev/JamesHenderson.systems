@@ -7,10 +7,19 @@ import { AnimatedBorder, SectionHeader, StatusBeacon } from '@/components/ui';
 export const SubstrateTelemetry = () => {
   const t = useTranslations('substrate.telemetry');
 
+  const gateItems = [t('gateItem1'), t('gateItem2'), t('gateItem3'), t('gateItem4')] as const;
+
+  const boundItems = [
+    { label: t('bound1Label'), val: t('bound1Val'), accent: 'text-status-success' },
+    { label: t('bound2Label'), val: t('bound2Val'), accent: 'text-status-success' },
+    { label: t('bound3Label'), val: t('bound3Val'), accent: 'text-status-success' },
+    { label: t('bound4Label'), val: t('bound4Val'), accent: 'text-primary-signal' },
+  ] as const;
+
   return (
     <section
       id="substrate-telemetry"
-      aria-label="Substrate Engineering Invariants & Verified Quality Standards"
+      aria-label="Substrate Engineering Invariants & Quality Standards"
       className="relative flex w-full flex-col gap-8 sm:gap-10 rounded-3xl border border-white/10 bg-black p-4 sm:p-10 lg:p-16"
     >
       <Stagger trigger="view" className="flex flex-col gap-8 sm:gap-10">
@@ -21,7 +30,6 @@ export const SubstrateTelemetry = () => {
         />
 
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-          {/* Engineering Verification Checklist */}
           <StaggerItem variant="rise">
             <AnimatedBorder
               duration={5}
@@ -31,40 +39,32 @@ export const SubstrateTelemetry = () => {
             >
               <div className="flex items-center justify-between border-b border-white/10 pb-3">
                 <span className="font-bold text-white uppercase tracking-wider">
-                  {'//'} QUALITY_GATE_VERIFICATION
+                  {'//'} {t('gateTitle')}
                 </span>
-                <span className="flex items-center gap-1.5 text-status-success font-bold text-[10px]">
+                <span className="flex items-center gap-1.5 text-status-success font-bold text-xs">
                   <StatusBeacon variant="success" size="sm" pulse />
-                  DETERMINISTIC_PASS
+                  {t('gateBadge')}
                 </span>
               </div>
 
               <div className="flex flex-col gap-3">
-                <div className="flex items-center justify-between rounded-xl border border-white/5 bg-white/2 p-3 text-xs">
-                  <span className="text-zinc-300">TYPESCRIPT 7 STRICT (NO ANY)</span>
-                  <span className="font-bold text-status-success">VERIFIED</span>
-                </div>
-                <div className="flex items-center justify-between rounded-xl border border-white/5 bg-white/2 p-3 text-xs">
-                  <span className="text-zinc-300">BIOME 2 FORMAT &amp; LINT</span>
-                  <span className="font-bold text-status-success">VERIFIED</span>
-                </div>
-                <div className="flex items-center justify-between rounded-xl border border-white/5 bg-white/2 p-3 text-xs">
-                  <span className="text-zinc-300">OXLINT CYCLE DETECTION</span>
-                  <span className="font-bold text-status-success">VERIFIED</span>
-                </div>
-                <div className="flex items-center justify-between rounded-xl border border-white/5 bg-white/2 p-3 text-xs">
-                  <span className="text-zinc-300">SECRETLINT CREDENTIAL SHIELD</span>
-                  <span className="font-bold text-status-success">VERIFIED</span>
-                </div>
+                {gateItems.map((item) => (
+                  <div
+                    key={item}
+                    className="flex items-center justify-between rounded-xl border border-white/5 bg-white/2 p-3 text-xs"
+                  >
+                    <span className="text-zinc-300">{item}</span>
+                    <span className="font-bold text-status-success">{t('gateStatus')}</span>
+                  </div>
+                ))}
               </div>
 
-              <span className="border-t border-white/5 pt-3 text-[10px] text-zinc-400">
-                GATED_VIA: LEFTHOOK PRE-COMMIT + GITHUB ACTIONS CI
+              <span className="border-t border-white/5 pt-3 text-xs text-zinc-400">
+                {t('gateFooter')}
               </span>
             </AnimatedBorder>
           </StaggerItem>
 
-          {/* Architectural Design Bounds */}
           <StaggerItem variant="rise">
             <AnimatedBorder
               duration={5}
@@ -74,40 +74,32 @@ export const SubstrateTelemetry = () => {
             >
               <div className="flex items-center justify-between border-b border-white/10 pb-3">
                 <span className="font-bold text-white uppercase tracking-wider">
-                  {'//'} ARCHITECTURAL_BOUNDS
+                  {'//'} {t('boundsTitle')}
                 </span>
-                <span className="rounded bg-primary-signal/15 px-2.5 py-1 text-[10px] font-bold text-primary-signal border border-primary-signal/30">
-                  INVARIANTS
+                <span className="rounded bg-primary-signal/15 px-2.5 py-1 text-xs font-bold text-primary-signal border border-primary-signal/30">
+                  {t('boundsBadge')}
                 </span>
               </div>
 
               <div className="flex flex-col gap-3">
-                <div className="flex items-center justify-between rounded-xl border border-white/5 bg-white/2 p-3 text-xs">
-                  <span className="text-zinc-300">WCAG 2.2 AA CONTRAST RATIO</span>
-                  <span className="font-bold text-status-success">&gt;= 4.5:1</span>
-                </div>
-                <div className="flex items-center justify-between rounded-xl border border-white/5 bg-white/2 p-3 text-xs">
-                  <span className="text-zinc-300">ISOLATE MEMORY CAP</span>
-                  <span className="font-bold text-status-success">128 MB</span>
-                </div>
-                <div className="flex items-center justify-between rounded-xl border border-white/5 bg-white/2 p-3 text-xs">
-                  <span className="text-zinc-300">EDGE INGRESS PROTOCOL</span>
-                  <span className="font-bold text-status-success">TLS 1.3</span>
-                </div>
-                <div className="flex items-center justify-between rounded-xl border border-white/5 bg-white/2 p-3 text-xs">
-                  <span className="text-zinc-300">DATA RETENTION WINDOW</span>
-                  <span className="font-bold text-primary-signal">90 DAYS</span>
-                </div>
+                {boundItems.map((bound) => (
+                  <div
+                    key={bound.label}
+                    className="flex items-center justify-between rounded-xl border border-white/5 bg-white/2 p-3 text-xs"
+                  >
+                    <span className="text-zinc-300">{bound.label}</span>
+                    <span className={`font-bold ${bound.accent}`}>{bound.val}</span>
+                  </div>
+                ))}
               </div>
 
-              <span className="border-t border-white/5 pt-3 text-[10px] text-zinc-400">
-                {'DEPLOYED_ON: OPENNEXT // CLOUDFLARE WORKERS'}
+              <span className="border-t border-white/5 pt-3 text-xs text-zinc-400">
+                {t('boundsFooter')}
               </span>
             </AnimatedBorder>
           </StaggerItem>
         </div>
 
-        {/* Data Privacy & Subnet Anonymization Notice */}
         <StaggerItem variant="fade">
           <div className="flex flex-col items-start justify-between gap-3 rounded-2xl border border-white/10 bg-black p-5 font-mono text-xs sm:flex-row sm:items-center sm:px-6">
             <div className="flex items-center gap-2.5 text-primary-signal">
@@ -115,8 +107,7 @@ export const SubstrateTelemetry = () => {
               <span className="font-semibold text-white uppercase">{t('privacy.title')}</span>
             </div>
             <p className="max-w-2xl font-sans text-xs text-zinc-300 sm:text-right">
-              IP addresses are truncated to /24 subnets before hashing with an environment pepper.
-              Contact records are stored in Neon PostgreSQL and purged automatically after 90 days.
+              {t('privacy.desc')}
             </p>
           </div>
         </StaggerItem>

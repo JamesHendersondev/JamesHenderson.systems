@@ -13,126 +13,126 @@
     "stackAlignment": "STACK_AUSRICHTUNG",
     "runtime": "FRAMEWORK: NEXT_16_REACT_19",
     "styling": "STYLING: TAILWIND_V4_DTCG",
-    "edge": "EDGE: HONO_CLOUDFLARE",
+    "edge": "EDGE: HONO_WORKERS",
     "db": "PERSISTENZ: NEON_POSTGRES"
   },
   "thesis": {
     "eyebrow": "DIE ARCHITEKTONISCHE THESE",
     "headline": "Das Substrat als Beweis",
     "intro": {
-      "p1": "Das Portfolio eines Systemingenieurs sollte keine statische Broschüre oder Fremdvorlage sein: <bold>es muss ein betriebsbereites System sein.</bold>",
-      "p2": "Die meisten Entwickler-Websites basieren auf Drag-and-Drop-Baukästen oder überladenen Client-Vorlagen, die Performance-Probleme hinter Ladeanimationen und Layout-Verschiebungen verbergen. Sie beweisen Formatierungsfähigkeit, keine Software-Engineering-Kompetenz.",
-      "p3": "James.systems wurde von Grund auf als Testfeld für moderne Edge-Architektur konzipiert und beweist, dass TTFB unter 15 ms, CLS 0,00 und strikte kryptografische Sicherheit gleichzeitig in einer Benutzeroberfläche existieren können."
+      "p1": "Ein Systems-Engineering-Portfolio sollte eine überprüfbare Software-Architektur sein: <bold>klar strukturiert, im Quellcode prüfbar und frei von künstlichen Metriken.</bold>",
+      "p2": "Anstatt auf fertige Baukasten-Vorlagen zu setzen, entstand James.systems als Monorepo-Workspace mit gemeinsamen Zod-Verträgen, Drizzle-PostgreSQL-Schemas und strikten Edge-Grenzen.",
+      "p3": "Die Codebasis trennt interaktive Client-Inseln sauber ab, erzwingt strikte Typsicherheit ohne any und prüft jeden Commit über eine 7-Schichten-Pipeline."
     },
     "migration": {
       "template": {
-        "tag": "[ ARCHITEKTUR: GENERISCHE PORTFOLIO-VORLAGE ]",
-        "stack": "Framer // Webflow // Client-Hydrierungs-Ballast"
+        "tag": "[ ANSATZ: STATISCHE VORLAGE ]",
+        "stack": "Ad-hoc-Skripte // Ungeprüfte Eingaben"
       },
       "substrate": {
-        "tag": "[ ARCHITEKTUR: EDGE-NATIVES SUBSTRAT ]",
-        "stack": "Next.js 16 RSC // Tailwind v4 // Hono Edge // Neon"
+        "tag": "[ ANSATZ: MONOREPO-ARCHITEKTUR ]",
+        "stack": "Next.js 16 // Tailwind v4 // Hono Workers // Neon"
       }
     },
     "comparisons": {
       "rsc": {
-        "text": "Client-gerenderte Apps liefern Megabyte an JavaScript aus, nur um Text darzustellen. James.systems erzwingt Server Components mit dem React Compiler: Interaktivität bleibt auf Blattknoten beschränkt, während HTML ohne JS-Ballast direkt von Edge-Knoten gestreamt wird.",
-        "badge1": "Client-Hydrierung: Schwer & Fragil",
-        "badge2": "RSC Edge Streaming: Sofort & Rein"
+        "text": "Interaktive Client-Komponenten bleiben gezielt auf ihre Blätter begrenzt, während Layouts, Metadaten und strukturierte Daten auf dem Server laufen.",
+        "badge1": "Client-Grenzen: Begrenzt",
+        "badge2": "Server-Rendering: Standard App Router"
       },
       "tokens": {
-        "text": "Ad-hoc-Farbcodes und CSS-in-JS-Bibliotheken führen zu Stil-Entropie und Ruckeln. Das Substrat kompiliert W3C DTCG-Designtokens direkt in die native @theme CSS-Engine von Tailwind v4 für statisches, subpixelgenaues Styling ohne Laufzeit-Overhead.",
-        "legacyTag": "[ VERALTET: LAUFZEIT CSS-IN-JS ]",
-        "modernTag": "[ MODERN: W3C DTCG + TAILWIND V4 ]",
-        "status": "NULL_LAUFZEIT_OVERHEAD_VERIFIZIERT"
+        "text": "Beliebige Farbwerte führen zu Kontrastproblemen. Dieses Design-System zentralisiert Tailwind-v4-@theme-Tokens auf Basis der WCAG-2.2-AA-Anforderungen.",
+        "legacyTag": "[ UNGEPRÜFT: AD-HOC FARBEN ]",
+        "modernTag": "[ KALIBRIERT: TAILWIND V4 @THEME ]",
+        "status": "NULL_LAUFZEIT_CSS_OVERHEAD"
       }
     },
     "manifesto": {
-      "quote": "Wenn ein Ingenieur seine eigene Plattform nicht optimieren kann, kann man ihm keine Unternehmenssysteme anvertrauen.",
-      "p1": "Jede Zeile dieser Codebasis ist wohlüberlegt. Das 4-Pixel-Raster, die AMOLED-Schwarz-Balance, das 7-Schichten-Qualitätsgate und die PASETO-v4-Authentifizierung sind keine Spielereien – sie sind der direkte Beweis meiner Engineering-Standards.",
-      "p2": "Diese Seite beansprucht Kompetenz nicht durch Adjektive. Sie beweist sie durch Architektur, Latenz und Quellcode."
+      "quote": "Gute Architektur beweist sich im Quellcode, in klaren Typgrenzen und im ehrlichen Umgang mit Systemschranken.",
+      "p1": "Jede Ebene dieses Repositorys – von Verträgen in @acme/contracts über fail-closed Session-Prüfungen bis hin zu Secretlint-Gates – ist öffentlich einsehbar.",
+      "p2": "Keine versteckten Backdoors und transparente Dokumentation jeder technischen Abwägung."
     }
   },
   "designSystem": {
     "header": {
       "title": "DESIGN_SYSTEM_ENGINE",
-      "subtitle": "[ W3C_DTCG_SPEZ // 4PX_RASTER_KADENZ // NULL_LAUFZEIT_CSS ]"
+      "subtitle": "[ TAILWIND_V4_@THEME // 4PX_RASTER // WCAG_2.2_AA ]"
     },
     "cards": {
       "grid": {
         "tag": "KADENZ_01 // RÄUMLICHE_GEOMETRIE",
         "title": "4PX BASISLINIEN-ARITHMETIK",
-        "desc": "Alle Abstände und Layout-Grenzen folgen strikt einem 4px-Raster. Eliminiert beliebige Pixel-Abweichungen und garantiert harmonischen vertikalen Rhythmus auf allen Bildschirmen.",
-        "metric": "TOLERANZ: 0.00PX"
+        "desc": "Abstände und Layout-Grenzen folgen einem konsistenten 4px-Raster für saubere Proportionen auf allen Bildschirmgrößen.",
+        "metric": "RASTER: 4PX_BASIS"
       },
       "color": {
-        "tag": "PALETTE_02 // AMOLED_SCHWARZ",
+        "tag": "PALETTE_02 // KONTRAST_GEPRÜFT",
         "title": "60-30-10 KONTRAST-BALANCE",
-        "desc": "Reiner #000000-Hintergrund mit erhöhten #0F0F12-Oberflächen und 1px-#27272A-Kanten. Verhindert verwaschene Grautöne und OLED-Verschmierungen bei vollem WCAG-2.2-AAA-Kontrast.",
-        "metric": "CANVAS: #000000 (AMOLED)"
+        "desc": "Schwarzer #000000-Hintergrund mit kalibriertem #a1a1aa-Text (7,4:1), #71717a-Labels (4,54:1) und #4d73ff-Akzenten (5,82:1).",
+        "metric": "KONTRAST: >= 4,5:1 (WCAG_AA)"
       },
       "typography": {
         "tag": "SKALIERUNG_03 // FLUID_KALKÜL",
-        "title": "NULL-CLS TYPOGRAFIE",
-        "desc": "Kontinuierliche Viewport-Clamp-Skalierung mit Capsize-Fallback-Metriken. Verhindert Layout-Verschiebungen (CLS = 0,00) zwischen Webfont-Laden und Erstdarstellung.",
-        "metric": "CLS: 0,000 // 100/100"
+        "title": "FLUIDE TYPOGRAFIE",
+        "desc": "Kontinuierliche Clamp-Skalierung gepaart mit lokalen Variable-Fonts über next/font/local.",
+        "metric": "SCHRIFTEN: CLASH / GEIST / MONO"
       },
       "states": {
-        "tag": "PROTOKOLL_04 // INTERAKTIVE_TIEFE",
-        "title": "12-ZUSTÄNDE KOMPONENTEN-MATRIX",
-        "desc": "Jede interaktive Komponente definiert alle 12 Betriebszustände von Default über Loading bis Offline, mit strikter Unterstützung für reduzierte Bewegung.",
-        "metric": "A11Y: WCAG_2.2_AA_BESTANDEN"
+        "tag": "PROTOKOLL_04 // BARRIEREFREIHEIT",
+        "title": "ZUGÄNGLICHE INTERAKTION",
+        "desc": "Interaktive Elemente definieren klare Focus-Visible-, Disabled- und Loading-Zustände und respektieren prefers-reduced-motion.",
+        "metric": "A11Y: TASTATUR_&_MOTION_SICHER"
       }
     },
     "terminal": {
-      "title": "W3C_DTCG_TOKEN_COMPILER",
-      "badge": "TOKENS.JSON -> GLOBALS.CSS"
+      "title": "TAILWIND_V4_THEME_TOKENS",
+      "badge": "GLOBALS.CSS (@THEME)"
     }
   },
   "topology": {
     "header": {
       "title": "SYSTEM_TOPOLOGIE",
-      "subtitle": "[ ARCHITEKTUR: MONOREPO_ENTKOPPLUNG // TURBO_2.11 ]"
+      "subtitle": "[ ARCHITEKTUR: MONOREPO_WORKSPACES // TURBO_2.11 ]"
     },
     "ingress": {
       "tag": "EDGE_GATEWAY // INGRESS",
       "title": "CLOUDFLARE GLOBAL ANYCAST",
-      "desc": "Zentraler Ingress leitet Anfragen an Cloudflare Pages (Webanwendung) und Cloudflare Workers (API-Router) mit CSP-Nonces der Stufe 3 und TLS 1.3 weiter."
+      "desc": "Leitet Anfragen an Cloudflare Workers mit Next.js via OpenNext (Web) und Hono v4 (API) mit kryptografischen CSP-Nonces und TLS 1.3."
     },
     "webApp": {
-      "tag": "APPS/WEB // PRÄSENTATION",
-      "title": "NEXT.JS 16 APP ROUTER (RSC)",
-      "desc": "React Server Components mit Meta React Compiler, dynamischem i18n-Routing, Lenis Smooth Scroll und LazyMotion. Keine direkten Datenbankzugriffe."
+      "tag": "APPS/WEB // ANWENDUNG",
+      "title": "NEXT.JS 16 APP ROUTER (OPENNEXT)",
+      "desc": "Liefert SSR/RSC-Seiten, Sprachpakete und HMAC-geschützte Server-Route-Handler (/api/admin/*) für das Operator-Panel."
     },
     "edgeApi": {
-      "tag": "APPS/API // AUSFÜHRUNG",
+      "tag": "APPS/API // ÖFFENTLICHER_INGRESS",
       "title": "HONO V4 WORKERS ROUTER",
-      "desc": "Schlanker V8-Isolat-Router zur Verifizierung von PASETO-v4-Signaturen, Upstash-Redis-Ratenbegrenzung und Telegram-Benachrichtigungen."
+      "desc": "Verarbeitet Kontaktanfragen (/v1/contact), /24-Subnetz-Anonymisierung, Upstash-Redis-Rate-Limiting und Telegram-Hinweise."
     },
     "contracts": {
       "tag": "PACKAGES/CONTRACTS // REINHEIT",
       "title": "GRENZSCHEMATA & DTOS",
-      "desc": "Framework-unabhängige Zod-Schemas zur Validierung von Eingaben auf Client und Server, serialisiert via RFC 9457 Problem Details."
+      "desc": "Framework-unabhängige Zod-Schemas zur Validierung zwischen Client und Server inklusive Vitest-Vertragstests."
     },
     "db": {
       "tag": "PACKAGES/DB // PERSISTENZ",
       "title": "DRIZZLE ORM & NEON POSTGRES",
-      "desc": "Relationale Schemadefinitionen, Migrationsjournale und Serverless-HTTP-Connection-Pooling ohne nativen Query-Engine-Overhead."
+      "desc": "Relationale Schemadefinitionen, SQL-Migrationen und Serverless-HTTP-Pooling ohne nativen C++-Engine-Overhead."
     },
     "utils": {
       "tag": "PACKAGES/UTILS // BEOBACHTBARKEIT",
       "title": "QUERSCHNITTSFUNKTIONEN",
-      "desc": "Zentralisierte Umgebungsvariablen-Validierung, strukturierte Pino-Logs und Fehlerbehandlung für alle Workspaces."
+      "desc": "Zentralisierte Umgebungsvariablen-Prüfung, Pino-Logging und RFC-9457-Fehlerserialisierung."
     },
-    "gateTag": "[ ARCHITEKTUR_GATE: DEPENDENCY_CRUISER_VERRIEGELT ]"
+    "gateTag": "[ ARCHITEKTUR_GATE: MONOREPO_ISOLATION ]"
   },
   "qualityGate": {
     "header": {
       "title": "AUTOMATISIERTE_QUALITÄTS_GATES",
-      "subtitle": "[ CONTINUOUS_INTEGRATION // 7_SCHICHTEN_ABWEHR ]"
+      "subtitle": "[ CONTINUOUS_INTEGRATION // 7_SCHICHTEN_PRÜFUNG ]"
     },
     "badge": "POLITIK: NULL WARNUNGEN",
-    "timeMetric": "AUSFÜHRUNG: < 10MS",
+    "timeMetric": "LOKALES_GATE: PNPM_VERIFY",
     "layers": [
       {
         "id": "01",
@@ -144,19 +144,19 @@
         "id": "02",
         "name": "UNIT- & VERTRAGSTESTS",
         "engine": "VITEST 3.X",
-        "desc": "Grenzprüfungen, DTO-Verträge und RFC 9457 Zusicherungen in unter 500ms."
+        "desc": "Grenzprüfungen, Fail-Closed-PASETO-Tests, Rate-Limiter-Tests und DTO-Verträge."
       },
       {
         "id": "03",
         "name": "AST-FORMATIERUNG",
         "engine": "BIOME 2.6",
-        "desc": "Rust-basierte Codestil-Durchsetzung, Import-Sortierung und striktes JSX-Barrierefreiheits-Linting."
+        "desc": "Rust-basierte Codestil-Durchsetzung, Import-Sortierung und striktes JSX-Linting."
       },
       {
         "id": "04",
         "name": "ZYKLUS- & LINT-REGELN",
-        "engine": "OXLINT 1.93",
-        "desc": "Statische Analyse zur Erkennung zirkulärer Abhängigkeiten und Konsolen-Leaks in 9ms."
+        "engine": "OXLINT 1.96",
+        "desc": "Statische Analyse zur Erkennung zirkulärer Abhängigkeiten und unnötiger Fehler-Stacks."
       },
       {
         "id": "05",
@@ -167,7 +167,7 @@
       {
         "id": "06",
         "name": "TOTER-CODE-BEREINIGUNG",
-        "engine": "KNIP 6.45",
+        "engine": "KNIP 6.51",
         "desc": "Automatisierter Scan zur Erkennung ungenutzter Exporte, verwaister Dateien und toter Abhängigkeiten."
       },
       {
@@ -180,26 +180,31 @@
   },
   "telemetry": {
     "header": {
-      "title": "LIVE_SUBSTRAT_TELEMETRIE",
-      "subtitle": "[ BEOBACHTBARKEIT: CRUX_RUM // LIGHTHOUSE_100 ]"
+      "title": "SYSTEM_SCHUTZ_&_DATENSCHUTZ",
+      "subtitle": "[ AUTOMATISIERTE_GATES // SUBNETZ_ANONYMISIERUNG ]"
     },
-    "lighthouse": {
-      "title": "LIGHTHOUSE-AUDIT-ERGEBNISSE",
-      "perf": "PERFORMANCE: 100/100",
-      "a11y": "BARRIEREFREIHEIT: 100/100",
-      "best": "BEST PRACTICES: 100/100",
-      "seo": "SEO: 100/100"
-    },
-    "vitals": {
-      "title": "CORE WEB VITALS FELD-TELEMETRIE",
-      "lcp": "LCP: 0.84S [ZIEL: < 1.2S]",
-      "inp": "INP: 24MS [ZIEL: < 100MS]",
-      "cls": "CLS: 0.000 [ZIEL: 0.00]",
-      "ttfb": "TTFB: 14MS [EDGE INGRESS]"
-    },
+    "gateTitle": "QUALITÄTS_GATE_PRÜFUNG",
+    "gateBadge": "AUTOMATISIERTE_CI",
+    "gateItem1": "TYPESCRIPT 7 STRIKT (KEIN ANY)",
+    "gateItem2": "BIOME 2 FORMAT & LINT",
+    "gateItem3": "OXLINT ZYKLENPRÜFUNG",
+    "gateItem4": "SECRETLINT GEHEIMNIS_SCHILD",
+    "gateStatus": "BESTANDEN",
+    "gateFooter": "ABGESICHERT: LEFTHOOK PRE-COMMIT + GITHUB ACTIONS CI",
+    "boundsTitle": "ARCHITEKTUR_GRENZEN",
+    "boundsBadge": "INVARIANTEN",
+    "bound1Label": "WCAG 2.2 AA KONTRASTVERHÄLTNIS",
+    "bound1Val": ">= 4,5:1",
+    "bound2Label": "ISOLAT SPEICHERLIMIT",
+    "bound2Val": "128 MB",
+    "bound3Label": "EDGE INGRESS PROTOKOLL",
+    "bound3Val": "TLS 1.3",
+    "bound4Label": "AUFBEWAHRUNGSFRIST",
+    "bound4Val": "90 TAGE",
+    "boundsFooter": "BETRIEBEN_AUF: OPENNEXT // CLOUDFLARE WORKERS",
     "privacy": {
-      "title": "DATENSCHUTZ & ANONYMISIERUNG",
-      "desc": "Gesalzenes SHA-256-IP-Hashing (AXIOM_SALT_2026) stellt sicher, dass Besucher-IPs niemals im Klartext gespeichert werden. RUM erfasst reine Leistungsmetriken ohne personenbezogene Daten."
+      "title": "DATENSCHUTZ & SUBNETZ-ANONYMISIERUNG",
+      "desc": "IP-Adressen werden vor dem Hashing mit einem serverseitigen Secret-Pepper auf /24-Subnetze gekürzt. Kontaktanfragen werden in Neon PostgreSQL gespeichert, via Telegram-Bot weitergeleitet und nach 90 Tagen bereinigt."
     }
   }
 }
