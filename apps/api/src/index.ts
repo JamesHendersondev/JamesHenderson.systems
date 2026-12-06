@@ -69,25 +69,18 @@ app.use('*', async (c, next) => {
 });
 
 app.get('/health/live', (c) => {
-  return c.json({ status: 'UP' }, 200);
+  return c.json({ status: 'UP', timestamp: new Date().toISOString() }, 200);
 });
 
 app.get('/health/ready', async (c) => {
   const db = c.get('db');
-  const redisConfigured = Boolean(
-    c.env?.UPSTASH_REDIS_REST_URL ?? process.env.UPSTASH_REDIS_REST_URL,
-  );
 
   try {
     await db.execute(sql`SELECT 1`);
     return c.json(
       {
         status: 'READY',
-        checks: {
-          database: 'UP',
-          redis: redisConfigured ? 'UP' : 'IN_MEMORY_FALLBACK',
-          edge: 'UP',
-        },
+        timestamp: new Date().toISOString(),
       },
       200,
     );
@@ -95,11 +88,7 @@ app.get('/health/ready', async (c) => {
     return c.json(
       {
         status: 'DEGRADED',
-        checks: {
-          database: 'DOWN',
-          redis: redisConfigured ? 'UP' : 'IN_MEMORY_FALLBACK',
-          edge: 'UP',
-        },
+        timestamp: new Date().toISOString(),
       },
       503,
     );

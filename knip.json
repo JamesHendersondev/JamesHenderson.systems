@@ -1,10 +1,10 @@
 {
   "$schema": "https://unpkg.com/knip@6/schema.json",
-  "ignore": ["e2e/**", "playwright.config.ts"],
   "ignoreDependencies": ["@acme/tsconfig", "@secretlint/secretlint-rule-preset-recommend"],
   "workspaces": {
     "apps/web": {
       "entry": [
+        "open-next.config.ts",
         "src/app/**/{page,layout,template,error,not-found,global-error,loading,default}.tsx",
         "src/app/{robots,sitemap}.ts",
         "src/components/ui/index.ts",
