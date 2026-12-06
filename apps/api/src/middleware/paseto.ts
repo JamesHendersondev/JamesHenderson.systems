@@ -129,9 +129,19 @@ export const verifyPasetoMiddleware: MiddlewareHandler<AppContext> = async (c, n
     const { payloadBytes, signatureBytes, paeBytes } = parseTokenParts(rawToken);
 
     const publicKeyHex = c.env?.ED25519_PUBLIC_KEY ?? process.env.ED25519_PUBLIC_KEY;
-    if (publicKeyHex) {
-      await verifyEd25519(publicKeyHex, signatureBytes, paeBytes);
+
+    // Fail closed: Never skip cryptographic verification if key is missing
+    if (!publicKeyHex) {
+      return c.json(
+        toProblemDetails(
+          new AppError(500, 'INTERNAL_SERVER_ERROR', 'Authentication service configuration error.'),
+          c.req.path,
+        ),
+        500,
+      );
     }
+
+    await verifyEd25519(publicKeyHex, signatureBytes, paeBytes);
 
     const decodedText = new TextDecoder().decode(payloadBytes);
     const payload = JSON.parse(decodedText) as PasetoPayload;

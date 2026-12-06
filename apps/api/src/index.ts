@@ -15,15 +15,19 @@ import type { AppContext } from './types';
 
 export type { AppContext };
 
-const AXIOM_SALT = 'AXIOM_SALT_2026';
+const hashClientIp = async (clientIp: string, secretPepper: string): Promise<string> => {
+  // Truncate IPv4 to /24 subnet or IPv6 to /48 before hashing for irreversible anonymization
+  const sanitizedIp = clientIp.includes('.')
+    ? clientIp.split('.').slice(0, 3).concat('0').join('.')
+    : clientIp.split(':').slice(0, 3).concat('::').join(':');
 
-const hashClientIp = async (clientIp: string): Promise<string> => {
   const encoder = new TextEncoder();
-  const data = encoder.encode(`${clientIp}${AXIOM_SALT}`);
+  const data = encoder.encode(`${sanitizedIp}:${secretPepper}`);
   const hashBuffer = await crypto.subtle.digest('SHA-256', data);
   return Array.from(new Uint8Array(hashBuffer))
     .map((b) => b.toString(16).padStart(2, '0'))
-    .join('');
+    .join('')
+    .slice(0, 32);
 };
 
 let cachedDb: DbClient | null = null;
@@ -107,7 +111,9 @@ app.post('/v1/contact', async (c) => {
     const clientIp =
       c.req.header('cf-connecting-ip') ?? c.req.header('x-forwarded-for') ?? '127.0.0.1';
     const userAgent = c.req.header('user-agent') ?? 'unknown';
-    const ipAddressHash = await hashClientIp(clientIp);
+    const secretPepper =
+      c.env?.IP_HASH_PEPPER ?? process.env.IP_HASH_PEPPER ?? 'default-internal-pepper-2026';
+    const ipAddressHash = await hashClientIp(clientIp, secretPepper);
 
     const rateLimit = await checkRateLimit(
       `contact:${ipAddressHash}`,

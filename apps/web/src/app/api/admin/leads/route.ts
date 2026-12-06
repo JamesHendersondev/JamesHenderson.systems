@@ -5,23 +5,49 @@ import { NextResponse } from 'next/server';
 
 export const dynamic = 'force-dynamic';
 
+const verifySessionToken = async (token: string, secret: string): Promise<boolean> => {
+  try {
+    const [dataHex, sigHex] = token.split('.');
+    if (!dataHex || !sigHex) return false;
+
+    const encoder = new TextEncoder();
+    const key = await crypto.subtle.importKey(
+      'raw',
+      encoder.encode(secret),
+      { name: 'HMAC', hash: 'SHA-256' },
+      false,
+      ['verify'],
+    );
+
+    const dataBytesMatches = dataHex.match(/.{1,2}/g) ?? [];
+    const dataBytes = new Uint8Array(dataBytesMatches.map((byte) => Number.parseInt(byte, 16)));
+
+    const sigBytesMatches = sigHex.match(/.{1,2}/g) ?? [];
+    const sigBytes = new Uint8Array(sigBytesMatches.map((byte) => Number.parseInt(byte, 16)));
+
+    return await crypto.subtle.verify('HMAC', key, sigBytes, dataBytes);
+  } catch {
+    return false;
+  }
+};
+
 export const GET = async () => {
   try {
+    const configuredKey = process.env.ADMIN_PASSKEY;
+    if (!configuredKey) {
+      return NextResponse.json({ error: 'UNAUTHORIZED' }, { status: 401 });
+    }
+
     const cookieStore = await cookies();
     const sessionCookie = cookieStore.get('james_operator_session')?.value;
-    const expectedToken = process.env.ADMIN_PASSKEY || 'YourCustomSecretKey2026';
 
-    if (!sessionCookie || sessionCookie !== expectedToken) {
+    if (!sessionCookie || !(await verifySessionToken(sessionCookie, configuredKey))) {
       return NextResponse.json({ error: 'UNAUTHORIZED' }, { status: 401 });
     }
 
     const databaseUrl = process.env.DATABASE_URL;
-
     if (!databaseUrl) {
-      return NextResponse.json(
-        { error: 'DATABASE_URL not configured in web env' },
-        { status: 500 },
-      );
+      return NextResponse.json({ error: 'DATABASE_UNAVAILABLE' }, { status: 500 });
     }
 
     const start = Date.now();
@@ -33,12 +59,10 @@ export const GET = async () => {
       .limit(50);
 
     const queryLatencyMs = Date.now() - start;
-
     return NextResponse.json({ leads, queryLatencyMs }, { status: 200 });
   } catch (err) {
-    // biome-ignore lint/suspicious/noConsole: Edge route error logging
-    console.error('[LEADS API ERROR]:', err);
-    const message = err instanceof Error ? err.message : 'Failed to query Neon database';
-    return NextResponse.json({ error: message }, { status: 500 });
+    // biome-ignore lint/suspicious/noConsole: Secure server error logging
+    console.error('[ADMIN LEADS ACCESS ERROR]:', err);
+    return NextResponse.json({ error: 'FAILED_QUERY' }, { status: 500 });
   }
 };
