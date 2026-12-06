@@ -10,7 +10,7 @@ export const AboutSpark = () => {
   return (
     <section
       id="about-spark"
-      aria-label="Origin Node Hardware Dissection"
+      aria-label="Origin Hardware Dissection and Independent Engineering Roots"
       className="relative flex w-full flex-col gap-10 rounded-3xl border border-white/10 bg-black p-6 sm:p-10 lg:p-16"
     >
       <Stagger trigger="view" className="flex flex-col gap-10">
@@ -33,7 +33,7 @@ export const AboutSpark = () => {
               duration={5}
               color="#2E5BFF"
               className="w-full"
-              contentClassName="p-6 flex flex-col gap-4 font-mono text-xs"
+              contentClassName="p-6 flex flex-col gap-3 font-mono text-xs"
             >
               <span className="font-bold text-white border-b border-white/10 pb-2">
                 {t('attributesTitle')}

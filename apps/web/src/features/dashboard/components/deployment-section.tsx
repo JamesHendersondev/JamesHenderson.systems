@@ -1,62 +1,12 @@
 'use client';
 
 import { CreateContactRequestSchema } from '@acme/contracts';
+import { ArrowUpRight, Clock, Mail, MapPin, ShieldCheck } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import * as React from 'react';
 import { Stagger, StaggerItem } from '@/components/providers/motion-primitives';
 import { Button, Input, SectionHeader, StatusBeacon } from '@/components/ui';
 import { siteConfig } from '@/config/site';
-
-interface TelemetryRowProps {
-  readonly label: string;
-  readonly value: string;
-  readonly isSuccess?: boolean;
-}
-
-const TelemetryRow = ({ label, value, isSuccess = false }: TelemetryRowProps) => (
-  <div className="flex items-center justify-between gap-2 font-mono text-xs">
-    <span className="truncate text-text-muted">{label}</span>
-    <span aria-hidden="true" className="mx-2 h-px flex-1 border-b border-dotted border-zinc-700" />
-    <span
-      className={
-        isSuccess ? 'shrink-0 font-bold text-status-success' : 'shrink-0 font-medium text-text-high'
-      }
-    >
-      [ {value} ]
-    </span>
-  </div>
-);
-
-const SignalOscilloscope = () => (
-  <div className="relative flex h-28 w-full flex-col justify-between rounded-xl border border-white/5 bg-white/2 p-3 font-mono">
-    <div className="flex items-center justify-between text-[10px] text-text-dim">
-      <span>FREQ: 142.8MHZ</span>
-      <span className="text-primary-signal">CARRIER_SIGNAL: LOCKED</span>
-    </div>
-    <div className="relative flex h-14 w-full items-center justify-center overflow-hidden">
-      <svg
-        aria-hidden="true"
-        viewBox="0 0 400 60"
-        preserveAspectRatio="none"
-        className="h-full w-full"
-      >
-        <path
-          d="M0 30 Q50 5 100 30 T200 30 T300 30 T400 30"
-          fill="none"
-          stroke="#2E5BFF"
-          strokeWidth="1.5"
-          opacity="0.8"
-        />
-        <circle cx="200" cy="30" r="4" fill="#2E5BFF" className="animate-ping" />
-        <circle cx="200" cy="30" r="3" fill="#FFFFFF" />
-      </svg>
-    </div>
-    <div className="flex justify-between text-[9px] text-text-dim">
-      <span>GAIN: +12DB</span>
-      <span>SAMPLING: 96KHZ</span>
-    </div>
-  </div>
-);
 
 interface StatusBannersProps {
   readonly submissionError: string | null;
@@ -102,10 +52,10 @@ const SubmissionStatusBanners = ({
       >
         <div className="flex items-center gap-2 font-bold uppercase">
           <StatusBeacon variant="success" size="sm" pulse />
-          <span>[ SECURED ] HANDSHAKE_MUTUAL_CONNECTION_CONFIRMED</span>
+          <span>[ TRANSMISSION SECURED ] CONFIRMATION LOGGED</span>
         </div>
         <p className="font-sans text-zinc-300">
-          Payload encrypted and dispatched to edge ingestion cluster. Transmission verified.
+          Your inquiry was recorded to the Neon database and notified to the engineering lead.
         </p>
       </div>
     );
@@ -113,6 +63,81 @@ const SubmissionStatusBanners = ({
 
   return null;
 };
+
+const DirectChannelPanel = () => (
+  <div className="flex flex-col justify-between gap-6 border-b border-white/10 pb-8 font-mono text-xs lg:border-b-0 lg:border-r lg:pb-0 lg:pr-10">
+    <div className="flex flex-col gap-4">
+      <div className="flex items-center justify-between border-b border-white/5 pb-2">
+        <span className="font-bold text-white uppercase">[ DIRECT_COMMUNICATION ]</span>
+        <span className="flex items-center gap-1.5 text-status-success font-semibold">
+          <StatusBeacon variant="success" size="sm" pulse />
+          ONLINE
+        </span>
+      </div>
+
+      <div className="flex flex-col gap-3">
+        <div className="flex items-center justify-between gap-2">
+          <span className="flex items-center gap-2 text-text-muted">
+            <Mail aria-hidden="true" className="size-3.5 text-primary-signal" />
+            <span>EMAIL</span>
+          </span>
+          <span
+            aria-hidden="true"
+            className="mx-2 h-px flex-1 border-b border-dotted border-zinc-700"
+          />
+          <a
+            href={`mailto:${siteConfig.links.email}`}
+            className="inline-flex items-center gap-1 text-primary-signal hover:underline"
+          >
+            <span>{siteConfig.links.email}</span>
+            <ArrowUpRight aria-hidden="true" className="size-3" />
+          </a>
+        </div>
+
+        <div className="flex items-center justify-between gap-2">
+          <span className="flex items-center gap-2 text-text-muted">
+            <Clock aria-hidden="true" className="size-3.5 text-zinc-400" />
+            <span>RESPONSE SLA</span>
+          </span>
+          <span
+            aria-hidden="true"
+            className="mx-2 h-px flex-1 border-b border-dotted border-zinc-700"
+          />
+          <span className="text-text-high">&lt; 24 HOURS</span>
+        </div>
+
+        <div className="flex items-center justify-between gap-2">
+          <span className="flex items-center gap-2 text-text-muted">
+            <MapPin aria-hidden="true" className="size-3.5 text-zinc-400" />
+            <span>TIMEZONE</span>
+          </span>
+          <span
+            aria-hidden="true"
+            className="mx-2 h-px flex-1 border-b border-dotted border-zinc-700"
+          />
+          <span className="text-text-high">{siteConfig.timezoneLabel}</span>
+        </div>
+
+        <div className="flex items-center justify-between gap-2">
+          <span className="flex items-center gap-2 text-text-muted">
+            <ShieldCheck aria-hidden="true" className="size-3.5 text-status-success" />
+            <span>DATA GOVERNANCE</span>
+          </span>
+          <span
+            aria-hidden="true"
+            className="mx-2 h-px flex-1 border-b border-dotted border-zinc-700"
+          />
+          <span className="text-status-success font-bold">90-DAY RETENTION</span>
+        </div>
+      </div>
+    </div>
+
+    <div className="rounded-xl border border-white/5 bg-white/2 p-4 text-[11px] leading-relaxed text-zinc-400">
+      Inquiries are stored directly in Neon Serverless PostgreSQL and alerted via Telegram Bot
+      webhook. Data is never shared or retained past 90 days.
+    </div>
+  </div>
+);
 
 export const DeploymentInitiationSection = () => {
   const t = useTranslations('landing.deployment');
@@ -179,7 +204,7 @@ export const DeploymentInitiationSection = () => {
   return (
     <section
       id="deployment-initiation"
-      aria-label="Deployment Initiation and Handshake"
+      aria-label="Direct Engineering Contact Bay"
       className="relative flex w-full flex-col gap-10"
     >
       <Stagger trigger="view" className="flex flex-col gap-10">
@@ -196,28 +221,11 @@ export const DeploymentInitiationSection = () => {
           className="rounded-3xl border border-white/10 bg-black p-6 sm:p-10 lg:p-12 shadow-2xl"
         >
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-14">
-            <div className="flex flex-col justify-between gap-8 border-b border-white/10 pb-10 lg:col-span-5 lg:border-b-0 lg:border-r lg:pb-0 lg:pr-10">
-              <div className="flex flex-col gap-6">
-                <div className="flex items-center justify-between font-mono text-xs">
-                  <span className="font-semibold text-primary-signal uppercase">
-                    {t('telemetry.header')}
-                  </span>
-                  <span className="font-bold text-status-success uppercase">
-                    {t('telemetry.online')}
-                  </span>
-                </div>
-                <div className="flex flex-col gap-4">
-                  <TelemetryRow label={t('telemetry.commits')} value="1,204" />
-                  <TelemetryRow label={t('telemetry.latency')} value="12MS" />
-                  <TelemetryRow label={t('telemetry.alignment')} value="100%" />
-                  <TelemetryRow label={t('telemetry.status')} value="ONLINE" isSuccess />
-                </div>
-              </div>
-
-              <SignalOscilloscope />
+            <div className="lg:col-span-5">
+              <DirectChannelPanel />
             </div>
 
-            <div className="flex flex-col justify-between gap-8 lg:col-span-7">
+            <div className="flex flex-col justify-between gap-6 lg:col-span-7">
               <div className="flex flex-col gap-5">
                 <Input
                   label={t('form.identifier')}
@@ -269,9 +277,9 @@ export const DeploymentInitiationSection = () => {
                   className="h-14 w-full rounded-xl font-mono text-sm uppercase tracking-wider"
                 >
                   {isSecured
-                    ? '[ SECURED ] HANDSHAKE_COMPLETED'
+                    ? '[ TRANSMISSION_CONFIRMED ]'
                     : isSubmitting
-                      ? 'TRANSMITTING_PAYLOAD...'
+                      ? 'DISPATCHING_INQUIRY...'
                       : '[ TRANSMIT_PAYLOAD ]'}
                 </Button>
               </div>
