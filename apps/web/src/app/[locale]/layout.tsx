@@ -5,7 +5,7 @@ import localFont from 'next/font/local';
 import { headers } from 'next/headers';
 import { notFound } from 'next/navigation';
 import { NextIntlClientProvider } from 'next-intl';
-import { getMessages, getTranslations } from 'next-intl/server';
+import { getTranslations } from 'next-intl/server';
 import { Footer } from '@/components/layout/footer';
 import { NavigationHud } from '@/components/layout/navigation-hud';
 import { MotionProvider } from '@/components/providers/motion-primitives';
@@ -13,6 +13,7 @@ import { SmoothScroll } from '@/components/providers/smooth-scroll';
 import { WebVitals } from '@/components/providers/web-vitals';
 import { siteConfig } from '@/config/site';
 import { routing } from '@/i18n/routing';
+import { getScopedMessages } from '@/i18n/scoped-messages';
 
 const geistSans = localFont({
   src: '../../../public/fonts/Geist-VariableFont_wght.ttf',
@@ -80,9 +81,12 @@ const RootLayout = async ({ children, params }: RootLayoutProps) => {
   const nonce = headersList.get('x-nonce') ?? undefined;
 
   const [messages, tSite] = await Promise.all([
-    getMessages({ locale }),
+    getScopedMessages(locale, ['site', 'navbar', 'footer']),
     getTranslations({ locale, namespace: 'site' }),
   ]);
+
+  const localizedUrl =
+    locale === routing.defaultLocale ? siteConfig.url : `${siteConfig.url}/${locale}`;
 
   const structuredData = {
     '@context': 'https://schema.org',
@@ -92,7 +96,7 @@ const RootLayout = async ({ children, params }: RootLayoutProps) => {
         '@id': `${siteConfig.url}/#person`,
         name: siteConfig.name,
         jobTitle: tSite('role'),
-        url: siteConfig.url,
+        url: localizedUrl,
         sameAs: [siteConfig.links.github, siteConfig.links.linkedin],
         address: {
           '@type': 'PostalAddress',
@@ -103,7 +107,7 @@ const RootLayout = async ({ children, params }: RootLayoutProps) => {
       {
         '@type': 'WebSite',
         '@id': `${siteConfig.url}/#website`,
-        url: siteConfig.url,
+        url: localizedUrl,
         name: siteConfig.name,
         description: tSite('description'),
         publisher: {

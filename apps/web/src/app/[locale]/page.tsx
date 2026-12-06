@@ -1,3 +1,4 @@
+import { NextIntlClientProvider } from 'next-intl';
 import {
   ArsenalSection,
   DashboardContainer,
@@ -7,17 +8,23 @@ import {
   ProductionEngineSection,
   ProofOfBuildSection,
 } from '@/features/dashboard';
+import { getScopedMessages } from '@/i18n/scoped-messages';
 
-const HomePage = () => {
+const HomePage = async ({ params }: { params: Promise<{ locale: string }> }) => {
+  const { locale } = await params;
+  const messages = await getScopedMessages(locale, ['landing', 'site']);
+
   return (
-    <DashboardContainer>
-      <HeroSection />
-      <ArsenalSection />
-      <ProofOfBuildSection />
-      <ProductionEngineSection />
-      <EngineerSection />
-      <DeploymentInitiationSection />
-    </DashboardContainer>
+    <NextIntlClientProvider locale={locale} messages={messages}>
+      <DashboardContainer>
+        <HeroSection />
+        <ArsenalSection />
+        <ProofOfBuildSection />
+        <ProductionEngineSection />
+        <EngineerSection />
+        <DeploymentInitiationSection />
+      </DashboardContainer>
+    </NextIntlClientProvider>
   );
 };
 
