@@ -46,7 +46,7 @@ export const AboutHero = () => {
   return (
     <section
       id="about-hero"
-      aria-label="Biometric Overview and Professional Mission"
+      aria-label="Systems Overview and Engineering Mission"
       className="relative flex min-h-160 w-full flex-col justify-between overflow-hidden rounded-3xl border border-white/10 bg-black p-4 sm:p-10 lg:p-14"
     >
       <BlueprintGrid />
@@ -54,14 +54,14 @@ export const AboutHero = () => {
       <Stagger trigger="mount" className="relative z-10 flex flex-col gap-6">
         <StaggerItem
           variant="fade"
-          className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 font-mono text-xs text-zinc-500"
+          className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 font-mono text-xs text-zinc-400"
         >
-          <span>[ SUBJECT_ID: JAMES_HENDERSON ] {'//'} [ STATUS: VERIFIED_ENGINEER ]</span>
+          <span>{t('badgeSubject')}</span>
           <StatusBeacon variant="success" size="sm" pulse />
         </StaggerItem>
 
         <StaggerItem variant="slide">
-          <h1 className="font-clash text-[clamp(2rem,8.5vw,5rem)] font-extrabold uppercase tracking-tight text-primary-signal leading-tight sm:leading-none drop-shadow-[0_0_35px_rgba(46,91,255,0.35)] wrap-anywhere">
+          <h1 className="font-clash text-[clamp(2rem,8.5vw,5rem)] font-extrabold uppercase tracking-tight text-primary-signal leading-tight sm:leading-none drop-shadow-[0_0_35px_rgba(77,115,255,0.35)] wrap-anywhere">
             {t('title')}
           </h1>
         </StaggerItem>
@@ -74,12 +74,12 @@ export const AboutHero = () => {
 
             <div className="flex flex-col gap-2 rounded-xl border border-white/5 bg-white/2 p-4 font-mono text-xs">
               <span className="text-primary-signal font-semibold">{t('missionTag')}</span>
-              <p className="font-sans text-xs leading-relaxed text-zinc-400">{t('missionText')}</p>
+              <p className="font-sans text-xs leading-relaxed text-zinc-300">{t('missionText')}</p>
             </div>
 
             <div className="flex flex-col gap-2 rounded-xl border border-white/5 bg-white/2 p-4 font-mono text-xs">
               <span className="text-primary-signal font-semibold">{t('techThesisTag')}</span>
-              <p className="font-sans text-xs leading-relaxed text-zinc-400">
+              <p className="font-sans text-xs leading-relaxed text-zinc-300">
                 {t('techThesisText')}
               </p>
             </div>
@@ -88,17 +88,15 @@ export const AboutHero = () => {
               <a
                 href={siteConfig.links.resume}
                 download="James_Henderson_Resume.pdf"
-                className="group inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-primary-signal bg-primary-signal/15 px-5 font-mono text-xs font-bold tracking-wider text-white uppercase transition-all duration-150 hover:bg-primary-signal hover:shadow-[0_0_24px_rgba(46,91,255,0.4)] active:scale-95"
+                className="group inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-primary-signal bg-primary-signal/15 px-5 font-mono text-xs font-bold tracking-wider text-white uppercase transition-all duration-150 hover:bg-primary-signal hover:shadow-[0_0_24px_rgba(77,115,255,0.4)] active:scale-95"
               >
                 <Download
                   aria-hidden="true"
                   className="size-3.5 text-primary-signal group-hover:text-white transition-colors"
                 />
-                <span>[ DOWNLOAD_RESUME ]</span>
+                <span>{t('downloadResume')}</span>
               </a>
-              <span className="font-mono text-[11px] text-zinc-500">
-                {'// PDF DIRECT_STREAM (332KB)'}
-              </span>
+              <span className="font-mono text-xs text-zinc-400">{t('resumeMeta')}</span>
             </div>
           </StaggerItem>
 

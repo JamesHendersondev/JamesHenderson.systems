@@ -12,7 +12,7 @@ const IdempotencyMutexChamber = () => {
     <StaggerItem variant="rise" className="flex-1">
       <AnimatedBorder
         duration={5}
-        color="#2E5BFF"
+        color="#4D73FF"
         className="w-full h-full"
         contentClassName="flex h-full flex-col justify-between gap-6 rounded-2xl border border-white/10 bg-black p-6 sm:p-8 font-mono text-xs shadow-2xl"
       >
@@ -20,13 +20,13 @@ const IdempotencyMutexChamber = () => {
           <span className="font-bold text-white uppercase tracking-wider">
             {'//'} {t('mutex.title')}
           </span>
-          <span className="rounded bg-primary-signal/15 px-2.5 py-1 text-[10px] font-bold text-primary-signal border border-primary-signal/30">
+          <span className="rounded bg-primary-signal/15 px-2.5 py-1 text-xs font-bold text-primary-signal border border-primary-signal/30">
             {t('mutex.tag')}
           </span>
         </div>
         <div className="flex flex-col gap-3">
-          <div className="flex items-center justify-between rounded-xl border border-primary-signal/40 bg-primary-signal/10 p-3.5 shadow-[0_0_15px_rgba(46,91,255,0.15)]">
-            <span className="text-[10px] text-primary-signal uppercase font-bold">
+          <div className="flex items-center justify-between rounded-xl border border-primary-signal/40 bg-primary-signal/10 p-3.5 shadow-[0_0_15px_rgba(77,115,255,0.15)]">
+            <span className="text-xs text-primary-signal uppercase font-bold">
               {t('mutex.headerLabel')}
             </span>
             <StatusBeacon variant="primary" size="sm" pulse />
@@ -45,10 +45,12 @@ const IdempotencyMutexChamber = () => {
             className="flex items-center justify-between rounded-xl border border-status-success/40 bg-status-success/5 p-3 text-status-success font-bold"
           >
             <span>{t('mutex.retryReq')}</span>
-            <span className="rounded bg-status-success/20 px-2 py-0.5 text-[10px]">CACHE_HIT</span>
+            <span className="rounded bg-status-success/20 px-2 py-0.5 text-xs">
+              {t('mutex.retryBadge')}
+            </span>
           </m.div>
         </div>
-        <span className="border-t border-white/5 pt-3 text-[10px] text-zinc-400 font-semibold">
+        <span className="border-t border-white/5 pt-3 text-xs text-zinc-300 font-semibold">
           {t('mutex.guarantee')}
         </span>
       </AnimatedBorder>
@@ -71,7 +73,7 @@ const TieredRateLimiterMatrix = () => {
           <span className="font-bold text-white uppercase tracking-wider">
             {'//'} {t('ratelimit.title')}
           </span>
-          <span className="rounded bg-white/5 px-2.5 py-1 text-[10px] text-zinc-300 border border-white/10">
+          <span className="rounded bg-white/5 px-2.5 py-1 text-xs text-zinc-300 border border-white/10">
             {t('ratelimit.tag')}
           </span>
         </div>
@@ -81,40 +83,40 @@ const TieredRateLimiterMatrix = () => {
             transition={{ duration: 0.15, ease: MOTION_EASE }}
             className="flex flex-col gap-1 rounded-xl border border-white/10 bg-white/2 p-3"
           >
-            <span className="text-[10px] text-zinc-500 uppercase">TIER_01 (GLOBAL)</span>
-            <span className="font-bold text-white text-[11px]">{t('ratelimit.tier1')}</span>
+            <span className="text-xs text-zinc-400 uppercase">{t('ratelimit.tier1Label')}</span>
+            <span className="font-bold text-white text-xs">{t('ratelimit.tier1')}</span>
           </m.div>
           <m.div
             whileHover={{ scale: 1.02 }}
             transition={{ duration: 0.15, ease: MOTION_EASE }}
             className="flex flex-col gap-1 rounded-xl border border-white/10 bg-white/2 p-3"
           >
-            <span className="text-[10px] text-zinc-500 uppercase">TIER_02 (IDENTITY)</span>
-            <span className="font-bold text-white text-[11px]">{t('ratelimit.tier2')}</span>
+            <span className="text-xs text-zinc-400 uppercase">{t('ratelimit.tier2Label')}</span>
+            <span className="font-bold text-white text-xs">{t('ratelimit.tier2')}</span>
           </m.div>
           <m.div
             whileHover={{ scale: 1.02 }}
             transition={{ duration: 0.15, ease: MOTION_EASE }}
             className="flex flex-col gap-1 rounded-xl border border-status-warning/40 bg-status-warning/5 p-3"
           >
-            <span className="text-[10px] text-status-warning uppercase font-semibold">
-              TIER_03 (AUTH)
+            <span className="text-xs text-status-warning uppercase font-semibold">
+              {t('ratelimit.tier3Label')}
             </span>
-            <span className="font-bold text-white text-[11px]">{t('ratelimit.tier3')}</span>
+            <span className="font-bold text-white text-xs">{t('ratelimit.tier3')}</span>
           </m.div>
           <m.div
             whileHover={{ scale: 1.02 }}
             transition={{ duration: 0.15, ease: MOTION_EASE }}
             className="flex flex-col gap-1 rounded-xl border border-status-error/40 bg-status-error/5 p-3"
           >
-            <span className="text-[10px] text-status-error uppercase font-semibold">
-              TIER_04 (SENSITIVE)
+            <span className="text-xs text-status-error uppercase font-semibold">
+              {t('ratelimit.tier4Label')}
             </span>
-            <span className="font-bold text-white text-[11px]">{t('ratelimit.tier4')}</span>
+            <span className="font-bold text-white text-xs">{t('ratelimit.tier4')}</span>
           </m.div>
         </div>
-        <span className="border-t border-white/5 pt-3 text-[10px] text-zinc-500">
-          {'HEADERS: RateLimit-Limit // RateLimit-Remaining // Retry-After'}
+        <span className="border-t border-white/5 pt-3 text-xs text-zinc-400">
+          {t('ratelimit.headersFooter')}
         </span>
       </AnimatedBorder>
     </StaggerItem>
@@ -131,7 +133,7 @@ const WebhookResilienceBar = () => {
           <StatusBeacon variant="success" size="sm" pulse />
           <span className="font-semibold text-white uppercase">{t('webhook.label')}</span>
         </div>
-        <span className="text-[11px] font-medium text-zinc-400">{t('webhook.meta')}</span>
+        <span className="text-xs font-medium text-zinc-400">{t('webhook.meta')}</span>
       </div>
     </StaggerItem>
   );

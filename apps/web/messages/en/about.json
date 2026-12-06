@@ -4,47 +4,50 @@
     "description": "Systems engineering dossier, independent study methodology, and proven problem-solving under real constraints."
   },
   "hero": {
+    "badgeSubject": "[ JAMES_HENDERSON // SYSTEMS_ENGINEER ]",
+    "downloadResume": "[ DOWNLOAD_RESUME ]",
+    "resumeMeta": "// PDF DIRECT_STREAM",
     "title": "SYSTEMS_OVERVIEW",
-    "thesis": "I am a self-taught Full Stack Systems Engineer specializing in high-performance distributed architectures. My independent background forged proven self-reliance: the discipline to dive into unfamiliar codebases, isolate root causes, and execute reliably under production demands.",
+    "thesis": "I am a self-taught Full Stack Systems Engineer specializing in distributed backend architectures and strict TypeScript boundaries. My independent background forged proven self-reliance: the discipline to dissect unfamiliar codebases, isolate root causes, and ship clean, maintainable systems.",
     "missionTag": "[ MISSION_FOCUS ]",
-    "missionText": "I thrive on solving foundational systems problems. I am seeking to join a high-growth, remote-first engineering team where I can contribute immediately to scalable backends and high-performance web systems.",
+    "missionText": "I thrive on solving foundational systems problems. I am seeking to join a high-growth, remote-first engineering team where I can contribute immediately to scalable backends and modern web applications.",
     "techThesisTag": "[ ARCHITECTURAL_PHILOSOPHY ]",
-    "techThesisText": "Axiom and Sonderix were designed to explore architectural boundaries: validating V8 isolate memory limits, outbox pattern guarantees, and type-sound boundary validation from the database schema to the global edge."
+    "techThesisText": "Axiom and Sonderix were designed to explore architectural boundaries: evaluating V8 isolate memory limits, outbox pattern intent guarantees, and end-to-end schema validation."
   },
   "milestoneSpine": {
     "header": {
       "title": "ENGINEERING_EVOLUTION",
       "subtitle": "[ CHRONOLOGICAL_MILESTONES // SYSTEMS_SYNTHESIS ]"
     },
-    "entry1Tag": "ENTRY_01: [ 2012 // THE_SPARK ]",
-    "entry1Status": "[ STATUS: INITIAL_FOUNDATION ]",
+    "entry1Tag": "ENTRY_01: [ 2016 // EARLY_FOUNDATIONS ]",
+    "entry1Status": "[ STATUS: HARDWARE_CURIOSITY ]",
     "entry1Title": "HARDWARE FOUNDATIONS & DISSECTION",
-    "entry1Desc": "Kernel-level curiosity sparked by mini-laptop disassembly. Transitioned from consumer to system auditor, establishing the habit of understanding systems from first principles.",
+    "entry1Desc": "Technical curiosity sparked by early laptop disassembly and troubleshooting. Shifted from software consumer to systems tinkerer, establishing first-principles problem solving.",
     "entry2Tag": "ENTRY_02: COMMERCIAL_EXECUTION",
-    "entry2Status": "[ STATUS: EARLY_FREELANCE ]",
+    "entry2Status": "[ STATUS: FREELANCE_DELIVERY ]",
     "entry2Title": "EARLY COMMERCIAL EXECUTION",
-    "entry2Desc": "Independent commercial deployment on freelance video production. Proved early that technical self-direction and grit drive market value.",
+    "entry2Desc": "Independent commercial freelance work in media production. Learned early that self-direction, client communication, and reliable execution create real value.",
     "entry3Tag": "ENTRY_03: BACKEND_CORE",
     "entry3Status": "[ STATUS: MODULAR_MONOLITH ]",
     "entry3Title": "SONDERIX: MODULAR MONOLITH",
-    "entry3Desc": "Engineered a production-ready Modular Monolith using Hexagonal Architecture, Redis cache invalidation, and transactional outbox patterns.",
+    "entry3Desc": "Engineered a modular monolith using Hexagonal Architecture, Redis cache invalidation patterns, and transactional outbox intent durability.",
     "milestoneTag": "[ MILESTONE: AXIOM_RESEARCH ]",
     "milestoneStatus": "[ STATUS: EDGE_TESTBED ]",
     "milestoneTitle": "AXIOM: EDGE SECURITY RESEARCH",
-    "milestoneDesc": "Explored edge runtime boundaries using Cloudflare Workers, PASETO v4 asymmetric cryptography, and ClickHouse audit log ingestion."
+    "milestoneDesc": "Explored edge runtime boundaries using Cloudflare Workers, PASETO v4 asymmetric cryptography, and ClickHouse event ingestion patterns."
   },
   "spark": {
     "header": {
       "title": "THE_ORIGIN",
-      "subtitle": "[ HARDWARE_DISSECTION // INDEPENDENT_STUDY ]"
+      "subtitle": "[ FIRST_PRINCIPLES // INDEPENDENT_STUDY ]"
     },
-    "p1": "My path into technology was built on relentless curiosity and hands-on trial. While others simply used software, I took apart hardware to understand memory, components, and execution flows.",
-    "p2": "That curiosity evolved into independent commercial discipline, building products and discovering that software engineering rewards initiative, deep focus, and rigorous self-teaching above all else.",
+    "p1": "My path into engineering was driven by hands-on troubleshooting and curiosity about how software and hardware actually execute underneath abstractions.",
+    "p2": "That curiosity grew into disciplined self-directed study: diving into official runtime documentation, RFC security specifications, and relational database internals.",
     "coreTrait": "[ CORE_TRAIT: FIRST_PRINCIPLES_DISCIPLINE ]",
     "attributesTitle": "[ TECHNICAL_FOUNDATION_ATTRIBUTES ]",
     "attr1": "PRIMARY_RUNTIME: TYPESCRIPT // NODE_22",
     "attr2": "ARCHITECTURE: DISTRIBUTED_EDGE_SYSTEMS",
-    "attr3": "DELIVERY_RECORD: VERIFIED_PRODUCTION_BUILDS",
+    "attr3": "PUBLIC_PROJECTS: OPEN_SOURCE_REPOSITORIES",
     "attr4": "OPERATIONAL_DISCIPLINE: ROOT_CAUSE_ISOLATION"
   },
   "moat": {
@@ -52,32 +55,34 @@
       "title": "INDEPENDENT_LEARNING_VELOCITY",
       "subtitle": "[ EXECUTION_PHILOSOPHY // PROBLEM_SOLVING ]"
     },
-    "p1": "I traded the traditional classroom for deep immersion in source code, RFC specifications, and production runtimes. My engineering foundation was forged through thousands of hours of building, profiling, and debugging.",
-    "p2": "This independent velocity allows me to unpack complex architectures under pressure, master unfamiliar tools without hand-holding, and write resilient, maintainable software.",
-    "p3": "I don't just consume abstractions. I examine how the runtime executes them under real constraints.",
-    "tag1": "[ STUDY_CADENCE: 10,000+ HOURS ]",
-    "tag2": "[ INDEPENDENT_DELIVERY: PROVEN ]",
-    "tag3": "[ EXECUTION_PRESSURE: RESILIENT ]",
+    "p1": "I paired foundational formal coursework with direct immersion in production source code, RFC specifications, and edge runtimes—forging my engineering habits through relentless building, profiling, and debugging.",
+    "p2": "This self-directed approach enables me to unpack complex architectures rapidly, master unfamiliar tools independently, and write resilient, readable code.",
+    "p3": "I examine how the runtime executes abstractions under real memory and network constraints.",
+    "tag1": "[ STUDY_MODEL: STRUCTURED_SYSTEMS_TRACK ]",
+    "tag2": "[ INDEPENDENT_DELIVERY: PUBLIC_REPOS ]",
+    "tag3": "[ EXECUTION_PRESSURE: COMPOSED ]",
     "chartY": "SYSTEM_COMPLEXITY",
     "chartX": "TIME_INVESTED",
-    "chartAcademic": "[ FORMAL_ACADEMIC_PACE ]",
-    "chartVector": "[ ACCELERATED_AUTODIDACT_VELOCITY ]",
-    "chartStatus": "[ STATUS: VERIFIED_COMPETENCY_MAPPED ]"
+    "chartAcademic": "[ LINEAR_CURRICULUM_PACE ]",
+    "chartVector": "[ SELF_DIRECTED_PROJECT_BASED_PROGRESSION ]",
+    "chartStatus": "[ STATUS: CONCEPTUAL_PROGRESSION_MODEL ]"
   },
   "recovery": {
     "header": {
       "title": "PERSONAL_RESILIENCE",
       "subtitle": "DISCIPLINE_UNDER_PRESSURE"
     },
-    "description": "Overcoming a severe childhood speech impediment taught me extreme ownership, discipline, and emotional composure under pressure. Dismantling that challenge through relentless, deliberate real-world communication directly informed how I approach systems engineering: isolate the root cause, refuse avoidance, and remain calm when complex environments degrade.",
+    "panelTitle": "[ COMMUNICATION_DISCIPLINE_&_COMPOSURE ]",
+    "panelStatus": "CORE_PRINCIPLE",
+    "description": "Overcoming a severe childhood speech impediment taught me extreme ownership, discipline, and emotional composure under pressure. Confronting that challenge through consistent real-world communication directly shaped how I approach software engineering: diagnose root causes systematically, refuse avoidance, and remain calm when complex systems fail.",
     "pillar1Title": "EXTREME OWNERSHIP",
     "pillar1Desc": "Taking full personal responsibility for outcomes without shifting blame to external circumstances or background.",
-    "pillar2Title": "DELIBERATE EXPOSURE",
-    "pillar2Desc": "Confronting difficult challenges repeatedly in real environments until friction is systematically eliminated.",
+    "pillar2Title": "DELIBERATE PRACTICE",
+    "pillar2Desc": "Confronting difficult challenges repeatedly in real environments until technical or communication friction drops.",
     "pillar3Title": "COMMUNICATION UNDER STRESS",
-    "pillar3Desc": "Translating technical constraints clearly and calmly to stakeholders during high-stakes debugging sessions.",
+    "pillar3Desc": "Explaining technical constraints clearly and calmly to stakeholders during high-stakes debugging sessions.",
     "pillar4Title": "ROOT-CAUSE ISOLATION",
-    "pillar4Desc": "Treating human and software impediments identically: diagnose mechanics, test hypotheses, and execute the fix."
+    "pillar4Desc": "Diagnosing mechanisms, testing hypotheses objectively, and implementing durable structural fixes."
   },
   "technicalBus": {
     "header": {
@@ -94,29 +99,29 @@
       "title": "VERIFIED_COURSEWORK",
       "subtitle": "[ UNIVERSITY_OF_MORATUWA_CERTIFICATIONS ]"
     },
-    "description": "Formal software engineering foundations verified through the University of Moratuwa CODL portal across frontend, backend, and server-side tracks.",
+    "description": "Verified foundational software engineering certificates completed through the University of Moratuwa CODL track across frontend, server-side, and Python fundamentals.",
     "node1": {
-      "tag": "NODE: 1",
+      "tag": "COURSE: 01",
       "title": "PROFESSIONAL_PRACTICE_&_CAPSTONE",
       "issued": "JULY_2023",
       "id": "[ ID: JIHC8TEJBV ]",
-      "status": "VERIFIED_RECORD"
+      "status": "FOUNDATIONAL_CERTIFICATE"
     },
     "node2": {
-      "tag": "NODE: 2",
+      "tag": "COURSE: 02",
       "title": "FULL_STACK_WEB_PROGRAMMING",
       "issued": "MAY_2023",
       "id1": "[ ID: CEoLjjuSUw (SERVER-SIDE) ]",
       "id2": "[ ID: FsnzDHzpr9 (FRONT-END) ]",
-      "status": "VERIFIED_RECORD"
+      "status": "FOUNDATIONAL_CERTIFICATE"
     },
     "node3": {
-      "tag": "NODE: 3",
-      "title": "PYTHON_SYSTEMS_&_WEB_DESIGN",
+      "tag": "COURSE: 03",
+      "title": "PYTHON_&_WEB_DESIGN_FUNDAMENTALS",
       "issued": "MAY_2023",
       "id1": "[ ID: ltEgU7eqYG · MGYQrcXudd ]",
       "id2": "[ ID: NM9fzzZ6zc (WEB_DESIGN) ]",
-      "status": "VERIFIED_RECORD"
+      "status": "FOUNDATIONAL_CERTIFICATE"
     }
   }
 }

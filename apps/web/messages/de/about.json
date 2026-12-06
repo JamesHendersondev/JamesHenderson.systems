@@ -4,47 +4,50 @@
     "description": "System-Engineering-Dossier, autodidaktische Methodik und bewährte Problemlösungskompetenz unter realen Bedingungen."
   },
   "hero": {
+    "badgeSubject": "[ JAMES_HENDERSON // SYSTEMINGENIEUR ]",
+    "downloadResume": "[ LEBENSLAUF_HERUNTERLADEN ]",
+    "resumeMeta": "// PDF DIREKTDOWNLOAD",
     "title": "SYSTEM_ÜBERSICHT",
-    "thesis": "Ich bin ein autodidaktischer Full-Stack-Systemingenieur, spezialisiert auf hochperformante verteilte Architekturen. Mein unabhängiger Bildungsweg schuf bewährte Eigenständigkeit: die Disziplin, sich in unbekannte Codebasen einzuarbeiten, Ursachen sauber zu isolieren und unter Produktionsbedingungen verlässlich zu liefern.",
+    "thesis": "Ich bin ein autodidaktischer Full-Stack-Systemingenieur mit Schwerpunkt auf verteilten Backend-Architekturen und strikten TypeScript-Grenzen. Mein unabhängiger Lernweg schuf Verlässlichkeit: unbekannte Codebasen analysieren, Ursachen sauber isolieren und wartbare Software liefern.",
     "missionTag": "[ MISSION_FOKUS ]",
-    "missionText": "Ich löse fundamentale Systemprobleme mit Leidenschaft. Ich suche ein wachstumsstarkes, remote-orientiertes Engineering-Team, bei dem ich sofort Mehrwert für skalierbare Backends und performante Webanwendungen stiften kann.",
+    "missionText": "Ich löse fundamentale Systemprobleme mit Leidenschaft. Ich suche ein wachstumsstarkes Remote-Engineering-Team, bei dem ich sofort Mehrwert für skalierbare Backends und Webanwendungen stiften kann.",
     "techThesisTag": "[ ARCHITEKTUR_PHILOSOPHIE ]",
-    "techThesisText": "Axiom und Sonderix wurden entwickelt, um architektonische Grenzen zu erforschen: die Validierung von V8-Isolat-Speichergrenzen, Outbox-Muster-Garantien und typsichere Validierung vom Datenbankschema bis zur globalen Edge."
+    "techThesisText": "Axiom und Sonderix wurden entwickelt, um architektonische Grenzen zu untersuchen: V8-Isolat-Speicherlimits, Outbox-Muster-Persistenz und durchgehende Schema-Validierung."
   },
   "milestoneSpine": {
     "header": {
       "title": "ENTWICKLUNGSEVOLUTION",
       "subtitle": "[ CHRONOLOGISCHE_MEILENSTEINE // SYSTEM_SYNTHESE ]"
     },
-    "entry1Tag": "EINTRAG_01: [ 2012 // DER_FUNKE ]",
-    "entry1Status": "[ STATUS: INITIALE_BASIS ]",
+    "entry1Tag": "EINTRAG_01: [ 2016 // FRÜHE_BASIS ]",
+    "entry1Status": "[ STATUS: HARDWARE_NEUGIER ]",
     "entry1Title": "HARDWARE-GRUNDLAGEN & ZERLEGUNG",
-    "entry1Desc": "Erste Neugier durch das Zerlegen eines Mini-Laptops geweckt. Vom reinen Nutzer zum System-Auditor gewechselt und das Prinzip des Verstehens von Grund auf verinnerlicht.",
+    "entry1Desc": "Erste technische Neugier durch das Zerlegen und Warten eines Notebooks geweckt. Vom reinen Nutzer zum neugierigen System-Analytiker entwickelt.",
     "entry2Tag": "EINTRAG_02: KOMMERZIELLE_PRAXIS",
-    "entry2Status": "[ STATUS: FRÜHE_FREELANCE_ERFAHRUNG ]",
+    "entry2Status": "[ STATUS: FREELANCE_UMSETZUNG ]",
     "entry2Title": "FRÜHE KOMMERZIELLE ERFAHRUNG",
-    "entry2Desc": "Selbstständige Videoproduktion im Freelance-Bereich. Früh gelernt, dass technische Initiative, Disziplin und Eigenverantwortung den primären Marktwert schaffen.",
+    "entry2Desc": "Selbstständige Medienproduktion im Freelance-Bereich. Früh gelernt, dass Eigeninitiative, Kundenkommunikation und Verlässlichkeit echten Wert schaffen.",
     "entry3Tag": "EINTRAG_03: BACKEND_KERN",
     "entry3Status": "[ STATUS: MODULARER_MONOLITH ]",
     "entry3Title": "SONDERIX: MODULARER MONOLITH",
-    "entry3Desc": "Einen produktionsreifen modularen Monolithen mit hexagonaler Architektur, Redis-Cache-Invalidierung und Transactional-Outbox-Muster konstruiert.",
+    "entry3Desc": "Einen modularen Monolithen mit hexagonaler Architektur, Redis-Cache-Invalidierung und Transactional-Outbox-Muster konstruiert.",
     "milestoneTag": "[ MEILENSTEIN: AXIOM_FORSCHUNG ]",
     "milestoneStatus": "[ STATUS: EDGE_TESTFELD ]",
     "milestoneTitle": "AXIOM: EDGE-SICHERHEITSFORSCHUNG",
-    "milestoneDesc": "Edge-Laufzeitgrenzen mit Cloudflare Workers, asymmetrischer PASETO-v4-Kryptografie und ClickHouse-Audit-Log-Ingestion erforscht."
+    "milestoneDesc": "Edge-Laufzeitgrenzen mit Cloudflare Workers, asymmetrischer PASETO-v4-Kryptografie und ClickHouse-Audit-Ingestion erforscht."
   },
   "spark": {
     "header": {
       "title": "DER_URSPRUNG",
-      "subtitle": "[ HARDWARE_ZERLEGUNG // SELBSTSTUDIUM ]"
+      "subtitle": "[ FIRST_PRINCIPLES // SELBSTSTUDIUM ]"
     },
-    "p1": "Mein Weg in die Technologie entstand aus unbändiger Neugier und praktischem Ausprobieren. Während andere Software nur konsumierten, schraubte ich Hardware auf, um Speicher, Komponenten und Ausführungsflüsse zu verstehen.",
-    "p2": "Daraus entstand die Fähigkeit, neue Technologien eigenständig zu erlernen und Software zu entwickeln, die auf fundierten Prinzipien und kompromissloser Disziplin beruht.",
+    "p1": "Mein Weg in die Softwareentwicklung entstand aus der Neugier, wie Soft- und Hardware unterhalb von Abstraktionen tatsächlich zusammenwirken.",
+    "p2": "Daraus entwickelte sich ein diszipliniertes Selbststudium anhand von offiziellen Laufzeitdokumentationen, RFC-Sicherheitsstandards und relationalen Datenbank-Interna.",
     "coreTrait": "[ KERN_EIGENSCHAFT: FIRST_PRINCIPLES_DISZIPLIN ]",
     "attributesTitle": "[ TECHNISCHE_FUNDAMENT_ATTRIBUTE ]",
     "attr1": "HAUPT_LAUFZEIT: TYPESCRIPT // NODE_22",
     "attr2": "ARCHITEKTUR: VERTEILTE_EDGE_SYSTEME",
-    "attr3": "PRODUKTIONS_RECORD: VERIFIZIERTE_DEPLOYMENTS",
+    "attr3": "PROJEKTE: ÖFFENTLICHE_REPOSITORIES",
     "attr4": "OPERATIVE_DISZIPLIN: URSACHEN_ISOLATION"
   },
   "moat": {
@@ -52,32 +55,34 @@
       "title": "AUTODIDAKTISCHE_LERNGESCHWINDIGKEIT",
       "subtitle": "[ UMSETZUNGS_PHILOSOPHIE // PROBLEMLÖSUNG ]"
     },
-    "p1": "Ich habe den klassischen Klassenraum gegen die direkte Auseinandersetzung mit Quellcode, RFC-Spezifikationen und Produktionslaufzeiten getauscht. Mein Fundament entstand durch Tausende Stunden disziplinierter Entwicklungs- und Profiling-Arbeit.",
-    "p2": "Diese Eigenständigkeit ermöglicht es mir, komplexe Architekturen unter Druck zu durchdringen, neue Paradigmen eigenverantwortlich zu meistern und fehlertolerante Software zu schreiben.",
-    "p3": "Ich konsumiere nicht bloß Abstraktionen. Ich analysiere, wie die Laufzeit sie unter realen Systemgrenzen ausführt.",
-    "tag1": "[ STUDIEN_PENSUM: 10.000+ STUNDEN ]",
-    "tag2": "[ EIGENVERANTWORTUNG: BEWIESEN ]",
-    "tag3": "[ DRUCK_RESILIENZ: HOCH ]",
+    "p1": "Ich kombinierte formale Grundlagenkurse mit intensiver Arbeit an realem Quellcode, RFC-Spezifikationen und Edge-Laufzeiten – durch konsequentes Bauen, Messen und Debuggen.",
+    "p2": "Dieser selbstgesteuerte Ansatz erlaubt es mir, komplexe Architekturen zügig zu erschließen, neue Werkzeuge eigenständig zu meistern und lesbaren, robusten Code zu schreiben.",
+    "p3": "Ich untersuche, wie Laufzeiten Abstraktionen unter realen Speicher- und Netzwerkgrenzen ausführen.",
+    "tag1": "[ STUDIEN_MODELL: STRUKTURIERTER_SYSTEM_TRACK ]",
+    "tag2": "[ EIGENVERANTWORTUNG: ÖFFENTLICHE_REPOS ]",
+    "tag3": "[ DRUCK_RESILIENZ: GELASSEN ]",
     "chartY": "SYSTEM_KOMPLEXITÄT",
     "chartX": "INVESTIERTE_ZEIT",
-    "chartAcademic": "[ FORMALER_AKADEMISCHER_PFAD ]",
-    "chartVector": "[ BESCHLEUNIGTE_AUTODIDAKTISCHE_VELOCITY ]",
-    "chartStatus": "[ STATUS: KOMPETENZ_VERIFIZIERT_ERFASST ]"
+    "chartAcademic": "[ LINEARER_LEHRPLAN ]",
+    "chartVector": "[ PROJEKTORIENTIERTES_SELBSTSTUDIUM ]",
+    "chartStatus": "[ STATUS: KONZEPTUELLER_LERNVERLAUF ]"
   },
   "recovery": {
     "header": {
       "title": "PERSÖNLICHE_RESILIENZ",
       "subtitle": "DISZIPLIN_UNTER_DRUCK"
     },
-    "description": "Die Überwindung einer persönlichen sprachlichen Hürde lehrte mich radikale Eigenverantwortung, eiserne Disziplin und Ruhe unter Druck. Das bewusste Lösen dieser Herausforderung in realen Situationen prägt heute meine Herangehensweise an verteilte Systeme: Ursachen methodisch isolieren, Ausweichmanöver vermeiden und besonnen handeln, wenn komplexe Umgebungen fehlschlagen.",
-    "pillar1Title": "RADIKALE EIGENVERANTWORTUNG",
+    "panelTitle": "[ KOMMUNIKATIONSDISZIPLIN_&_GELASSENHEIT ]",
+    "panelStatus": "KERNPRINZIP",
+    "description": "Die Überwindung eines schweren kindlichen Stotterns lehrte mich Eigenverantwortung, Ausdauer und innere Ruhe unter Druck. Diese Haltung prägt meine tägliche Arbeit im Systems Engineering: Ursachen systematisch diagnostizieren, Herausforderungen direkt angehen und bei Systemausfällen besonnen kommunizieren.",
+    "pillar1Title": "EIGENVERANTWORTUNG",
     "pillar1Desc": "Volle Verantwortung für Resultate übernehmen, ohne Ursachen auf äußere Umstände abzuschieben.",
-    "pillar2Title": "BEWUSSTE KONFRONTATION",
-    "pillar2Desc": "Anspruchsvolle Hürden gezielt im produktiven Umfeld anpacken, bis Reibungsverluste beseitigt sind.",
+    "pillar2Title": "BEWUSSTE PRAXIS",
+    "pillar2Desc": "Anspruchsvolle Hürden konsequent in realen Situationen meistern, bis Reibungsverluste sinken.",
     "pillar3Title": "KOMMUNIKATION UNTER STRESS",
-    "pillar3Desc": "Technische Zusammenhänge auch bei kritischen Vorfällen ruhig, präzise und transparent vermitteln.",
+    "pillar3Desc": "Technische Zusammenhänge auch bei kritischen Analysen ruhig, präzise und transparent vermitteln.",
     "pillar4Title": "URSACHEN-ISOLATION",
-    "pillar4Desc": "Menschliche und technische Herausforderungen gleichermaßen analysieren: Mechanismen verstehen und Lösungen umsetzen."
+    "pillar4Desc": "Mechanismen methodisch prüfen, Hypothesen testen und tragfähige architektonische Lösungen umsetzen."
   },
   "technicalBus": {
     "header": {
@@ -94,29 +99,29 @@
       "title": "VERIFIZIERTE_STUDIEN",
       "subtitle": "[ UNIVERSITÄT_VON_MORATUWA_ZERTIFIKATE ]"
     },
-    "description": "Formale Software-Engineering-Grundlagen, verifiziert über das CODL-Portal der Universität von Moratuwa für Frontend-, Backend- und serverseitige Architekturen.",
+    "description": "Verifizierte Grundlagenzertifikate der Universität von Moratuwa (CODL) in den Bereichen Frontend, Server-Side-Entwicklung und Python.",
     "node1": {
-      "tag": "KNOTEN: 1",
+      "tag": "KURS: 01",
       "title": "PROFESSIONAL_PRACTICE_&_CAPSTONE",
       "issued": "JULI_2023",
       "id": "[ ID: JIHC8TEJBV ]",
-      "status": "VERIFIZIERTER_EINTRAG"
+      "status": "GRUNDLAGEN_ZERTIFIKAT"
     },
     "node2": {
-      "tag": "KNOTEN: 2",
+      "tag": "KURS: 02",
       "title": "FULL_STACK_WEB_PROGRAMMING",
       "issued": "MAI_2023",
       "id1": "[ ID: CEoLjjuSUw (SERVER-SIDE) ]",
       "id2": "[ ID: FsnzDHzpr9 (FRONT-END) ]",
-      "status": "VERIFIZIERTER_EINTRAG"
+      "status": "GRUNDLAGEN_ZERTIFIKAT"
     },
     "node3": {
-      "tag": "KNOTEN: 3",
-      "title": "PYTHON_SYSTEMS_&_WEB_DESIGN",
+      "tag": "KURS: 03",
+      "title": "PYTHON_&_WEB_DESIGN_GRUNDLAGEN",
       "issued": "MAI_2023",
       "id1": "[ ID: ltEgU7eqYG · MGYQrcXudd ]",
       "id2": "[ ID: NM9fzzZ6zc (WEB_DESIGN) ]",
-      "status": "VERIFIZIERTER_EINTRAG"
+      "status": "GRUNDLAGEN_ZERTIFIKAT"
     }
   }
 }
