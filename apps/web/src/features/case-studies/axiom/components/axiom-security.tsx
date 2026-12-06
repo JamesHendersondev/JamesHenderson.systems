@@ -10,13 +10,13 @@ const DependencyCruiserCard = () => (
     whileHover={{ rotate: 1, scale: 1.01 }}
     transition={{ duration: 0.2, ease: MOTION_EASE }}
     aria-hidden="true"
-    className="pointer-events-none absolute right-4 top-4 z-0 hidden w-full max-w-2xl select-none rotate-3 rounded-2xl border border-white/5 bg-zinc-950/80 p-6 font-mono text-[10px] leading-relaxed text-zinc-500 shadow-2xl backdrop-blur-sm lg:block"
+    className="pointer-events-none absolute right-4 top-4 z-0 hidden w-full max-w-2xl select-none rotate-3 rounded-2xl border border-white/5 bg-zinc-950/80 p-6 font-mono text-xs leading-relaxed text-zinc-400 shadow-2xl backdrop-blur-sm lg:block"
   >
-    <div className="mb-4 flex items-center justify-between border-b border-white/5 pb-2 text-zinc-600">
+    <div className="mb-4 flex items-center justify-between border-b border-white/5 pb-2 text-zinc-400">
       <span className="text-primary-signal font-semibold">dependency-cruiser.js</span>
       <span>[ SEVERITY: ERROR ]</span>
     </div>
-    <pre className="font-mono text-[11px] leading-5 text-zinc-400">
+    <pre className="font-mono text-xs leading-5 text-zinc-400">
       {`// RULE 1: Edge Runtime Isolation (The "V8 Isolate" Wall)
 {
   name: 'no-node-core-in-edge',
@@ -49,11 +49,11 @@ const TokenServiceCard = () => (
     >
       <div className="mb-4 flex items-center justify-between border-b border-white/10 pb-3">
         <span className="font-semibold text-primary-signal">token.service.ts</span>
-        <span className="text-[10px] text-zinc-500">[ ED25519_PUBLIC ]</span>
+        <span className="text-xs text-zinc-400">[ ED25519_PUBLIC ]</span>
       </div>
 
-      <pre className="overflow-x-auto text-[11px] leading-relaxed text-zinc-300">
-        <span className="text-zinc-500">
+      <pre className="overflow-x-auto text-xs leading-relaxed text-zinc-300">
+        <span className="text-zinc-400">
           {`/**
  * AXIOM_CRYPTO_CORE // TOKEN_VERIFICATION
  * PROTOCOL: PASETO_V4_PUBLIC (Ed25519)
@@ -68,7 +68,7 @@ const TokenServiceCard = () => (
         {
           '(token, this.publicKey, {\n    issuer: this.issuer,\n    audience: this.audience,\n    clockTolerance: '
         }
-        <span className="text-status-success">'1m'</span>
+        <span className="text-status-success">&apos;1m&apos;</span>
         {',\n  });\n\n  // Runtime schema validation enforces zero any tolerance\n  return '}
         <span className="text-primary-signal">UserPayloadSchema.parse</span>
         {'(payload);\n}'}
@@ -92,7 +92,7 @@ const FloatingAuditBadge = () => {
         className="rounded-xl border border-white/10 bg-black/90 p-4 font-mono text-xs text-white shadow-[0_0_24px_rgba(0,0,0,0.9)] backdrop-blur-md"
       >
         <div className="mb-2 font-bold text-primary-signal uppercase">[ {t('auditTitle')} ]</div>
-        <div className="flex flex-col gap-1 text-[11px] text-zinc-300">
+        <div className="flex flex-col gap-1 text-xs text-zinc-300">
           {lines.map((line) => (
             <span key={line}>&gt; {line}</span>
           ))}
@@ -121,8 +121,8 @@ export const AxiomSecuritySection = () => {
         </div>
 
         <div className="relative flex items-center justify-center pt-4">
-          <div className="h-px w-full bg-[linear-gradient(to_right,transparent,rgba(46,91,255,0.6)_30%,rgba(46,91,255,0.6)_70%,transparent)] shadow-[0_0_12px_rgba(46,91,255,0.4)]" />
-          <span className="absolute bg-black px-3 sm:px-4 text-center font-mono text-[10px] sm:text-xs font-semibold tracking-wider text-primary-signal uppercase max-w-[90%] wrap-break-word">
+          <div className="h-px w-full bg-[linear-gradient(to_right,transparent,rgba(77,115,255,0.6)_30%,rgba(77,115,255,0.6)_70%,transparent)] shadow-[0_0_12px_rgba(77,115,255,0.4)]" />
+          <span className="absolute bg-black px-3 sm:px-4 text-center font-mono text-xs font-semibold tracking-wider text-primary-signal uppercase max-w-[90%] wrap-break-word">
             [ {t('boundaryTag')} ]
           </span>
         </div>

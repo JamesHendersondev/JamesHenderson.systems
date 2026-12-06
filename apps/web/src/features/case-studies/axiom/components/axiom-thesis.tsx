@@ -10,7 +10,7 @@ const MigrationFlow = () => {
   return (
     <div className="flex w-full flex-col items-center justify-center gap-3 rounded-2xl border border-white/10 bg-black/80 p-5 font-mono text-xs sm:p-8">
       <div className="flex w-full flex-col items-center rounded-xl border border-white/10 bg-white/2 p-3.5 sm:p-4 text-center">
-        <span className="text-[10px] text-zinc-500 uppercase">{t('monolith.tag')}</span>
+        <span className="text-xs text-zinc-400 uppercase">{t('monolith.tag')}</span>
         <span className="font-bold text-zinc-300">{t('monolith.stack')}</span>
       </div>
 
@@ -19,8 +19,8 @@ const MigrationFlow = () => {
         <span className="text-base leading-none">↓</span>
       </div>
 
-      <div className="flex w-full flex-col items-center rounded-xl border border-primary-signal/40 bg-primary-signal/10 p-3.5 sm:p-4 text-center shadow-[0_0_20px_rgba(46,91,255,0.2)]">
-        <span className="text-[10px] text-primary-signal uppercase">{t('edge.tag')}</span>
+      <div className="flex w-full flex-col items-center rounded-xl border border-primary-signal/40 bg-primary-signal/10 p-3.5 sm:p-4 text-center shadow-signal-glow">
+        <span className="text-xs text-primary-signal uppercase">{t('edge.tag')}</span>
         <span className="font-bold text-white">{t('edge.stack')}</span>
       </div>
     </div>
@@ -55,7 +55,7 @@ const ComparisonCards = () => {
 
       <AnimatedBorder
         duration={5}
-        color="#2E5BFF"
+        color="#4D73FF"
         className="w-full"
         contentClassName="flex flex-col justify-between gap-6 rounded-2xl border border-white/10 bg-black p-5 sm:p-8"
       >
@@ -63,8 +63,8 @@ const ComparisonCards = () => {
           {tCrypto('text')}
         </p>
 
-        <div className="flex flex-col gap-3 border-t border-white/5 pt-4 font-mono text-[11px]">
-          <div className="flex items-center justify-between text-zinc-500">
+        <div className="flex flex-col gap-3 border-t border-white/5 pt-4 font-mono text-xs">
+          <div className="flex items-center justify-between text-zinc-400">
             <span>{tCrypto('jwtTag')}</span>
             <span>{tCrypto('pasetoTag')}</span>
           </div>
@@ -76,7 +76,7 @@ const ComparisonCards = () => {
 
           <div className="flex items-center gap-2 text-status-success">
             <span>✓</span>
-            <span className="text-[10px] tracking-wider uppercase">{tCrypto('status')}</span>
+            <span className="text-xs tracking-wider uppercase">{tCrypto('status')}</span>
           </div>
         </div>
       </AnimatedBorder>
@@ -98,7 +98,7 @@ export const AxiomThesisSection = () => {
           variant="fade"
           className="flex flex-col items-center gap-2.5 sm:gap-3 text-center"
         >
-          <span className="font-mono text-xs font-bold tracking-[0.2em] text-zinc-500 uppercase">
+          <span className="font-mono text-xs font-bold tracking-[0.2em] text-zinc-400 uppercase">
             {t('eyebrow')}
           </span>
           <h2 className="font-serif text-[clamp(2.1rem,8.5vw,4.5rem)] font-normal italic tracking-tight text-white leading-tight sm:text-7xl lg:text-8xl wrap-anywhere">
@@ -113,7 +113,7 @@ export const AxiomThesisSection = () => {
                 bold: (chunks) => <strong className="font-extrabold text-white">{chunks}</strong>,
               })}
             </p>
-            <p className="font-sans text-sm leading-relaxed text-zinc-400 sm:text-base">
+            <p className="font-sans text-sm leading-relaxed text-zinc-300 sm:text-base">
               {t('intro.p2')}
             </p>
             <p className="font-sans text-sm font-semibold leading-relaxed text-zinc-200 sm:text-base">
@@ -136,7 +136,7 @@ export const AxiomThesisSection = () => {
             &ldquo;{t('manifesto.quote')}&rdquo;
           </h3>
 
-          <div className="flex max-w-3xl flex-col gap-4 text-center font-sans text-sm leading-relaxed text-zinc-400 sm:text-base">
+          <div className="flex max-w-3xl flex-col gap-4 text-center font-sans text-sm leading-relaxed text-zinc-300 sm:text-base">
             <p>{t('manifesto.p1')}</p>
             <p>{t('manifesto.p2')}</p>
           </div>

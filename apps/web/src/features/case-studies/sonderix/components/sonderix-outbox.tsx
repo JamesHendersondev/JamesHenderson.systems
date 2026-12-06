@@ -25,11 +25,11 @@ const Bus01PostgresTrack = () => {
 
   return (
     <div className="relative flex flex-col gap-2 font-mono">
-      <div className="flex items-center justify-between text-[11px] text-zinc-400">
+      <div className="flex items-center justify-between text-xs text-zinc-400">
         <span className="flex items-center gap-1.5 text-white">
           <span className="size-2 rounded-full bg-zinc-300" />[ {t('txInit')} ]
         </span>
-        <span className="text-zinc-500">[ {t('bus1')} ]</span>
+        <span className="text-zinc-400">[ {t('bus1')} ]</span>
         <span className="flex items-center gap-1.5 text-white">
           <span className="size-2 rounded-full bg-primary-signal" />[ {t('eventLogged')} ]
         </span>
@@ -47,7 +47,7 @@ const Bus02RedisTrack = () => {
   return (
     <div className="relative flex flex-col gap-2 font-mono">
       <div className="relative flex h-7 items-center overflow-hidden rounded-md bg-primary-signal/5 px-2">
-        <div className="h-px w-full bg-primary-signal shadow-[0_0_8px_#2E5BFF]" />
+        <div className="h-px w-full bg-primary-signal shadow-[0_0_8px_#4D73FF]" />
         <div
           aria-hidden="true"
           className="absolute inset-0 flex items-center justify-between px-4 text-xs font-bold text-status-success/80 select-none"
@@ -69,8 +69,8 @@ const Bus02RedisTrack = () => {
           ))}
         </div>
       </div>
-      <div className="flex items-center justify-between text-[11px]">
-        <span className="text-zinc-500">[ {t('bus2')} ]</span>
+      <div className="flex items-center justify-between text-xs">
+        <span className="text-zinc-400">[ {t('bus2')} ]</span>
         <span className="flex items-center gap-1.5 text-white">
           <span className="size-2 rounded-full bg-status-success" />[ {t('cachePurged')} ]
         </span>
@@ -86,7 +86,7 @@ const OutboxTelemetryCard = () => {
     <m.div
       whileHover={{ y: -3 }}
       transition={{ duration: 0.2, ease: MOTION_EASE }}
-      className="mt-2 flex flex-col gap-1 self-end rounded-xl border border-primary-signal bg-black/95 px-6 py-4 font-mono text-xs leading-relaxed text-white shadow-[0_0_24px_rgba(46,91,255,0.25)] backdrop-blur-md"
+      className="mt-2 flex flex-col gap-1 self-end rounded-xl border border-primary-signal bg-black/95 px-6 py-4 font-mono text-xs leading-relaxed text-white shadow-[0_0_24px_rgba(77,115,255,0.25)] backdrop-blur-md"
     >
       <div className="flex items-center gap-2 text-zinc-400 border-b border-white/5 pb-1">
         <StatusBeacon variant="success" size="sm" pulse />
@@ -120,7 +120,7 @@ export const SonderixOutboxSection = () => {
           <h2 className="font-clash text-4xl font-bold text-white uppercase sm:text-5xl">
             {t('title')}
           </h2>
-          <p className="font-sans text-sm leading-relaxed text-zinc-400 sm:text-base">
+          <p className="font-sans text-sm leading-relaxed text-zinc-300 sm:text-base">
             {t('description')}
           </p>
         </StaggerItem>
