@@ -1,27 +1,28 @@
 {
   "meta": {
-    "title": "System Logs Directory | Incident Post-Mortems",
-    "description": "Production incidents, architecture post-mortems, and edge runtime diagnostics."
+    "title": "Systems Research Archive | Failure Simulations & Architecture Notes",
+    "description": "Engineering lab notes, failure-injection experiments, and edge runtime analyses."
   },
   "header": {
-    "title": "SYSTEM_LOGS_DIRECTORY",
-    "subtitle": "[ REPOSITORY: PRODUCTION_INCIDENTS_&_POST_MORTEMS ]",
-    "searchPlaceholder": ">_ SEARCH_SYSTEM_LOGS (HEX_ID, TITLE, SEVERITY)...",
-    "totalRecords": "TOTAL_RECORDS:",
-    "filterLatency": "FILTER_LATENCY:"
+    "title": "SYSTEMS_RESEARCH_ARCHIVE",
+    "subtitle": "[ ARCHIVE: ARCHITECTURE_NOTES_&_FAILURE_SIMULATIONS ]",
+    "searchPlaceholder": ">_ SEARCH_NOTES (ID, TITLE, TOPIC)...",
+    "totalRecords": "TOTAL_NOTES:",
+    "scopeLabel": "RESEARCH_SCOPE:",
+    "scopeValue": "LAB_SIMULATIONS"
   },
   "table": {
-    "noLogs": "[ 0_MATCHING_SYSTEM_LOGS_FOUND ]",
-    "noLogsDesc": "No records match the current query filter. Try refining the search parameters.",
-    "severity": "SEVERITY:",
-    "readPostMortem": "[ READ_POST_MORTEM ]"
+    "noLogs": "[ 0_MATCHING_NOTES_FOUND ]",
+    "noLogsDesc": "No research entries match the current query filter. Try refining the search parameters.",
+    "categoryLabel": "TOPIC:",
+    "readPostMortem": "[ READ_ANALYSIS ]"
   },
   "reader": {
-    "archiveDirectory": "[ ARCHIVE_DIRECTORY ]",
+    "archiveDirectory": "[ RESEARCH_ARCHIVE ]",
     "date": "DATE:",
-    "severity": "SEVERITY:",
-    "status": "STATUS: RESOLVED_&_VERIFIED",
-    "summary": "[ EXECUTIVE_SUMMARY ]",
-    "return": "[ RETURN_TO_DIRECTORY ]"
+    "categoryLabel": "TOPIC:",
+    "status": "SCOPE: LAB_SIMULATION_&_ANALYSIS",
+    "summary": "[ TECHNICAL_CONTEXT ]",
+    "return": "[ RETURN_TO_ARCHIVE ]"
   }
 }

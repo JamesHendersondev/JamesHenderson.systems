@@ -1,27 +1,28 @@
 {
   "meta": {
-    "title": "Systemprotokoll-Verzeichnis | Vorfall-Analysen",
-    "description": "Produktionsvorfälle, Architektur-Post-Mortems und Edge-Laufzeitdiagnosen."
+    "title": "Systemforschungs-Archiv | Fehlersimulationen & Architekturnotizen",
+    "description": "Technische Labornotizen, Fehlersimulationen und Edge-Laufzeitanalysen."
   },
   "header": {
-    "title": "SYSTEMPROTOKOLL_VERZEICHNIS",
-    "subtitle": "[ REPOSITORY: PRODUKTIONSVORFÄLLE_&_POST_MORTEMS ]",
-    "searchPlaceholder": ">_ SYSTEMPROTOKOLLE_SUCHEN (HEX_ID, TITEL, SCHWEREGRAD)...",
+    "title": "SYSTEMFORSCHUNGS_ARCHIV",
+    "subtitle": "[ ARCHIV: ARCHITEKTURNOTIZEN_&_FEHLERSIMULATIONEN ]",
+    "searchPlaceholder": ">_ NOTIZEN_DURCHSUCHEN (ID, TITEL, THEMA)...",
     "totalRecords": "GESAMTEINTRÄGE:",
-    "filterLatency": "FILTER_LATENZ:"
+    "scopeLabel": "FORSCHUNGSFELD:",
+    "scopeValue": "LABOR_ANALYSEN"
   },
   "table": {
-    "noLogs": "[ 0_PASSENDE_SYSTEMPROTOKOLLE_GEFUNDEN ]",
+    "noLogs": "[ 0_PASSENDE_EINTRÄGE_GEFUNDEN ]",
     "noLogsDesc": "Keine Einträge stimmen mit der Suche überein. Bitte Suchbegriff anpassen.",
-    "severity": "SCHWEREGRAD:",
-    "readPostMortem": "[ POST_MORTEM_LESEN ]"
+    "categoryLabel": "THEMA:",
+    "readPostMortem": "[ ANALYSE_LESEN ]"
   },
   "reader": {
-    "archiveDirectory": "[ ARCHIV_VERZEICHNIS ]",
+    "archiveDirectory": "[ FORSCHUNGSARCHIV ]",
     "date": "DATUM:",
-    "severity": "SCHWEREGRAD:",
-    "status": "STATUS: GELÖST_&_VERIFIZIERT",
-    "summary": "[ MANAGEMENT_ZUSAMMENFASSUNG ]",
-    "return": "[ ZURÜCK_ZUM_VERZEICHNIS ]"
+    "categoryLabel": "THEMA:",
+    "status": "UMFANG: LABOR_ANALYSE",
+    "summary": "[ TECHNISCHER_KONTEXT ]",
+    "return": "[ ZURÜCK_ZUM_ARCHIV ]"
   }
 }
