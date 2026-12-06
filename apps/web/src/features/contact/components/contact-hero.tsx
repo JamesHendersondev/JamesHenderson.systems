@@ -1,6 +1,6 @@
 'use client';
 
-import { ArrowUpRight, Clock, Mail, MapPin, ShieldCheck } from 'lucide-react';
+import { ArrowUpRight, Clock, Globe, MapPin, ShieldCheck } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { Stagger, StaggerItem } from '@/components/providers/motion-primitives';
 import { SectionHeader, StatusBeacon } from '@/components/ui';
@@ -29,7 +29,7 @@ const DirectDispatchCard = () => {
   return (
     <div className="relative flex flex-col justify-between gap-4 rounded-2xl border border-white/10 bg-black/80 p-5 font-mono shadow-2xl">
       <div className="flex items-center justify-between border-b border-white/10 pb-3 text-xs">
-        <span className="font-bold text-white uppercase">[ DIRECT_COMMUNICATION_CHANNEL ]</span>
+        <span className="font-bold text-white uppercase">{t('channelHeader')}</span>
         <span className="flex items-center gap-1.5 text-status-success font-semibold">
           <StatusBeacon variant="success" size="sm" pulse />
           {t('statusActive')}
@@ -38,14 +38,16 @@ const DirectDispatchCard = () => {
 
       <div className="flex flex-col gap-3.5">
         <InfoRow
-          icon={<Mail aria-hidden="true" className="size-3.5 text-primary-signal" />}
-          label={t('emailLabel')}
+          icon={<Globe aria-hidden="true" className="size-3.5 text-primary-signal" />}
+          label={t('profileLabel')}
           value={
             <a
-              href={`mailto:${siteConfig.links.email}`}
+              href={siteConfig.links.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-flex items-center gap-1 text-primary-signal hover:underline"
             >
-              <span>{siteConfig.links.email}</span>
+              <span>in/jameshendersondev</span>
               <ArrowUpRight aria-hidden="true" className="size-3" />
             </a>
           }
@@ -53,7 +55,7 @@ const DirectDispatchCard = () => {
         <InfoRow
           icon={<Clock aria-hidden="true" className="size-3.5 text-zinc-400" />}
           label={t('responseLabel')}
-          value="< 24 HOURS"
+          value={t('responseValue')}
         />
         <InfoRow
           icon={<MapPin aria-hidden="true" className="size-3.5 text-zinc-400" />}
@@ -63,11 +65,11 @@ const DirectDispatchCard = () => {
         <InfoRow
           icon={<ShieldCheck aria-hidden="true" className="size-3.5 text-status-success" />}
           label={t('privacyLabel')}
-          value="90-DAY RETENTION"
+          value={t('privacyValue')}
         />
       </div>
 
-      <div className="border-t border-white/5 pt-3 text-[10px] text-zinc-400 leading-relaxed">
+      <div className="border-t border-white/5 pt-3 text-xs text-zinc-300 leading-relaxed">
         {t('privacyNotice')}
       </div>
     </div>
@@ -101,10 +103,7 @@ export const ContactHero = () => {
             </p>
             <div className="flex flex-wrap gap-2 pt-2">
               <span className="rounded-md border border-primary-signal/40 bg-primary-signal/10 px-3 py-1 font-mono text-xs text-primary-signal font-semibold">
-                FULL-STACK SYSTEMS ENGINEER
-              </span>
-              <span className="rounded-md border border-white/10 bg-white/5 px-3 py-1 font-mono text-xs text-zinc-200 font-semibold">
-                DISTRIBUTED BACKEND ARCHITECT
+                {t('roleBadge1')}
               </span>
             </div>
           </StaggerItem>

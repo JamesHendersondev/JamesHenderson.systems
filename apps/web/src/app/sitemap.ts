@@ -3,6 +3,8 @@ import { siteConfig } from '@/config/site';
 import { getSystemLogs } from '@/features/archive/data/system-logs.data';
 import { routing } from '@/i18n/routing';
 
+const LAST_STATIC_UPDATE = new Date('2026-12-06T00:00:00.000Z');
+
 const STATIC_ROUTES = [
   { path: '', priority: 1.0, changeFrequency: 'weekly' as const },
   { path: '/about', priority: 0.9, changeFrequency: 'monthly' as const },
@@ -16,7 +18,6 @@ const STATIC_ROUTES = [
 
 const sitemap = (): MetadataRoute.Sitemap => {
   const entries: MetadataRoute.Sitemap = [];
-  const now = new Date();
 
   for (const locale of routing.locales) {
     const localePrefix = locale === routing.defaultLocale ? '' : `/${locale}`;
@@ -24,7 +25,7 @@ const sitemap = (): MetadataRoute.Sitemap => {
     for (const route of STATIC_ROUTES) {
       entries.push({
         url: `${siteConfig.url}${localePrefix}${route.path}` || `${siteConfig.url}/`,
-        lastModified: now,
+        lastModified: LAST_STATIC_UPDATE,
         changeFrequency: route.changeFrequency,
         priority: route.priority,
       });

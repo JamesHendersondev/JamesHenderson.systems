@@ -1,144 +1,141 @@
 {
   "hero": {
     "headline": ["SYSTEME, DIE SKALIEREN", "BENUTZEROBERFLÄCHEN, DIE SICH", "RICHTIG ANFÜHLEN"],
-    "description": "Entwicklung robuster Systeme durch hochperformante Backends und präzise Benutzerinterfaces. Bau moderner Webanwendungen mit klarem Fokus auf Ausführung, Performance und verlässliche Stabilität.",
+    "description": "Entwicklung verlässlicher Softwaresysteme mit strikten Typgrenzen, verteilten Backends und barrierefreien Web-Interfaces.",
     "telemetry": {
-      "initializing": "SYSTEMKERN_WIRD_INITIALISIERT",
-      "status": "STATUS: HOCHLEISTUNGSBETRIEB",
+      "initializing": "SYSTEMKERN",
+      "status": "STATUS: STABIL",
       "logs": [
-        "SYSTEMKERN_WIRD_INITIALISIERT...",
         "ARCHITEKTUR: DISTRIBUTED_EDGE",
-        "STATUS: VOLLE_GESCHWINDIGKEIT",
-        "MISSION: ENTWICKLUNG_ROBUSTER_BACKENDS"
+        "TYPSYSTEM: TYPESCRIPT_STRIKT",
+        "FOKUS: ZUVERLÄSSIGE_SYSTEME"
       ]
     }
   },
   "arsenal": {
     "header": {
       "title": "ARSENAL",
-      "subtitle": "[STATUS: VOLL_BETRIEBSBEREIT]"
-    },
-    "metrics": {
-      "title": "LASTTEST_BENCHMARK",
-      "peakThroughput": "SPITZEN_DURCHSATZ",
-      "dbPool": "DB_POOL",
-      "p95Latency": "P95_LATENZ",
-      "errorRate": "FEHLERRATE"
+      "subtitle": "[ STACK_FÄHIGKEITEN // ARCHITEKTUR ]"
     },
     "cards": {
       "backend": {
         "sysRef": "BACKEND_CORE_V1.0",
         "title": "VERTEILTE BACKENDS",
-        "description": "Entwicklung hochperformanter, modularer Monolithen und edge-nativer APIs mit strikter Typsicherheit und hexagonaler Architektur."
+        "description": "Entwicklung modularer Monolithen und edge-nativer APIs mit striktem TypeScript, Zod-Validierung und hexagonaler Domänentrennung."
       },
       "security": {
         "sysRef": "SECURITY_LAYER_V1.0",
         "title": "SICHERHEITSPROTOKOLL",
-        "description": "Implementierung moderner Authentifizierungsstandards und kryptografischer Verfahren zur Gewährleistung von Datenintegrität."
+        "description": "Implementierung fail-closed kryptografischer Authentifizierung, signierter Session-Cookies und Ratenbegrenzung."
       },
       "infra": {
         "sysRef": "INFRA_OPS_V1.0",
         "title": "EDGE-INFRASTRUKTUR",
-        "description": "Robuste Deployment-Pipelines und leistungsstarke Datenerfassungsschichten."
+        "description": "Automatisierte Verifizierungs-Gates, Turborepo-Monorepo-Caching und Cloudflare-Workers-Deployments."
       },
       "interfaces": {
         "sysRef": "UI_SUBSYSTEM_V1.0",
         "title": "PRÄZISE INTERFACES",
-        "description": "Komplexe Daten in intuitive Tier-1-SaaS-Dashboards überführen – mit modernen Rendering-Mustern."
+        "description": "Entwicklung responsiver, WCAG-2.2-AA-konformer Dashboards mit Next.js App Router und Tailwind CSS v4."
       }
     }
   },
   "proofOfBuild": {
     "header": {
       "title": "PROJEKTNACHWEIS",
-      "subtitle": "[ INTEGRITÄT: PRODUKTIONSREIF // SPEZ: 2026_V1 ]"
+      "subtitle": "[ OPEN_SOURCE // SYSTEMARCHITEKTUR ]"
     },
-    "probeStatus": "SYSTEM_SONDE: AKTIV",
+    "probeStatus": "ÖFFENTLICHE_REPOSITORIES",
     "viewCaseStudy": "[ FALLSTUDIE_ANSEHEN ]",
     "capabilitiesLabel": "Fähigkeiten",
     "projects": {
       "axiom": {
         "title": "AXIOM_AUTH",
         "log1Tag": "[ LOG_EINTRAG: ISOLAT_GRENZEN ]",
-        "log1Content": "Evaluierung von Edge-Laufzeiten unter strikten 128-MB-RAM-Limits, Anycast-Netzwerk-Jitter und kryptografischer Signaturprüfung.",
+        "log1Content": "Untersuchung von Edge-Laufzeiten unter strikten 128-MB-RAM-Limits, Anycast-Uhrendrift und Signaturprüfung.",
         "log2Tag": "[ LOG_EINTRAG: ISOLAT_LÖSUNG ]",
-        "log2Content": "Asymmetrische PASETO-v4-Kryptografie + Cloudflare Workers. Zustandslos, manipulationssicher und mit verifizierter Latenz von unter 20ms."
+        "log2Content": "Asymmetrische PASETO-v4-Kryptografie auf Cloudflare Workers. Zustandslose Verifizierung über Web Crypto Ed25519."
       },
       "sonderix": {
         "title": "SONDERIX_CORE",
         "log1Tag": "[ LOG_EINTRAG: DOMÄNEN_GRENZEN ]",
-        "log1Content": "Zustandsbehaftete Abrechnungsarchitektur mit strikter Cache-Kohärenz und Transactional-Outbox-Garantien bei Zahlungsereignissen.",
+        "log1Content": "Zustandsbehaftete Backend-Architektur mit Fokus auf Cache-Kohärenz und transaktionale Outbox-Persistenz.",
         "log2Tag": "[ LOG_EINTRAG: PIPELINE_LOGIK ]",
-        "log2Content": "Modularer Monolith mit Stripe-Abonnements, Nutzungsverfolgung und idempotenten Webhooks. Verifiziertes 85%-Testabdeckungs-Mandat."
+        "log2Content": "Modularer Monolith mit Stripe-Abonnement-Webhooks, Singleflight-Koaleszenz und Vitest-Absicherung."
       },
       "aiCommit": {
         "title": "AI_COMMIT_GEN",
         "log1Tag": "[ LOG_EINTRAG: CONVENTIONAL_STANDARDS ]",
-        "log1Content": "Beseitigung inkonsistenter Git-Nachrichten und Changelog-Rauschen durch automatisierte Diff- und Syntaxanalyse.",
+        "log1Content": "Beseitigung inkonsistenter Git-Nachrichten durch automatisierte Diff-Analyse und strikte Formatierung.",
         "log2Tag": "[ LOG_EINTRAG: LOKALE_INFERENZ ]",
-        "log2Content": "Vollständig lokale, isolierte Ollama-Inferenz mit automatischer Geheimnisbereinigung und deterministischer 50/72-Formatierung."
+        "log2Content": "Local-First Ollama-Inferenz mit Regex-Geheimnisbereinigung und deterministischem Commit-Linting."
       },
       "substrate": {
         "title": "JAMES_SYSTEMS",
-        "log1Tag": "[ LOG_EINTRAG: SUBSTRAT_VERIFIKATION ]",
-        "log1Content": "Herkömmliche Entwickler-Portfolios verbergen Latenzengpässe hinter Client-Ladeanimationen und Layout-Verschiebungen.",
+        "log1Tag": "[ LOG_EINTRAG: ARCHITEKTUR_GRENZEN ]",
+        "log1Content": "Monorepo zur strikten Trennung gemeinsamer Zod-Verträge, Drizzle-Schemas und Next.js-Servergrenzen.",
         "log2Tag": "[ LOG_EINTRAG: EDGE_AUSFÜHRUNG ]",
-        "log2Content": "Next.js 16 + Tailwind v4 + Hono Edge Worker + Drizzle Neon PostgreSQL. Null CLS, unter 15ms TTFB und 7-Schichten-Qualitätsgate."
+        "log2Content": "Next.js 16 + Tailwind v4 + Hono Edge Worker + Neon PostgreSQL, abgesichert durch Biome, Oxlint, Knip und Secretlint."
       }
     }
   },
   "productionEngine": {
     "header": {
-      "title": "DIE PRODUKTIONS-ENGINE",
-      "subtitle": "VOM_DESIGN_BIS_ZUR_EDGE"
+      "title": "AUSLIEFERUNGS_PIPELINE",
+      "subtitle": "LOKALE_PRÜFUNG_ZUR_EDGE"
     },
-    "status": "[ PIPELINE_STATUS: AKTIV ]",
-    "speed": "[ GESCHWINDIGKEIT: 8.00ms ]",
+    "status": "[ PIPELINE: CI_ZU_WORKERS ]",
+    "target": "[ ZIEL: V8_EDGE_ISOLATE ]",
     "step1": {
-      "step": "SCHRITT_01",
-      "label": "DESIGN_VARIABLEN_KOMPILIEREN",
-      "title": "TOKENS ZU VARIABLEN KOMPILIEREN",
-      "reading": "Lese design-tokens.json...",
-      "compiling": "Kompiliere Variablen zu CSS...",
-      "exported": "48 semantische Farbschlüssel in variables.css exportiert"
+      "step": "STUFE_01",
+      "label": "TOKENS_UND_QUALITÄTS_GATES",
+      "title": "STATISCHE PRÜFUNG & DESIGN-TOKENS",
+      "line1": "Tailwind v4 @theme-Tokens kalibriert auf >= 4,5:1 AA-Kontrast",
+      "line2": "Strikte TypeScript-7-Typprüfung über alle Monorepo-Pakete",
+      "line3": "Biome 2, Oxlint, Sherif, Knip & Secretlint Prüfung"
     },
     "step2": {
-      "step": "SCHRITT_02",
-      "label": "SYSTEM_BUILD_OPTIMIERUNG",
-      "title": "HYBRIDE RENDER-PIPELINE",
-      "compiled": "// erfolgreich kompiliert",
-      "wireframe": "[ WIREFRAME_LAYOUT ]",
-      "slotSystem": "SLOT_SYSTEM: AKTIV"
+      "step": "STUFE_02",
+      "label": "HYBRIDE_KOMPILIERUNG",
+      "title": "OPENNEXT & HONO EDGE-BUNDLING",
+      "desc": "Kompilierung von Next.js-16-Server-Komponenten und Hono-v4-V8-Isolat-Handlern für den Betrieb auf Cloudflare Workers.",
+      "card1": "App Router + Proxy CSP Nonces",
+      "card2": "Zod-Validierung + Rate-Limiter",
+      "card3": "Drizzle Serverless Pooling"
     },
     "step3": {
-      "step": "SCHRITT_03",
-      "label": "GLOBALE_EDGE_AUFLÖSUNG",
-      "title": "LATENZFREIE GLOBALE EDGE",
-      "description": "Bündelung von UI-Layouts und Datenbankmodellen in Cloudflare Edge Worker Handler. Echtzeit-Telemetrie über strukturierte Logs.",
-      "chartTitle": "API_LATENZ (P95)",
-      "targetThreshold": "[ SCHWELLENWERT: 20ms ]"
+      "step": "STUFE_03",
+      "label": "LAUFZEIT_GRENZEN",
+      "title": "EDGE-AUSFÜHRUNGSBEDINGUNGEN",
+      "desc": "Ausgelegt auf reale Serverless-Grenzen: strikte Heap-Limits, nicht-blockierender Webhook-Versand und deterministische Fehlerbehandlung.",
+      "bound1Label": "ISOLAT SPEICHERLIMIT",
+      "bound1Val": "128 MB V8 HARTES LIMIT",
+      "bound2Label": "TRANSPORTSICHERHEIT",
+      "bound2Val": "TLS 1.3 + NONCE CSP",
+      "bound3Label": "DATENPERSISTENZ",
+      "bound3Val": "NEON SERVERLESS HTTP"
     }
   },
   "engineer": {
     "header": {
       "title": "DER INGENIEUR",
-      "subtitle": "[ CORE_ID: JAMES_HENDERSON ] [ SEC_LVL: 01_AUTODIDAKT ]"
+      "subtitle": "[ JAMES_HENDERSON // SYSTEMS_ENGINEERING ]"
     },
     "logs": [
       {
-        "subtitle": "[ LOG_EINTRAG: 05_01_AUTODIDAKTISCHER_VORTEIL ]",
-        "title": "DER SYSTEMARCHITEKT",
-        "text": "James: <bold>Autodidaktischer Full-Stack-Systemingenieur</bold>, spezialisiert auf <bold>hochperformante Anwendungen, verteilte Backend-Systeme</bold> und <bold>pixelgenaue Benutzeroberflächen</bold>.\n\nMein Weg in die Technologie wurde nicht durch akademische Strukturen definiert. Bei frühen Rückschlägen übernahm ich die <bold>volle Verantwortung</bold> für meine Ausbildung und <bold>tauschte das traditionelle Klassenzimmer gegen die Codebasis</bold>. Meine Expertise entstand durch Beharrlichkeit, rigoroses Ausprobieren und <bold>Tausende Stunden disziplinierten, unabhängigen Lernens.</bold>"
+        "subtitle": "[ 01 // ARCHITEKTUR_FOKUS ]",
+        "title": "VERTEILTE BACKENDS & EDGE-LAUFZEITEN",
+        "text": "Mein Schwerpunkt liegt auf <bold>TypeScript-Systementwicklung</bold>, <bold>modularen Monolithen, Cloudflare Workers Edge-Laufzeiten</bold> und <bold>strikter Datenintegrität</bold>.\n\nIch entwickle Backends von Grund auf und prüfe, wie Datenbanktransaktionen, Speichergrenzen und Netzwerklatenzen reale Stabilität beeinflussen."
       },
       {
-        "subtitle": "[ LOG_EINTRAG: 05_02_URSPRUNG_DES_FUNKENS ]",
-        "title": "VOM NUTZER ZUM ENTWICKLER",
-        "text": "Meine Reise begann in der 6. Klasse mit einem Mini-Laptop. Neugier entwickelte sich vom bloßen Benutzen von Software zum <bold>Zerlegen von Hardware</bold>. In der 8. Klasse öffnete ich Geräte, um <bold>die zugrunde liegende Mechanik zu verstehen.</bold>\n\nEin eigenes Spiel in FPS Creator zu bauen zeigte mir, dass ich <bold>digitale Produkte erschaffen</bold> kann, statt sie nur zu konsumieren. Später bewies der Verkauf von Video-Intros, dass das Internet <bold>Fähigkeit, Ausführung und Initiative belohnt</bold>. Ich erkannte früh, dass ich Wert nach meinen eigenen Regeln schaffen konnte."
+        "subtitle": "[ 02 // GRENZ_DISZIPLIN ]",
+        "title": "TYPSICHERHEIT & FAIL-CLOSED SICHERHEIT",
+        "text": "Jede externe Eingabe gilt als nicht vertrauenswürdig. Systeme erzwingen <bold>gemeinsame Zod-Verträge</bold>, <bold>RFC-9457-Fehlerformate</bold> und <bold>fail-closed kryptografische Prüfungen</bold>.\n\nKeine stillen Fehler, kein unsicheres any und deterministische Qualitätsgates bei jedem Commit."
       },
       {
-        "subtitle": "[ LOG_EINTRAG: 05_03_KOMPETENZ_METRIKEN ]",
-        "title": "WARUM ICH EIN STRATEGISCHER VORTEIL BIN",
-        "text": "Ich bringe einen <bold>autodidaktischen Vorsprung</bold> in jedes Projekt ein. Durch das Überwinden persönlicher Herausforderungen wie der <bold>Disziplinierung meiner Kommunikation</bold> kann ich <bold>komplexe technische Kompromisse für Entwickler und Führungskräfte verständlich aufschlüsseln</bold>.\n\nMein Werdegang ist der Beweis, dass ich <bold>unter Druck lerne, mich anpasse</bold> und <bold>herausragende Engineering- und Design-Ergebnisse</bold> liefere, selbst wenn die Bedingungen anspruchsvoll sind."
+        "subtitle": "[ 03 // UMSETZUNGS_STANDARD ]",
+        "title": "KLARE KOMMUNIKATION & WARTBARER CODE",
+        "text": "Gute Softwarearchitektur verbindet Tiefe mit <bold>pragmatischer Zurückhaltung</bold>. Ich dokumentiere Abwägungen transparent, schreibe modularen Code und priorisiere <bold>Lesbarkeit für Teams und Prüfer</bold> vor unnötiger Komplexität."
       }
     ]
   },
@@ -147,13 +144,28 @@
       "title": "DIREKTE_KOMMUNIKATION",
       "subtitle": "[ PROTOKOLL: SICHERE_ÜBERTRAGUNG ] [ STATUS: BEREIT ]"
     },
+    "channelTitle": "[ DIREKTER_KANAL ]",
+    "statusOnline": "ONLINE",
+    "slaLabel": "ANTWORT-SLA",
+    "slaValue": "< 24 STUNDEN",
+    "tzLabel": "ZEITZONE",
+    "retentionLabel": "DATENFRIST",
+    "retentionValue": "90-TAGE-FRIST",
+    "privacyNotice": "Anfragen werden in Neon Serverless PostgreSQL gespeichert und per Telegram-Bot-Webhook ausschließlich zur Bearbeitung Ihrer Anfrage an den Betreiber weitergeleitet. Automatische Löschung nach 90 Tagen.",
+    "errorTitle": "[ FEHLER: ÜBERTRAGUNG_FEHLGESCHLAGEN ]",
+    "errorFallback": "Direkte Edge-Übertragung fehlgeschlagen. Kontaktieren Sie mich direkt über",
+    "successTitle": "[ ANFRAGE_EINGEGANGEN ]",
+    "successDesc": "Ihre Anfrage wurde in Neon PostgreSQL gespeichert und weitergeleitet.",
     "form": {
       "identifier": "KENNUNG [ NAME / ORG ]",
       "identifierPlaceholder": ">_ NAME_ODER_ORGANISATION...",
       "returnAddress": "RÜCKADRESSE [ E-MAIL ]",
       "returnAddressPlaceholder": ">_ IHRE_EMAIL@DOMAIN.DE...",
       "payload": "EINSATZBRIEFING [ NACHRICHT ]",
-      "payloadPlaceholder": ">_ PROJEKT-_ODER_STELLENDETAILS..."
+      "payloadPlaceholder": ">_ PROJEKT-_ODER_STELLENDETAILS...",
+      "buttonIdle": "[ NACHRICHT_SENDEN ]",
+      "buttonSubmitting": "ÜBERTRAGUNG_LÄUFT...",
+      "buttonSecured": "[ ÜBERTRAGUNG_BESTÄTIGT ]"
     }
   }
 }

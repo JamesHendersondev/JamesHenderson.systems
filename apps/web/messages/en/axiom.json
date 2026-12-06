@@ -1,11 +1,11 @@
 {
   "meta": {
     "title": "Axiom Core Case Study | Edge-Native IDaaS",
-    "description": "Cryptographic edge authentication architecture built with PASETO v4 and Cloudflare Workers."
+    "description": "Cryptographic edge authentication research testbed built with PASETO v4 and Cloudflare Workers."
   },
   "hero": {
     "projectId": "PROJECT_ID: AX-01",
-    "class": "CLASS: IDaaS_EDGE_NATIVE",
+    "class": "CLASS: IDaaS_RESEARCH_TESTBED",
     "authLevel": "AUTH_LEVEL: HIGH_PRIVILEGE",
     "ref": "REF: 1440_960_AXIOM_V1",
     "titleMain": "AXIOM_CORE",
@@ -20,7 +20,7 @@
     "eyebrow": "THE RESEARCH THESIS",
     "headline": "Architecture Under Real Constraints",
     "intro": {
-      "p1": "The Axiom project exists to answer a foundational question: <bold>How do distributed edge runtimes behave under strict memory and cold-start limits?</bold>",
+      "p1": "The Axiom project exists to answer a foundational question: <bold>How do distributed edge runtimes behave under strict memory and V8 isolate limits?</bold>",
       "p2": "My previous build, Sonderix, proved I could engineer a resilient modular monolith with traditional stateful sessions. However, moving to distributed V8 edge isolates surfaced real constraints: strict 128MB memory ceilings, zero native C++ binaries, and international clock drift across Anycast nodes.",
       "p3": "To measure and overcome those constraints, I architected an edge-native identity and access research testbed from first principles."
     },
@@ -36,14 +36,14 @@
     },
     "comparisons": {
       "orm": {
-        "text": "While Prisma offers great rapid prototyping DX, its query engine binary cannot run in serverless V8 isolates. I chose Drizzle ORM to maximize raw query performance, eliminate cold-start overhead, and operate comfortably within the 128MB isolate memory cap.",
+        "text": "While Prisma offers great rapid prototyping DX, its query engine binary cannot run in serverless V8 isolates. I chose Drizzle ORM to eliminate native engine overhead and operate comfortably within the 128MB isolate memory cap.",
         "badge1": "Prisma: C++ Binary Overhead",
         "badge2": "Drizzle: Pure SQL Zero-Engine"
       },
       "crypto": {
-        "text": "JWTs require complex configuration to prevent algorithm confusion attacks like 'alg: none'. I chose PASETO v4 (Public) because it enforces modern Ed25519 asymmetric cryptography at the protocol level, completely removing client algorithm agility.",
-        "jwtTag": "[ LEGACY: JWT_STANDARD ]",
-        "pasetoTag": "[ MODERN: PASETO_V4_PUBLIC ]",
+        "text": "JWTs require careful configuration to prevent algorithm confusion attacks like 'alg: none'. I replaced general bearer JWTs with asymmetric PASETO v4 (Public) tokens enforcing Ed25519 at the protocol level, reserving JWT structures strictly for standardized RFC 9449 DPoP sender-constrained proofs.",
+        "jwtTag": "[ BEARER: JWT_STANDARD ]",
+        "pasetoTag": "[ SESSION: PASETO_V4_PUBLIC ]",
         "status": "SECURE_VERSION_LOCKED_ED25519"
       }
     },
@@ -61,27 +61,27 @@
     "ingress": {
       "tag": "PORT_01 // INGRESS_GATEWAY",
       "title": "ANYCAST EDGE GATEWAY",
-      "desc": "Global Anycast routing across 330+ V8 isolate edge nodes. Performs TLS 1.3 termination, rate-limiting, and cryptographic nonce generation in under 2ms."
+      "desc": "Global Anycast routing via Cloudflare Edge network handling TLS 1.3 termination, rate-limiting, and cryptographic nonce generation."
     },
     "isolate": {
       "tag": "CORE_02 // ISOLATE_EXECUTION",
       "title": "HONO_V8_ISOLATE_CHAMBER",
-      "desc": "Zero cold-start execution environment. Enforces strict 128MB RAM caps, isolates memory heaps, and evaluates PASETO tokens without Node.js runtime bindings."
+      "desc": "Serverless V8 execution environment operating within strict 128MB RAM caps, verifying Ed25519 signatures via Web Crypto."
     },
     "redis": {
       "tag": "BUS_03A // EVENT_STREAM",
       "title": "REDIS_EPHEMERAL",
-      "desc": "Sub-millisecond transactional outbox broker. Decouples state changes and handles idempotent event publishing via Upstash Redis streams."
+      "desc": "Non-blocking event relay decoupling state changes and managing idempotent rate-limit counters via Upstash Redis REST pipelines."
     },
     "postgres": {
       "tag": "BUS_03B // RELATIONAL_SINK",
       "title": "POSTGRES_CORE",
-      "desc": "Neon Serverless PostgreSQL accessed via Drizzle ORM HTTP pooling. Provides ACID strict durability with instant database branching."
+      "desc": "Neon Serverless PostgreSQL accessed via Drizzle ORM HTTP pooling. Provides ACID strict durability with serverless branching."
     },
     "analytics": {
       "tag": "DRAIN_04 // OBSERVABILITY",
       "title": "CLICKHOUSE_ANALYTICS_SINK",
-      "desc": "Asynchronous columnar audit sink. Ingests high-cardinality security events and OpenTelemetry spans with zero impact on request latency."
+      "desc": "Asynchronous columnar audit sink capturing high-cardinality security events via non-blocking background dispatch."
     }
   },
   "security": {
@@ -94,22 +94,23 @@
     "auditLines": [
       "Ed25519 Signature Verification",
       "PASETO v4 Stateless Claims",
-      "Atomic Clock Tolerance: 1m"
+      "Clock Drift Tolerance: 1m"
     ]
   },
   "telemetry": {
     "header": {
-      "title": "LIVE_EDGE_TELEMETRIE",
-      "subtitle": "[ STREAM: REALTIME_OBSERVABILITY // SOURCE: BENCHMARKS ]"
+      "title": "RUNTIME_CONSTRAINTS",
+      "subtitle": "[ ARCHITECTURE_BOUNDS // V8_ISOLATE_LIMITS ]"
     },
-    "latency": "GLOBAL_LATENCY_HEARTBEAT",
-    "velocity": "INGESTION_VELOCITY",
-    "batchSize": "BATCH SIZE: 1000_ROWS",
-    "flushInt": "FLUSH_INT: 5000MS",
-    "memory": "MEMORY_FOOTPRINT",
-    "proxyStream": "ZERO-BYTE PROXING STREAM EFFICENCY",
-    "heapDelta": "HEAP_DELTA: <30MB",
-    "compliance": "SECURITY_COMPLIANCE_LOG"
+    "isolateTitle": "ISOLATE_MEMORY_BUDGET",
+    "isolateDesc": "Cloudflare Workers enforce a hard 128MB memory ceiling per V8 isolate. Drizzle ORM eliminates heavy native C++ query engines to stay well within limits.",
+    "isolateMetric": "BOUND: 128 MB HARD CAP",
+    "cryptoTitle": "CRYPTOGRAPHIC_BOUNDARY",
+    "cryptoDesc": "Tokens are validated with Ed25519 Web Crypto APIs using a strict 60-second clock-skew window, rejecting forged or expired claims deterministically.",
+    "cryptoMetric": "SPEC: PASETO V4.PUBLIC",
+    "auditTitle": "ASYNC_DISPATCH_PATH",
+    "auditDesc": "Non-critical audit ingestion and notification hooks execute inside executionCtx.waitUntil so upstream network variance does not block client HTTP responses.",
+    "auditMetric": "EXECUTION: NON-BLOCKING"
   },
   "defense": {
     "header": {
@@ -119,8 +120,8 @@
     "travel": {
       "tag": "HAVERSINE_VELOCITY // PHYSICAL_LAYER",
       "title": "IMPOSSIBLE_TRAVEL_CALCULUS",
-      "origin": "ORIGIN: COLOMBO (CMB)",
-      "dest": "ANOMALY: FRANKFURT (FRA)",
+      "origin": "ORIGIN: REGIONAL_NODE_A",
+      "dest": "ANOMALY: REGIONAL_NODE_B",
       "delta": "DELTA_T: 4.2 MIN // DISTANCE: 8,420 KM",
       "velocity": "VELOCITY: 120,285 KM/H",
       "threshold": "[ THRESHOLD: >1000 KM/H -> TRIPPED ]",
@@ -133,12 +134,12 @@
       "prefixVal": "E22E9 (SHA-1 PREFIX)",
       "suffixLabel": "LOCAL_MEMORY_MATCHING (35 CHARS):",
       "suffixVal": "35 CHARS EVALUATED IN MEMORY",
-      "dbScan": "12+ BILLION LEAKED PASSWORDS SCANNED",
-      "status": "ZERO_PLAINTEXT_LEAKAGE"
+      "dbScan": "K-ANONYMITY BREACH CHECK MODEL",
+      "status": "NO_PLAINTEXT_TRANSMISSION"
     },
     "lockout": {
       "label": "BRUTE_FORCE_SLIDING_WINDOW",
-      "detail": "REDIS_LUA_LOCKOUT // 5 FAILS IN 10M -> 30M COOL DOWN"
+      "detail": "REDIS_SLIDING_LOCKOUT // 5 FAILS IN 10M -> 30M COOL DOWN"
     }
   }
 }

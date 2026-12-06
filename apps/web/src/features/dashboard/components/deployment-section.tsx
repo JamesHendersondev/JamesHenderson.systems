@@ -1,7 +1,7 @@
 'use client';
 
 import { CreateContactRequestSchema } from '@acme/contracts';
-import { ArrowUpRight, Clock, Mail, MapPin, ShieldCheck } from 'lucide-react';
+import { ArrowUpRight, Clock, Globe, MapPin, ShieldCheck } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import * as React from 'react';
 import { Stagger, StaggerItem } from '@/components/providers/motion-primitives';
@@ -11,16 +11,11 @@ import { siteConfig } from '@/config/site';
 interface StatusBannersProps {
   readonly submissionError: string | null;
   readonly isSecured: boolean;
-  readonly identifier: string;
-  readonly encryptedPayload: string;
 }
 
-const SubmissionStatusBanners = ({
-  submissionError,
-  isSecured,
-  identifier,
-  encryptedPayload,
-}: StatusBannersProps) => {
+const SubmissionStatusBanners = ({ submissionError, isSecured }: StatusBannersProps) => {
+  const t = useTranslations('landing.deployment');
+
   if (submissionError) {
     return (
       <div
@@ -29,15 +24,17 @@ const SubmissionStatusBanners = ({
       >
         <div className="flex items-center gap-2 font-bold uppercase">
           <StatusBeacon variant="error" size="sm" pulse />
-          <span>[ ERROR: TRANSMISSION_FAILED ]</span>
+          <span>{t('errorTitle')}</span>
         </div>
         <p className="font-sans text-zinc-300">
-          Direct edge transmission timed out. Secure fallback channel:{' '}
+          {t('errorFallback')}{' '}
           <a
-            href={`mailto:${siteConfig.links.email}?subject=Transmission%20Fallback:%20${encodeURIComponent(identifier)}&body=${encodeURIComponent(encryptedPayload)}`}
+            href={siteConfig.links.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
             className="font-mono text-white underline hover:text-primary-signal"
           >
-            {siteConfig.links.email}
+            LinkedIn
           </a>
         </p>
       </div>
@@ -52,11 +49,9 @@ const SubmissionStatusBanners = ({
       >
         <div className="flex items-center gap-2 font-bold uppercase">
           <StatusBeacon variant="success" size="sm" pulse />
-          <span>[ TRANSMISSION SECURED ] CONFIRMATION LOGGED</span>
+          <span>{t('successTitle')}</span>
         </div>
-        <p className="font-sans text-zinc-300">
-          Your inquiry was recorded to the Neon database and notified to the engineering lead.
-        </p>
+        <p className="font-sans text-zinc-300">{t('successDesc')}</p>
       </div>
     );
   }
@@ -64,80 +59,85 @@ const SubmissionStatusBanners = ({
   return null;
 };
 
-const DirectChannelPanel = () => (
-  <div className="flex flex-col justify-between gap-6 border-b border-white/10 pb-8 font-mono text-xs lg:border-b-0 lg:border-r lg:pb-0 lg:pr-10">
-    <div className="flex flex-col gap-4">
-      <div className="flex items-center justify-between border-b border-white/5 pb-2">
-        <span className="font-bold text-white uppercase">[ DIRECT_COMMUNICATION ]</span>
-        <span className="flex items-center gap-1.5 text-status-success font-semibold">
-          <StatusBeacon variant="success" size="sm" pulse />
-          ONLINE
-        </span>
+const DirectChannelPanel = () => {
+  const t = useTranslations('landing.deployment');
+
+  return (
+    <div className="flex flex-col justify-between gap-6 border-b border-white/10 pb-8 font-mono text-xs lg:border-b-0 lg:border-r lg:pb-0 lg:pr-10">
+      <div className="flex flex-col gap-4">
+        <div className="flex items-center justify-between border-b border-white/5 pb-2">
+          <span className="font-bold text-white uppercase">{t('channelTitle')}</span>
+          <span className="flex items-center gap-1.5 text-status-success font-semibold">
+            <StatusBeacon variant="success" size="sm" pulse />
+            {t('statusOnline')}
+          </span>
+        </div>
+
+        <div className="flex flex-col gap-3">
+          <div className="flex items-center justify-between gap-2">
+            <span className="flex items-center gap-2 text-text-muted">
+              <Globe aria-hidden="true" className="size-3.5 text-primary-signal" />
+              <span>LINKEDIN</span>
+            </span>
+            <span
+              aria-hidden="true"
+              className="mx-2 h-px flex-1 border-b border-dotted border-zinc-700"
+            />
+            <a
+              href={siteConfig.links.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 text-primary-signal hover:underline"
+            >
+              <span>in/jameshendersondev</span>
+              <ArrowUpRight aria-hidden="true" className="size-3" />
+            </a>
+          </div>
+
+          <div className="flex items-center justify-between gap-2">
+            <span className="flex items-center gap-2 text-text-muted">
+              <Clock aria-hidden="true" className="size-3.5 text-zinc-400" />
+              <span>{t('slaLabel')}</span>
+            </span>
+            <span
+              aria-hidden="true"
+              className="mx-2 h-px flex-1 border-b border-dotted border-zinc-700"
+            />
+            <span className="text-text-high">{t('slaValue')}</span>
+          </div>
+
+          <div className="flex items-center justify-between gap-2">
+            <span className="flex items-center gap-2 text-text-muted">
+              <MapPin aria-hidden="true" className="size-3.5 text-zinc-400" />
+              <span>{t('tzLabel')}</span>
+            </span>
+            <span
+              aria-hidden="true"
+              className="mx-2 h-px flex-1 border-b border-dotted border-zinc-700"
+            />
+            <span className="text-text-high">{siteConfig.timezoneLabel}</span>
+          </div>
+
+          <div className="flex items-center justify-between gap-2">
+            <span className="flex items-center gap-2 text-text-muted">
+              <ShieldCheck aria-hidden="true" className="size-3.5 text-status-success" />
+              <span>{t('retentionLabel')}</span>
+            </span>
+            <span
+              aria-hidden="true"
+              className="mx-2 h-px flex-1 border-b border-dotted border-zinc-700"
+            />
+            <span className="text-status-success font-bold">{t('retentionValue')}</span>
+          </div>
+        </div>
       </div>
 
-      <div className="flex flex-col gap-3">
-        <div className="flex items-center justify-between gap-2">
-          <span className="flex items-center gap-2 text-text-muted">
-            <Mail aria-hidden="true" className="size-3.5 text-primary-signal" />
-            <span>EMAIL</span>
-          </span>
-          <span
-            aria-hidden="true"
-            className="mx-2 h-px flex-1 border-b border-dotted border-zinc-700"
-          />
-          <a
-            href={`mailto:${siteConfig.links.email}`}
-            className="inline-flex items-center gap-1 text-primary-signal hover:underline"
-          >
-            <span>{siteConfig.links.email}</span>
-            <ArrowUpRight aria-hidden="true" className="size-3" />
-          </a>
-        </div>
-
-        <div className="flex items-center justify-between gap-2">
-          <span className="flex items-center gap-2 text-text-muted">
-            <Clock aria-hidden="true" className="size-3.5 text-zinc-400" />
-            <span>RESPONSE SLA</span>
-          </span>
-          <span
-            aria-hidden="true"
-            className="mx-2 h-px flex-1 border-b border-dotted border-zinc-700"
-          />
-          <span className="text-text-high">&lt; 24 HOURS</span>
-        </div>
-
-        <div className="flex items-center justify-between gap-2">
-          <span className="flex items-center gap-2 text-text-muted">
-            <MapPin aria-hidden="true" className="size-3.5 text-zinc-400" />
-            <span>TIMEZONE</span>
-          </span>
-          <span
-            aria-hidden="true"
-            className="mx-2 h-px flex-1 border-b border-dotted border-zinc-700"
-          />
-          <span className="text-text-high">{siteConfig.timezoneLabel}</span>
-        </div>
-
-        <div className="flex items-center justify-between gap-2">
-          <span className="flex items-center gap-2 text-text-muted">
-            <ShieldCheck aria-hidden="true" className="size-3.5 text-status-success" />
-            <span>DATA GOVERNANCE</span>
-          </span>
-          <span
-            aria-hidden="true"
-            className="mx-2 h-px flex-1 border-b border-dotted border-zinc-700"
-          />
-          <span className="text-status-success font-bold">90-DAY RETENTION</span>
-        </div>
+      <div className="rounded-xl border border-white/5 bg-white/2 p-4 text-xs leading-relaxed text-zinc-300">
+        {t('privacyNotice')}
       </div>
     </div>
-
-    <div className="rounded-xl border border-white/5 bg-white/2 p-4 text-[11px] leading-relaxed text-zinc-400">
-      Inquiries are stored directly in Neon Serverless PostgreSQL and alerted via Telegram Bot
-      webhook. Data is never shared or retained past 90 days.
-    </div>
-  </div>
-);
+  );
+};
 
 export const DeploymentInitiationSection = () => {
   const t = useTranslations('landing.deployment');
@@ -260,12 +260,7 @@ export const DeploymentInitiationSection = () => {
                 </div>
               </div>
 
-              <SubmissionStatusBanners
-                submissionError={submissionError}
-                isSecured={isSecured}
-                identifier={identifier}
-                encryptedPayload={encryptedPayload}
-              />
+              <SubmissionStatusBanners submissionError={submissionError} isSecured={isSecured} />
 
               <div className="pt-2">
                 <Button
@@ -277,10 +272,10 @@ export const DeploymentInitiationSection = () => {
                   className="h-14 w-full rounded-xl font-mono text-sm uppercase tracking-wider"
                 >
                   {isSecured
-                    ? '[ TRANSMISSION_CONFIRMED ]'
+                    ? t('form.buttonSecured')
                     : isSubmitting
-                      ? 'DISPATCHING_INQUIRY...'
-                      : '[ TRANSMIT_PAYLOAD ]'}
+                      ? t('form.buttonSubmitting')
+                      : t('form.buttonIdle')}
                 </Button>
               </div>
             </div>

@@ -8,7 +8,6 @@ export const siteConfig = {
     linkedin: 'https://www.linkedin.com/in/jameshendersondev',
     resume: '/James_Henderson_Resume.pdf',
     repoSource: 'https://github.com/JamesHendersondev/JamesHenderson.systems',
-    email: 'jameshendersondev@gmail.com',
   },
   projects: {
     axiomAuth: {
@@ -58,9 +57,7 @@ export const siteConfig = {
   ] as const,
   systemMetadata: {
     sysRef: '1360_800_V1',
-    sysLoad: '0.004%',
     encryption: 'PASETO_V4_PUBLIC',
-    latency: '14MS (EDGE_TTFB)',
     scale: '1.0',
     routing: 'CLOUDFLARE_ANYCAST_EDGE',
   },

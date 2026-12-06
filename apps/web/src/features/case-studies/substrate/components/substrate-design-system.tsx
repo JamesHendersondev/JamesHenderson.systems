@@ -13,7 +13,7 @@ interface PillarCardProps {
   readonly accentColor?: string;
 }
 
-const PillarCard = ({ tag, title, desc, metric, accentColor = '#2E5BFF' }: PillarCardProps) => (
+const PillarCard = ({ tag, title, desc, metric, accentColor = '#4D73FF' }: PillarCardProps) => (
   <StaggerItem variant="rise" className="flex h-full w-full">
     <m.article
       whileHover={{ y: -4 }}
@@ -30,14 +30,14 @@ const PillarCard = ({ tag, title, desc, metric, accentColor = '#2E5BFF' }: Pilla
           <span className="font-bold text-white uppercase tracking-wider text-xs sm:text-sm wrap-anywhere">
             {'//'} {title}
           </span>
-          <span className="rounded bg-white/5 px-2.5 py-1 text-[10px] text-zinc-300 border border-white/10 shrink-0">
+          <span className="rounded bg-white/5 px-2.5 py-1 text-xs text-zinc-300 border border-white/10 shrink-0">
             {tag}
           </span>
         </div>
 
         <p className="font-sans text-xs sm:text-sm leading-relaxed text-zinc-300">{desc}</p>
 
-        <div className="flex items-center justify-between border-t border-white/5 pt-3 text-[11px]">
+        <div className="flex items-center justify-between border-t border-white/5 pt-3 text-xs">
           <span className="font-bold text-primary-signal">{metric}</span>
           <StatusBeacon variant="success" size="sm" pulse />
         </div>
@@ -57,34 +57,37 @@ const TokenCompilerTerminal = () => {
             <StatusBeacon variant="primary" size="sm" pulse />
             <span className="font-bold text-white uppercase">{t('title')}</span>
           </div>
-          <span className="text-[10px] text-primary-signal font-semibold uppercase">
+          <span className="text-xs text-primary-signal font-semibold uppercase">
             [ {t('badge')} ]
           </span>
         </div>
 
-        <pre className="overflow-x-auto text-[11px] leading-relaxed text-zinc-300 pt-2">
-          <span className="text-zinc-500">
+        <pre className="overflow-x-auto text-xs leading-relaxed text-zinc-300 pt-2">
+          <span className="text-zinc-400">
             {`/**
- * W3C DTCG DESIGN TOKEN COMPILATION MATRIX
- * INPUT: tokens.json (Design Tokens Community Group Standard)
- * OUTPUT: apps/web/src/styles/globals.css (@theme block)
+ * TAILWIND V4 DESIGN SYSTEM TOKENS (WCAG 2.2 AA CALIBRATED)
+ * SOURCE: apps/web/src/styles/globals.css (@theme block)
  */`}
           </span>
           {'\n'}
           <span className="text-primary-signal">@theme</span> {'{\n'}
           {'  '}
-          <span className="text-zinc-500">{'/* Surface & Canvas Invariants (Pure AMOLED) */'}</span>
+          <span className="text-zinc-400">{'/* Surface & Canvas Primitives */'}</span>
           {'\n'}
           {'  --color-bg-base: '}
           <span className="text-status-success">#000000</span>;{'\n'}
           {'  --color-bg-elevated: '}
           <span className="text-status-success">#0f0f12</span>;{'\n'}
-          {'  --color-border-default: '}
-          <span className="text-status-success">#27272a</span>;{'\n'}
+          {'  --color-border-subtle: '}
+          <span className="text-status-success">#27272e</span>;{'\n'}
           {'  --color-primary-signal: '}
-          <span className="text-sky-400">#2e5bff</span>;{'\n\n'}
+          <span className="text-sky-400">#4d73ff</span>;{'\n'}
+          {'  --color-text-muted: '}
+          <span className="text-status-success">#a1a1aa</span>;{'\n'}
+          {'  --color-text-dim: '}
+          <span className="text-status-success">#71717a</span>;{'\n\n'}
           {'  '}
-          <span className="text-zinc-500">{'/* Zero-CLS Fluid Typography Font Stacks */'}</span>
+          <span className="text-zinc-400">{'/* Fluid Typography Font Stacks */'}</span>
           {'\n'}
           {'  --font-sans: '}
           <span className="text-white">var(--font-geist-sans)</span>;{'\n'}
@@ -121,7 +124,7 @@ export const SubstrateDesignSystem = () => {
             title={t('cards.grid.title')}
             desc={t('cards.grid.desc')}
             metric={t('cards.grid.metric')}
-            accentColor="#2E5BFF"
+            accentColor="#4D73FF"
           />
           <PillarCard
             tag={t('cards.color.tag')}

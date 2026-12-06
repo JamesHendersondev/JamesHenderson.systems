@@ -1,11 +1,11 @@
 {
   "meta": {
     "title": "Axiom-Core-Fallstudie | Edge-Natives IDaaS",
-    "description": "Kryptografische Edge-Authentifizierungsarchitektur mit PASETO v4 und Cloudflare Workers."
+    "description": "Kryptografisches Edge-Authentifizierungs-Testfeld mit PASETO v4 und Cloudflare Workers."
   },
   "hero": {
     "projectId": "PROJEKT_ID: AX-01",
-    "class": "KLASSE: IDaaS_EDGE_NATIV",
+    "class": "KLASSE: IDaaS_FORSCHUNGSTESTFELD",
     "authLevel": "SICHERHEITSSTUFE: HOHE_BERECHTIGUNG",
     "ref": "REF: 1440_960_AXIOM_V1",
     "titleMain": "AXIOM_KERN",
@@ -20,7 +20,7 @@
     "eyebrow": "DIE FORSCHUNGS-THESE",
     "headline": "Architektur unter realen Bedingungen",
     "intro": {
-      "p1": "Das Axiom-Projekt entstand, um eine fundamentale Frage zu untersuchen: <bold>Wie verhalten sich verteilte Edge-Laufzeiten unter strikten Speicher- und Kaltstartgrenzen?</bold>",
+      "p1": "Das Axiom-Projekt entstand, um eine fundamentale Frage zu untersuchen: <bold>Wie verhalten sich verteilte Edge-Laufzeiten unter strikten Speicher- und V8-Isolatgrenzen?</bold>",
       "p2": "Mein vorheriges Projekt, Sonderix, bewies die Umsetzung eines robusten modularen Monolithen mit zustandsbehafteten Sitzungen. Der Wechsel zu verteilten V8-Edge-Isolaten brachte jedoch handfeste Systemgrenzen ans Licht: 128 MB RAM-Limit, keine nativen C++-Binärdateien und internationale Uhrenabweichungen auf Anycast-Knoten.",
       "p3": "Um diese Grenzen empirisch zu messen und zu bewältigen, habe ich ein edge-natives Identitäts-Testbed von Grund auf entwickelt."
     },
@@ -36,14 +36,14 @@
     },
     "comparisons": {
       "orm": {
-        "text": "Während Prisma eine hervorragende DX für Prototypen bietet, kann seine C++ Query-Engine nicht in V8-Isolaten laufen. Ich entschied mich für Drizzle ORM, um pure Abfrageleistung ohne Kaltstarts zu erzielen und das 128-MB-Limit sicher einzuhalten.",
+        "text": "Während Prisma eine hervorragende DX für Prototypen bietet, kann seine C++ Query-Engine nicht in V8-Isolaten laufen. Ich entschied mich für Drizzle ORM, um Binäroverhead zu vermeiden und das 128-MB-Limit sicher einzuhalten.",
         "badge1": "Prisma: C++ Binäroverhead",
         "badge2": "Drizzle: Pures SQL ohne Engine"
       },
       "crypto": {
-        "text": "JWTs bergen durch Algorithmen-Agilität Angriffsrisiken wie 'alg: none'. Ich wählte PASETO v4 (Public), weil es moderne Ed25519-Kryptografie auf Protokollebene erzwingt und manipulative Eingriffe der Gegenseite ausschließt.",
-        "jwtTag": "[ VERALTET: JWT_STANDARD ]",
-        "pasetoTag": "[ MODERN: PASETO_V4_PUBLIC ]",
+        "text": "JWTs bergen durch Algorithmen-Agilität Risiken wie 'alg: none'. Ich habe allgemeine Bearer-JWTs durch asymmetrische PASETO-v4-Token (Public, Ed25519) ersetzt und JWT-Strukturen ausschließlich für standardisierte RFC-9449-DPoP-Nachweise genutzt.",
+        "jwtTag": "[ BEARER: JWT_STANDARD ]",
+        "pasetoTag": "[ SITZUNG: PASETO_V4_PUBLIC ]",
         "status": "SICHERE_VERSION_GESPERRT_ED25519"
       }
     },
@@ -61,17 +61,17 @@
     "ingress": {
       "tag": "PORT_01 // INGRESS_GATEWAY",
       "title": "ANYCAST EDGE GATEWAY",
-      "desc": "Globales Anycast-Routing über mehr als 330 Cloudflare-Edge-Knoten. TLS 1.3-Terminierung und DDoS-Schutz in unter 2ms."
+      "desc": "Globales Anycast-Routing über das Cloudflare-Edge-Netzwerk mit TLS-1.3-Terminierung und Rate-Limiting."
     },
     "isolate": {
       "tag": "CORE_02 // ISOLAT_AUSFÜHRUNG",
       "title": "HONO_V8_ISOLAT_KAMMER",
-      "desc": "Ausführungsumgebung ohne Kaltstarts. Erzwingt strikte 128-MB-RAM-Grenzen und validiert PASETO-Token ohne Node.js-Laufzeitbindungen."
+      "desc": "Serverless-V8-Umgebung mit strikten 128-MB-RAM-Grenzen zur Verifizierung von Ed25519-Signaturen über Web Crypto."
     },
     "redis": {
       "tag": "BUS_03A // EVENT_STROM",
       "title": "REDIS_EPHEMERAL",
-      "desc": "Transaktions-Outbox-Broker mit Latenzen unter einer Millisekunde über Upstash Redis Streams."
+      "desc": "Asynchrones Event-Relay zur Entkopplung von Zustandsänderungen und Ratenbegrenzung über Upstash REST-Pipelines."
     },
     "postgres": {
       "tag": "BUS_03B // RELATIONALER_SPEICHER",
@@ -81,7 +81,7 @@
     "analytics": {
       "tag": "DRAIN_04 // BEOBACHTBARKEIT",
       "title": "CLICKHOUSE_ANALYTIK_SENKE",
-      "desc": "Asynchrone spaltenbasierte Log-Senke zur Erfassung von Sicherheitsereignissen mit hoher Kardinalität."
+      "desc": "Asynchrone spaltenbasierte Audit-Senke zur Erfassung sicherheitsrelevanter Ereignisse im Hintergrund."
     }
   },
   "security": {
@@ -94,22 +94,23 @@
     "auditLines": [
       "Ed25519 Signatur-Verifizierung",
       "PASETO v4: zustandslose Nutzdaten",
-      "Atomare Uhrentoleranz: 1 min"
+      "Uhrendrift-Toleranz: 1 min"
     ]
   },
   "telemetry": {
     "header": {
-      "title": "LIVE_EDGE_TELEMETRIE",
-      "subtitle": "[ DATENSTROM: BENCHMARK_BEOBACHTBARKEIT // QUELLE: TESTS ]"
+      "title": "LAUFZEIT_GRENZEN",
+      "subtitle": "[ ARCHITEKTUR_SCHRANKEN // V8_ISOLAT_LIMITS ]"
     },
-    "latency": "GLOBALE_LATENZ_HERZSCHLAG",
-    "velocity": "DATENAUFNAHME_GESCHWINDIGKEIT",
-    "batchSize": "STAPELGRÖSSE: 1000_ZEILEN",
-    "flushInt": "FLUSH_INTERVALL: 5000MS",
-    "memory": "SPEICHER_FUSSABDRUCK",
-    "proxyStream": "EFFIZIENZ: ZERO-BYTE-PROXY-STREAMING",
-    "heapDelta": "HEAP_DELTA: <30MB",
-    "compliance": "SICHERHEITS-COMPLIANCE-PROTOKOLL"
+    "isolateTitle": "ISOLAT_SPEICHERBUDGET",
+    "isolateDesc": "Cloudflare Workers erzwingen ein striktes 128-MB-Speicherlimit pro V8-Isolat. Drizzle ORM vermeidet schwere native C++-Engines.",
+    "isolateMetric": "GRENZE: 128 MB HARTES LIMIT",
+    "cryptoTitle": "KRYPTOGRAFISCHE_GRENZE",
+    "cryptoDesc": "Tokens werden per Ed25519 Web Crypto API mit einem 60-Sekunden-Zeitfenster validiert; gefälschte oder abgelaufene Claims werden deterministisch abgelehnt.",
+    "cryptoMetric": "SPEZ: PASETO V4.PUBLIC",
+    "auditTitle": "ASYNCHRONER_VERSANDPFAD",
+    "auditDesc": "Nicht-kritische Audit- und Benachrichtigungs-Hooks laufen innerhalb von executionCtx.waitUntil ohne Blockierung von HTTP-Antworten.",
+    "auditMetric": "AUSFÜHRUNG: NICHT_BLOCKIEREND"
   },
   "defense": {
     "header": {
@@ -119,8 +120,8 @@
     "travel": {
       "tag": "HAVERSINE_GESCHWINDIGKEIT // PHYSIKALISCHE_SCHICHT",
       "title": "UNMÖGLICHE_REISEN_ERKENNUNG",
-      "origin": "URSPRUNG: COLOMBO (CMB)",
-      "dest": "ANOMALIE: FRANKFURT (FRA)",
+      "origin": "URSPRUNG: REGIONAL_KNOTEN_A",
+      "dest": "ANOMALIE: REGIONAL_KNOTEN_B",
       "delta": "DELTA_T: 4,2 MIN // DISTANZ: 8.420 KM",
       "velocity": "GESCHWINDIGKEIT: 120.285 KM/H",
       "threshold": "[ SCHWELLE: >1000 KM/H -> AUSGELÖST ]",
@@ -133,12 +134,12 @@
       "prefixVal": "E22E9 (SHA-1 PRÄFIX)",
       "suffixLabel": "ARBEITSSPEICHER-ABGLEICH (35 ZEICHEN):",
       "suffixVal": "35 ZEICHEN IM ARBEITSSPEICHER GEPRÜFT",
-      "dbScan": "12+ MILLIARDEN GELEAKTE PASSWÖRTER GEPRÜFT",
-      "status": "NULL_KLARTEXT_LEAKS"
+      "dbScan": "K-ANONYMITÄTS-PRÜFMODELL",
+      "status": "KEIN_KLARTEXT_VERSAND"
     },
     "lockout": {
       "label": "BRUTE_FORCE_GLEITFENSTER",
-      "detail": "REDIS_LUA_SPERRE // 5 FEHLER IN 10M -> 30M SPERRPHASE"
+      "detail": "REDIS_GLEITFENSTER // 5 FEHLER IN 10M -> 30M SPERRPHASE"
     }
   }
 }

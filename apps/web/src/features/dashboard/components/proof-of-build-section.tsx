@@ -118,10 +118,7 @@ export async function processOutbox(db: Database) {
 // [03] EDGE_SECURITY: V8_ISOLATE_MIDDLEWARE
 // Location: apps/api/src/middleware/paseto.ts
 
-app.use('*', verifyPasetoMiddleware({
-  clockTolerance: '1m',
-  issuer: 'https://auth.jameshenderson.dev'
-}));`}
+app.use('/v1/protected/*', verifyPasetoMiddleware);`}
     </pre>
   </div>
 );
@@ -135,17 +132,16 @@ const HeaderProbe = () => {
       className="flex flex-col gap-1 font-mono text-xs text-primary-signal uppercase sm:text-sm"
     >
       <span className="text-base font-bold sm:text-lg">{t('probeStatus')}</span>
-      <div className="flex flex-col gap-0.5 text-[10px] text-text-dim sm:text-xs">
-        <span>[ RECORDS_FOUND: 04 ]</span>
-        <span>[ RESOLUTION: STABLE ]</span>
-        <span>[ TTFB_TARGET: 14MS ]</span>
+      <div className="flex flex-col gap-0.5 text-xs text-text-dim">
+        <span>[ REPOSITORIES: 04 ]</span>
+        <span>[ ACCESS: PUBLIC_GITHUB ]</span>
       </div>
     </StaggerItem>
   );
 };
 
 const CapabilityBadge = ({ label }: { readonly label: string }) => (
-  <span className="inline-flex items-center rounded-sm border border-primary-dim bg-transparent px-2.5 py-1 font-mono text-[10px] font-normal tracking-wider text-text-muted uppercase transition-colors hover:border-primary-signal hover:text-text-high">
+  <span className="inline-flex items-center rounded-sm border border-primary-dim bg-transparent px-2.5 py-1 font-mono text-xs font-normal tracking-wider text-text-muted uppercase transition-colors hover:border-primary-signal hover:text-text-high">
     [ {label} ]
   </span>
 );
@@ -171,11 +167,11 @@ const CardHeaderRow = ({
   return (
     <div className="flex items-center justify-between">
       <div className="flex items-center gap-3">
-        <span className="font-mono text-[10px] font-bold text-text-high uppercase sm:text-xs">
+        <span className="font-mono text-xs font-bold text-text-high uppercase">
           [ PROJECT_ID: {id} ]
         </span>
         {caseStudyHref && caseStudyHref !== '#' && (
-          <span className="inline-flex items-center gap-1 font-mono text-[10px] font-bold text-primary-signal transition-colors group-hover:text-white">
+          <span className="inline-flex items-center gap-1 font-mono text-xs font-bold text-primary-signal transition-colors group-hover:text-white">
             <span>{t('viewCaseStudy')}</span>
             <span className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
               ↗
@@ -313,7 +309,7 @@ const SectorRailItem = ({
       </span>
     </div>
     <div className={`relative flex items-center ${lineWidth} pl-4`}>
-      <div className="h-px w-full bg-primary-signal/70 shadow-[0_0_8px_rgba(46,91,255,0.4)]" />
+      <div className="h-px w-full bg-primary-signal/70 shadow-[0_0_8px_rgba(77,115,255,0.4)]" />
       <div className="flex items-center gap-0.5">
         <StatusBeacon variant="primary" size="sm" />
       </div>
@@ -326,7 +322,7 @@ const SectorRail = () => (
     aria-hidden="true"
     className="absolute bottom-10 left-0 top-16 hidden select-none flex-col justify-between py-12 lg:flex"
   >
-    <div className="absolute bottom-12 left-2.5 top-12 w-px bg-primary-signal/30 shadow-[0_0_8px_rgba(46,91,255,0.3)]" />
+    <div className="absolute bottom-12 left-2.5 top-12 w-px bg-primary-signal/30 shadow-[0_0_8px_rgba(77,115,255,0.3)]" />
     {PROJECTS.map((project, index) => {
       const config = STAGGER_CONFIG[index] ?? STAGGER_CONFIG[0];
       return (

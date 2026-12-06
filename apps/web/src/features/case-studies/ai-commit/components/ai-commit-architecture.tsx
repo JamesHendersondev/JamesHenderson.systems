@@ -13,7 +13,28 @@ interface PillarCardProps {
   readonly accentColor?: string;
 }
 
-const PillarCard = ({ tag, title, desc, metric, accentColor = '#2E5BFF' }: PillarCardProps) => (
+const REDACT_SNIPPET = String.raw`// Source: ai-commit-generator/src/core/redact.ts
+const SECRET_PATTERNS: readonly RegExp[] = [
+  /-----BEGIN [A-Z ]+PRIVATE KEY-----/g,
+  /\b(gh[pousr]_[A-Za-z0-9_]{36,255})\b/g,
+  /\b(AIza[0-9A-Za-z_-]{30,40})\b/g,
+  /\b(AKIA[0-9A-Z]{16})\b/g,
+  /\b(xox[baprs]-[0-9A-Za-z-]{10,100})\b/g,
+  /(?:PASSWORD|SECRET|TOKEN|API_KEY)\s*[:=]\s*['"][^'"]{8,}['"]/gi,
+];
+
+export const redactSecrets = (text: string) => {
+  let secretsCount = 0;
+  const redactedText = SECRET_PATTERNS.reduce((acc, pattern) => {
+    return acc.replace(pattern, () => {
+      secretsCount += 1;
+      return '[REDACTED_SECRET]';
+    });
+  }, text);
+  return { redactedText, secretsCount };
+};`;
+
+const PillarCard = ({ tag, title, desc, metric, accentColor = '#4D73FF' }: PillarCardProps) => (
   <StaggerItem variant="rise" className="flex h-full w-full">
     <m.article
       whileHover={{ y: -4 }}
@@ -30,14 +51,14 @@ const PillarCard = ({ tag, title, desc, metric, accentColor = '#2E5BFF' }: Pilla
           <span className="font-bold text-white uppercase tracking-wider text-xs sm:text-sm wrap-anywhere">
             {'//'} {title}
           </span>
-          <span className="rounded bg-white/5 px-2.5 py-1 text-[10px] text-zinc-300 border border-white/10 shrink-0">
+          <span className="rounded bg-white/5 px-2.5 py-1 text-xs text-zinc-300 border border-white/10 shrink-0">
             {tag}
           </span>
         </div>
 
         <p className="font-sans text-xs sm:text-sm leading-relaxed text-zinc-300">{desc}</p>
 
-        <div className="flex items-center justify-between border-t border-white/5 pt-3 text-[11px]">
+        <div className="flex items-center justify-between border-t border-white/5 pt-3 text-xs">
           <span className="font-bold text-primary-signal">{metric}</span>
           <StatusBeacon variant="success" size="sm" pulse />
         </div>
@@ -54,36 +75,13 @@ const RedactionTerminal = () => (
           <StatusBeacon variant="primary" size="sm" pulse />
           <span className="font-bold text-white uppercase">REGEX_REDACTION_ENGINE (redact.ts)</span>
         </div>
-        <span className="text-[10px] text-status-success font-semibold uppercase">
-          [ 4_PATTERN_SHIELDS_ARMED ]
+        <span className="text-xs text-status-success font-semibold uppercase">
+          [ 6_REGEX_PATTERNS ]
         </span>
       </div>
 
-      <pre className="overflow-x-auto text-[11px] leading-relaxed text-zinc-300 pt-2">
-        <span className="text-zinc-500">
-          {`// Regex-based secret redaction before model submission
-export const redactSecrets = (text: string): string => {
-  const PATTERNS: readonly RegExp[] = [`}
-        </span>
-        {'\n'}
-        {'    '}
-        <span className="text-status-error">/-----BEGIN [A-Z ]+PRIVATE KEY-----/g</span>
-        {',\n    '}
-        <span className="text-status-error">{'/\b(gh[pousr]_[A-Za-z0-9_]{(36, 255)})\b/g'}</span>
-        {',\n    '}
-        <span className="text-status-error">{'/\b(AIza[0-9A-Za-z_-]{(30, 40)})\b/g'}</span>
-        {',\n    '}
-        <span className="text-status-error">/\b(AKIA[0-9A-Z]{16})\b/g</span>
-        {',\n'}
-        <span className="text-zinc-500">
-          {`  ];
-
-  return PATTERNS.reduce(
-    (acc, pattern) => acc.replace(pattern, '[REDACTED_SECRET]'),
-    text,
-  );
-};`}
-        </span>
+      <pre className="overflow-x-auto text-xs leading-relaxed text-zinc-300 pt-2">
+        {REDACT_SNIPPET}
       </pre>
     </div>
   </StaggerItem>
@@ -118,7 +116,7 @@ export const AiCommitArchitecture = () => {
             title={t('cards.redact.title')}
             desc={t('cards.redact.desc')}
             metric={t('cards.redact.metric')}
-            accentColor="#2E5BFF"
+            accentColor="#4D73FF"
           />
           <PillarCard
             tag={t('cards.budget.tag')}

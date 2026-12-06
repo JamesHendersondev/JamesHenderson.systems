@@ -10,16 +10,11 @@ import { siteConfig } from '@/config/site';
 interface StatusBannersProps {
   readonly submissionError: string | null;
   readonly isSecured: boolean;
-  readonly identifier: string;
-  readonly encryptedPayload: string;
 }
 
-const SubmissionStatusBanners = ({
-  submissionError,
-  isSecured,
-  identifier,
-  encryptedPayload,
-}: StatusBannersProps) => {
+const SubmissionStatusBanners = ({ submissionError, isSecured }: StatusBannersProps) => {
+  const t = useTranslations('contact.form');
+
   if (submissionError) {
     return (
       <div
@@ -28,15 +23,17 @@ const SubmissionStatusBanners = ({
       >
         <div className="flex items-center gap-2 font-bold uppercase">
           <StatusBeacon variant="error" size="sm" pulse />
-          <span>[ ERROR: TRANSMISSION_FAILED ]</span>
+          <span>{t('errorTitle')}</span>
         </div>
         <p className="font-sans text-zinc-300">
-          Direct edge transmission timed out. Secure fallback channel:{' '}
+          {t('errorFallback')}{' '}
           <a
-            href={`mailto:${siteConfig.links.email}?subject=Transmission%20Fallback:%20${encodeURIComponent(identifier)}&body=${encodeURIComponent(encryptedPayload)}`}
+            href={siteConfig.links.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
             className="font-mono text-white underline hover:text-primary-signal"
           >
-            {siteConfig.links.email}
+            LinkedIn
           </a>
         </p>
       </div>
@@ -51,11 +48,9 @@ const SubmissionStatusBanners = ({
       >
         <div className="flex items-center gap-2 font-bold uppercase">
           <StatusBeacon variant="success" size="sm" pulse />
-          <span>[ SECURED ] HANDSHAKE_MUTUAL_CONNECTION_CONFIRMED</span>
+          <span>{t('successTitle')}</span>
         </div>
-        <p className="font-sans text-zinc-300">
-          Payload encrypted and dispatched to edge ingestion cluster. Transmission verified.
-        </p>
+        <p className="font-sans text-zinc-300">{t('successDesc')}</p>
       </div>
     );
   }
@@ -64,7 +59,7 @@ const SubmissionStatusBanners = ({
 };
 
 export const ContactForm = () => {
-  const t = useTranslations('landing.deployment');
+  const t = useTranslations('contact.form');
 
   const [identifier, setIdentifier] = React.useState<string>('');
   const [returnAddress, setReturnAddress] = React.useState<string>('');
@@ -128,29 +123,30 @@ export const ContactForm = () => {
   return (
     <section
       id="contact-form-section"
-      aria-label="Secure Handshake Transmission Bay"
+      aria-label="Direct Contact Form"
       className="relative flex w-full flex-col gap-10"
     >
       <Stagger trigger="view" className="flex flex-col gap-8">
         <AnimatedBorder
           duration={5}
-          color={submissionError ? '#EF4444' : isSecured ? '#10B981' : '#2E5BFF'}
+          color={submissionError ? '#EF4444' : isSecured ? '#10B981' : '#4D73FF'}
           className="w-full"
           contentClassName="relative flex flex-col gap-8 rounded-3xl border border-white/10 bg-black p-6 sm:p-10 lg:p-12 shadow-2xl"
         >
           <div className="flex flex-col items-start justify-between gap-2 border-b border-white/10 pb-4 font-mono text-xs sm:flex-row sm:items-center">
             <span className="font-bold text-white uppercase tracking-wider">
-              {'//'} HANDSHAKE_TRANSMISSION_BAY
+              {'//'} {t('title')}
             </span>
             <span className="flex items-center gap-2 text-primary-signal font-semibold">
-              <StatusBeacon variant="primary" size="sm" pulse />[ 1-CLICK DISPATCH ]
+              <StatusBeacon variant="primary" size="sm" pulse />
+              {t('badge')}
             </span>
           </div>
 
           <div className="flex flex-col gap-6">
             <Input
-              label={t('form.identifier')}
-              placeholder={t('form.identifierPlaceholder')}
+              label={t('identifier')}
+              placeholder={t('identifierPlaceholder')}
               value={identifier}
               disabled={isSecured || isSubmitting}
               error={formErrors.identifier}
@@ -158,8 +154,8 @@ export const ContactForm = () => {
             />
             <Input
               type="email"
-              label={t('form.returnAddress')}
-              placeholder={t('form.returnAddressPlaceholder')}
+              label={t('returnAddress')}
+              placeholder={t('returnAddressPlaceholder')}
               value={returnAddress}
               disabled={isSecured || isSubmitting}
               error={formErrors.returnAddress}
@@ -167,26 +163,21 @@ export const ContactForm = () => {
             />
             <div className="flex flex-col gap-1.5 font-mono text-xs">
               <label htmlFor="encrypted-payload-input" className="text-text-muted">
-                &gt; {t('form.payload')}:
+                &gt; {t('payload')}:
               </label>
               <textarea
                 id="encrypted-payload-input"
                 rows={4}
                 value={encryptedPayload}
                 disabled={isSecured || isSubmitting}
-                placeholder={t('form.payloadPlaceholder')}
+                placeholder={t('payloadPlaceholder')}
                 onChange={(e) => setEncryptedPayload(e.target.value)}
                 className="w-full resize-none rounded-lg border bg-black px-3.5 py-3 text-sm text-text-high transition-colors focus:border-primary-signal focus:outline-none focus:ring-1 focus:ring-primary-signal disabled:cursor-not-allowed disabled:opacity-40"
               />
             </div>
           </div>
 
-          <SubmissionStatusBanners
-            submissionError={submissionError}
-            isSecured={isSecured}
-            identifier={identifier}
-            encryptedPayload={encryptedPayload}
-          />
+          <SubmissionStatusBanners submissionError={submissionError} isSecured={isSecured} />
 
           <div className="pt-2">
             <Button
@@ -198,10 +189,10 @@ export const ContactForm = () => {
               className="h-14 w-full rounded-xl font-mono text-sm uppercase tracking-wider"
             >
               {isSecured
-                ? '[ SECURED ] HANDSHAKE_COMPLETED'
+                ? t('buttonSecured')
                 : isSubmitting
-                  ? 'TRANSMITTING_PAYLOAD...'
-                  : '[ TRANSMIT_PAYLOAD ]'}
+                  ? t('buttonSubmitting')
+                  : t('buttonIdle')}
             </Button>
           </div>
         </AnimatedBorder>

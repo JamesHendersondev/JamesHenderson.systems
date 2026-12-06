@@ -6,17 +6,22 @@
   "hero": {
     "title": "DIREKTE_KOMMUNIKATION",
     "subtitle": "[ DIREKTANFRAGE // RÜCKMELDUNG: <24H ]",
+    "channelHeader": "[ DIREKTER_KOMMUNIKATIONSKANAL ]",
     "statusActive": "ONLINE",
-    "emailLabel": "DIREKTE E-MAIL",
+    "profileLabel": "DIREKTES LINKEDIN",
     "responseLabel": "ANTWORT-SLA",
+    "responseValue": "< 24 STUNDEN",
     "baseLabel": "STANDORT & ZEITZONE",
     "privacyLabel": "DATENSPEICHERUNG",
-    "privacyNotice": "Anfragen werden bei der Übertragung verschlüsselt, in Neon Serverless PostgreSQL gespeichert und nach 90 Tagen automatisch bereinigt. Keine Weitergabe an Dritte.",
+    "privacyValue": "90-TAGE-FRIST",
+    "privacyNotice": "Anfragen werden in Neon Serverless PostgreSQL gespeichert und per Telegram-Bot-Webhook ausschließlich zur Bearbeitung Ihrer Anfrage an den Betreiber weitergeleitet. Automatische Löschung nach 90 Tagen.",
     "rolesHeader": "ZIELPOSITIONEN",
-    "rolesDescription": "Interessiert an anspruchsvollen Remote-Systems-Engineering-Teams mit Fokus auf verteilte Backends, Edge-Architektur oder moderne Full-Stack-Webanwendungen."
+    "rolesDescription": "Interessiert an anspruchsvollen Remote-Systems-Engineering-Teams mit Fokus auf verteilte Backends, Edge-Architektur oder moderne Full-Stack-Webanwendungen.",
+    "roleBadge1": "FULL-STACK-SYSTEMINGENIEUR"
   },
   "form": {
-    "title": "NACHRICHTEN_TERMINAL",
+    "title": "NACHRICHTEN_EINGABE",
+    "badge": "[ DIREKTE_DB_SPEICHERUNG ]",
     "identifier": "KENNUNG [ NAME / ORG ]",
     "identifierPlaceholder": ">_ NAME_ODER_ORGANISATION...",
     "returnAddress": "RÜCKADRESSE [ E-MAIL ]",
@@ -25,6 +30,10 @@
     "payloadPlaceholder": ">_ PROJEKT-_ODER_STELLENDETAILS...",
     "buttonIdle": "[ NACHRICHT_SENDEN ]",
     "buttonSubmitting": "ÜBERTRAGUNG_LÄUFT...",
-    "buttonSecured": "[ ÜBERTRAGUNG_BESTÄTIGT ]"
+    "buttonSecured": "[ ÜBERTRAGUNG_BESTÄTIGT ]",
+    "errorTitle": "[ FEHLER: ÜBERTRAGUNG_FEHLGESCHLAGEN ]",
+    "errorFallback": "Direkte Edge-Übertragung fehlgeschlagen. Bitte kontaktieren Sie mich direkt über",
+    "successTitle": "[ ANFRAGE_EINGEGANGEN ]",
+    "successDesc": "Ihre Nachricht wurde in Neon PostgreSQL erfasst und weitergeleitet. Rückmeldung erfolgt innerhalb von 24 Stunden."
   }
 }
