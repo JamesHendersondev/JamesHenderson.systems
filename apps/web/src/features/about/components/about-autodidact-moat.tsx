@@ -10,7 +10,7 @@ export const AboutAutodidactMoat = () => {
   return (
     <section
       id="about-moat"
-      aria-label="Autodidact Moat and Upskilling Velocity Curve"
+      aria-label="Autodidact Discipline and Upskilling Velocity Curve"
       className="relative flex w-full flex-col gap-10 rounded-3xl border border-white/10 bg-black p-6 sm:p-10 lg:p-16"
     >
       <Stagger trigger="view" className="flex flex-col gap-10">

@@ -1,109 +1,97 @@
 {
   "meta": {
     "title": "Über James Henderson | Systemarchitekt & Full-Stack-Ingenieur",
-    "description": "Autodidaktisches Systems-Engineering-Dossier, verifizierte Lerngeschwindigkeit und Resilienzprotokolle."
+    "description": "System-Engineering-Dossier, autodidaktische Methodik und bewährte Problemlösungskompetenz unter realen Bedingungen."
   },
   "hero": {
-    "subjectId": "[ SUBJECT_ID: JAMES_HENDERSON ] [ STATUS: VERIFIZIERTER_INGENIEUR ]",
-    "title": "BIOMETRIC_OVERVIEW",
-    "thesis": "Ich bin ein autodidaktischer Full-Stack-Systemingenieur, spezialisiert auf hochperformante verteilte Architekturen. Meinen nicht-traditionellen Bildungsweg betrachte ich als meinen größten strategischen Vorteil: Er schuf einen 'autodidaktischen Moat' – die bewiesene Fähigkeit, unter extremem Druck verlässliche Systeme zu liefern.",
-    "missionTag": "[ LOG_EINTRAG: 01_AKTUELLE_MISSION ]",
-    "missionText": "Ich bin ein Entwickler, der davon angetrieben wird, ungelöste Probleme anzugehen. Nach der disziplinierten Überwindung persönlicher Herausforderungen schrecke ich weder vor komplexer Architektur noch vor unbekannten Codebasen zurück. Ich suche ein wachstumsstarkes Remote-Engineering-Team, bei dem ich sofort Mehrwert stiften kann.",
-    "techThesisTag": "[ LOG_EINTRAG: 02_TECHNISCHE_THESE ]",
-    "techThesisText": "Axiom ist das Resultat meiner Forschung zu verteilten Systemen und Edge Computing. Ich habe dieses Edge-Native IDaaS bewusst architektonisch anspruchsvoll konzipiert, um meine Fähigkeit zu beweisen, fehlertolerante und sichere Systeme vom Datenbankschema bis zur Edge zu entwickeln.",
-    "reticleFocus": "[ FOKUS: VERTEILTE_SYSTEME ]",
-    "reticleVocal": "[ SPRACHVERSCHLÜSSELUNG: STUTTER_BYPASS_AKTIV ]",
-    "reticleNeural": "[ NEURALE_LAST: OPTIMIERT ]"
+    "title": "SYSTEM_ÜBERSICHT",
+    "thesis": "Ich bin ein autodidaktischer Full-Stack-Systemingenieur, spezialisiert auf hochperformante verteilte Architekturen. Mein unabhängiger Bildungsweg schuf bewährte Eigenständigkeit: die Disziplin, sich in unbekannte Codebasen einzuarbeiten, Ursachen sauber zu isolieren und unter Produktionsbedingungen verlässlich zu liefern.",
+    "missionTag": "[ MISSION_FOKUS ]",
+    "missionText": "Ich löse fundamentale Systemprobleme mit Leidenschaft. Ich suche ein wachstumsstarkes, remote-orientiertes Engineering-Team, bei dem ich sofort Mehrwert für skalierbare Backends und performante Webanwendungen stiften kann.",
+    "techThesisTag": "[ ARCHITEKTUR_PHILOSOPHIE ]",
+    "techThesisText": "Axiom und Sonderix wurden entwickelt, um architektonische Grenzen zu erforschen: die Validierung von V8-Isolat-Speichergrenzen, Outbox-Muster-Garantien und typsichere Validierung vom Datenbankschema bis zur globalen Edge."
   },
   "milestoneSpine": {
     "header": {
       "title": "ENTWICKLUNGSEVOLUTION",
-      "subtitle": "[ MEILENSTEIN_STRANG // CHRONOLOGISCHE_SYNTHESE ]"
+      "subtitle": "[ CHRONOLOGISCHE_MEILENSTEINE // SYSTEM_SYNTHESE ]"
     },
-    "entry1Tag": "EINTRAG_01: [ 2012 // DER_FUNKE ]",
-    "entry1Status": "[ STATUS: INITIAL_BOOT ]",
-    "entry1Title": "HARDWARE-OBSESSION IN KLASSE 6",
-    "entry1Desc": "Erste Hardware-Erfahrungen. Neugier auf Kernel-Ebene über einen Mini-Laptop geweckt. Vom reinen Nutzer zum System-Auditor gewechselt. Fundamentale Gewohnheit des selbstständigen Zerlegens etabliert.",
-    "entry2Tag": "EINTRAG_02: DER_MARKT",
-    "entry2Status": "[ STATUS: EINNAHMENSTROM_AKTIV ]",
-    "entry2Title": "KOMMERZIELLE ENTSCHLOSSENHEIT IN KLASSE 8",
-    "entry2Desc": "Erste kommerzielle Umsetzung. Eigenständig Adobe After Effects gelernt, um den Fiverr-Markt für Intro-Videos zu erobern. Bewiesen, dass technische Eigeninitiative der primäre Hebel für Marktwert ist.",
-    "entry3Tag": "EINTRAG_03: DER_KERN",
-    "entry3Status": "[ STATUS: ARCHITEKTUR_NEUFASSUNG ]",
+    "entry1Title": "HARDWARE-GRUNDLAGEN & ZERLEGUNG",
+    "entry1Desc": "Erste Neugier durch das Zerlegen eines Mini-Laptops geweckt. Vom reinen Nutzer zum System-Auditor gewechselt und das Prinzip des Verstehens von Grund auf verinnerlicht.",
+    "entry2Title": "FRÜHE KOMMERZIELLE ERFAHRUNG",
+    "entry2Desc": "Selbstständige Videoproduktion im Freelance-Bereich. Früh gelernt, dass technische Initiative, Disziplin und Eigenverantwortung den primären Marktwert schaffen.",
     "entry3Title": "SONDERIX: MODULARER MONOLITH",
-    "entry3Desc": "Visuelle Ebene gegen Backend-Kern getauscht. Modularen Monolithen mit hexagonaler Architektur und Dependency Injection gebaut. Echte fehlertolerante Geschäftslogik konstruiert.",
-    "milestoneTag": "[ MEILENSTEIN: AXIOM_DEPLOYMENT ]",
-    "milestoneStatus": "[ STATUS: SYSTEM_REIFE_V1 ]",
-    "milestoneTitle": "AXIOM: DIE TECHNISCHE THESE",
-    "milestoneDesc": "An die Edge migriert. PASETO v4, WASM-optimiertes Argon2id und ClickHouse-Ingestion implementiert. Beweis für architektonisch rigoroses Software-Design – vom Datenbankschema bis zum globalen Deployment."
+    "entry3Desc": "Einen produktionsreifen modularen Monolithen mit hexagonaler Architektur, Redis-Cache-Invalidierung und Transactional-Outbox-Muster konstruiert.",
+    "milestoneTitle": "AXIOM: EDGE-SICHERHEITSFORSCHUNG",
+    "milestoneDesc": "Edge-Laufzeitgrenzen mit Cloudflare Workers, asymmetrischer PASETO-v4-Kryptografie und ClickHouse-Audit-Log-Ingestion erforscht."
   },
   "spark": {
     "header": {
-      "title": "DER_FUNKE",
-      "subtitle": "[ URSPRUNGS_KNOTEN: 01_HARDWARE_ZERLEGUNG ]"
+      "title": "DER_URSPRUNG",
+      "subtitle": "[ HARDWARE_ZERLEGUNG // SELBSTSTUDIUM ]"
     },
-    "p1": "Mein Weg in die Technologie wurde nicht durch akademische Strukturen vorgegeben. Er entstand aus der Reibung zwischen einem Mini-Laptop in der 6. Klasse und unbändiger Neugier. Während andere spielten, schraubte ich die Maschine auf, um die Mechanik zu verstehen.",
-    "p2": "In der 8. Klasse wurde aus Neugier kommerzielle Entschlossenheit. Ich lernte Adobe After Effects, um Video-Intros auf Fiverr zu verkaufen. Diese erste Produktionsumgebung zeigte mir: Das Internet belohnt Initiative und Disziplin mehr als formale Zeugnisse.",
-    "coreTrait": "[ KERN_EIGENSCHAFT: VERIFIZIERT ]",
-    "attributesTitle": "[ SUBJEKT_ATTRIBUTE ]",
-    "attr1": "NEUGIER_INDEX: 98%",
-    "attr2": "AUTODIDAKT_STUFE: ELITE",
-    "attr3": "MARKT_VALIDIERUNG: VERIFIZIERT",
-    "attr4": "STUTTER_PROTOKOLL: BYPASS_AKTIV"
+    "p1": "Mein Weg in die Technologie entstand aus unbändiger Neugier und praktischem Ausprobieren. Während andere Software nur konsumierten, schraubte ich Hardware auf, um Speicher, Komponenten und Ausführungsflüsse zu verstehen.",
+    "p2": "Daraus entstand die Fähigkeit, neue Technologien eigenständig zu erlernen und Software zu entwickeln, die auf fundierten Prinzipien und kompromissloser Disziplin beruht.",
+    "coreTrait": "[ KERN_EIGENSCHAFT: FIRST_PRINCIPLES_DISZIPLIN ]",
+    "attributesTitle": "[ TECHNISCHE_FUNDAMENT_ATTRIBUTE ]",
+    "attr1": "HAUPT_LAUFZEIT: TYPESCRIPT // NODE_22",
+    "attr2": "ARCHITEKTUR: VERTEILTE_EDGE_SYSTEME",
+    "attr3": "PRODUKTIONS_RECORD: VERIFIZIERTE_DEPLOYMENTS",
+    "attr4": "OPERATIVE_DISZIPLIN: URSACHEN_ISOLATION"
   },
   "moat": {
     "header": {
-      "title": "AUTODIDAKTISCHER_MOAT",
-      "subtitle": "[ STRATEGISCHER_VORTEIL // PHILOSOPHIE_LOG ]"
+      "title": "AUTODIDAKTISCHE_LERNGESCHWINDIGKEIT",
+      "subtitle": "[ UMSETZUNGS_PHILOSOPHIE // PROBLEMLÖSUNG ]"
     },
-    "p1": "Ich habe den Klassenraum gegen die Codebasis getauscht. Während formale Ausbildung linear verläuft, entstand mein Fundament durch rasanten Wissensaufbau und unermüdliches Ausprobieren.",
-    "p2": "Dieser 'autodidaktische Moat' ist meine bewiesene Fähigkeit, komplexe Systeme unter Druck zu durchdringen, neue Paradigmen eigenständig zu meistern und präzise umzusetzen.",
-    "p3": "Ich lerne nicht bloß Werkzeuge. Ich beherrsche die zugrundeliegenden Gesetzmäßigkeiten des Stacks.",
-    "tag1": "[ ANPASSUNG: 99.9% ]",
-    "tag2": "[ AUTONOMIE: MAXIMAL ]",
-    "tag3": "[ DRUCK_TOLERANZ: HOCH ]",
+    "p1": "Ich habe den klassischen Klassenraum gegen die direkte Auseinandersetzung mit Quellcode, RFC-Spezifikationen und Produktionslaufzeiten getauscht. Mein Fundament entstand durch Tausende Stunden disziplinierter Entwicklungs- und Profiling-Arbeit.",
+    "p2": "Diese Eigenständigkeit ermöglicht es mir, komplexe Architekturen unter Druck zu durchdringen, neue Paradigmen eigenverantwortlich zu meistern und fehlertolerante Software zu schreiben.",
+    "p3": "Ich konsumiere nicht bloß Abstraktionen. Ich analysiere, wie die Laufzeit sie unter realen Systemgrenzen ausführt.",
+    "tag1": "[ STUDIEN_PENSUM: 10.000+ STUNDEN ]",
+    "tag2": "[ EIGENVERANTWORTUNG: BEWIESEN ]",
+    "tag3": "[ DRUCK_RESILIENZ: HOCH ]",
     "chartY": "SYSTEM_KOMPLEXITÄT",
     "chartX": "INVESTIERTE_ZEIT",
-    "chartAcademic": "[ AKADEMISCHE_LERKURVE ]",
-    "chartVector": "[ AUTODIDAKTISCHER_VEKTOR ]",
-    "chartStatus": "[ STATUS: ELITE_KOMPETENZ_ERREICHT ]"
+    "chartAcademic": "[ FORMALER_AKADEMISCHER_PFAD ]",
+    "chartVector": "[ BESCHLEUNIGTE_AUTODIDAKTISCHE_VELOCITY ]",
+    "chartStatus": "[ STATUS: KOMPETENZ_VERIFIZIERT_ERFASST ]"
   },
   "recovery": {
     "header": {
-      "title": "RECOVERY_PROTOKOLL",
-      "subtitle": "STATUS: STUTTER_BYPASS_ERFOLGREICH"
+      "title": "PERSÖNLICHE_RESILIENZ",
+      "subtitle": "DISZIPLIN_UNTER_DRUCK"
     },
-    "log1": "[ 0.00ms ] INITIATING_DIAGNOSTIC: HUMAN_COMMUNICATION_INTERFACE",
-    "log2": "[ 0.12ms ] DETECTING_IMPEDIMENT: SEVERE_STUTTER_DETECTION (BLOCK_LEVEL: HIGH)",
-    "log3": "[ 0.45ms ] ANALYZING_ROOT_CAUSE: NEURAL_LATENCY // SPEECH_PATHWAY_FRICTION",
-    "log4": "[ 1.02ms ] EXECUTING_RECOVERY_STRATEGY: EXPOSURE_THERAPY_PROTOCOL",
-    "log5": "[ 2.34ms ] ACTION: FORCED_GLOBAL_COMMUNICATION (ONLINE_FOREIGN_NODES)",
-    "log6": "[ 4.89ms ] MONITORING_RECOVERY: DISCIPLINE_OVER_FEAR_LOGIC_APPLIED",
-    "log7": "[ 5.00ms ] STATUS: IMPEDIMENT_DISMANTLED. OWNERSHIP_ESTABLISHED.",
-    "description": "Ich übernahm volle Verantwortung für eine persönliche Hürde und überwand sie mit eiserner Disziplin. Genau diesen Ansatz wende ich heute auf verteilte Systeme an: Ich meide keine scheinbar unmöglichen Bugs, sondern analysiere sie, bis sie gelöst sind."
+    "log1": "ÜBERWINDUNG EINES SCHWEREN KINDLICHEN STOTTERNS",
+    "log2": "VOLLE VERANTWORTUNG FÜR EIGENE KOMMUNIKATION ÜBERNOMMEN",
+    "log3": "SYSTEMATISCHE KONFRONTATIONSTHERAPIE IN ECHTEN GESPRÄCHEN",
+    "log4": "RATIONALE ANALYSE UND BEHEBUNG PERSÖNLICHER HÜRDEN",
+    "log5": "GEZIELTE PRAXIS IN ANSPRUCHSVOLLEN FACHAUSTAUSCHEN",
+    "log6": "HÜRDE IN PRÄZISE EMOTIONALE GELASSENHEIT VERWANDELT",
+    "log7": "EIGENVERANTWORTUNG GEFESTIGT // KLARE KOMMUNIKATION UNTER STRESS",
+    "description": "Die Überwindung einer persönlichen sprachlichen Herausforderung lehrte mich radikale Eigenverantwortung, eiserne Disziplin und Ruhe unter Druck. Genau diese Haltung wende ich heute auf verteilte Systeme an: Ursachen isolieren, keine Ausweichmanöver dulden und besonnen handeln, wenn Produktionsumgebungen fehlschlagen."
   },
   "technicalBus": {
     "header": {
-      "title": "SYSTEM_BUS_MATRIX",
-      "subtitle": "[ HARDWARE_TOPOLOGIE // FULL_STACK_SYNAPSE ]"
+      "title": "TECHNISCHE_KOMPETENZ_MATRIX",
+      "subtitle": "[ KERN_STACK // ARCHITEKTUR_SÄULEN ]"
     },
-    "bus1": "[ BUS_KNOTEN: 1 ]",
-    "bus2": "[ BUS_KNOTEN: 2 ]",
-    "bus3": "[ BUS_KNOTEN: 3 ]",
-    "bus4": "[ BUS_KNOTEN: 4 ]"
+    "bus1": "[ BACKEND_KERN ]",
+    "bus2": "[ SYSTEM_DESIGN ]",
+    "bus3": "[ EDGE_SICHERHEIT ]",
+    "bus4": "[ BEOBACHTBARKEIT ]"
   },
   "coursework": {
     "header": {
-      "title": "TEMPORAL_CALIBRATION",
-      "subtitle": "[ LERNGESCHWINDIGKEIT: 1,5 JAHRE ]"
+      "title": "VERIFIZIERTE_STUDIEN",
+      "subtitle": "[ UNIVERSITÄT_VON_MORATUWA_ZERTIFIKATE ]"
     },
-    "description": "Nachweis schneller Aneignung komplexer Systeme. Übergang von Grundlagen zur Edge-Native-Architektur in unter 18 Monaten. Über 10.000 Stunden eigenständige Entwicklungsarbeit.",
+    "description": "Formale Software-Engineering-Grundlagen, verifiziert über das CODL-Portal der Universität von Moratuwa für Frontend-, Backend- und serverseitige Architekturen.",
     "node1": {
       "tag": "KNOTEN: 1",
       "title": "PROFESSIONAL_PRACTICE_&_CAPSTONE",
       "issued": "JULI_2023",
       "id": "[ ID: JIHC8TEJBV ]",
-      "status": "ARCHITEKTUR_VALIDIERUNG"
+      "status": "VERIFIZIERTER_EINTRAG"
     },
     "node2": {
       "tag": "KNOTEN: 2",
@@ -111,7 +99,7 @@
       "issued": "MAI_2023",
       "id1": "[ ID: CEoLjjuSUw (SERVER-SIDE) ]",
       "id2": "[ ID: FsnzDHzpr9 (FRONT-END) ]",
-      "status": "FULL_STACK_INITIIERT"
+      "status": "VERIFIZIERTER_EINTRAG"
     },
     "node3": {
       "tag": "KNOTEN: 3",
@@ -119,7 +107,7 @@
       "issued": "MAI_2023",
       "id1": "[ ID: ltEgU7eqYG · MGYQrcXudd ]",
       "id2": "[ ID: NM9fzzZ6zc (WEB_DESIGN) ]",
-      "status": "LOGISCHE_BASIS_ETABLIERT"
+      "status": "VERIFIZIERTER_EINTRAG"
     }
   }
 }
