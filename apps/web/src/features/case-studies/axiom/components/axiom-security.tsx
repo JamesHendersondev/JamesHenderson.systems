@@ -63,22 +63,15 @@ const TokenServiceCard = () => (
         <span className="text-primary-signal">async verifyToken</span>
         {'(token: string): '}
         <span className="text-sky-400">{'Promise<UserPayload>'}</span>
-        {" {\n  const parts = token.split('.');\n"}
-        {'  if (parts.length !== 4) {\n    '}
-        <span className="text-status-error">
-          {"throw new BaseError('Invalid Token Structure');"}
-        </span>
-        {'\n  }\n\n  const footer = parts[3];\n  const decoded = '}
-        <span className="text-primary-signal">new TextDecoder</span>
-        {
-          '().decode(base64url.decode(footer));\n  const parsed = JSON.parse(decoded);\n\n  const payload = await '
-        }
+        {' {\n  const payload = await '}
         <span className="text-sky-400">V4.verify</span>
         {
-          '(token, publicKey, {\n    issuer: this.issuer,\n    audience: this.audience,\n    clockTolerance: '
+          '(token, this.publicKey, {\n    issuer: this.issuer,\n    audience: this.audience,\n    clockTolerance: '
         }
-        <span className="text-status-success">"'1m'"</span>
-        {',\n  });\n  return payload as UserPayload;\n}'}
+        <span className="text-status-success">'1m'</span>
+        {',\n  });\n\n  // Runtime schema validation enforces zero any tolerance\n  return '}
+        <span className="text-primary-signal">UserPayloadSchema.parse</span>
+        {'(payload);\n}'}
       </pre>
     </m.div>
   </StaggerItem>
@@ -129,7 +122,7 @@ export const AxiomSecuritySection = () => {
 
         <div className="relative flex items-center justify-center pt-4">
           <div className="h-px w-full bg-[linear-gradient(to_right,transparent,rgba(46,91,255,0.6)_30%,rgba(46,91,255,0.6)_70%,transparent)] shadow-[0_0_12px_rgba(46,91,255,0.4)]" />
-          <span className="absolute bg-black px-3 sm:px-4 text-center font-mono text-[10px] sm:text-xs font-semibold tracking-wider text-primary-signal uppercase max-w-[90%] break-words">
+          <span className="absolute bg-black px-3 sm:px-4 text-center font-mono text-[10px] sm:text-xs font-semibold tracking-wider text-primary-signal uppercase max-w-[90%] wrap-break-word">
             [ {t('boundaryTag')} ]
           </span>
         </div>

@@ -11,9 +11,9 @@ const HeaderTelemetry = () => (
     variant="fade"
     className="flex flex-col gap-0.5 font-mono text-[10px] text-primary-signal sm:items-end sm:text-xs"
   >
-    <span>[ LOAD_BALANCER: ACTIVE ]</span>
-    <span>[ NODE_COUNT: 12 ]</span>
-    <span>[ UPTIME: 99.998% ]</span>
+    <span>[ EDGE_LOAD_BALANCER: ACTIVE ]</span>
+    <span>[ ANYCAST_NODES: GLOBAL ]</span>
+    <span>[ AVAILABILITY: 99.99% ]</span>
   </StaggerItem>
 );
 
@@ -109,13 +109,13 @@ const metricRowClass =
 const LiveMetricsPanel = () => (
   <div className="flex w-full flex-col gap-4 rounded-xl border border-border-subtle/30 bg-transparent p-4 font-mono md:w-64 md:flex-none lg:w-full xl:w-64">
     <span className="text-xs font-semibold tracking-widest text-primary-signal uppercase">
-      LIVE METRICS
+      STRESS LOAD BENCHMARK
     </span>
     <div className="flex flex-col gap-4">
       <div className={metricRowClass}>
         <div className="flex flex-col">
-          <span className="text-xs text-text-muted">REQ / SEC</span>
-          <span className="text-xs text-text-high">2,842</span>
+          <span className="text-xs text-text-muted">PEAK THROUGHPUT</span>
+          <span className="text-xs text-text-high">2,842 REQ/S</span>
         </div>
         <TrendLine points="M0 9 L8 4 L16 9 L24 2 L32 7 L40 3" />
       </div>
@@ -172,9 +172,9 @@ const securityLogs = [
   { line: '1025', tag: '[AUTH]', text: 'PKCE Required: true' },
   { line: '1026', tag: '[AUTH]', text: 'Token Endpoint: /oauth/token' },
   { line: '1027', tag: '[AUTH]', text: 'Grant Types: Authorization Code, Refresh Token' },
-  { line: '1030', tag: '[TOKEN]', text: 'Generating PASETO (v4.local) access token...' },
+  { line: '1030', tag: '[TOKEN]', text: 'Generating PASETO (v4.public) access token...' },
   { line: '1031', tag: '[TOKEN]', text: 'Claims: sub, aud, exp, iat, jti' },
-  { line: '1032', tag: '[TOKEN]', text: 'Signed: Ed25519' },
+  { line: '1032', tag: '[TOKEN]', text: 'Signed: Asymmetric Ed25519' },
   { line: '1033', tag: '[TOKEN]', text: 'Token Length: 215 bytes' },
   { line: '1036', tag: '[HASH]', text: 'Argon2id Hashing Password...' },
   { line: '1037', tag: '[HASH]', text: 'Params: m=64MiB, t=3, p=1' },
@@ -310,7 +310,7 @@ const InterfaceBlueprint = () => (
   </div>
 );
 
-const interfaceTags = ['NEXT.JS 15', 'REACT', 'TAILWIND CSS 4', 'FRAMER MOTION', 'GSAP'] as const;
+const interfaceTags = ['NEXT.JS 16', 'REACT 19', 'TAILWIND CSS 4', 'MOTION'] as const;
 
 const InterfaceCard = () => {
   const t = useTranslations('landing.arsenal.cards.interfaces');

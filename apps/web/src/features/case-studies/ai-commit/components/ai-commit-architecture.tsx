@@ -52,39 +52,37 @@ const RedactionTerminal = () => (
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-white/10 pb-3">
         <div className="flex items-center gap-2">
           <StatusBeacon variant="primary" size="sm" pulse />
-          <span className="font-bold text-white uppercase">
-            SECRET_REDACTION_ENGINE (redact.ts)
-          </span>
+          <span className="font-bold text-white uppercase">REGEX_REDACTION_ENGINE (redact.ts)</span>
         </div>
         <span className="text-[10px] text-status-success font-semibold uppercase">
-          [ 6_REGEX_SHIELDS_ARMED ]
+          [ 4_PATTERN_SHIELDS_ARMED ]
         </span>
       </div>
 
       <pre className="overflow-x-auto text-[11px] leading-relaxed text-zinc-300 pt-2">
         <span className="text-zinc-500">
-          {`// Built-in secret shielding before LLM transmission
-export const redactSecrets = (text: string) => {`}
+          {`// Regex-based secret redaction before model submission
+export const redactSecrets = (text: string): string => {
+  const PATTERNS: readonly RegExp[] = [`}
         </span>
         {'\n'}
-        {'  '}
-        <span className="text-primary-signal">PRIVATE_KEY:</span>{' '}
+        {'    '}
         <span className="text-status-error">/-----BEGIN [A-Z ]+PRIVATE KEY-----/g</span>
-        {'\n'}
-        {'  '}
-        <span className="text-primary-signal">GITHUB_TOKEN:</span>{' '}
-        <span className="text-status-error">{'/\\b(gh[pousr]_[A-Za-z0-9_]{(36, 255)})\\b/g'}</span>
-        {'\n'}
-        {'  '}
-        <span className="text-primary-signal">GOOGLE_API_KEY:</span>{' '}
-        <span className="text-status-error">{'/\\b(AIza[0-9A-Za-z_-]{(30, 40)})\\b/g'}</span>
-        {'\n'}
-        {'  '}
-        <span className="text-primary-signal">AWS_ACCESS_KEY:</span>{' '}
-        <span className="text-status-error">/\\b(AKIA[0-9A-Z]{16})\\b/g</span>
-        {'\n'}
+        {',\n    '}
+        <span className="text-status-error">{'/\b(gh[pousr]_[A-Za-z0-9_]{(36, 255)})\b/g'}</span>
+        {',\n    '}
+        <span className="text-status-error">{'/\b(AIza[0-9A-Za-z_-]{(30, 40)})\b/g'}</span>
+        {',\n    '}
+        <span className="text-status-error">/\b(AKIA[0-9A-Z]{16})\b/g</span>
+        {',\n'}
         <span className="text-zinc-500">
-          {'  // Sanitized diff replacement: [REDACTED_SECRET]\n}'}
+          {`  ];
+
+  return PATTERNS.reduce(
+    (acc, pattern) => acc.replace(pattern, '[REDACTED_SECRET]'),
+    text,
+  );
+};`}
         </span>
       </pre>
     </div>
