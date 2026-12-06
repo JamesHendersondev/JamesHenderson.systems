@@ -1,5 +1,7 @@
 const ALLOWED_ORIGIN_PATTERNS: readonly RegExp[] = [
-  /^https:\/\/[a-z0-9-]+\.pages\.dev$/,
+  /^https:\/\/[a-z0-9-]+\.jameshenderson\.workers\.dev$/,
+  /^https:\/\/(www\.)?james\.systems$/,
+  /^https:\/\/(www\.)?jameshenderson\.dev$/,
   /^http:\/\/localhost:[0-9]+$/,
   /^http:\/\/127\.0\.0\.1:[0-9]+$/,
 ];

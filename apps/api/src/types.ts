@@ -16,6 +16,7 @@ interface AppBindings {
   UPSTASH_REDIS_REST_URL?: string;
   UPSTASH_REDIS_REST_TOKEN?: string;
   ED25519_PUBLIC_KEY?: string;
+  IP_HASH_PEPPER?: string;
   TELEGRAM_BOT_TOKEN?: string;
   TELEGRAM_CHAT_ID?: string;
   [key: string]: string | undefined;

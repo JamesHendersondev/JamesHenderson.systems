@@ -124,22 +124,21 @@ export const verifyPasetoMiddleware: MiddlewareHandler<AppContext> = async (c, n
     );
   }
 
+  const publicKeyHex = c.env?.ED25519_PUBLIC_KEY ?? process.env.ED25519_PUBLIC_KEY;
+
+  if (!publicKeyHex) {
+    return c.json(
+      toProblemDetails(
+        new AppError(500, 'INTERNAL_SERVER_ERROR', 'Authentication service key is not configured.'),
+        c.req.path,
+      ),
+      500,
+    );
+  }
+
   try {
     const rawToken = authHeader.slice(7);
     const { payloadBytes, signatureBytes, paeBytes } = parseTokenParts(rawToken);
-
-    const publicKeyHex = c.env?.ED25519_PUBLIC_KEY ?? process.env.ED25519_PUBLIC_KEY;
-
-    // Fail closed: Never skip cryptographic verification if key is missing
-    if (!publicKeyHex) {
-      return c.json(
-        toProblemDetails(
-          new AppError(500, 'INTERNAL_SERVER_ERROR', 'Authentication service configuration error.'),
-          c.req.path,
-        ),
-        500,
-      );
-    }
 
     await verifyEd25519(publicKeyHex, signatureBytes, paeBytes);
 

@@ -8,15 +8,16 @@ import { cors } from 'hono/cors';
 import { isAllowedOrigin } from './config/cors';
 import { RATE_LIMIT_CONFIG } from './config/rate-limit';
 import { observabilityMiddleware } from './middleware/observability';
-import { adminRouter } from './routes/admin';
 import { checkRateLimit } from './services/rate-limiter';
 import { dispatchTelegramNotification } from './services/telegram-notifier';
 import type { AppContext } from './types';
 
 export type { AppContext };
 
+const EPHEMERAL_FALLBACK_PEPPER = crypto.randomUUID();
+
 const hashClientIp = async (clientIp: string, secretPepper: string): Promise<string> => {
-  // Truncate IPv4 to /24 subnet or IPv6 to /48 before hashing for irreversible anonymization
+  // Truncate IPv4 to /24 subnet or IPv6 to /48 before hashing
   const sanitizedIp = clientIp.includes('.')
     ? clientIp.split('.').slice(0, 3).concat('0').join('.')
     : clientIp.split(':').slice(0, 3).concat('::').join(':');
@@ -112,7 +113,7 @@ app.post('/v1/contact', async (c) => {
       c.req.header('cf-connecting-ip') ?? c.req.header('x-forwarded-for') ?? '127.0.0.1';
     const userAgent = c.req.header('user-agent') ?? 'unknown';
     const secretPepper =
-      c.env?.IP_HASH_PEPPER ?? process.env.IP_HASH_PEPPER ?? 'default-internal-pepper-2026';
+      c.env?.IP_HASH_PEPPER ?? process.env.IP_HASH_PEPPER ?? EPHEMERAL_FALLBACK_PEPPER;
     const ipAddressHash = await hashClientIp(clientIp, secretPepper);
 
     const rateLimit = await checkRateLimit(
@@ -187,7 +188,5 @@ app.post('/v1/contact', async (c) => {
     return c.json(toProblemDetails(err, '/v1/contact'), 400);
   }
 });
-
-app.route('/v1/admin', adminRouter);
 
 export default app;
