@@ -1,32 +1,22 @@
+// filepath: apps/api/src/index.ts
 import { CreateContactRequestSchema } from '@acme/contracts';
 import type { DbClient } from '@acme/db';
 import { contactSubmissions, createDbClient } from '@acme/db';
-import { AppError, parseOrProblem, toProblemDetails } from '@acme/utils';
-import { sql } from 'drizzle-orm';
+import { AppError, logger, parseOrProblem, toProblemDetails } from '@acme/utils';
+import { desc, sql } from 'drizzle-orm';
 import { Hono, type MiddlewareHandler } from 'hono';
 import { cors } from 'hono/cors';
+import type { ContentfulStatusCode } from 'hono/utils/http-status';
 import { isAllowedOrigin } from './config/cors';
 import { RATE_LIMIT_CONFIG } from './config/rate-limit';
+import { hashClientIp } from './lib/ip-hash';
 import { observabilityMiddleware } from './middleware/observability';
+import { verifyPasetoMiddleware } from './middleware/paseto';
 import { checkRateLimit } from './services/rate-limiter';
 import { dispatchTelegramNotification } from './services/telegram-notifier';
 import type { AppContext } from './types';
 
 export type { AppContext };
-
-const hashClientIp = async (clientIp: string, secretPepper: string): Promise<string> => {
-  const sanitizedIp = clientIp.includes('.')
-    ? clientIp.split('.').slice(0, 3).concat('0').join('.')
-    : clientIp.split(':').slice(0, 3).concat('::').join(':');
-
-  const encoder = new TextEncoder();
-  const data = encoder.encode(`${sanitizedIp}:${secretPepper}`);
-  const hashBuffer = await crypto.subtle.digest('SHA-256', data);
-  return Array.from(new Uint8Array(hashBuffer))
-    .map((b) => b.toString(16).padStart(2, '0'))
-    .join('')
-    .slice(0, 32);
-};
 
 let cachedDb: DbClient | null = null;
 let cachedDbUrl: string | null = null;
@@ -47,12 +37,7 @@ app.use('*', observabilityMiddleware);
 app.use(
   '*',
   cors({
-    origin: (origin) => {
-      if (!origin || isAllowedOrigin(origin)) {
-        return origin || '*';
-      }
-      return null;
-    },
+    origin: (origin) => (origin && isAllowedOrigin(origin) ? origin : null),
     allowMethods: ['GET', 'POST', 'OPTIONS'],
     allowHeaders: ['Content-Type', 'Authorization', 'X-Correlation-ID', 'X-Nonce'],
     exposeHeaders: ['Content-Length', 'X-Correlation-ID'],
@@ -69,7 +54,17 @@ app.get('/health/live', (c) => {
 const attachDbMiddleware: MiddlewareHandler<AppContext> = async (c, next) => {
   const databaseUrl = c.env?.DATABASE_URL ?? process.env.DATABASE_URL;
   if (!databaseUrl) {
-    return c.json({ error: 'DATABASE_URL is not configured on the edge runtime.' }, 500);
+    return c.json(
+      toProblemDetails(
+        new AppError(
+          500,
+          'DATABASE_UNCONFIGURED',
+          'DATABASE_URL is not configured on the edge runtime.',
+        ),
+        c.req.path,
+      ),
+      500,
+    );
   }
   c.set('db', getOrCreateDb(databaseUrl));
   await next();
@@ -77,6 +72,7 @@ const attachDbMiddleware: MiddlewareHandler<AppContext> = async (c, next) => {
 
 app.use('/health/ready', attachDbMiddleware);
 app.use('/v1/*', attachDbMiddleware);
+app.use('/v1/admin/*', verifyPasetoMiddleware);
 
 app.get('/health/ready', async (c) => {
   const db = c.get('db');
@@ -90,20 +86,56 @@ app.get('/health/ready', async (c) => {
       },
       200,
     );
-  } catch {
+  } catch (err) {
     return c.json(
-      {
-        status: 'DEGRADED',
-        timestamp: new Date().toISOString(),
-      },
+      toProblemDetails(
+        new AppError(
+          503,
+          'SERVICE_UNAVAILABLE',
+          err instanceof Error ? err.message : 'Database readiness check failed.',
+        ),
+        '/health/ready',
+      ),
       503,
     );
   }
 });
 
-app.post('/v1/contact', async (c) => {
+app.get('/v1/admin/leads', async (c) => {
   try {
-    const rawBody = await c.req.json();
+    const db = c.get('db');
+    const leads = await db
+      .select()
+      .from(contactSubmissions)
+      .orderBy(desc(contactSubmissions.createdAt))
+      .limit(50);
+
+    return c.json({ leads }, 200);
+  } catch (err) {
+    const correlationId = c.get('correlationId');
+    logger.error({ err, correlationId }, '[ADMIN_LEADS_ERROR] Failed to query contact submissions');
+    const problem = toProblemDetails(err, '/v1/admin/leads');
+    return c.json(problem, problem.status as ContentfulStatusCode);
+  }
+});
+
+app.post('/v1/contact', async (c) => {
+  let rawBody: unknown;
+  try {
+    rawBody = await c.req.json();
+  } catch {
+    return c.json(
+      toProblemDetails(
+        new AppError(400, 'INVALID_JSON', 'Request body must be valid JSON.'),
+        '/v1/contact',
+      ),
+      400,
+    );
+  }
+
+  const correlationId = c.get('correlationId');
+
+  try {
     const result = parseOrProblem(CreateContactRequestSchema, rawBody, '/v1/contact');
 
     if (!result.success) {
@@ -118,7 +150,17 @@ app.post('/v1/contact', async (c) => {
     const isEdgeProduction = Boolean(c.req.header('cf-ray'));
 
     if (!secretPepper && isEdgeProduction) {
-      return c.json({ error: 'Security configuration error: IP_HASH_PEPPER is missing.' }, 500);
+      return c.json(
+        toProblemDetails(
+          new AppError(
+            500,
+            'SECURITY_MISCONFIGURED',
+            'Security configuration error: IP_HASH_PEPPER is missing.',
+          ),
+          '/v1/contact',
+        ),
+        500,
+      );
     }
 
     const ipAddressHash = await hashClientIp(clientIp, secretPepper ?? 'local-dev-pepper-only');
@@ -161,7 +203,13 @@ app.post('/v1/contact', async (c) => {
       .returning();
 
     if (!inserted) {
-      return c.json({ error: 'Failed to record contact transmission.' }, 500);
+      return c.json(
+        toProblemDetails(
+          new AppError(500, 'PERSISTENCE_FAILED', 'Failed to record contact transmission.'),
+          '/v1/contact',
+        ),
+        500,
+      );
     }
 
     const notificationPromise = dispatchTelegramNotification(
@@ -172,14 +220,19 @@ app.post('/v1/contact', async (c) => {
         ipAddressHash: inserted.ipAddressHash,
         submissionId: inserted.id,
         timestamp: inserted.createdAt.toISOString(),
+        correlationId,
       },
       c.env,
-    );
+    ).catch((err: unknown) => {
+      logger.error(
+        { err, correlationId, submissionId: inserted.id },
+        '[TELEGRAM_BACKGROUND_ERROR] Unhandled error in Telegram notification task',
+      );
+      return false;
+    });
 
     if (c.executionCtx?.waitUntil) {
       c.executionCtx.waitUntil(notificationPromise);
-    } else {
-      notificationPromise.catch(() => undefined);
     }
 
     return c.json(
@@ -192,7 +245,9 @@ app.post('/v1/contact', async (c) => {
       201,
     );
   } catch (err) {
-    return c.json(toProblemDetails(err, '/v1/contact'), 400);
+    logger.error({ err, correlationId }, '[CONTACT_INGESTION_ERROR] Database or runtime failure');
+    const problem = toProblemDetails(err, '/v1/contact');
+    return c.json(problem, problem.status as ContentfulStatusCode);
   }
 });
 

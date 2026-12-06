@@ -7,5 +7,6 @@ const ALLOWED_ORIGIN_PATTERNS: readonly RegExp[] = [
 ];
 
 export const isAllowedOrigin = (origin: string): boolean => {
+  if (!origin) return false;
   return ALLOWED_ORIGIN_PATTERNS.some((pattern) => pattern.test(origin));
 };
