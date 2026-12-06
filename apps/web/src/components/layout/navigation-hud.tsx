@@ -74,15 +74,15 @@ const NavLinkItem = ({ href, label, active, onNavigate }: NavLinkItemProps) => (
     href={href}
     aria-current={active ? 'page' : undefined}
     onClick={onNavigate}
-    className={`relative flex min-w-20 items-center justify-center rounded-xl px-2.5 py-2 text-center font-mono text-[11px] font-extrabold uppercase tracking-tight transition-colors duration-200 sm:min-w-22 md:min-w-24 md:text-xs ${
-      active ? 'bg-white/6 text-white' : 'text-zinc-500 hover:bg-white/3 hover:text-white'
+    className={`relative flex min-w-20 items-center justify-center rounded-xl px-2.5 py-2 text-center font-mono text-xs font-extrabold uppercase tracking-tight transition-colors duration-200 sm:min-w-22 md:min-w-24 ${
+      active ? 'bg-white/6 text-white' : 'text-zinc-400 hover:bg-white/3 hover:text-white'
     }`}
   >
     <span className="truncate">{label}</span>
     {active && (
       <span
         aria-hidden="true"
-        className="absolute inset-x-0 -bottom-px mx-auto h-px w-4 rounded-full bg-primary-signal shadow-[0_0_8px_var(--color-primary-signal,#2e5bff)]"
+        className="absolute inset-x-0 -bottom-px mx-auto h-px w-4 rounded-full bg-primary-signal shadow-[0_0_8px_var(--color-primary-signal,#4d73ff)]"
       />
     )}
   </Link>
@@ -128,7 +128,7 @@ const LanguageDropdown = () => {
         aria-haspopup="true"
         className="flex h-9 min-w-20 items-center justify-center gap-1.5 rounded-xl border border-white/10 bg-white/4 px-2.5 font-mono text-xs text-text-high transition-all hover:border-white/20 active:scale-95 md:h-10"
       >
-        <span className="text-sm leading-none">{locale === 'de' ? '🇩🇪' : '🇺🇸'}</span>
+        <span className="text-sm leading-none">{locale === 'de' ? '🇩🇪' : '🌐'}</span>
         <span className="font-bold uppercase tracking-wider">{locale}</span>
         <ChevronDown
           aria-hidden="true"
@@ -158,7 +158,7 @@ const LanguageDropdown = () => {
               }`}
             >
               <div className="flex items-center gap-2">
-                <span className="text-sm leading-none">🇺🇸</span>
+                <span className="text-sm leading-none">🌐</span>
                 <span>{t('localeEn')}</span>
               </div>
               {locale === 'en' && <Check className="size-3.5 text-primary-signal" />}
@@ -258,8 +258,8 @@ export const NavigationHud = () => {
               height={26}
               alt="James logo"
               priority
-              style={{ width: 'auto', height: 'auto' }}
-              className="h-5 w-auto max-w-full object-contain md:h-6"
+              style={{ width: 'auto' }}
+              className="h-5 max-w-full object-contain md:h-6"
             />
           </Link>
 
@@ -270,7 +270,7 @@ export const NavigationHud = () => {
               href={siteConfig.links.resume}
               download="James_Henderson_Resume.pdf"
               aria-label={t('downloadResume')}
-              className="hidden sm:inline-flex items-center gap-1.5 rounded-xl border border-primary-signal/40 bg-primary-signal/10 px-2.5 py-1.5 font-mono text-[11px] font-bold text-primary-signal uppercase transition-all duration-150 hover:border-primary-signal hover:bg-primary-signal/20 hover:text-white hover:shadow-[0_0_16px_rgba(46,91,255,0.25)] active:scale-95"
+              className="hidden sm:inline-flex items-center gap-1.5 rounded-xl border border-primary-signal/40 bg-primary-signal/10 px-2.5 py-1.5 font-mono text-xs font-bold text-primary-signal uppercase transition-all duration-150 hover:border-primary-signal hover:bg-primary-signal/20 hover:text-white hover:shadow-[0_0_16px_rgba(77,115,255,0.25)] active:scale-95"
             >
               <Download aria-hidden="true" className="size-3" />
               <span>{t('resume')}</span>
@@ -291,7 +291,7 @@ export const NavigationHud = () => {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="GitHub Profile"
-              className="flex items-center text-zinc-400 transition-all duration-150 hover:scale-110 hover:text-white active:scale-95"
+              className="flex items-center text-zinc-300 transition-all duration-150 hover:scale-110 hover:text-white active:scale-95"
             >
               <Image src="/icon/Github.svg" width={18} height={18} alt="GitHub icon" priority />
             </a>
