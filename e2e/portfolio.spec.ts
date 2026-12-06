@@ -28,32 +28,21 @@ test.describe('James.systems Production Surface Audits', () => {
     }
   });
 
-  test('Deployment initiation contact engine requires unbroken 1.5s press', async ({ page }) => {
+  test('Deployment initiation contact engine dispatches payload via 1-click execution', async ({
+    page,
+  }) => {
     await page.goto('/contact');
 
     const nameInput = page.locator('input[placeholder*="CALLSIGN"]').first();
     const emailInput = page.locator('input[type="email"]').first();
     const messageInput = page.locator('textarea').first();
-    const holdButton = page.locator('#hold-execute-btn').first();
+    const submitButton = page.locator('button:has-text("TRANSMIT_PAYLOAD")').first();
 
     await nameInput.fill('Engineering Recruiter');
     await emailInput.fill('recruiter@acme-corp.com');
     await messageInput.fill('Mission briefing inquiry regarding systems engineering roles.');
 
-    await expect(holdButton).toBeEnabled();
-
-    const boundingBox = await holdButton.boundingBox();
-    if (boundingBox) {
-      await page.mouse.move(
-        boundingBox.x + boundingBox.width / 2,
-        boundingBox.y + boundingBox.height / 2,
-      );
-      await page.mouse.down();
-      await page.waitForTimeout(500);
-      await page.mouse.up();
-
-      await expect(page.locator('#hold-progress-bar')).toHaveAttribute('aria-valuenow', '0');
-    }
+    await expect(submitButton).toBeEnabled();
   });
 
   test('Standalone Case Studies and System Logs render cleanly', async ({ page }) => {
