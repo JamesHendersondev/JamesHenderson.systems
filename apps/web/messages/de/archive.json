@@ -6,23 +6,23 @@
   "header": {
     "title": "SYSTEMFORSCHUNGS_ARCHIV",
     "subtitle": "[ ARCHIV: ARCHITEKTURNOTIZEN_&_FEHLERSIMULATIONEN ]",
-    "searchPlaceholder": ">_ NOTIZEN_DURCHSUCHEN (ID, TITEL, THEMA)...",
+    "searchPlaceholder": ">_ Notizen nach ID, Titel oder Thema durchsuchen...",
     "totalRecords": "GESAMTEINTRÄGE:",
     "scopeLabel": "FORSCHUNGSFELD:",
     "scopeValue": "LABOR_ANALYSEN"
   },
   "table": {
-    "noLogs": "[ 0_PASSENDE_EINTRÄGE_GEFUNDEN ]",
+    "noLogs": "[ 0 PASSENDE EINTRÄGE GEFUNDEN ]",
     "noLogsDesc": "Keine Einträge stimmen mit der Suche überein. Bitte Suchbegriff anpassen.",
     "categoryLabel": "THEMA:",
-    "readPostMortem": "[ ANALYSE_LESEN ]"
+    "readPostMortem": "[ ANALYSE LESEN ]"
   },
   "reader": {
     "archiveDirectory": "[ FORSCHUNGSARCHIV ]",
     "date": "DATUM:",
     "categoryLabel": "THEMA:",
-    "status": "UMFANG: LABOR_ANALYSE",
-    "summary": "[ TECHNISCHER_KONTEXT ]",
-    "return": "[ ZURÜCK_ZUM_ARCHIV ]"
+    "status": "UMFANG: LABOR-ANALYSE",
+    "summary": "[ TECHNISCHER KONTEXT ]",
+    "return": "[ ZURÜCK ZUM ARCHIV ]"
   }
 }

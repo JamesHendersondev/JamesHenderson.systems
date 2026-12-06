@@ -1,0 +1,38 @@
+{
+  "meta": {
+    "title": "Datenschutzerklärung & Datenverarbeitung",
+    "description": "Angaben zum Verantwortlichen, Auftragsverarbeitern, IP-Subnetz-Pseudonymisierung und 90-Tage-Speicherfrist für James.systems."
+  },
+  "header": {
+    "title": "DATENSCHUTZ",
+    "subtitle": "[ DATENVERARBEITUNG // VERANTWORTLICHER_&_DIENSTLEISTER ]",
+    "updated": "STAND: 2026-12-06"
+  },
+  "controller": {
+    "tag": "01 // VERANTWORTLICHER",
+    "title": "BETREIBER & KONTAKT",
+    "body": "Diese Website (web.jameshenderson.workers.dev) wird von James Henderson, Full-Stack Software Engineer, mit Sitz in Colombo, Sri Lanka, betrieben. Anfragen zu personenbezogenen Daten, vorzeitiger Löschung oder Auskunft richten Sie bitte an jameshendersondev@gmail.com."
+  },
+  "collection": {
+    "tag": "02 // KONTAKTDATEN_UND_PSEUDONYMISIERUNG",
+    "title": "WELCHE DATEN ERHOBEN WERDEN",
+    "body": "Beim Absenden des Kontaktformulars werden Name bzw. Organisation, E-Mail-Adresse und Nachricht ausschließlich zur Bearbeitung und Beantwortung Ihrer Anfrage verarbeitet. Zum Schutz vor Missbrauch wird Ihre IP-Adresse auf ein /24-Subnetz (IPv4) bzw. /48-Präfix (IPv6) gekürzt und mit einem serverseitigen Secret-Pepper als pseudonymisierter Rate-Limit-Schlüssel gehasht. Klartext-IP-Adressen werden nicht gespeichert."
+  },
+  "processors": {
+    "tag": "03 // AUFTRAGSVERARBEITER",
+    "title": "EINGESETZTE INFRASTRUKTUR-DIENSTLEISTER",
+    "body": "Für den sicheren Betrieb der Website und schnelle Antwortzeiten werden Kontaktanfragen über folgende Infrastruktur-Dienstleister unter TLS 1.3 verarbeitet:",
+    "items": [
+      "Cloudflare Workers — HTTP-Ingress und Laufzeitausführung.",
+      "Neon Serverless PostgreSQL — Relationale Speicherung übermittelter Anfragen.",
+      "Upstash Redis — Kurzlebige Zähler für Sliding-Window-Rate-Limiting.",
+      "Telegram Bot API — Weiterleitung eingehender Kontaktbenachrichtigungen direkt an den Betreiber."
+    ]
+  },
+  "retention": {
+    "tag": "04 // SPEICHERDAUER_UND_RECHTE",
+    "title": "90-TAGE-FRIST & BETROFFENENRECHTE",
+    "body": "Kontaktdaten werden niemals verkauft, für Profiling genutzt oder an Werbenetzwerke weitergegeben. Alle Anfragen werden nach spätestens 90 Tagen automatisch gelöscht. Core Web Vitals werden ohne Cookies und ohne Tracking-IDs erfasst. Sie können jederzeit eine vorzeitige Löschung unter jameshendersondev@gmail.com anfordern."
+  },
+  "returnHome": "[ ZURÜCK ZUR STARTSEITE ]"
+}

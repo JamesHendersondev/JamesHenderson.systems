@@ -13,7 +13,8 @@ export type MessageNamespace =
   | 'archive'
   | 'admin'
   | 'substrate'
-  | 'aiCommit';
+  | 'aiCommit'
+  | 'privacy';
 
 const NAMESPACE_LOADERS: Record<
   MessageNamespace,
@@ -31,6 +32,7 @@ const NAMESPACE_LOADERS: Record<
   admin: (l) => import(`../../messages/${l}/admin.json`).then((m) => m.default),
   substrate: (l) => import(`../../messages/${l}/substrate.json`).then((m) => m.default),
   aiCommit: (l) => import(`../../messages/${l}/ai-commit.json`).then((m) => m.default),
+  privacy: (l) => import(`../../messages/${l}/privacy.json`).then((m) => m.default),
 };
 
 export const getScopedMessages = async (

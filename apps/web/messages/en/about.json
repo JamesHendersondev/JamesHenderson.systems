@@ -5,8 +5,8 @@
   },
   "hero": {
     "badgeSubject": "[ JAMES_HENDERSON // SOFTWARE_ENGINEER ]",
-    "downloadResume": "[ DOWNLOAD_RESUME ]",
-    "resumeMeta": "// PDF DIRECT_STREAM",
+    "downloadResume": "[ DOWNLOAD RESUME ]",
+    "resumeMeta": "// PDF direct download",
     "title": "SYSTEMS_OVERVIEW",
     "thesis": "I am a disciplined Full-Stack Software Engineer specializing in distributed TypeScript architectures, modular backend services, and relational data integrity. My independent background forged proven self-reliance: the discipline to dissect unfamiliar codebases, isolate root causes, and ship clean, maintainable systems.",
     "missionTag": "[ MISSION_FOCUS ]",

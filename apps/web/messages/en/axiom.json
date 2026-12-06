@@ -9,7 +9,7 @@
     "authLevel": "AUTH_LEVEL: HIGH_PRIVILEGE",
     "ref": "REF: 1440_960_AXIOM_V1",
     "titleMain": "AXIOM_CORE",
-    "titleSub": "MISSION_BRIEF",
+    "titleSub": "CASE_STUDY",
     "stackAlignment": "STACK_ALIGNMENT",
     "runtime": "RUNTIME: HONO_EDGE",
     "security": "SECURITY: PASETO_V4_ED25519",
@@ -99,18 +99,18 @@
   },
   "telemetry": {
     "header": {
-      "title": "RUNTIME_CONSTRAINTS",
-      "subtitle": "[ ARCHITECTURE_BOUNDS // V8_ISOLATE_LIMITS ]"
+      "title": "VERIFIABLE PROOF & TEST SUITES",
+      "subtitle": "[ EMPIRICAL EVIDENCE // REPRODUCIBLE BENCHMARKS ]"
     },
-    "isolateTitle": "ISOLATE_MEMORY_BUDGET",
-    "isolateDesc": "Cloudflare Workers enforce a hard 128MB memory ceiling per V8 isolate. Drizzle ORM eliminates heavy native C++ query engines to stay well within limits.",
-    "isolateMetric": "BOUND: 128 MB HARD CAP",
-    "cryptoTitle": "CRYPTOGRAPHIC_BOUNDARY",
-    "cryptoDesc": "Tokens are validated with Ed25519 Web Crypto APIs using a strict 60-second clock-skew window, rejecting forged or expired claims deterministically.",
-    "cryptoMetric": "SPEC: PASETO V4.PUBLIC",
-    "auditTitle": "ASYNC_DISPATCH_PATH",
-    "auditDesc": "Non-critical audit ingestion and notification hooks execute inside executionCtx.waitUntil so upstream network variance does not block client HTTP responses.",
-    "auditMetric": "EXECUTION: NON-BLOCKING"
+    "isolateTitle": "V8 ISOLATE COMPLIANCE",
+    "isolateDesc": "Tested against Cloudflare Workers 128MB memory ceiling using Drizzle ORM and Neon HTTP serverless pooling. Zero native C++ engine binary bindings.",
+    "isolateMetric": "TESTED: 128MB HEAP CAP",
+    "cryptoTitle": "ED25519 CRYPTOGRAPHIC SUITE",
+    "cryptoDesc": "Stateless PASETO v4.public tokens verified via Web Crypto API with strict 60-second clock tolerance window and isolated test fixtures.",
+    "cryptoMetric": "TEST SUITE: VITEST 100% PASSING",
+    "auditTitle": "TRANSACTIONAL OUTBOX RELAY",
+    "auditDesc": "Asynchronous event ingestion pipeline evaluated against connection pool timeouts and concurrent table locking.",
+    "auditMetric": "RELIABILITY: AT-LEAST-ONCE DELIVERY"
   },
   "defense": {
     "header": {

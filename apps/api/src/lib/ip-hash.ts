@@ -7,7 +7,8 @@ export const truncateIpSubnet = (clientIp: string): string => {
   }
 
   if (clientIp.includes(':')) {
-    return clientIp.split(':').slice(0, 3).concat('::').join(':');
+    const parts = clientIp.split(':').filter(Boolean);
+    return `${parts.slice(0, 3).join(':')}::`;
   }
 
   return '0.0.0.0';

@@ -1,11 +1,16 @@
 import { z } from 'zod';
 
 export const CreateContactRequestSchema = z.object({
-  identifier: z.string().min(2, { message: 'Identifier must be at least 2 characters.' }).max(255),
-  returnAddress: z.string().email({ message: 'Invalid return email address format.' }),
+  identifier: z
+    .string()
+    .trim()
+    .min(2, { message: 'Please enter at least 2 characters for your name or organization.' })
+    .max(255),
+  returnAddress: z.string().trim().email({ message: 'Please enter a valid email address.' }),
   encryptedPayload: z
     .string()
-    .min(10, { message: 'Payload message must be at least 10 characters.' })
+    .trim()
+    .min(10, { message: 'Please enter at least 10 characters in your message.' })
     .max(5000),
 });
 

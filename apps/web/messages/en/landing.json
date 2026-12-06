@@ -2,7 +2,7 @@
   "hero": {
     "headline": ["SYSTEMS THAT SCALE", "INTERFACES THAT FEEL", "INEVITABLE"],
     "description": "Engineering reliable full-stack applications with strict TypeScript type soundness, resilient backend architectures, and accessible web interfaces.",
-    "ctaExplore": "[ EXPLORE BUILDS ]",
+    "ctaExplore": "[ VIEW PROJECTS ]",
     "ctaContact": "[ GET IN TOUCH ]",
     "telemetry": {
       "initializing": "SYSTEM_CORE",
@@ -10,7 +10,7 @@
       "logs": [
         "ARCHITECTURE: MODULAR_SYSTEMS",
         "TYPE_SYSTEM: TYPESCRIPT_STRICT",
-        "FOCUS: RELIABLE_SOFTWARE"
+        "FOKUS: RELIABLE_SOFTWARE"
       ]
     }
   },
@@ -47,8 +47,8 @@
       "title": "PROOF_OF_BUILD",
       "subtitle": "[ OPEN_SOURCE // FLAGSHIP_PROJECTS ]"
     },
-    "probeStatus": "FEATURED_PROJECTS",
-    "viewCaseStudy": "[ VIEW_CASE_STUDY ]",
+    "probeStatus": "FEATURED PROJECTS",
+    "viewCaseStudy": "[ READ CASE STUDY ]",
     "capabilitiesLabel": "Capabilities",
     "projects": {
       "axiom": {
@@ -143,31 +143,33 @@
   },
   "deployment": {
     "header": {
-      "title": "DIRECT_COMMUNICATION",
-      "subtitle": "[ PROTOCOL: SECURE_INGESTION ] [ STATUS: READY ]"
+      "title": "GET IN TOUCH",
+      "subtitle": "[ DIRECT INQUIRY // RESPONSE WITHIN 24 HOURS ]"
     },
-    "channelTitle": "[ DIRECT_COMMUNICATION ]",
+    "channelTitle": "[ DIRECT COMMUNICATION CHANNELS ]",
     "statusOnline": "ONLINE",
-    "slaLabel": "RESPONSE SLA",
+    "slaLabel": "RESPONSE TIME",
     "slaValue": "< 24 HOURS",
     "tzLabel": "TIMEZONE",
-    "retentionLabel": "DATA GOVERNANCE",
+    "retentionLabel": "DATA RETENTION",
     "retentionValue": "90-DAY RETENTION",
     "privacyNotice": "Inquiries are processed by James Henderson (operator), persisted in Neon Serverless PostgreSQL, and forwarded via Telegram Bot API webhook solely for inbound communication responses. Data is never sold, shared with ad networks, or transferred to third parties, and is automatically purged after 90 days.",
-    "errorTitle": "[ ERROR: SUBMISSION_FAILED ]",
-    "errorFallback": "Direct edge submission timed out. Reach out directly via",
-    "successTitle": "[ INQUIRY_RECEIVED ]",
-    "successDesc": "Your inquiry was recorded to Neon PostgreSQL and forwarded to the operator.",
+    "errorTitle": "[ UNABLE TO SEND ]",
+    "errorFallback": "Could not send your message right now. Reach out directly via",
+    "successTitle": "[ INQUIRY RECEIVED ]",
+    "successDesc": "Thank you. Your inquiry has been saved and forwarded. Expect a reply within 24 hours.",
     "form": {
-      "identifier": "IDENTIFIER [ NAME / ORG ]",
-      "identifierPlaceholder": ">_ ENTER_YOUR_NAME_OR_ORG...",
-      "returnAddress": "RETURN_ADDRESS [ EMAIL ]",
-      "returnAddressPlaceholder": ">_ YOUR_EMAIL@DOMAIN.COM...",
-      "payload": "MISSION_BRIEFING [ MESSAGE ]",
-      "payloadPlaceholder": ">_ INPUT_PROJECT_OR_ROLE_DETAILS...",
-      "buttonIdle": "[ SEND_INQUIRY ]",
-      "buttonSubmitting": "DISPATCHING_INQUIRY...",
-      "buttonSecured": "[ TRANSMISSION_CONFIRMED ]"
+      "identifier": "YOUR NAME OR ORGANIZATION",
+      "identifierPlaceholder": ">_ Enter your name or company...",
+      "returnAddress": "EMAIL ADDRESS",
+      "returnAddressPlaceholder": ">_ your.email@company.com",
+      "payload": "YOUR MESSAGE",
+      "payloadPlaceholder": ">_ Share project details, role description, or questions...",
+      "payloadHint": "Minimum 10 characters",
+      "buttonHint": "Fill in your name, a valid email, and a message (min. 10 characters) to send.",
+      "buttonIdle": "SEND INQUIRY",
+      "buttonSubmitting": "SENDING INQUIRY...",
+      "buttonSecured": "INQUIRY SENT"
     }
   }
 }

@@ -14,6 +14,7 @@
   "operationalLabel": "OPERATIONAL",
   "deploymentLiveLabel": "[ EDGE_DEPLOYMENT: LIVE ]",
   "allEnginesSecured": "ALL SYSTEMS OPERATIONAL.",
+  "privacyLinkLabel": "PRIVACY_NOTICE",
   "nodes": [
     {
       "id": "01",

@@ -47,8 +47,8 @@
       "title": "PROJEKTNACHWEIS",
       "subtitle": "[ OPEN_SOURCE // FLAGGSCHIFF_PROJEKTE ]"
     },
-    "probeStatus": "AUSGEWÄHLTE_PROJEKTE",
-    "viewCaseStudy": "[ FALLSTUDIE_ANSEHEN ]",
+    "probeStatus": "AUSGEWÄHLTE PROJEKTE",
+    "viewCaseStudy": "[ FALLSTUDIE LESEN ]",
     "capabilitiesLabel": "Fähigkeiten",
     "projects": {
       "axiom": {
@@ -143,31 +143,33 @@
   },
   "deployment": {
     "header": {
-      "title": "DIREKTE_KOMMUNIKATION",
-      "subtitle": "[ PROTOKOLL: SICHERE_ÜBERTRAGUNG ] [ STATUS: BEREIT ]"
+      "title": "KONTAKT AUFNEHMEN",
+      "subtitle": "[ DIREKTANFRAGE // ANTWORT INNERHALB VON 24 STUNDEN ]"
     },
-    "channelTitle": "[ DIREKTER_KANAL ]",
+    "channelTitle": "[ DIREKTE KOMMUNIKATIONSKANÄLE ]",
     "statusOnline": "ONLINE",
-    "slaLabel": "ANTWORT-SLA",
+    "slaLabel": "ANTWORTZEIT",
     "slaValue": "< 24 STUNDEN",
     "tzLabel": "ZEITZONE",
-    "retentionLabel": "DATENFRIST",
+    "retentionLabel": "DATENSPEICHERUNG",
     "retentionValue": "90-TAGE-FRIST",
-    "privacyNotice": "Anfragen werden direkt von James Henderson (Verantwortlicher) verarbeitet, in Neon Serverless PostgreSQL (Infrastruktur-Auftragsverarbeiter) gespeichert und per Telegram-Bot-API-Webhook ausschließlich zur Beantwortung Ihrer Anfrage weitergeleitet. Daten werden niemals verkauft, an Werbenetzwerke übertragen oder an unbefugte Dritte weitergegeben und nach 90 Tagen automatisch bereinigt.",
-    "errorTitle": "[ FEHLER: ÜBERTRAGUNG_FEHLGESCHLAGEN ]",
-    "errorFallback": "Direkte Edge-Übertragung fehlgeschlagen. Kontaktieren Sie mich direkt über",
-    "successTitle": "[ ANFRAGE_EINGEGANGEN ]",
-    "successDesc": "Ihre Anfrage wurde in Neon PostgreSQL gespeichert und weitergeleitet.",
+    "privacyNotice": "Anfragen werden direkt von James Henderson (Verantwortlicher) verarbeitet, in Neon Serverless PostgreSQL gespeichert und per Telegram-Bot-API-Webhook ausschließlich zur Beantwortung Ihrer Anfrage weitergeleitet. Daten werden niemals verkauft, an Werbenetzwerke übertragen oder an Dritte weitergegeben und nach 90 Tagen automatisch bereinigt.",
+    "errorTitle": "[ SENDEN FEHLGESCHLAGEN ]",
+    "errorFallback": "Ihre Nachricht konnte gerade nicht gesendet werden. Bitte kontaktieren Sie mich direkt über",
+    "successTitle": "[ ANFRAGE ERHALTEN ]",
+    "successDesc": "Vielen Dank. Ihre Anfrage wurde gespeichert und weitergeleitet. Rückmeldung erfolgt innerhalb von 24 Stunden.",
     "form": {
-      "identifier": "KENNUNG [ NAME / ORG ]",
-      "identifierPlaceholder": ">_ NAME_ODER_ORGANISATION...",
-      "returnAddress": "RÜCKADRESSE [ E-MAIL ]",
-      "returnAddressPlaceholder": ">_ IHRE_EMAIL@DOMAIN.DE...",
-      "payload": "EINSATZBRIEFING [ NACHRICHT ]",
-      "payloadPlaceholder": ">_ PROJEKT-_ODER_STELLENDETAILS...",
-      "buttonIdle": "[ NACHRICHT_SENDEN ]",
-      "buttonSubmitting": "ÜBERTRAGUNG_LÄUFT...",
-      "buttonSecured": "[ ÜBERTRAGUNG_BESTÄTIGT ]"
+      "identifier": "IHR NAME ODER ORGANISATION",
+      "identifierPlaceholder": ">_ Name oder Unternehmen eingeben...",
+      "returnAddress": "E-MAIL-ADRESSE",
+      "returnAddressPlaceholder": ">_ ihre.email@firma.de",
+      "payload": "IHRE NACHRICHT",
+      "payloadPlaceholder": ">_ Projektdetails, Position oder Fragen teilen...",
+      "payloadHint": "Mindestens 10 Zeichen",
+      "buttonHint": "Bitte Namen, gültige E-Mail-Adresse und Nachricht (mind. 10 Zeichen) ausfüllen.",
+      "buttonIdle": "ANFRAGE SENDEN",
+      "buttonSubmitting": "ANFRAGE WIRD GESENDET...",
+      "buttonSecured": "ANFRAGE GESENDET"
     }
   }
 }

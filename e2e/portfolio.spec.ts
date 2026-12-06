@@ -33,15 +33,21 @@ test.describe('James.systems Production Surface Audits', () => {
     }
   });
 
-  test('Contact form validates inputs before enabling 1-click dispatch', async ({ page }) => {
+  test('Contact form validates inputs and surfaces inline errors before enabling submit', async ({
+    page,
+  }) => {
     await page.goto('/contact');
 
-    const nameInput = page.locator('input[placeholder*="NAME"]').first();
+    const nameInput = page.locator('input[autocomplete="name"]').first();
     const emailInput = page.locator('input[type="email"]').first();
     const messageInput = page.locator('textarea').first();
-    const submitButton = page.locator('button:has-text("SEND_INQUIRY")').first();
+    const submitButton = page.getByRole('button', { name: /SEND INQUIRY/i }).first();
 
     await expect(submitButton).toBeDisabled();
+
+    await emailInput.fill('not-an-email');
+    await emailInput.blur();
+    await expect(page.getByText('Please enter a valid email address.')).toBeVisible();
 
     await nameInput.fill('Engineering Recruiter');
     await emailInput.fill('recruiter@acme-corp.com');

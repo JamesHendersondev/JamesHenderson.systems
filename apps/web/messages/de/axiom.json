@@ -9,7 +9,7 @@
     "authLevel": "SICHERHEITSSTUFE: HOHE_BERECHTIGUNG",
     "ref": "REF: 1440_960_AXIOM_V1",
     "titleMain": "AXIOM_KERN",
-    "titleSub": "EINSATZBRIEFING",
+    "titleSub": "FALLSTUDIE",
     "stackAlignment": "STACK_AUSRICHTUNG",
     "runtime": "LAUFZEIT: HONO_EDGE",
     "security": "SICHERHEIT: PASETO_V4_ED25519",

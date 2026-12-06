@@ -1,10 +1,11 @@
 'use client';
 
-import { ArrowUpRight, Clock, Globe, MapPin, ShieldCheck } from 'lucide-react';
+import { ArrowUpRight, Clock, Globe, Mail, MapPin, ShieldCheck } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { Stagger, StaggerItem } from '@/components/providers/motion-primitives';
 import { BreakableHeading, SectionHeader, StatusBeacon } from '@/components/ui';
 import { siteConfig } from '@/config/site';
+import { Link } from '@/i18n/navigation';
 
 interface InfoRowProps {
   readonly icon: React.ReactNode;
@@ -43,6 +44,15 @@ const DirectDispatchCard = () => {
 
       <div className="flex flex-col gap-3.5">
         <InfoRow
+          icon={<Mail aria-hidden="true" className="size-3.5 shrink-0 text-primary-signal" />}
+          label="EMAIL"
+          value={
+            <a href={siteConfig.links.email} className="text-primary-signal hover:underline">
+              {siteConfig.emailDisplay}
+            </a>
+          }
+        />
+        <InfoRow
           icon={<Globe aria-hidden="true" className="size-3.5 shrink-0 text-primary-signal" />}
           label={t('profileLabel')}
           value={
@@ -72,7 +82,11 @@ const DirectDispatchCard = () => {
             <ShieldCheck aria-hidden="true" className="size-3.5 shrink-0 text-status-success" />
           }
           label={t('privacyLabel')}
-          value={t('privacyValue')}
+          value={
+            <Link href="/privacy" className="text-status-success hover:underline">
+              {t('privacyValue')} ↗
+            </Link>
+          }
         />
       </div>
 

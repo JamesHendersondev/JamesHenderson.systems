@@ -1,4 +1,3 @@
-// filepath: apps/api/src/index.ts
 import { CreateContactRequestSchema } from '@acme/contracts';
 import type { DbClient } from '@acme/db';
 import { contactSubmissions, createDbClient } from '@acme/db';
@@ -30,6 +29,26 @@ const getOrCreateDb = (databaseUrl: string): DbClient => {
   return cachedDb;
 };
 
+interface WorkerExecutionContext {
+  readonly waitUntil: (promise: Promise<unknown>) => void;
+}
+
+const scheduleBackgroundTask = (
+  getExecutionCtx: () => WorkerExecutionContext,
+  task: Promise<unknown>,
+): boolean => {
+  try {
+    const executionCtx = getExecutionCtx();
+    if (typeof executionCtx.waitUntil === 'function') {
+      executionCtx.waitUntil(task);
+      return true;
+    }
+    return false;
+  } catch {
+    return false;
+  }
+};
+
 const app = new Hono<AppContext>();
 
 app.use('*', observabilityMiddleware);
@@ -46,12 +65,17 @@ app.use(
   }),
 );
 
-// Liveness stays completely independent of database configuration
 app.get('/health/live', (c) => {
   return c.json({ status: 'UP', timestamp: new Date().toISOString() }, 200);
 });
 
 const attachDbMiddleware: MiddlewareHandler<AppContext> = async (c, next) => {
+  const existingDb = c.get('db');
+  if (existingDb) {
+    await next();
+    return;
+  }
+
   const databaseUrl = c.env?.DATABASE_URL ?? process.env.DATABASE_URL;
   if (!databaseUrl) {
     return c.json(
@@ -231,9 +255,7 @@ app.post('/v1/contact', async (c) => {
       return false;
     });
 
-    if (c.executionCtx?.waitUntil) {
-      c.executionCtx.waitUntil(notificationPromise);
-    }
+    scheduleBackgroundTask(() => c.executionCtx, notificationPromise);
 
     return c.json(
       {

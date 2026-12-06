@@ -137,13 +137,22 @@ export const Footer = () => {
           variant="fade"
           className="flex flex-col items-start justify-between gap-4 border-t border-border-default pt-6 md:flex-row md:items-center"
         >
-          <div className="flex shrink-0 items-center gap-2.5">
-            <div className="relative flex size-2.5 shrink-0 items-center justify-center">
-              <span className="relative inline-flex size-1.5 rounded-full bg-status-success" />
+          <div className="flex flex-wrap items-center gap-4">
+            <div className="flex shrink-0 items-center gap-2.5">
+              <div className="relative flex size-2.5 shrink-0 items-center justify-center">
+                <span className="relative inline-flex size-1.5 rounded-full bg-status-success" />
+              </div>
+              <span className="whitespace-nowrap text-xs uppercase tracking-wider text-text-dim">
+                {t('deploymentLiveLabel')}
+              </span>
             </div>
-            <span className="whitespace-nowrap text-xs uppercase tracking-wider text-text-dim">
-              {t('deploymentLiveLabel')}
-            </span>
+
+            <Link
+              href="/privacy"
+              className="text-xs uppercase tracking-wider text-text-muted underline-offset-4 hover:text-primary-signal hover:underline"
+            >
+              [ {t('privacyLinkLabel')} ]
+            </Link>
           </div>
 
           <p className="min-w-0 font-sans text-xs uppercase leading-relaxed tracking-wider text-text-dim md:text-right">

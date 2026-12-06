@@ -1,10 +1,10 @@
 {
-  "command": "COMMAND",
+  "command": "OVERVIEW",
   "about": "ABOUT",
   "contact": "CONTACT",
   "archive": "ARCHIVE",
   "resume": "RESUME",
-  "downloadResume": "[ DOWNLOAD_RESUME ]",
+  "downloadResume": "[ DOWNLOAD RESUME ]",
   "localeEn": "English (EN)",
   "localeDe": "Deutsch (DE)"
 }

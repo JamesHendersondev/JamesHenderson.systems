@@ -1,0 +1,38 @@
+{
+  "meta": {
+    "title": "Privacy Notice & Data Governance",
+    "description": "Data controller details, sub-processors, IP subnet pseudonymisation, and 90-day retention policy for James.systems."
+  },
+  "header": {
+    "title": "PRIVACY_NOTICE",
+    "subtitle": "[ DATA_GOVERNANCE // CONTROLLER_&_PROCESSORS ]",
+    "updated": "LAST_UPDATED: 2026-12-06"
+  },
+  "controller": {
+    "tag": "01 // DATA_CONTROLLER",
+    "title": "OPERATOR & CONTACT",
+    "body": "This website (web.jameshenderson.workers.dev) is operated by James Henderson, Full-Stack Software Engineer, based in Colombo, Sri Lanka. Inquiries regarding personal data, early erasure requests, or data access should be directed to jameshendersondev@gmail.com."
+  },
+  "collection": {
+    "tag": "02 // INQUIRY_DATA_AND_PSEUDONYMISATION",
+    "title": "WHAT DATA IS COLLECTED & WHY",
+    "body": "When you submit the contact form, we collect your name or organization, email address, and message solely to review and reply to your inquiry. To prevent automated abuse, your client IP address is truncated to a /24 subnet (IPv4) or /48 prefix (IPv6) and combined with a server-side secret pepper to generate a pseudonymised rate-limiting key. Raw IP addresses are never stored in the database."
+  },
+  "processors": {
+    "tag": "03 // INFRASTRUCTURE_PROCESSORS",
+    "title": "EXTERNAL SERVICE PROVIDERS",
+    "body": "To operate this application securely at low latency, contact submissions pass through the following infrastructure processors under TLS 1.3:",
+    "items": [
+      "Cloudflare Workers — HTTP edge ingress and runtime execution.",
+      "Neon Serverless PostgreSQL — Encrypted relational storage for contact records.",
+      "Upstash Redis — Ephemeral sliding-window rate-limiting counters.",
+      "Telegram Bot API — Dispatches inbound contact alerts directly to the operator for timely replies."
+    ]
+  },
+  "retention": {
+    "tag": "04 // RETENTION_AND_RIGHTS",
+    "title": "90-DAY RETENTION & USER RIGHTS",
+    "body": "Contact submissions are never sold, used for behavioral profiling, or shared with advertising networks. All inquiry records are retained for a maximum of 90 days and purged automatically. Core Web Vitals telemetry samples performance metrics without cookies or cross-site tracking identifiers. You may request immediate deletion of any submitted inquiry by emailing jameshendersondev@gmail.com."
+  },
+  "returnHome": "[ BACK TO HOME ]"
+}

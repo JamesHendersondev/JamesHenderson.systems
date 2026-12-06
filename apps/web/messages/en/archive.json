@@ -6,23 +6,23 @@
   "header": {
     "title": "SYSTEMS_RESEARCH_ARCHIVE",
     "subtitle": "[ ARCHIVE: ARCHITECTURE_NOTES_&_FAILURE_SIMULATIONS ]",
-    "searchPlaceholder": ">_ SEARCH_NOTES (ID, TITLE, TOPIC)...",
+    "searchPlaceholder": ">_ Search notes by ID, title, or topic...",
     "totalRecords": "TOTAL_NOTES:",
     "scopeLabel": "RESEARCH_SCOPE:",
     "scopeValue": "LAB_SIMULATIONS"
   },
   "table": {
-    "noLogs": "[ 0_MATCHING_NOTES_FOUND ]",
-    "noLogsDesc": "No research entries match the current query filter. Try refining the search parameters.",
+    "noLogs": "[ 0 MATCHING NOTES FOUND ]",
+    "noLogsDesc": "No research entries match the current query filter. Try refining your search terms.",
     "categoryLabel": "TOPIC:",
-    "readPostMortem": "[ READ_ANALYSIS ]"
+    "readPostMortem": "[ READ ANALYSIS ]"
   },
   "reader": {
-    "archiveDirectory": "[ RESEARCH_ARCHIVE ]",
+    "archiveDirectory": "[ RESEARCH ARCHIVE ]",
     "date": "DATE:",
     "categoryLabel": "TOPIC:",
-    "status": "SCOPE: LAB_SIMULATION_&_ANALYSIS",
-    "summary": "[ TECHNICAL_CONTEXT ]",
-    "return": "[ RETURN_TO_ARCHIVE ]"
+    "status": "SCOPE: LAB SIMULATION & ANALYSIS",
+    "summary": "[ TECHNICAL CONTEXT ]",
+    "return": "[ BACK TO ARCHIVE ]"
   }
 }

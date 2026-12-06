@@ -11,8 +11,48 @@ export interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> 
   helperText?: string;
 }
 
+const getLabelColorClass = (hasError: boolean, isFocused: boolean): string => {
+  if (hasError) return 'text-status-error';
+  return isFocused ? 'text-primary-signal' : 'text-text-muted';
+};
+
+const getDescribedBy = (
+  errorId: string,
+  helperId: string,
+  error?: string,
+  helperText?: string,
+): string | undefined => {
+  if (error) return errorId;
+  return helperText ? helperId : undefined;
+};
+
+interface InputFeedbackProps {
+  readonly errorId: string;
+  readonly helperId: string;
+  readonly error?: string;
+  readonly helperText?: string;
+}
+
+const InputFeedback = ({ errorId, helperId, error, helperText }: InputFeedbackProps) => {
+  if (error) {
+    return (
+      <p id={errorId} role="alert" className="text-xs font-medium tracking-tight text-status-error">
+        {error}
+      </p>
+    );
+  }
+  if (helperText) {
+    return (
+      <p id={helperId} className="text-xs tracking-tight text-text-dim">
+        {helperText}
+      </p>
+    );
+  }
+  return null;
+};
+
 export const Input = React.forwardRef<HTMLInputElement, InputProps>(
-  ({ className, label, error, helperText, id, disabled, ...props }, ref) => {
+  ({ className, label, error, helperText, id, disabled, onFocus, onBlur, ...props }, ref) => {
     const generatedId = React.useId();
     const inputId = id || generatedId;
     const errorId = `${inputId}-error`;
@@ -32,7 +72,7 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
             htmlFor={inputId}
             className={cn(
               'flex items-center gap-1 font-medium tracking-wider transition-colors duration-150',
-              isFocused ? 'text-primary-signal' : 'text-text-muted',
+              getLabelColorClass(Boolean(error), isFocused),
             )}
           >
             <span>&gt; {label}:</span>
@@ -50,14 +90,14 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
             ref={ref}
             disabled={disabled}
             aria-invalid={Boolean(error)}
-            aria-describedby={error ? errorId : helperText ? helperId : undefined}
+            aria-describedby={getDescribedBy(errorId, helperId, error, helperText)}
             onFocus={(e) => {
               setIsFocused(true);
-              props.onFocus?.(e);
+              onFocus?.(e);
             }}
             onBlur={(e) => {
               setIsFocused(false);
-              props.onBlur?.(e);
+              onBlur?.(e);
             }}
             className={cn(
               'h-11 w-full rounded-lg border bg-black px-3.5 text-sm text-text-high',
@@ -65,7 +105,7 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
               'transition-all duration-150 ease-out',
               'focus-visible:outline-none focus-visible:ring-1',
               error
-                ? 'border-status-error focus-visible:ring-status-error'
+                ? 'focus-visible:border-status-error focus-visible:ring-status-error'
                 : 'hover:border-text-dim focus-visible:border-primary-signal focus-visible:ring-primary-signal',
               disabled && 'cursor-not-allowed border-border-subtle opacity-40',
               className,
@@ -84,19 +124,12 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
           )}
         </m.div>
 
-        {error ? (
-          <p
-            id={errorId}
-            role="alert"
-            className="text-xs font-medium tracking-tight text-status-error"
-          >
-            [ ERROR: {error.toUpperCase()} ]
-          </p>
-        ) : helperText ? (
-          <p id={helperId} className="text-xs tracking-tight text-text-dim">
-            {helperText}
-          </p>
-        ) : null}
+        <InputFeedback
+          errorId={errorId}
+          helperId={helperId}
+          {...(error !== undefined && { error })}
+          {...(helperText !== undefined && { helperText })}
+        />
       </div>
     );
   },

@@ -14,6 +14,7 @@
   "operationalLabel": "BETRIEBSBEREIT",
   "deploymentLiveLabel": "[ EDGE_DEPLOYMENT: AKTIV ]",
   "allEnginesSecured": "ALLE SYSTEME BETRIEBSBEREIT.",
+  "privacyLinkLabel": "DATENSCHUTZ",
   "nodes": [
     {
       "id": "01",
