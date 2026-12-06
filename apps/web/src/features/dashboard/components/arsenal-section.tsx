@@ -11,9 +11,9 @@ const HeaderTelemetry = () => (
     variant="fade"
     className="flex flex-col gap-0.5 font-mono text-[10px] text-primary-signal sm:items-end sm:text-xs"
   >
-    <span>[ EDGE_LOAD_BALANCER: ACTIVE ]</span>
-    <span>[ ANYCAST_NODES: GLOBAL ]</span>
-    <span>[ AVAILABILITY: 99.99% ]</span>
+    <span>[ RUNTIME: CLOUDFLARE_WORKERS_V8 ]</span>
+    <span>[ TYPE_SOUNDNESS: 100%_STRICT ]</span>
+    <span>[ DEPLOYMENT: MULTI_REGION_ANYCAST ]</span>
   </StaggerItem>
 );
 
@@ -29,17 +29,6 @@ const TagList = ({ tags }: { readonly tags: readonly string[] }) => (
       <TechBadge key={tag} label={tag} />
     ))}
   </div>
-);
-
-const TrendLine = ({ points }: { readonly points: string }) => (
-  <svg
-    aria-hidden="true"
-    viewBox="0 0 40 12"
-    preserveAspectRatio="none"
-    className="h-4 w-24 flex-none fill-none stroke-primary-signal stroke-1"
-  >
-    <path d={points} />
-  </svg>
 );
 
 const ArsenalCard = ({
@@ -103,57 +92,31 @@ const CardBody = ({
   </div>
 );
 
-const metricRowClass =
-  'flex items-center justify-between gap-3 border-b border-border-subtle/30 pb-3';
-
-const LiveMetricsPanel = () => {
-  const tMetrics = useTranslations('landing.arsenal.metrics');
-
-  return (
-    <div className="flex w-full flex-col gap-4 rounded-xl border border-border-subtle/30 bg-transparent p-4 font-mono md:w-64 md:flex-none lg:w-full xl:w-64">
-      <span className="text-xs font-semibold tracking-widest text-primary-signal uppercase">
-        {tMetrics('title')}
-      </span>
-      <div className="flex flex-col gap-4">
-        <div className={metricRowClass}>
-          <div className="flex flex-col">
-            <span className="text-xs text-text-muted">{tMetrics('peakThroughput')}</span>
-            <span className="text-xs text-text-high">2,842 REQ/S</span>
-          </div>
-          <TrendLine points="M0 9 L8 4 L16 9 L24 2 L32 7 L40 3" />
-        </div>
-        <div className={metricRowClass}>
-          <div className="flex flex-col">
-            <span className="text-xs text-text-muted">{tMetrics('dbPool')}</span>
-            <span className="text-xs text-text-high">16 / 20</span>
-          </div>
-          <div aria-hidden="true" className="flex h-6 items-end gap-1">
-            <span className="h-3 w-1.5 bg-primary-signal" />
-            <span className="h-5 w-1.5 bg-primary-signal" />
-            <span className="h-4 w-1.5 bg-primary-signal" />
-            <span className="h-6 w-1.5 bg-primary-signal" />
-            <span className="h-3 w-1.5 bg-primary-signal" />
-            <span className="h-5 w-1.5 bg-primary-signal" />
-          </div>
-        </div>
-        <div className={metricRowClass}>
-          <div className="flex flex-col">
-            <span className="text-xs text-text-muted">{tMetrics('p95Latency')}</span>
-            <span className="text-xs text-text-high">28 MS</span>
-          </div>
-          <TrendLine points="M0 8 L10 5 L20 10 L30 3 L40 6" />
-        </div>
-        <div className="flex items-center justify-between gap-3">
-          <div className="flex flex-col">
-            <span className="text-xs text-text-muted">{tMetrics('errorRate')}</span>
-            <span className="text-xs text-primary-signal">0.02%</span>
-          </div>
-          <TrendLine points="M0 10 L25 10 L30 4 L35 10 L40 10" />
-        </div>
+const RuntimeInvariantsPanel = () => (
+  <div className="flex w-full flex-col gap-3.5 rounded-xl border border-border-subtle/40 bg-transparent p-4 font-mono md:w-64 md:flex-none lg:w-full xl:w-64">
+    <span className="text-xs font-semibold tracking-widest text-primary-signal uppercase">
+      RUNTIME INVARIANTS
+    </span>
+    <div className="flex flex-col gap-2.5 text-xs">
+      <div className="flex items-center justify-between border-b border-border-subtle/30 pb-2">
+        <span className="text-text-muted">MEMORY CEILING</span>
+        <span className="text-text-high font-semibold">128 MB (V8)</span>
+      </div>
+      <div className="flex items-center justify-between border-b border-border-subtle/30 pb-2">
+        <span className="text-text-muted">COLD STARTS</span>
+        <span className="text-status-success font-semibold">&lt; 5 MS</span>
+      </div>
+      <div className="flex items-center justify-between border-b border-border-subtle/30 pb-2">
+        <span className="text-text-muted">TYPE SYSTEM</span>
+        <span className="text-text-high font-semibold">TS 7 STRICT</span>
+      </div>
+      <div className="flex items-center justify-between">
+        <span className="text-text-muted">TOKEN SPEC</span>
+        <span className="text-primary-signal font-semibold">PASETO v4</span>
       </div>
     </div>
-  );
-};
+  </div>
+);
 
 const backendTags = ['NODE JS', 'TYPESCRIPT', 'HONO (EDGE)', 'DRIZZLE ORM', 'POSTGRESQL'] as const;
 
@@ -164,7 +127,7 @@ const BackendCard = () => {
     <ArsenalCard className="lg:flex-[1.2]">
       <CardBody>
         <CardCopy sysRef={t('sysRef')} title={t('title')} description={t('description')} />
-        <LiveMetricsPanel />
+        <RuntimeInvariantsPanel />
       </CardBody>
       <TagList tags={backendTags} />
     </ArsenalCard>
@@ -172,22 +135,14 @@ const BackendCard = () => {
 };
 
 const securityLogs = [
-  { line: '1024', tag: '[AUTH]', text: 'Initializing OAuth 2.1 Authorization Server...' },
-  { line: '1025', tag: '[AUTH]', text: 'PKCE Required: true' },
-  { line: '1026', tag: '[AUTH]', text: 'Token Endpoint: /oauth/token' },
-  { line: '1027', tag: '[AUTH]', text: 'Grant Types: Authorization Code, Refresh Token' },
-  { line: '1030', tag: '[TOKEN]', text: 'Generating PASETO (v4.public) access token...' },
-  { line: '1031', tag: '[TOKEN]', text: 'Claims: sub, aud, exp, iat, jti' },
-  { line: '1032', tag: '[TOKEN]', text: 'Signed: Asymmetric Ed25519' },
-  { line: '1033', tag: '[TOKEN]', text: 'Token Length: 215 bytes' },
-  { line: '1036', tag: '[HASH]', text: 'Argon2id Hashing Password...' },
-  { line: '1037', tag: '[HASH]', text: 'Params: m=64MiB, t=3, p=1' },
-  { line: '1038', tag: '[HASH]', text: 'Salt: 7f3a2c9b...e1d4a7f2' },
-  { line: '1039', tag: '[HASH]', text: 'Hash Generated Successfully' },
-  { line: '1042', tag: '[AUDIT]', text: 'Security Headers: OK' },
-  { line: '1043', tag: '[AUDIT]', text: 'Rate Limiting: ACTIVE' },
-  { line: '1044', tag: '[AUDIT]', text: 'Anomaly Detection: NORMAL' },
-  { line: '1045', tag: '[AUDIT]', text: 'System Secure. All Protocols Operational.' },
+  { line: '1024', tag: '[AUTH]', text: 'Initializing PASETO v4 token verification engine...' },
+  { line: '1025', tag: '[CRYPTO]', text: 'Asymmetric Suite: Ed25519 public-key validation' },
+  { line: '1026', tag: '[SESSION]', text: 'Cookie Security: HttpOnly; SameSite=Strict' },
+  { line: '1027', tag: '[ATOMIC]', text: 'HMAC-SHA256 signature verification enforced' },
+  { line: '1030', tag: '[HEADERS]', text: 'Strict-Transport-Security: max-age=63072000' },
+  { line: '1031', tag: '[ISOLATE]', text: 'Memory Heap Cap: 128MB per Cloudflare isolate' },
+  { line: '1032', tag: '[INVARIANT]', text: 'Constant-time string comparison active' },
+  { line: '1033', tag: '[TOKEN]', text: 'Deterministic fail-closed authentication armed' },
 ] as const;
 
 const SecurityTerminal = () => (
@@ -203,7 +158,7 @@ const SecurityTerminal = () => (
   </div>
 );
 
-const securityTags = ['OIDC', 'TOTP', 'KMS', 'PASETO', 'ARGON2ID'] as const;
+const securityTags = ['PASETO_V4', 'ED25519', 'HMAC_SHA256', 'ARGON2ID', 'DRIZZLE'] as const;
 
 const SecurityCard = () => {
   const t = useTranslations('landing.arsenal.cards.security');
@@ -221,7 +176,7 @@ const SecurityCard = () => {
   );
 };
 
-const pipelineSteps = ['BUILD', 'TEST', 'SCAN', 'DEPLOY'] as const;
+const pipelineSteps = ['BUILD', 'TYPECHECK', 'TEST', 'DEPLOY'] as const;
 
 const PipelineNode = ({ label }: { readonly label: string }) => (
   <div className="flex items-center justify-center rounded-lg border border-border-subtle bg-transparent px-4 py-3 text-center text-[9px] font-semibold tracking-wider text-text-high">
@@ -232,7 +187,7 @@ const PipelineNode = ({ label }: { readonly label: string }) => (
 const InfraPipeline = () => (
   <div className="flex w-full flex-col items-center gap-4 rounded-xl border border-border-subtle/30 bg-transparent p-4 font-mono md:w-64 md:flex-none lg:w-full xl:w-64">
     <div className="flex items-center justify-center gap-6">
-      <PipelineNode label="DOCKER" />
+      <PipelineNode label="TURBO 2" />
       <span className="text-primary-signal">→</span>
       <PipelineNode label="CLOUDFLARE" />
     </div>
@@ -254,7 +209,7 @@ const InfraPipeline = () => (
   </div>
 );
 
-const infraTags = ['DOCKER', 'CLOUDFLARE', 'CLICKHOUSE', 'REDIS'] as const;
+const infraTags = ['TURBOREPO', 'CLOUDFLARE_WORKERS', 'NEON_POSTGRES', 'OPENNEXT'] as const;
 
 const InfraCard = () => {
   const t = useTranslations('landing.arsenal.cards.infra');
@@ -274,16 +229,16 @@ const blockClass = 'border-border-subtle bg-transparent rounded border';
 
 const InterfaceBlueprint = () => (
   <div className="flex w-full flex-col gap-2 rounded-xl border border-border-subtle/30 bg-transparent p-4 font-mono text-[8px] md:w-72 md:flex-none lg:w-full xl:w-72">
-    <span className="text-center text-text-dim">X: 728 / Y: 48</span>
+    <span className="text-center text-text-dim">{'WCAG 2.2 AA VERIFIED // 4PX GRID'}</span>
     <div className="flex items-center gap-2">
       <span className="hidden w-12 flex-none text-text-dim xl:block">
-        X: 40
+        PAD: 16
         <br />
-        Y: 100
+        GAP: 8
       </span>
       <div className="flex w-full min-w-0 flex-col gap-2 rounded border border-primary-signal/40 bg-transparent p-3">
         <div className="flex items-center justify-between text-primary-signal/80">
-          <span>TRIAD DOCK BLUEPRINT V1.2</span>
+          <span>RESPONSIVE COMPONENT MATRIX</span>
           <span aria-hidden="true">•••</span>
         </div>
         <div className="flex gap-2">
@@ -305,12 +260,12 @@ const InterfaceBlueprint = () => (
         </div>
       </div>
       <span className="hidden w-12 flex-none text-text-dim xl:block">
-        X: 1398
+        MAX: 1280
         <br />
-        Y: 100
+        MIN: 320
       </span>
     </div>
-    <span className="text-center text-text-dim">X: 728 / Y: 48</span>
+    <span className="text-center text-text-dim">FLUID CLAMP SCALING ACTIVE</span>
   </div>
 );
 
