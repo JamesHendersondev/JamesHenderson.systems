@@ -180,8 +180,8 @@
   },
   "telemetry": {
     "header": {
-      "title": "SYSTEM_SCHUTZ_&_DATENSCHUTZ",
-      "subtitle": "[ AUTOMATISIERTE_GATES // SUBNETZ_ANONYMISIERUNG ]"
+      "title": "SYSTEM_SCHUTZ",
+      "subtitle": "[ AUTOMATISIERTE_GATES // LAUFZEIT_GRENZEN ]"
     },
     "gateTitle": "QUALITÄTS_GATE_PRÜFUNG",
     "gateBadge": "AUTOMATISIERTE_CI",
@@ -199,12 +199,6 @@
     "bound2Val": "128 MB",
     "bound3Label": "EDGE INGRESS PROTOKOLL",
     "bound3Val": "TLS 1.3",
-    "bound4Label": "AUFBEWAHRUNGSFRIST",
-    "bound4Val": "90 TAGE",
-    "boundsFooter": "BETRIEBEN_AUF: OPENNEXT // CLOUDFLARE WORKERS",
-    "privacy": {
-      "title": "DATENSCHUTZ & SUBNETZ-ANONYMISIERUNG",
-      "desc": "IP-Adressen werden vor dem Hashing mit einem serverseitigen Secret-Pepper auf /24-Subnetze gekürzt. Kontaktanfragen werden in Neon PostgreSQL gespeichert, via Telegram-Bot weitergeleitet und nach 90 Tagen bereinigt."
-    }
+    "boundsFooter": "BETRIEBEN_AUF: OPENNEXT // CLOUDFLARE WORKERS"
   }
 }

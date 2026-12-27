@@ -12,9 +12,6 @@
     "responseLabel": "RESPONSE TIME",
     "responseValue": "< 24 HOURS",
     "baseLabel": "LOCATION & TIMEZONE",
-    "privacyLabel": "DATA RETENTION",
-    "privacyValue": "90-DAY RETENTION",
-    "privacyNotice": "Inquiries are processed by James Henderson (operator), persisted in Neon Serverless PostgreSQL, and forwarded via Telegram Bot API webhook solely for inbound communication responses. Inquiries are never shared with external marketing parties or ad networks, and are automatically purged after 90 days.",
     "rolesHeader": "TARGET OPPORTUNITIES",
     "rolesDescription": "Seeking high-growth, remote-first software engineering teams tackling distributed backends, robust APIs, or modern full-stack web applications.",
     "roleBadge1": "FULL-STACK SOFTWARE ENGINEER"
@@ -36,6 +33,6 @@
     "errorTitle": "[ UNABLE TO SEND ]",
     "errorFallback": "Could not send your message right now. Please contact me directly via",
     "successTitle": "[ INQUIRY RECEIVED ]",
-    "successDesc": "Thank you. Your inquiry has been saved in PostgreSQL and forwarded to James. Expect a reply within 24 hours."
+    "successDesc": "Thank you. Your inquiry has been received. Expect a reply within 24 hours."
   }
 }

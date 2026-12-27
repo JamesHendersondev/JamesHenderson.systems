@@ -1,11 +1,11 @@
+// filepath: apps/web/src/features/contact/components/contact-hero.tsx
 'use client';
 
-import { ArrowUpRight, Clock, Globe, Mail, MapPin, ShieldCheck } from 'lucide-react';
+import { ArrowUpRight, Clock, Globe, Mail, MapPin } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { Stagger, StaggerItem } from '@/components/providers/motion-primitives';
 import { BreakableHeading, SectionHeader, StatusBeacon } from '@/components/ui';
 import { siteConfig } from '@/config/site';
-import { Link } from '@/i18n/navigation';
 
 interface InfoRowProps {
   readonly icon: React.ReactNode;
@@ -77,21 +77,6 @@ const DirectDispatchCard = () => {
           label={t('baseLabel')}
           value={`${siteConfig.location} (${siteConfig.timezoneLabel})`}
         />
-        <InfoRow
-          icon={
-            <ShieldCheck aria-hidden="true" className="size-3.5 shrink-0 text-status-success" />
-          }
-          label={t('privacyLabel')}
-          value={
-            <Link href="/privacy" className="text-status-success hover:underline">
-              {t('privacyValue')} ↗
-            </Link>
-          }
-        />
-      </div>
-
-      <div className="border-t border-white/5 pt-3 text-xs text-zinc-300 leading-relaxed">
-        {t('privacyNotice')}
       </div>
     </div>
   );

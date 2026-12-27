@@ -1,13 +1,13 @@
+// filepath: apps/web/src/features/dashboard/components/deployment-section.tsx
 'use client';
 
 import { CreateContactRequestSchema } from '@acme/contracts';
-import { ArrowUpRight, Clock, Globe, Mail, MapPin, ShieldCheck } from 'lucide-react';
+import { ArrowUpRight, Clock, Globe, Mail, MapPin } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import * as React from 'react';
 import { Stagger, StaggerItem } from '@/components/providers/motion-primitives';
 import { BreakableHeading, Button, Input, SectionHeader, StatusBeacon } from '@/components/ui';
 import { siteConfig } from '@/config/site';
-import { Link } from '@/i18n/navigation';
 
 type ContactField = 'identifier' | 'returnAddress' | 'encryptedPayload';
 
@@ -54,7 +54,11 @@ const getVisibleErrors = (
 const getSubmitButtonLabel = (
   isSecured: boolean,
   isSubmitting: boolean,
-  labels: { readonly secured: string; readonly submitting: string; readonly idle: string },
+  labels: {
+    readonly secured: string;
+    readonly submitting: string;
+    readonly idle: string;
+  },
 ): string => {
   if (isSecured) return labels.secured;
   return isSubmitting ? labels.submitting : labels.idle;
@@ -192,7 +196,7 @@ const DirectChannelPanel = () => {
   const t = useTranslations('landing.deployment');
 
   return (
-    <div className="flex min-w-0 flex-col justify-between gap-6 border-b border-white/10 pb-8 font-mono text-xs lg:border-b-0 lg:border-r lg:pb-0 lg:pr-10">
+    <div className="flex min-w-0 flex-col gap-6 border-b border-white/10 pb-8 font-mono text-xs lg:border-b-0 lg:border-r lg:pb-0 lg:pr-10">
       <div className="flex flex-col gap-4">
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/5 pb-2">
           <span className="min-w-0 font-bold text-white uppercase wrap-anywhere">
@@ -265,25 +269,7 @@ const DirectChannelPanel = () => {
             />
             <span className="text-text-high">{siteConfig.timezoneLabel}</span>
           </div>
-
-          <div className="flex flex-col items-start gap-1 sm:flex-row sm:items-center sm:justify-between sm:gap-2">
-            <span className="flex items-center gap-2 text-text-muted">
-              <ShieldCheck aria-hidden="true" className="size-3.5 shrink-0 text-status-success" />
-              <span>{t('retentionLabel')}</span>
-            </span>
-            <span
-              aria-hidden="true"
-              className="mx-2 hidden h-px flex-1 border-b border-dotted border-zinc-700 sm:block"
-            />
-            <Link href="/privacy" className="font-bold text-status-success hover:underline">
-              {t('retentionValue')} ↗
-            </Link>
-          </div>
         </div>
-      </div>
-
-      <div className="rounded-xl border border-white/5 bg-white/2 p-4 text-xs leading-relaxed text-zinc-300">
-        {t('privacyNotice')}
       </div>
     </div>
   );
@@ -318,7 +304,11 @@ export const DeploymentInitiationSection = () => {
   }, []);
 
   const executeTransmission = React.useCallback(async () => {
-    setTouched({ identifier: true, returnAddress: true, encryptedPayload: true });
+    setTouched({
+      identifier: true,
+      returnAddress: true,
+      encryptedPayload: true,
+    });
     if (!isFormValid) return;
 
     setIsSubmitting(true);

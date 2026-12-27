@@ -12,9 +12,6 @@
     "responseLabel": "ANTWORTZEIT",
     "responseValue": "< 24 STUNDEN",
     "baseLabel": "STANDORT & ZEITZONE",
-    "privacyLabel": "DATENSPEICHERUNG",
-    "privacyValue": "90-TAGE-FRIST",
-    "privacyNotice": "Anfragen werden direkt von James Henderson (Verantwortlicher) verarbeitet, in Neon Serverless PostgreSQL (Infrastruktur-Auftragsverarbeiter) gespeichert und per Telegram-Bot-API-Webhook ausschließlich zur Beantwortung Ihrer Anfrage weitergeleitet. Daten werden niemals an Werbenetzwerke übertragen oder an Dritte weitergegeben und nach 90 Tagen automatisch bereinigt.",
     "rolesHeader": "ZIELPOSITIONEN",
     "rolesDescription": "Interessiert an anspruchsvollen Remote-Software-Engineering-Teams mit Fokus auf verteilte Backends, robuste APIs oder moderne Full-Stack-Webanwendungen.",
     "roleBadge1": "FULL-STACK SOFTWARE ENGINEER"
@@ -36,6 +33,6 @@
     "errorTitle": "[ SENDEN FEHLGESCHLAGEN ]",
     "errorFallback": "Ihre Nachricht konnte gerade nicht gesendet werden. Bitte kontaktieren Sie mich direkt über",
     "successTitle": "[ ANFRAGE ERHALTEN ]",
-    "successDesc": "Vielen Dank. Ihre Anfrage wurde in PostgreSQL gespeichert und an James weitergeleitet. Rückmeldung innerhalb von 24 Stunden."
+    "successDesc": "Vielen Dank. Ihre Anfrage ist eingegangen. Rückmeldung innerhalb von 24 Stunden."
   }
 }

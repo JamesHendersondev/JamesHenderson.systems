@@ -1,3 +1,4 @@
+// filepath: apps/web/src/features/case-studies/substrate/components/substrate-telemetry.tsx
 'use client';
 
 import { useTranslations } from 'next-intl';
@@ -10,10 +11,21 @@ export const SubstrateTelemetry = () => {
   const gateItems = [t('gateItem1'), t('gateItem2'), t('gateItem3'), t('gateItem4')] as const;
 
   const boundItems = [
-    { label: t('bound1Label'), val: t('bound1Val'), accent: 'text-status-success' },
-    { label: t('bound2Label'), val: t('bound2Val'), accent: 'text-status-success' },
-    { label: t('bound3Label'), val: t('bound3Val'), accent: 'text-status-success' },
-    { label: t('bound4Label'), val: t('bound4Val'), accent: 'text-primary-signal' },
+    {
+      label: t('bound1Label'),
+      val: t('bound1Val'),
+      accent: 'text-status-success',
+    },
+    {
+      label: t('bound2Label'),
+      val: t('bound2Val'),
+      accent: 'text-status-success',
+    },
+    {
+      label: t('bound3Label'),
+      val: t('bound3Val'),
+      accent: 'text-status-success',
+    },
   ] as const;
 
   return (
@@ -97,18 +109,6 @@ export const SubstrateTelemetry = () => {
             </AnimatedBorder>
           </StaggerItem>
         </div>
-
-        <StaggerItem variant="fade">
-          <div className="flex flex-col items-start justify-between gap-3 rounded-2xl border border-white/10 bg-black p-5 font-mono text-xs sm:flex-row sm:items-center sm:px-6">
-            <div className="flex items-center gap-2.5 text-primary-signal">
-              <StatusBeacon variant="primary" size="sm" pulse />
-              <span className="font-semibold text-white uppercase">{t('privacy.title')}</span>
-            </div>
-            <p className="max-w-2xl font-sans text-xs text-zinc-300 sm:text-right">
-              {t('privacy.desc')}
-            </p>
-          </div>
-        </StaggerItem>
       </Stagger>
     </section>
   );
