@@ -11,7 +11,7 @@
   "controller": {
     "tag": "01 // VERANTWORTLICHER",
     "title": "BETREIBER & KONTAKT",
-    "body": "Diese Website (web.jameshenderson.workers.dev) wird von James Henderson, Full-Stack Software Engineer, mit Sitz in Colombo, Sri Lanka, betrieben. Anfragen zu personenbezogenen Daten, vorzeitiger Löschung oder Auskunft richten Sie bitte an jameshendersondev@gmail.com."
+    "body": "Diese Website (v1.jameshendersondev.com) wird von James Henderson, Full-Stack Software Engineer, mit Sitz in Colombo, Sri Lanka, betrieben. Anfragen zu personenbezogenen Daten, vorzeitiger Löschung oder Auskunft richten Sie bitte an contact@jameshendersondev.com."
   },
   "collection": {
     "tag": "02 // KONTAKTDATEN_UND_PSEUDONYMISIERUNG",
@@ -32,7 +32,7 @@
   "retention": {
     "tag": "04 // SPEICHERDAUER_UND_RECHTE",
     "title": "90-TAGE-FRIST & BETROFFENENRECHTE",
-    "body": "Kontaktdaten werden niemals verkauft, für Profiling genutzt oder an Werbenetzwerke weitergegeben. Alle Anfragen werden nach spätestens 90 Tagen automatisch gelöscht. Core Web Vitals werden ohne Cookies und ohne Tracking-IDs erfasst. Sie können jederzeit eine vorzeitige Löschung unter jameshendersondev@gmail.com anfordern."
+    "body": "Kontaktdaten werden niemals verkauft, für Profiling genutzt oder an Werbenetzwerke weitergegeben. Alle Anfragen werden nach spätestens 90 Tagen automatisch gelöscht. Core Web Vitals werden ohne Cookies und ohne Tracking-IDs erfasst. Sie können jederzeit eine vorzeitige Löschung unter contact@jameshendersondev.com anfordern."
   },
   "returnHome": "[ ZURÜCK ZUR STARTSEITE ]"
 }

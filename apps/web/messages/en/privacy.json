@@ -11,7 +11,7 @@
   "controller": {
     "tag": "01 // DATA_CONTROLLER",
     "title": "OPERATOR & CONTACT",
-    "body": "This website (web.jameshenderson.workers.dev) is operated by James Henderson, Full-Stack Software Engineer, based in Colombo, Sri Lanka. Inquiries regarding personal data, early erasure requests, or data access should be directed to jameshendersondev@gmail.com."
+    "body": "This website (v1.jameshendersondev.com) is operated by James Henderson, Full-Stack Software Engineer, based in Colombo, Sri Lanka. Inquiries regarding personal data, early erasure requests, or data access should be directed to contact@jameshendersondev.com."
   },
   "collection": {
     "tag": "02 // INQUIRY_DATA_AND_PSEUDONYMISATION",
@@ -32,7 +32,7 @@
   "retention": {
     "tag": "04 // RETENTION_AND_RIGHTS",
     "title": "90-DAY RETENTION & USER RIGHTS",
-    "body": "Contact submissions are never sold, used for behavioral profiling, or shared with advertising networks. All inquiry records are retained for a maximum of 90 days and purged automatically. Core Web Vitals telemetry samples performance metrics without cookies or cross-site tracking identifiers. You may request immediate deletion of any submitted inquiry by emailing jameshendersondev@gmail.com."
+    "body": "Contact submissions are never sold, used for behavioral profiling, or shared with advertising networks. All inquiry records are retained for a maximum of 90 days and purged automatically. Core Web Vitals telemetry samples performance metrics without cookies or cross-site tracking identifiers. You may request immediate deletion of any submitted inquiry by emailing contact@jameshendersondev.com."
   },
   "returnHome": "[ BACK TO HOME ]"
 }

@@ -163,10 +163,10 @@ describe('Edge API Endpoints & Error Contracts', () => {
     expect(evilOriginRes.headers.get('Access-Control-Allow-Origin')).toBeNull();
 
     const validOriginRes = await app.request('/health/live', {
-      headers: { Origin: 'https://web.jameshenderson.workers.dev' },
+      headers: { Origin: 'https://v1.jameshendersondev.com' },
     });
     expect(validOriginRes.headers.get('Access-Control-Allow-Origin')).toBe(
-      'https://web.jameshenderson.workers.dev',
+      'https://v1.jameshendersondev.com',
     );
   });
 });

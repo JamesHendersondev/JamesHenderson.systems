@@ -40,7 +40,7 @@ jobs:
         run: pnpm turbo run build
         env:
           NODE_ENV: production
-          NEXT_PUBLIC_SITE_URL: https://web.jameshenderson.workers.dev
+          NEXT_PUBLIC_SITE_URL: https://v1.jameshendersondev.com
           DATABASE_URL: postgres://dummy:dummy@localhost:5432/dummy
 
       - name: Install Playwright Chromium

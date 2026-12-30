@@ -2,10 +2,10 @@ export const siteConfig = {
   name: 'James Henderson',
   location: 'Colombo, Sri Lanka',
   timezoneLabel: 'UTC+05:30 (CMB)',
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? 'https://web.jameshenderson.workers.dev',
-  emailDisplay: 'jameshendersondev@gmail.com',
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? 'https://v1.jameshendersondev.com',
+  emailDisplay: 'contact@jameshendersondev.com',
   links: {
-    email: 'mailto:jameshendersondev@gmail.com',
+    email: 'mailto:contact@jameshendersondev.com',
     github: 'https://github.com/JamesHendersondev',
     linkedin: 'https://www.linkedin.com/in/jameshendersondev',
     resume: '/James_Henderson_Resume.pdf',

@@ -30,7 +30,7 @@ export default function proxy(request: NextRequest) {
     "style-src 'self' 'unsafe-inline'",
     "img-src 'self' blob: data: https:",
     "font-src 'self' data:",
-    "connect-src 'self' https://james-systems-api.jameshenderson.workers.dev https://*.workers.dev http://127.0.0.1:8787 http://localhost:8787",
+    "connect-src 'self' https://v1.api.jameshendersondev.com https://*.workers.dev http://127.0.0.1:8787 http://localhost:8787",
     "object-src 'none'",
     "base-uri 'self'",
     "form-action 'self'",
