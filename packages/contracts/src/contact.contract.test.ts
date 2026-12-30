@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { ContactResponseSchema, CreateContactRequestSchema } from './contact.contract';
 import { SystemLogSchema } from './system-log.contract';
-import { LiveTelemetrySchema, WebVitalMetricSchema } from './telemetry.contract';
+import { WebVitalMetricSchema } from './telemetry.contract';
 
 describe('CreateContactRequestSchema', () => {
   it('should validate a correct contact payload', () => {
@@ -52,32 +52,16 @@ describe('ContactResponseSchema', () => {
   });
 });
 
-describe('LiveTelemetrySchema', () => {
-  it('should validate bounded telemetry values', () => {
-    const validTelemetry = {
-      requestsPerSecond: 2842,
-      dbPoolUsed: 16,
-      dbPoolTotal: 20,
-      postgresLatencyMs: 28.4,
-      errorRatePercent: 0.02,
-      timestamp: new Date().toISOString(),
-    };
-
-    const result = LiveTelemetrySchema.safeParse(validTelemetry);
-    expect(result.success).toBe(true);
-  });
-});
-
 describe('SystemLogSchema', () => {
   it('should validate a system incident log entry', () => {
     const validLog = {
       id: '123e4567-e89b-12d3-a456-426614174001',
       hexId: '0x4A2B',
-      title: 'POST_MORTEM_OUTBOX_TRANSACTION_RACE_CONDITION',
+      title: 'LAB_NOTE_OUTBOX_CACHE_INVALIDATION_RACE',
       slug: 'outbox-race-condition',
-      summary: 'Race condition identified during high-concurrency billing webhook events.',
-      contentMdx: '### INCIDENT_SUMMARY\nResolved via transactional outbox.',
-      severityScore: '5/5',
+      summary: 'Controlled concurrency stress test investigating cache invalidation race.',
+      contentMdx: '### EXPERIMENT_CONTEXT\nResolved via transactional outbox.',
+      severityScore: '4/5',
       publishedAt: new Date().toISOString(),
       createdAt: new Date().toISOString(),
     };

@@ -15,7 +15,12 @@ test.describe('James.systems Production Surface Audits', () => {
     await expect(page.locator('#proof-of-build')).toBeVisible();
   });
 
-  test('Direct resume binary download streams without redirection', async ({ page }) => {
+  test('Admin leads API fails closed with 401 when unauthenticated', async ({ request }) => {
+    const response = await request.get('/api/admin/leads');
+    expect(response.status()).toBe(401);
+  });
+
+  test('Direct resume binary download streams cleanly', async ({ page }) => {
     await page.goto('/');
 
     const downloadPromise = page.waitForEvent('download');
@@ -28,35 +33,30 @@ test.describe('James.systems Production Surface Audits', () => {
     }
   });
 
-  test('Deployment initiation contact engine requires unbroken 1.5s press', async ({ page }) => {
+  test('Contact form validates inputs and surfaces inline errors before enabling submit', async ({
+    page,
+  }) => {
     await page.goto('/contact');
 
-    const nameInput = page.locator('input[placeholder*="CALLSIGN"]').first();
+    const nameInput = page.locator('input[autocomplete="name"]').first();
     const emailInput = page.locator('input[type="email"]').first();
     const messageInput = page.locator('textarea').first();
-    const holdButton = page.locator('#hold-execute-btn').first();
+    const submitButton = page.getByRole('button', { name: /SEND INQUIRY/i }).first();
+
+    await expect(submitButton).toBeDisabled();
+
+    await emailInput.fill('not-an-email');
+    await emailInput.blur();
+    await expect(page.getByText('Please enter a valid email address.')).toBeVisible();
 
     await nameInput.fill('Engineering Recruiter');
     await emailInput.fill('recruiter@acme-corp.com');
-    await messageInput.fill('Mission briefing inquiry regarding systems engineering roles.');
+    await messageInput.fill('Role inquiry regarding distributed systems engineering.');
 
-    await expect(holdButton).toBeEnabled();
-
-    const boundingBox = await holdButton.boundingBox();
-    if (boundingBox) {
-      await page.mouse.move(
-        boundingBox.x + boundingBox.width / 2,
-        boundingBox.y + boundingBox.height / 2,
-      );
-      await page.mouse.down();
-      await page.waitForTimeout(500);
-      await page.mouse.up();
-
-      await expect(page.locator('#hold-progress-bar')).toHaveAttribute('aria-valuenow', '0');
-    }
+    await expect(submitButton).toBeEnabled();
   });
 
-  test('Standalone Case Studies and System Logs render cleanly', async ({ page }) => {
+  test('Standalone Case Studies and Research Archive render cleanly', async ({ page }) => {
     await page.goto('/axiom');
     await expect(page.locator('#axiom-hero')).toBeVisible();
     await expect(page.locator('#axiom-motherboard')).toBeVisible();
@@ -64,6 +64,12 @@ test.describe('James.systems Production Surface Audits', () => {
     await page.goto('/sonderix');
     await expect(page.locator('#sonderix-hero')).toBeVisible();
     await expect(page.locator('#sonderix-capabilities')).toBeVisible();
+
+    await page.goto('/substrate');
+    await expect(page.locator('#substrate-hero')).toBeVisible();
+
+    await page.goto('/ai-commit');
+    await expect(page.locator('#ai-commit-hero')).toBeVisible();
 
     await page.goto('/archive');
     await expect(page.locator('#archive-header')).toBeVisible();

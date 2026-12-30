@@ -124,14 +124,23 @@ export const verifyPasetoMiddleware: MiddlewareHandler<AppContext> = async (c, n
     );
   }
 
+  const publicKeyHex = c.env?.ED25519_PUBLIC_KEY ?? process.env.ED25519_PUBLIC_KEY;
+
+  if (!publicKeyHex) {
+    return c.json(
+      toProblemDetails(
+        new AppError(500, 'INTERNAL_SERVER_ERROR', 'Authentication service key is not configured.'),
+        c.req.path,
+      ),
+      500,
+    );
+  }
+
   try {
     const rawToken = authHeader.slice(7);
     const { payloadBytes, signatureBytes, paeBytes } = parseTokenParts(rawToken);
 
-    const publicKeyHex = c.env?.ED25519_PUBLIC_KEY ?? process.env.ED25519_PUBLIC_KEY;
-    if (publicKeyHex) {
-      await verifyEd25519(publicKeyHex, signatureBytes, paeBytes);
-    }
+    await verifyEd25519(publicKeyHex, signatureBytes, paeBytes);
 
     const decodedText = new TextDecoder().decode(payloadBytes);
     const payload = JSON.parse(decodedText) as PasetoPayload;

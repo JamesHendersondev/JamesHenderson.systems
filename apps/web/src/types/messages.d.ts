@@ -7,6 +7,7 @@ import type enContact from '../../messages/en/contact.json';
 import type enFooter from '../../messages/en/footer.json';
 import type enLanding from '../../messages/en/landing.json';
 import type enNavbar from '../../messages/en/navbar.json';
+import type enPrivacy from '../../messages/en/privacy.json';
 import type enSite from '../../messages/en/site.json';
 import type enSonderix from '../../messages/en/sonderix.json';
 import type enSubstrate from '../../messages/en/substrate.json';
@@ -24,6 +25,7 @@ type Messages = {
   admin: typeof enAdmin;
   substrate: typeof enSubstrate;
   aiCommit: typeof enAiCommit;
+  privacy: typeof enPrivacy;
 };
 
 declare module 'next-intl' {

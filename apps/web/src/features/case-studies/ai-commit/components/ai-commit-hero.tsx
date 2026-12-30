@@ -1,8 +1,11 @@
+'use client';
+
 import * as m from 'motion/react-m';
 import Image from 'next/image';
 import { useTranslations } from 'next-intl';
 import { MOTION_EASE, Stagger, StaggerItem } from '@/components/providers/motion-primitives';
-import { StatusBeacon } from '@/components/ui';
+import { BreakableHeading, StatusBeacon } from '@/components/ui';
+import { siteConfig } from '@/config/site';
 
 const CornerBrackets = () => (
   <div aria-hidden="true" className="pointer-events-none absolute inset-0 select-none">
@@ -28,17 +31,29 @@ const StackBadge = () => {
   const t = useTranslations('aiCommit.hero');
 
   return (
-    <StaggerItem variant="rise" className="relative z-10 sm:self-end">
+    <StaggerItem variant="rise" className="relative z-10 flex flex-col gap-3 sm:self-end">
       <m.div
         whileHover={{ y: -4 }}
         transition={{ duration: 0.2, ease: MOTION_EASE }}
         className="flex flex-col gap-2 rounded-2xl border border-white/10 bg-black/95 p-4 sm:p-5 font-mono text-xs text-white shadow-[0_0_24px_rgba(0,0,0,0.8)] backdrop-blur-md"
       >
-        <div className="flex items-center gap-2 border-b border-white/5 pb-2">
-          <StatusBeacon variant="success" size="sm" pulse />
-          <span className="font-bold text-primary-signal uppercase">[ {t('stackAlignment')} ]</span>
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/5 pb-2">
+          <div className="flex items-center gap-2.5">
+            <StatusBeacon variant="success" size="sm" pulse />
+            <span className="font-bold text-primary-signal uppercase">
+              [ {t('stackAlignment')} ]
+            </span>
+          </div>
+          <a
+            href={siteConfig.projects.aiCommitGen.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-xs text-zinc-300 hover:text-white transition-colors"
+          >
+            [ REPO ↗ ]
+          </a>
         </div>
-        <div className="flex flex-col gap-1 text-[11px] text-zinc-400">
+        <div className="flex flex-col gap-1 text-xs text-zinc-300">
           <span>&gt; {t('runtime')}</span>
           <span>&gt; {t('models')}</span>
           <span>&gt; {t('cloud')}</span>
@@ -62,14 +77,14 @@ export const AiCommitHero = () => {
 
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute left-6 top-16 z-10 hidden font-mono text-xs font-semibold tracking-wider text-zinc-500 uppercase lg:block"
+        className="pointer-events-none absolute left-6 top-16 z-10 hidden font-mono text-xs font-semibold tracking-wider text-zinc-400 uppercase lg:block"
       >
         <span className="rotate-180 [writing-mode:vertical-rl]">
           [ {t('projectId')} ] {'//'} [ {t('class')} ] {'//'} [ {t('spec')} ]
         </span>
       </div>
 
-      <div className="absolute right-4 top-4 z-10 font-mono text-[10px] text-zinc-600 sm:right-6 sm:top-6 sm:text-xs">
+      <div className="absolute right-4 top-4 z-10 font-mono text-xs text-zinc-400 sm:right-6 sm:top-6">
         <span>[ {t('ref')} ]</span>
       </div>
 
@@ -81,13 +96,14 @@ export const AiCommitHero = () => {
       </div>
 
       <Stagger trigger="mount" className="relative z-10 flex flex-col gap-1 pt-8 sm:pt-16">
-        <StaggerItem variant="slide">
-          <h1 className="flex flex-col font-clash text-[clamp(1.5rem,6.8vw,3.5rem)] font-extrabold uppercase tracking-tight text-white leading-tight sm:text-7xl lg:text-[100px] lg:leading-none wrap-anywhere">
+        <StaggerItem variant="slide" className="min-w-0">
+          <h1 className="flex flex-col font-clash text-[clamp(1.4rem,5.4vw,3.5rem)] font-extrabold uppercase tracking-tight text-white leading-tight sm:text-5xl lg:text-[clamp(2.75rem,5vw,5rem)] lg:leading-none wrap-anywhere">
             <span className="drop-shadow-[0_2px_12px_rgba(255,255,255,0.15)]">
-              {t('titleMain')}
+              <BreakableHeading text={t('titleMain')} />
             </span>
-            <span className="bg-linear-to-r from-blue-700 via-primary-signal to-sky-400 bg-clip-text text-transparent drop-shadow-[0_0_35px_rgba(46,91,255,0.4)]">
-              {t('titleSub')}
+            <span className="sr-only"> </span>
+            <span className="bg-linear-to-r from-blue-600 via-primary-signal to-sky-400 bg-clip-text text-transparent drop-shadow-[0_0_35px_rgba(77,115,255,0.4)]">
+              <BreakableHeading text={t('titleSub')} />
             </span>
           </h1>
         </StaggerItem>

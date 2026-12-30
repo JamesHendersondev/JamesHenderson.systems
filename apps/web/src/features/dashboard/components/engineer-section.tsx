@@ -98,33 +98,29 @@ const ResourceConnectivityCard = () => {
       className="flex flex-col justify-between gap-6 rounded-2xl border border-white/10 bg-black p-5 sm:p-6 font-mono shadow-[inset_0px_1px_0px_0px_rgba(255,255,255,0.15)]"
     >
       <div className="flex items-center justify-between text-xs">
-        <span className="text-primary-signal">[SYSTEM_RESOURCE_CONNECTIVITY]</span>
-        <span className="text-text-dim">NODE_LOC: {tSite('location').split('//')[0]?.trim()}</span>
+        <span className="text-primary-signal">[ VERIFIED_PROFILES ]</span>
+        <span className="text-text-dim">{tSite('location').split('//')[0]?.trim()}</span>
       </div>
 
       <div className="flex flex-col gap-5">
         <ResourceRow
-          label="01 // GITHUB_NODE_INTERFACE"
+          label="01 // GITHUB_PROFILE"
           href={siteConfig.links.github}
           statusText="ACTIVE"
         />
         <ResourceRow
-          label="02 // LINKEDIN_NODE_INTERFACE"
+          label="02 // LINKEDIN_PROFILE"
           href={siteConfig.links.linkedin}
           statusText="ACTIVE"
         />
         <ResourceRow
-          label="03 // DATA_PAYLOAD_EXTRACT"
+          label="03 // RESUME_DOCUMENT"
           href={siteConfig.links.resume}
           statusText="RESUME.PDF"
           download="James_Henderson_Resume.pdf"
           showArrow={false}
         />
       </div>
-
-      <span className="text-[10px] text-text-dim">
-        SHA256_HASH_AUTH: 007c9d8388204f30cf3c98925dc5c29d602f17a6ca92e7db9ca5d860f6333739
-      </span>
     </StaggerItem>
   );
 };

@@ -6,7 +6,9 @@
   "scripts": {
     "dev": "next dev --port 3000",
     "build": "next build",
+    "deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
     "start": "next start --port 3000",
+    "test": "vitest run",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
@@ -28,6 +30,7 @@
   },
   "devDependencies": {
     "@acme/tsconfig": "workspace:*",
+    "@opennextjs/cloudflare": "^1.20.20",
     "@tailwindcss/postcss": "^4.3.5",
     "@types/node": "catalog:",
     "@types/react": "^19.3.3",
@@ -35,6 +38,7 @@
     "babel-plugin-react-compiler": "^19.1.0-rc.3",
     "postcss": "^8.5.34",
     "tailwindcss": "^4.3.5",
-    "typescript": "catalog:"
+    "typescript": "catalog:",
+    "vitest": "^3.2.7"
   }
 }

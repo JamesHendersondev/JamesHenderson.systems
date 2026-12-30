@@ -1,15 +1,15 @@
 {
   "meta": {
     "title": "Axiom-Core-Fallstudie | Edge-Natives IDaaS",
-    "description": "Kryptografische Edge-Authentifizierungsarchitektur mit PASETO v4 und Cloudflare Workers."
+    "description": "Kryptografisches Edge-Authentifizierungs-Testfeld mit PASETO v4 und Cloudflare Workers."
   },
   "hero": {
-    "projectId": "PROJEKT_ID: AXIOM_CORE",
-    "class": "KLASSE: IDaaS_EDGE_NATIV",
+    "projectId": "PROJEKT_ID: AX-01",
+    "class": "KLASSE: IDaaS_FORSCHUNGSTESTFELD",
     "authLevel": "SICHERHEITSSTUFE: HOHE_BERECHTIGUNG",
     "ref": "REF: 1440_960_AXIOM_V1",
     "titleMain": "AXIOM_KERN",
-    "titleSub": "EINSATZBRIEFING",
+    "titleSub": "FALLSTUDIE",
     "stackAlignment": "STACK_AUSRICHTUNG",
     "runtime": "LAUFZEIT: HONO_EDGE",
     "security": "SICHERHEIT: PASETO_V4_ED25519",
@@ -17,12 +17,12 @@
     "analytics": "ANALYTIK: CLICKHOUSE_SPALTENBASIERT"
   },
   "thesis": {
-    "eyebrow": "DIE TECHNISCHE THESE",
-    "headline": "Fähigkeit statt Notwendigkeit",
+    "eyebrow": "DIE FORSCHUNGS-THESE",
+    "headline": "Architektur unter realen Bedingungen",
     "intro": {
-      "p1": "Das Axiom-Projekt entstand, um eine konkrete Frage zu beantworten: <bold>Was passiert, wenn Standard-Infrastruktur unter Druck gerät?</bold>",
-      "p2": "Mein vorheriges Projekt, Sonderix, war ein modularer Monolith. Es bewies, dass ich eine sichere Enterprise-REST-API entwickeln kann. Doch es warf tiefere Fragen über verteilte Systeme auf: Was passiert mit der Datenkonsistenz bei Verbindungsabbrüchen? Wie validieren globale Systeme Sitzungen ohne Latenznachteil?",
-      "p3": "Um diese Fragen zu beantworten, verließ ich die Sicherheit des Monolithen und ging an die Edge."
+      "p1": "Das Axiom-Projekt entstand, um eine fundamentale Frage zu untersuchen: <bold>Wie verhalten sich verteilte Edge-Laufzeiten unter strikten Speicher- und V8-Isolatgrenzen?</bold>",
+      "p2": "Mein vorheriges Projekt, Sonderix, bewies die Umsetzung eines robusten modularen Monolithen mit zustandsbehafteten Sitzungen. Der Wechsel zu verteilten V8-Edge-Isolaten brachte jedoch handfeste Systemgrenzen ans Licht: 128 MB RAM-Limit, keine nativen C++-Binärdateien und internationale Uhrenabweichungen auf Anycast-Knoten.",
+      "p3": "Um diese Grenzen empirisch zu messen und zu bewältigen, habe ich ein edge-natives Identitäts-Testbed von Grund auf entwickelt."
     },
     "migration": {
       "monolith": {
@@ -36,21 +36,21 @@
     },
     "comparisons": {
       "orm": {
-        "text": "Während Prisma eine unübertroffene Developer Experience (DX) bietet, kollidiert seine C++ Query-Engine mit V8-Isolat-Grenzen. Ich migrierte zu Drizzle ORM, um reine Abfrage-Performance zu maximieren und das 128-MB-Speicherlimit einzuhalten. Ich habe DX bewusst geopfert, um Ausführungsgeschwindigkeit zu priorisieren.",
-        "badge1": "DX: Prisma > Drizzle",
-        "badge2": "Performance: Drizzle > Prisma"
+        "text": "Während Prisma eine hervorragende DX für Prototypen bietet, kann seine C++ Query-Engine nicht in V8-Isolaten laufen. Ich entschied mich für Drizzle ORM, um Binäroverhead zu vermeiden und das 128-MB-Limit sicher einzuhalten.",
+        "badge1": "Prisma: C++ Binäroverhead",
+        "badge2": "Drizzle: Pures SQL ohne Engine"
       },
       "crypto": {
-        "text": "JWTs sind flexibel, aber diese Flexibilität ist eine Schwachstelle. Sie erfordern sorgfältige Konfiguration, um Angriffe wie 'alg: none' zu verhindern. Ich wählte PASETO v4 (Public), weil es durch sein Design sicher ist. Es erzwingt moderne Ed25519-Kryptografie und eliminiert Angriffsvektoren vollständig.",
-        "jwtTag": "[ VERALTET: JWT_STANDARD ]",
-        "pasetoTag": "[ MODERN: PASETO_V4_PUBLIC ]",
-        "status": "SICHERE_VERSION_GESPERRT_ED25519"
+        "text": "JWTs bergen durch Algorithmen-Agilität Risiken wie 'alg: none'. Ich implementierte eine Split-Token-Architektur: zustandslose asymmetrische PASETO-v4-Zugriffstoken (Public, Ed25519, 15 Min.) kombiniert mit opaken SHA-256-__Host-refresh_token-Cookies, die an IP-/User-Agent-Fingerprints gebunden sind.",
+        "jwtTag": "[ BEARER: JWT_STANDARD ]",
+        "pasetoTag": "[ SITZUNG: PASETO_V4 + __Host-COOKIE ]",
+        "status": "ED25519_PASETO_V4_&_GERÄTE_FINGERPRINTING"
       }
     },
     "manifesto": {
-      "quote": "Bei diesem Projekt geht es nicht um Notwendigkeit. Es geht um Fähigkeit.",
-      "p1": "Ich weiß, dass eine typische SaaS-Anwendung kein WASM-optimiertes Argon2id an der Edge oder ein eigenes Key-Management mit Ed25519 benötigt. Viele dieser Implementierungen sind für den Standardfall bewusst überdimensioniert.",
-      "p2": "Aber Axiom wurde nicht als Standardlösung gebaut. Es ist eine technische These. Ich habe diese Muster von Grund auf entworfen, um meine Fähigkeit zu beweisen, mich in komplexe Paradigmen einzuarbeiten und auf Senior-Niveau abzuliefern. Es ist der greifbare Beweis meiner technischen Bandbreite."
+      "quote": "Herausragende Ingenieursarbeit besteht nicht im Anhäufen von Komplexität, sondern im Nachweis, wo Systeme unter realen Grenzen versagen.",
+      "p1": "Axiom entstand als exploratives Testfeld zur Messung von Edge-Laufzeitgrenzen: insbesondere das Verhalten von V8-Isolat-Speichergrenzen (128 MB), WASM-Argon2id-Kryptografie und verteilten Outbox-Pipelines unter Last.",
+      "p2": "Statt Hersteller-Versprechen ungeprüft zu übernehmen, habe ich diese Muster über 53 Vitest-Testsuiten und Dependency-Cruiser-Regeln implementiert, um reale Kompromisse zwischen DX, Speicherlimits und Sicherheit messbar zu machen."
     }
   },
   "motherboard": {
@@ -61,17 +61,17 @@
     "ingress": {
       "tag": "PORT_01 // INGRESS_GATEWAY",
       "title": "ANYCAST EDGE GATEWAY",
-      "desc": "Globales Anycast-Routing über mehr als 330 Cloudflare-Edge-Knoten. TLS 1.3-Terminierung und DDoS-Schutz in unter 2ms."
+      "desc": "Globales Anycast-Routing über das Cloudflare-Edge-Netzwerk mit TLS-1.3-Terminierung und Rate-Limiting."
     },
     "isolate": {
       "tag": "CORE_02 // ISOLAT_AUSFÜHRUNG",
       "title": "HONO_V8_ISOLAT_KAMMER",
-      "desc": "Ausführungsumgebung ohne Kaltstarts. Erzwingt strikte 128-MB-RAM-Grenzen und validiert PASETO-Token ohne Node.js-Laufzeitbindungen."
+      "desc": "Serverless-V8-Umgebung mit strikten 128-MB-RAM-Grenzen zur Verifizierung von Ed25519-Signaturen über Web Crypto."
     },
     "redis": {
       "tag": "BUS_03A // EVENT_STROM",
       "title": "REDIS_EPHEMERAL",
-      "desc": "Transaktions-Outbox-Broker mit Latenzen unter einer Millisekunde über Upstash Redis Streams."
+      "desc": "Asynchrones Event-Relay zur Entkopplung von Zustandsänderungen und Ratenbegrenzung über Upstash REST-Pipelines."
     },
     "postgres": {
       "tag": "BUS_03B // RELATIONALER_SPEICHER",
@@ -81,7 +81,7 @@
     "analytics": {
       "tag": "DRAIN_04 // BEOBACHTBARKEIT",
       "title": "CLICKHOUSE_ANALYTIK_SENKE",
-      "desc": "Asynchrone spaltenbasierte Log-Senke zur Erfassung von Sicherheitsereignissen mit hoher Kardinalität."
+      "desc": "Asynchrone spaltenbasierte Audit-Senke zur Erfassung sicherheitsrelevanter Ereignisse im Hintergrund."
     }
   },
   "security": {
@@ -94,22 +94,42 @@
     "auditLines": [
       "Ed25519 Signatur-Verifizierung",
       "PASETO v4: zustandslose Nutzdaten",
-      "Atomare Uhrentoleranz: 1 min"
+      "Uhrendrift-Toleranz: 1 min"
     ]
   },
   "telemetry": {
     "header": {
-      "title": "LIVE_EDGE_TELEMETRIE",
-      "subtitle": "[ DATENSTROM: ECHTZEIT_BEOBACHTBARKEIT // QUELLE: CLICKHOUSE ]"
+      "title": "VERIFIZIERBARE REPOSITORY-NACHWEISE",
+      "subtitle": "[ 53 VITEST-DATEIEN // 147 TESTS // KONKRETE ERGEBNISSE ]"
     },
-    "latency": "GLOBALE_LATENZ_HERZSCHLAG",
-    "velocity": "DATENAUFNAHME_GESCHWINDIGKEIT",
-    "batchSize": "STAPELGRÖSSE: 1000_ZEILEN",
-    "flushInt": "FLUSH_INTERVALL: 5000MS",
-    "memory": "SPEICHER_FUSSABDRUCK",
-    "proxyStream": "EFFIZIENZ: ZERO-BYTE-PROXY-STREAMING",
-    "heapDelta": "HEAP_DELTA: <30MB",
-    "compliance": "SICHERHEITS-COMPLIANCE-PROTOKOLL"
+    "isolateTitle": "V8-ISOLAT- & STREAM-GRENZE",
+    "isolateDesc": "dependency-cruiser verbietet Node-Core-Module in apps/auth-edge; ExportStreamService streamt 1.500 Nutzer als JSONL unter 30 MB Heap-Zuwachs (export-stream.test.ts).",
+    "isolateMetric": "GRENZE: <30 MB HEAP-ZUWAXHS",
+    "cryptoTitle": "53 TESTSUITEN / 147 TESTS",
+    "cryptoDesc": "Vitest-Suiten umfassen apps/auth-edge (20 Dateien, 72 Tests), packages/core (17 Dateien, 37 Tests), Control Plane, Worker, Datenbank und @axiom/node SDK.",
+    "cryptoMetric": "QUELLE: VITEST.CONFIG.TS",
+    "auditTitle": "ATOMARES LUA & KMS-RESILIENZ",
+    "auditDesc": "GET_AND_DEL_LUA erzwingt Atomarität bei 20 parallelen Verifizierungsanfragen; KeyService fällt bei Redis-Fehlern auf PostgreSQL zurück (kms-resilience.spec.ts).",
+    "auditMetric": "TESTS: KMS & LUA NEBENLÄUFIGKEIT",
+    "suitesTitle": "TESTSUITEN_AUFSCHLÜSSELUNG (53 DATEIEN // 147 TESTS)",
+    "suitesBadge": "VITEST + DEPENDENCY_CRUISER",
+    "suites": [
+      "apps/auth-edge (20 Dateien, 72 Tests): user-self-service (13), m2m-auth (6), verification-gate (6), auth-flow (5), magic-flow (5), mfa-enforcement (4), avatar-management (4), index (7), rbac, admin, billing, oidc, org-isolation, recovery, social, token-reminting, observability, pages.",
+      "packages/core (17 Dateien, 37 Tests): Krypto & Key-Rotation (10), Redis-Lua-Rate-Limiter (5), Argon2id-Parameter (3), Resend/Console-Mail (4), Cache/Streams (3), Lockout/Travel/Race (4), Verification/Magic/Session/Export-Stream (7), S3-Storage (1).",
+      "apps/control-plane & Worker (8 Dateien, 17 Tests): ClickHouse BatchProcessor (4), Webhook Dispatcher & HMAC Signer (6), CommandBus Rollback & Tenant-Eindeutigkeit (4), ApiKeyService SHA-256 (2), Ban-Widerruf (1).",
+      "packages/axiom-node, database, protos, utils & Root (8 Dateien, 21 Tests): SDK Middleware & JWKS-LRU-Cache (9), TenantScope-Isolation & UnitOfWork (4), gRPC-Client (1), Fingerprint (2), Isolation & KMS-Resilienz (3), axiom-console UI (2)."
+    ],
+    "failuresTitle": "GELÖSTE_FEHLERMODI_AUS_DEM_QUELLCODE",
+    "failuresBadge": "IM_CODE_VERIFIZIERT",
+    "failures": [
+      "Parallele Token-Mehrfachnutzung -> Gelöst über atomares Redis GET_AND_DEL_LUA (email-verification.service.test.ts prüft 1 Erfolg / 19 Ablehnungen bei 20 parallelen Aufrufen).",
+      "128-MB-Worker-OOM bei Exporten -> Vollständige Pufferung ersetzt durch Keyset-Pagination + TransformStream JSONL (<30 MB Heap-Delta für 1.500 Nutzer in export-stream.test.ts).",
+      "Redis-Stream-Giftpillen -> StreamConsumer fängt ungültige JSON-Nachrichten ab, protokolliert Trace-Kontext und führt XACK aus, ohne XPENDING zu blockieren (stream-resilience.test.ts).",
+      "Avatar-SSRF & Mandanten-Lecks -> PATCH /v1/user/me/avatar blockiert fremde URLs außerhalb STORAGE_PUBLIC_URL; TenantScope überschreibt manipulierte tenantId-Werte (avatar-management.test.ts)."
+    ],
+    "repoLinkLabel": "[ QUELLCODE: AXIOM-AUTH ↗ ]",
+    "specLinkLabel": "[ OPENAPI-SPEZ (auth-v1.yaml) ↗ ]",
+    "docsLinkLabel": "[ TEST- & ARCHITEKTUR-DOKU ↗ ]"
   },
   "defense": {
     "header": {
@@ -119,8 +139,8 @@
     "travel": {
       "tag": "HAVERSINE_GESCHWINDIGKEIT // PHYSIKALISCHE_SCHICHT",
       "title": "UNMÖGLICHE_REISEN_ERKENNUNG",
-      "origin": "URSPRUNG: COLOMBO (CMB)",
-      "dest": "ANOMALIE: FRANKFURT (FRA)",
+      "origin": "URSPRUNG: REGIONAL_KNOTEN_A",
+      "dest": "ANOMALIE: REGIONAL_KNOTEN_B",
       "delta": "DELTA_T: 4,2 MIN // DISTANZ: 8.420 KM",
       "velocity": "GESCHWINDIGKEIT: 120.285 KM/H",
       "threshold": "[ SCHWELLE: >1000 KM/H -> AUSGELÖST ]",
@@ -133,12 +153,12 @@
       "prefixVal": "E22E9 (SHA-1 PRÄFIX)",
       "suffixLabel": "ARBEITSSPEICHER-ABGLEICH (35 ZEICHEN):",
       "suffixVal": "35 ZEICHEN IM ARBEITSSPEICHER GEPRÜFT",
-      "dbScan": "12+ MILLIARDEN GELEAKTE PASSWÖRTER GEPRÜFT",
-      "status": "NULL_KLARTEXT_LEAKS"
+      "dbScan": "K-ANONYMITÄTS-PRÜFMODELL",
+      "status": "KEIN_KLARTEXT_VERSAND"
     },
     "lockout": {
       "label": "BRUTE_FORCE_GLEITFENSTER",
-      "detail": "REDIS_LUA_SPERRE // 5 FEHLER IN 10M -> 30M SPERRPHASE"
+      "detail": "REDIS_GLEITFENSTER // 5 FEHLER IN 10M -> 30M SPERRPHASE"
     }
   }
 }

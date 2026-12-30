@@ -19,17 +19,17 @@ export const AboutMilestoneSpine = () => {
           <StaggerItem variant="rise">
             <AnimatedBorder
               duration={5}
-              color="#2E5BFF"
+              color="#4D73FF"
               className="h-full"
               contentClassName="p-6 flex flex-col justify-between gap-4 font-mono text-xs"
             >
               <div>
-                <span className="text-zinc-500">ENTRY_01: [ 2012 {'//'} THE_SPARK ]</span>
+                <span className="text-zinc-400">{t('entry1Tag')}</span>
                 <h3 className="font-clash text-2xl font-bold uppercase text-white mt-2">
                   {t('entry1Title')}
                 </h3>
               </div>
-              <p className="font-sans text-xs text-zinc-400 leading-relaxed">{t('entry1Desc')}</p>
+              <p className="font-sans text-xs text-zinc-300 leading-relaxed">{t('entry1Desc')}</p>
               <span className="text-status-success font-semibold">{t('entry1Status')}</span>
             </AnimatedBorder>
           </StaggerItem>
@@ -42,12 +42,12 @@ export const AboutMilestoneSpine = () => {
               contentClassName="p-6 flex flex-col justify-between gap-4 font-mono text-xs"
             >
               <div>
-                <span className="text-zinc-500">{t('entry2Tag')}</span>
+                <span className="text-zinc-400">{t('entry2Tag')}</span>
                 <h3 className="font-clash text-2xl font-bold uppercase text-white mt-2">
                   {t('entry2Title')}
                 </h3>
               </div>
-              <p className="font-sans text-xs text-zinc-400 leading-relaxed">{t('entry2Desc')}</p>
+              <p className="font-sans text-xs text-zinc-300 leading-relaxed">{t('entry2Desc')}</p>
               <span className="text-status-success font-semibold">{t('entry2Status')}</span>
             </AnimatedBorder>
           </StaggerItem>
@@ -55,17 +55,17 @@ export const AboutMilestoneSpine = () => {
           <StaggerItem variant="rise">
             <AnimatedBorder
               duration={5}
-              color="#2E5BFF"
+              color="#4D73FF"
               className="h-full"
               contentClassName="p-6 flex flex-col justify-between gap-4 font-mono text-xs"
             >
               <div>
-                <span className="text-zinc-500">{t('entry3Tag')}</span>
+                <span className="text-zinc-400">{t('entry3Tag')}</span>
                 <h3 className="font-clash text-2xl font-bold uppercase text-white mt-2">
                   {t('entry3Title')}
                 </h3>
               </div>
-              <p className="font-sans text-xs text-zinc-400 leading-relaxed">{t('entry3Desc')}</p>
+              <p className="font-sans text-xs text-zinc-300 leading-relaxed">{t('entry3Desc')}</p>
               <span className="text-status-success font-semibold">{t('entry3Status')}</span>
             </AnimatedBorder>
           </StaggerItem>
@@ -78,12 +78,12 @@ export const AboutMilestoneSpine = () => {
               contentClassName="p-6 flex flex-col justify-between gap-4 font-mono text-xs"
             >
               <div>
-                <span className="text-zinc-500">{t('milestoneTag')}</span>
+                <span className="text-zinc-400">{t('milestoneTag')}</span>
                 <h3 className="font-clash text-2xl font-bold uppercase text-white mt-2">
                   {t('milestoneTitle')}
                 </h3>
               </div>
-              <p className="font-sans text-xs text-zinc-400 leading-relaxed">
+              <p className="font-sans text-xs text-zinc-300 leading-relaxed">
                 {t('milestoneDesc')}
               </p>
               <div className="flex items-center gap-2 text-status-success font-semibold">

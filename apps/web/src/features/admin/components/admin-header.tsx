@@ -19,7 +19,7 @@ export const AdminHeader = () => {
           title={t('title')}
           titleClassName="text-[clamp(1.1rem,3.5vw,2.25rem)] sm:text-3xl lg:text-4xl xl:text-5xl font-extrabold uppercase leading-tight tracking-tight text-white wrap-anywhere"
           subtitle={t('subtitle')}
-          subtitleClassName="text-status-warning font-mono text-[11px] sm:text-xs tracking-wider"
+          subtitleClassName="text-status-warning font-mono text-xs tracking-wider"
         />
 
         <div className="flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-4 font-mono text-xs">
@@ -28,7 +28,7 @@ export const AdminHeader = () => {
             <span className="font-bold text-white uppercase">{t('callsign')}</span>
           </div>
 
-          <div className="flex flex-wrap items-center gap-4 text-text-dim text-[11px]">
+          <div className="flex flex-wrap items-center gap-4 text-text-dim text-xs">
             <span className="text-status-success font-semibold">{t('status')}</span>
             <span>{'//'}</span>
             <span>{t('nodeLoc')}</span>

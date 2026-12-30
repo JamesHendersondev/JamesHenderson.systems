@@ -16,13 +16,13 @@ interface CapabilityCardProps {
 }
 
 const CapabilityCard = ({ title, items, highlighted = false, children }: CapabilityCardProps) => (
-  <StaggerItem variant="rise" className="flex h-full w-full">
+  <StaggerItem variant="rise" className="flex h-full w-full min-w-0">
     <m.article
       whileHover={{ y: -4 }}
       transition={{ duration: 0.25, ease: MOTION_EASE }}
       className={`relative flex min-h-72 w-full flex-col justify-between overflow-hidden rounded-2xl border bg-black p-6 shadow-2xl transition-colors duration-200 ${
         highlighted
-          ? 'border-primary-signal/70 shadow-[0_0_24px_rgba(46,91,255,0.15)]'
+          ? 'border-primary-signal/70 shadow-[0_0_24px_rgba(77,115,255,0.15)]'
           : 'border-white/10 hover:border-white/20'
       }`}
     >
@@ -33,7 +33,7 @@ const CapabilityCard = ({ title, items, highlighted = false, children }: Capabil
         <ul className="flex flex-col gap-1.5 font-sans text-xs text-zinc-300">
           {items.map((item) => (
             <li key={item} className="flex items-center gap-2">
-              <span className="size-1 rounded-full bg-primary-signal" />
+              <span className="size-1 shrink-0 rounded-full bg-primary-signal" />
               <span>{item}</span>
             </li>
           ))}
@@ -47,7 +47,7 @@ const CapabilityCard = ({ title, items, highlighted = false, children }: Capabil
 const CsrfCodeBackdrop = () => (
   <pre
     aria-hidden="true"
-    className="pointer-events-none absolute right-2 bottom-2 z-0 select-none font-mono text-[7px] leading-tight text-zinc-600 opacity-40"
+    className="pointer-events-none absolute right-2 bottom-2 z-0 select-none font-mono text-xs leading-tight text-zinc-500 opacity-15"
   >
     {`import { doubleCsrf } from 'csrf-csrf';
 const { doubleCsrfProtection } = doubleCsrf({
@@ -78,21 +78,23 @@ export const SonderixCapabilitiesSection = () => {
         trigger="view"
         className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-center lg:gap-16"
       >
-        <StaggerItem variant="slide" className="flex flex-col gap-8 lg:col-span-5">
+        <StaggerItem variant="slide" className="flex min-w-0 flex-col gap-8 lg:col-span-5">
           <div className="flex flex-col gap-4">
             <span className="font-mono text-xs font-semibold text-primary-signal uppercase tracking-widest">
               [ {t('eyebrow')} ]
             </span>
             <h2 className="font-clash text-4xl font-bold leading-none text-white uppercase sm:text-6xl">
               {t('titleLine1')}
+              <span className="sr-only"> </span>
               <br />
               {t('titleLine2')}
+              <span className="sr-only"> </span>
               <br />
               {t('titleLine3')}
             </h2>
           </div>
 
-          <p className="font-sans text-sm leading-relaxed text-zinc-400 sm:text-base">
+          <p className="font-sans text-sm leading-relaxed text-zinc-300 sm:text-base">
             {t('description')}
           </p>
 

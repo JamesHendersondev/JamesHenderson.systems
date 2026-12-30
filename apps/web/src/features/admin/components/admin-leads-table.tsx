@@ -53,7 +53,7 @@ export const AdminLeadsTable = ({ leads }: AdminLeadsTableProps) => {
         ) : (
           <div className="overflow-x-auto rounded-2xl border border-white/10 bg-black">
             <table className="w-full text-left font-mono text-xs">
-              <thead className="border-b border-white/10 bg-white/2 text-[10px] text-text-dim uppercase">
+              <thead className="border-b border-white/10 bg-white/2 text-xs text-text-dim uppercase">
                 <tr>
                   <th className="px-4 py-3 sm:px-6">{t('colCallsign')}</th>
                   <th className="px-4 py-3 sm:px-6">{t('colEmail')}</th>
@@ -71,7 +71,7 @@ export const AdminLeadsTable = ({ leads }: AdminLeadsTableProps) => {
                       {new Date(lead.createdAt).toISOString().split('T')[0]}
                     </td>
                     <td className="px-4 py-3 sm:px-6">
-                      <span className="inline-flex items-center gap-1.5 text-status-success font-semibold text-[10px]">
+                      <span className="inline-flex items-center gap-1.5 text-status-success font-semibold text-xs">
                         <StatusBeacon variant="success" size="sm" pulse />
                         VERIFIED
                       </span>
@@ -80,7 +80,7 @@ export const AdminLeadsTable = ({ leads }: AdminLeadsTableProps) => {
                       <button
                         type="button"
                         onClick={() => setSelectedLead(lead)}
-                        className="rounded border border-primary-signal/40 bg-primary-signal/10 px-2.5 py-1 text-[10px] font-bold text-primary-signal transition-all hover:bg-primary-signal/20 active:scale-95"
+                        className="rounded border border-primary-signal/40 bg-primary-signal/10 px-2.5 py-1 text-xs font-bold text-primary-signal transition-all hover:bg-primary-signal/20 active:scale-95"
                       >
                         [ INSPECT ]
                       </button>
@@ -101,13 +101,13 @@ export const AdminLeadsTable = ({ leads }: AdminLeadsTableProps) => {
             <StaggerItem variant="rise" className="w-full max-w-xl">
               <AnimatedBorder
                 duration={5}
-                color="#2E5BFF"
+                color="#4D73FF"
                 className="w-full"
                 contentClassName="flex flex-col gap-6 rounded-2xl border border-white/10 bg-black p-6 font-mono text-xs shadow-2xl"
               >
                 <div className="flex items-center justify-between border-b border-white/10 pb-3">
                   <span className="font-bold text-white uppercase">{t('modalTitle')}</span>
-                  <span className="text-[10px] text-text-dim">
+                  <span className="text-xs text-text-dim">
                     [ ID: {selectedLead.id.slice(0, 8)} ]
                   </span>
                 </div>
@@ -115,13 +115,13 @@ export const AdminLeadsTable = ({ leads }: AdminLeadsTableProps) => {
                 <div className="flex flex-col gap-2 rounded-xl border border-white/5 bg-white/2 p-4 text-text-muted">
                   <span className="text-white font-bold">{selectedLead.identifier}</span>
                   <span className="text-primary-signal">{selectedLead.returnAddress}</span>
-                  <span className="text-[10px] text-text-dim">
+                  <span className="text-xs text-text-dim">
                     IP_HASH: {selectedLead.ipAddressHash}
                   </span>
                 </div>
 
                 <div className="flex flex-col gap-2">
-                  <span className="text-text-dim uppercase text-[10px]">PAYLOAD_CONTENT:</span>
+                  <span className="text-text-dim uppercase text-xs">PAYLOAD_CONTENT:</span>
                   <div className="max-h-60 overflow-y-auto rounded-xl border border-white/10 bg-black/90 p-4 font-sans text-sm text-zinc-200 whitespace-pre-wrap leading-relaxed">
                     {selectedLead.encryptedPayload}
                   </div>

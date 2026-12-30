@@ -12,10 +12,43 @@ interface InMemoryRecord {
   expiresAt: number;
 }
 
+const MAX_MEMORY_ENTRIES = 1000;
+const PRUNE_THRESHOLD = 100;
 const memoryStore = new Map<string, InMemoryRecord>();
+
+const pruneMemoryStore = (now: number): void => {
+  for (const [entryKey, record] of memoryStore.entries()) {
+    if (record.expiresAt <= now) {
+      memoryStore.delete(entryKey);
+    }
+  }
+
+  if (memoryStore.size >= MAX_MEMORY_ENTRIES) {
+    const toRemove = memoryStore.size - MAX_MEMORY_ENTRIES + 1;
+    let removed = 0;
+    for (const entryKey of memoryStore.keys()) {
+      memoryStore.delete(entryKey);
+      removed += 1;
+      if (removed >= toRemove) break;
+    }
+  }
+};
+
+export const clearInMemoryRateLimitStore = (): void => {
+  memoryStore.clear();
+};
+
+export const getInMemoryRateLimitSize = (): number => {
+  return memoryStore.size;
+};
 
 const evaluateInMemory = (key: string, rule: RateLimitRule): RateLimitResult => {
   const now = Date.now();
+
+  if (memoryStore.size >= PRUNE_THRESHOLD) {
+    pruneMemoryStore(now);
+  }
+
   const existing = memoryStore.get(key);
 
   if (!existing || existing.expiresAt <= now) {

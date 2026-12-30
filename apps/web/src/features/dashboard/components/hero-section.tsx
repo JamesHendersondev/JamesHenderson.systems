@@ -2,9 +2,10 @@
 
 import Image from 'next/image';
 import { useTranslations } from 'next-intl';
-import { Reveal, Stagger, StaggerItem } from '@/components/providers/motion-primitives';
+import { Stagger, StaggerItem } from '@/components/providers/motion-primitives';
 import { CharacterMorph, HighlightText, ShinyText, StatusBeacon } from '@/components/ui';
 import { siteConfig } from '@/config/site';
+import { Link } from '@/i18n/navigation';
 
 const NAME_MORPH_TEXTS = [siteConfig.name];
 
@@ -19,82 +20,12 @@ const HeroBackground = () => (
       fill
       priority
       sizes="(min-width: 1360px) 1360px, 100vw"
-      className="object-cover object-center opacity-40 contrast-125 brightness-75"
+      className="object-cover object-center opacity-30 contrast-125 brightness-75"
     />
     <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_25%,rgba(0,0,0,0.95)_75%,#000000_100%)]" />
     <div className="absolute inset-0 bg-linear-to-b from-black/20 via-transparent to-black/40" />
   </div>
 );
-
-const HeroCornerTelemetry = () => {
-  const tSite = useTranslations('site');
-
-  return (
-    <>
-      <Reveal
-        decorative
-        y={0}
-        delay={0.35}
-        className="absolute left-4 top-4 font-mono text-[8px] text-text-dim sm:left-6 sm:top-6 sm:text-[9px]"
-      >
-        [SYS_REF: {siteConfig.systemMetadata.sysRef}]
-      </Reveal>
-      <Reveal
-        decorative
-        y={0}
-        delay={0.45}
-        className="absolute right-4 top-4 flex flex-col items-end gap-0.5 font-mono text-[8px] text-primary-signal sm:right-6 sm:top-6 sm:gap-1 sm:text-[9px]"
-      >
-        <span className="flex items-center gap-1.5">
-          <StatusBeacon variant="primary" size="sm" pulse />
-          [SYS_LOAD: {siteConfig.systemMetadata.sysLoad}]
-        </span>
-        <span>[BUFFER: {tSite('buffer')}]</span>
-        <span className="hidden sm:inline">
-          [ENCRYPTION: {siteConfig.systemMetadata.encryption}]
-        </span>
-      </Reveal>
-      <Reveal
-        decorative
-        y={0}
-        delay={0.55}
-        className="absolute bottom-4 right-4 hidden font-mono text-[9px] text-text-dim sm:right-6 lg:block"
-      >
-        [LATENCY: {siteConfig.systemMetadata.latency} {'//'} SCALE:{' '}
-        {siteConfig.systemMetadata.scale}]
-      </Reveal>
-    </>
-  );
-};
-
-const HeroRuler = () => {
-  const ticks = ['000', '080', '160', '240', '320', '400', '480', '560', '640', '720', '800'];
-
-  return (
-    <Reveal
-      decorative
-      y={0}
-      delay={0.4}
-      className="absolute bottom-0 left-52 top-0 hidden w-8 flex-col justify-between border-l border-border-subtle lg:flex"
-    >
-      <div className="absolute -left-1 top-40 flex items-center gap-1.5 font-mono text-[8px] text-text-muted">
-        <StatusBeacon variant="primary" size="sm" />
-        <span className="whitespace-nowrap">[V_ALIGN: 01]</span>
-      </div>
-      {ticks.map((tick) => (
-        <div
-          key={tick}
-          className={`flex items-center gap-1.5 font-mono text-[8px] ${
-            tick === '000' || tick === '800' ? 'opacity-0' : 'text-text-dim'
-          }`}
-        >
-          <span className="-ml-1 h-px w-2 bg-primary-signal/70" />
-          <span>{tick}</span>
-        </div>
-      ))}
-    </Reveal>
-  );
-};
 
 const HeroMobileHeader = () => {
   const tSite = useTranslations('site');
@@ -102,7 +33,7 @@ const HeroMobileHeader = () => {
   return (
     <StaggerItem
       variant="fade"
-      className="flex flex-col gap-1.5 border-b border-white/10 pb-5 lg:hidden"
+      className="flex min-w-0 flex-col gap-1.5 border-b border-white/10 pb-5 lg:hidden"
     >
       <CharacterMorph
         texts={NAME_MORPH_TEXTS}
@@ -110,7 +41,7 @@ const HeroMobileHeader = () => {
         glass
         className="font-clash text-xl font-semibold tracking-[0.12em] uppercase sm:text-2xl"
       />
-      <span className="font-mono text-[10px] font-medium tracking-[0.24em] text-text-muted uppercase sm:text-xs">
+      <span className="font-mono text-xs font-medium tracking-[0.2em] text-text-muted uppercase">
         {tSite('role')}
       </span>
     </StaggerItem>
@@ -121,85 +52,77 @@ export const HeroSection = () => {
   const t = useTranslations('landing.hero');
   const tSite = useTranslations('site');
   const headline = t.raw('headline') as readonly string[];
-  const telemetryLogs = t.raw('telemetry.logs') as readonly string[];
 
   return (
     <section
       id="biometric-overview"
-      aria-label="Biometric Overview and Engineering Thesis"
-      className="relative mx-auto flex min-h-110 w-full max-w-340 flex-col justify-center overflow-hidden rounded-2xl bg-black px-5 pb-8 pt-14 shadow-[0_8px_32px_rgba(0,0,0,0.8)] sm:px-8 sm:pt-14 lg:h-180 lg:p-0"
+      aria-label="Systems Engineering Overview"
+      className="relative mx-auto flex min-h-120 w-full max-w-340 flex-col justify-center overflow-hidden rounded-2xl bg-black px-5 py-12 shadow-[0_8px_32px_rgba(0,0,0,0.8)] sm:px-8 sm:py-16 lg:h-170 lg:px-16"
     >
       <HeroBackground />
-      <HeroCornerTelemetry />
-
-      <Reveal
-        decorative
-        y={0}
-        delay={0.35}
-        className="absolute bottom-0 left-6 top-0 hidden w-96 select-none lg:flex"
-      >
-        <div className="absolute left-0 top-1/2 -translate-y-1/2">
-          <div className="rotate-180 font-mono text-[8px] tracking-widest text-text-dim uppercase [writing-mode:vertical-rl]">
-            {t('telemetry.initializing')} {'//'} {t('telemetry.status')} {'//'} LOC:{' '}
-            {siteConfig.coordinates}
-          </div>
-        </div>
-        <div className="absolute left-12 top-4/12 -translate-y-1/2">
-          <div className="flex items-center gap-0">
-            <CharacterMorph
-              texts={NAME_MORPH_TEXTS}
-              glass
-              className="rotate-180 font-clash text-3xl font-bold tracking-wider uppercase [writing-mode:vertical-rl]"
-            />
-            <span className="rotate-180 font-mono text-sm font-medium tracking-widest text-text-muted uppercase [writing-mode:vertical-rl]">
-              {tSite('role')}
-            </span>
-          </div>
-        </div>
-        <div className="absolute bottom-8 left-12 flex rotate-180 flex-col gap-1 font-mono text-[10px] tracking-wider text-text-muted uppercase [writing-mode:vertical-rl]">
-          {telemetryLogs.map((log) => (
-            <span key={log}>{log}</span>
-          ))}
-        </div>
-      </Reveal>
-
-      <HeroRuler />
 
       <Stagger
         trigger="mount"
-        className="relative z-10 flex flex-col gap-4 sm:gap-6 lg:absolute lg:left-64 lg:top-44"
+        className="relative z-10 flex w-full min-w-0 max-w-4xl flex-col gap-6"
       >
-        <div>
-          <HeroMobileHeader />
-          <div className="flex flex-col items-start gap-5 pt-6 md:gap-6 lg:gap-14 lg:pt-0">
-            <div className="flex select-none flex-col items-start font-clash text-[clamp(1.1rem,5.8vw,1.75rem)] uppercase sm:text-2xl md:text-3xl lg:text-5xl">
-              <StaggerItem
-                variant="slide"
-                className="whitespace-nowrap font-extrabold text-text-high"
-              >
-                {headline[0]}
-              </StaggerItem>
-              <StaggerItem variant="slide" className="whitespace-nowrap font-extralight">
-                <ShinyText color="#9a9aa5" shineColor="#ffffff" speed={3} delay={2.5}>
-                  {headline[1]}
-                </ShinyText>
-              </StaggerItem>
-              <StaggerItem
-                variant="slide"
-                className="whitespace-nowrap font-extrabold text-text-high"
-              >
-                <HighlightText variant="underline" color="#2E5BFF" delay={0.9} duration={0.9}>
-                  {headline[2]}
-                </HighlightText>
-              </StaggerItem>
-            </div>
-            <StaggerItem variant="fade">
-              <p className="max-w-md font-sans text-xs leading-relaxed text-text-muted sm:text-sm md:max-w-lg">
-                {t('description')}
-              </p>
-            </StaggerItem>
-          </div>
+        <HeroMobileHeader />
+
+        <div className="hidden lg:flex items-center gap-3 font-mono text-xs text-text-muted">
+          <StatusBeacon variant="success" size="sm" pulse />
+          <span className="font-bold text-white uppercase">{siteConfig.name}</span>
+          <span>{'//'}</span>
+          <span>{tSite('role')}</span>
+          <span>{'//'}</span>
+          <span className="text-primary-signal font-semibold">{siteConfig.location}</span>
         </div>
+
+        <h1 className="flex min-w-0 max-w-full select-none flex-col items-start font-clash text-[clamp(1.3rem,5.2vw,2.5rem)] uppercase sm:text-4xl md:text-5xl lg:text-[3.5rem] xl:text-6xl leading-tight">
+          <StaggerItem
+            variant="slide"
+            className="min-w-0 max-w-full font-extrabold text-text-high wrap-break-word"
+          >
+            {headline[0]}
+          </StaggerItem>
+          <span className="sr-only"> </span>
+          <StaggerItem
+            variant="slide"
+            className="min-w-0 max-w-full font-extralight wrap-break-word"
+          >
+            <ShinyText color="#a1a1aa" shineColor="#ffffff" speed={3} delay={2.5}>
+              {headline[1]}
+            </ShinyText>
+          </StaggerItem>
+          <span className="sr-only"> </span>
+          <StaggerItem
+            variant="slide"
+            className="min-w-0 max-w-full font-extrabold text-text-high wrap-break-word"
+          >
+            <HighlightText variant="underline" color="#4d73ff" delay={0.9} duration={0.9}>
+              {headline[2]}
+            </HighlightText>
+          </StaggerItem>
+        </h1>
+
+        <StaggerItem variant="fade" className="min-w-0">
+          <p className="max-w-xl font-sans text-sm leading-relaxed text-text-muted sm:text-base">
+            {t('description')}
+          </p>
+        </StaggerItem>
+
+        <StaggerItem variant="rise" className="flex flex-wrap items-center gap-3 pt-2">
+          <Link
+            href="/#proof-of-build"
+            className="inline-flex h-11 items-center justify-center rounded-xl border border-white/30 bg-black px-6 font-mono text-xs font-bold text-white uppercase tracking-wider shadow-[inset_0_1px_0_0_rgba(255,255,255,0.2)] transition-all duration-150 hover:border-white hover:bg-white/6 hover:shadow-[0_0_24px_rgba(255,255,255,0.12)] active:scale-95"
+          >
+            {t('ctaExplore')}
+          </Link>
+          <Link
+            href="/contact"
+            className="inline-flex h-11 items-center justify-center rounded-xl border border-white/12 bg-black/60 px-6 font-mono text-xs font-bold text-zinc-300 uppercase tracking-wider transition-all duration-150 hover:border-white/35 hover:bg-white/5 hover:text-white active:scale-95"
+          >
+            {t('ctaContact')}
+          </Link>
+        </StaggerItem>
       </Stagger>
     </section>
   );

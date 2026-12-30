@@ -1,128 +1,172 @@
 {
   "hero": {
     "headline": ["SYSTEME, DIE SKALIEREN", "BENUTZEROBERFLÄCHEN, DIE SICH", "RICHTIG ANFÜHLEN"],
-    "description": "Entwicklung robuster Systeme durch hochperformante Backends und präzise Benutzerinterfaces. Ich baue das technische Fundament des Webs von 2026 – mit Fokus auf Ausführung, Geschwindigkeit und kompromisslose Zuverlässigkeit.",
+    "description": "Entwicklung verlässlicher Full-Stack-Software mit strikter TypeScript-Typsicherheit, resilienten Backend-Architekturen und barrierefreien Web-Interfaces.",
+    "ctaExplore": "[ PROJEKTE ANSEHEN ]",
+    "ctaContact": "[ KONTAKT AUFNEHMEN ]",
     "telemetry": {
-      "initializing": "SYSTEMKERN_WIRD_INITIALISIERT",
-      "status": "STATUS: HOCHLEISTUNGSBETRIEB",
+      "initializing": "SYSTEMKERN",
+      "status": "STATUS: STABIL",
       "logs": [
-        "SYSTEMKERN_WIRD_INITIALISIERT...",
-        "ARCHITEKTUR: DISTRIBUTED_EDGE",
-        "STATUS: VOLLE_GESCHWINDIGKEIT",
-        "MISSION: ENTWICKLUNG_ROBUSTER_BACKENDS"
+        "ARCHITEKTUR: MODULARE_SYSTEME",
+        "TYPSYSTEM: TYPESCRIPT_STRIKT",
+        "FOKUS: ZUVERLÄSSIGE_SYSTEME"
       ]
     }
   },
   "arsenal": {
     "header": {
       "title": "ARSENAL",
-      "subtitle": "[STATUS: VOLL_BETRIEBSBEREIT]"
+      "subtitle": "[ STACK_FÄHIGKEITEN // ARCHITEKTUR ]"
     },
     "cards": {
       "backend": {
         "sysRef": "BACKEND_CORE_V1.0",
         "title": "VERTEILTE BACKENDS",
-        "description": "Entwicklung hochperformanter, modularer Monolithen und edge-nativer APIs mit strikter Typsicherheit und hexagonaler Architektur."
+        "description": "Entwicklung modularer Monolithen und APIs mit striktem TypeScript, Zod-Validierung und hexagonaler Domänentrennung."
       },
       "security": {
         "sysRef": "SECURITY_LAYER_V1.0",
         "title": "SICHERHEITSPROTOKOLL",
-        "description": "Implementierung moderner Authentifizierungsstandards und kryptografischer Verfahren zur Gewährleistung von Datenintegrität."
+        "description": "Implementierung fail-closed kryptografischer Authentifizierung, signierter Session-Cookies und Ratenbegrenzung."
       },
       "infra": {
         "sysRef": "INFRA_OPS_V1.0",
         "title": "EDGE-INFRASTRUKTUR",
-        "description": "Robuste Deployment-Pipelines und leistungsstarke Datenerfassungsschichten."
+        "description": "Automatisierte Verifizierungs-Gates, Turborepo-Monorepo-Caching und Cloudflare-Workers-Deployments."
       },
       "interfaces": {
         "sysRef": "UI_SUBSYSTEM_V1.0",
         "title": "PRÄZISE INTERFACES",
-        "description": "Komplexe Daten in intuitive Tier-1-SaaS-Dashboards überführen – mit modernen Rendering-Mustern."
+        "description": "Entwicklung responsiver, WCAG-2.2-AA-konformer Dashboards mit Next.js App Router und Tailwind CSS v4."
       }
     }
   },
   "proofOfBuild": {
     "header": {
       "title": "PROJEKTNACHWEIS",
-      "subtitle": "[ INTEGRITÄT: PRODUKTIONSREIF // SPEZ: 2026_V1 ]"
+      "subtitle": "[ OPEN_SOURCE // FLAGGSCHIFF_PROJEKTE ]"
+    },
+    "probeStatus": "AUSGEWÄHLTE PROJEKTE",
+    "viewCaseStudy": "[ FALLSTUDIE LESEN ]",
+    "capabilitiesLabel": "Fähigkeiten",
+    "projects": {
+      "axiom": {
+        "title": "AXIOM_AUTH",
+        "log1Tag": "[ NACHWEIS: 53 VITEST-DATEIEN // 147 TESTS ]",
+        "log1Content": "Mandantenfähiges IDaaS-Monorepo mit dependency-cruiser Edge-Isolation, atomaren Redis-Lua-Nonces und Streaming-Exporten unter 30 MB Heap.",
+        "log2Tag": "[ ARCHITEKTUR: SPLIT-TOKEN PASETO V4 + FINGERPRINT ]",
+        "log2Content": "Zustandslose Ed25519-Zugriffstoken mit SHA-256 __Host-refresh_token Cookies, TOTP-MFA, M2M-Agenten und ClickHouse-Audit-Batching."
+      },
+      "sonderix": {
+        "title": "SONDERIX_CORE",
+        "log1Tag": "[ NACHWEIS: 32 VITEST-DATEIEN // 187 TESTS ]",
+        "log1Content": "Modularer Express-Monolith getestet über 14 Unit- (64), 5 Integrations- (9) und 13 E2E-Suites (114) mit 16-Schema-Zod-Orakel.",
+        "log2Tag": "[ FEHLERMODI: OUTBOX + CIRCUIT BREAKER + SINGLEFLIGHT ]",
+        "log2Content": "CacheInvalidationEvent-Outbox-Worker, 3-Zustands-Redis-Circuit-Breaker, Stripe-Webhook-Abgleich und 10s-Refresh-Kulanzfenster."
+      },
+      "aiCommit": {
+        "title": "AI_COMMIT_GEN",
+        "log1Tag": "[ NACHWEIS: 9 VITEST-DATEIEN // 29 TESTS ]",
+        "log1Content": "Local-First Ollama-CLI mit echten git-init-Integrationstests, 6-Muster-Geheimnisbereinigung, 60k-Zeichen-Budget und 50/72-Linter.",
+        "log2Tag": "[ FEHLERMODI: WRITE-TREE-WÄCHTER + STDIN-SICHERHEIT ]",
+        "log2Content": "Bricht ab bei Index-Änderungen via git write-tree, nutzt NUL-getrennte -z-Pfade und übergibt Commits per stdin (-F -)."
+      },
+      "substrate": {
+        "title": "JAMES_SYSTEMS",
+        "log1Tag": "[ NACHWEIS: 7 VITEST-DATEIEN // 28 TESTS ]",
+        "log1Content": "Monorepo zur Trennung von @acme/contracts, @acme/db, @acme/utils, Next.js 16 OpenNext Web-App und Hono Workers API.",
+        "log2Tag": "[ QUALITÄTS_GATE: 7-SCHICHTEN-PRÜFUNG ]",
+        "log2Content": "Bei jedem Commit geprüft durch TypeScript 7 strikt, Vitest, Biome 2.6, Oxlint 1.96, Sherif, Knip 6.51 und Secretlint."
+      }
     }
   },
   "productionEngine": {
     "header": {
-      "title": "DIE PRODUKTIONS-ENGINE",
-      "subtitle": "VOM_DESIGN_BIS_ZUR_EDGE"
+      "title": "AUSLIEFERUNGS_PIPELINE",
+      "subtitle": "LOKALE_PRÜFUNG_ZUR_EDGE"
+    },
+    "status": "[ PIPELINE: CI_TO_WORKERS ]",
+    "target": "[ ZIEL: V8_EDGE_ISOLATE ]",
+    "step1": {
+      "step": "STUFE_01",
+      "label": "TOKENS_UND_QUALITÄTS_GATES",
+      "title": "STATISCHE PRÜFUNG & DESIGN-TOKENS",
+      "line1": "Tailwind v4 @theme-Tokens kalibriert auf >= 4,5:1 AA-Kontrast",
+      "line2": "Strikte TypeScript-7-Typprüfung über alle Monorepo-Pakete",
+      "line3": "Biome 2, Oxlint, Sherif, Knip & Secretlint Prüfung"
+    },
+    "step2": {
+      "step": "STUFE_02",
+      "label": "HYBRIDE_KOMPILIERUNG",
+      "title": "OPENNEXT & HONO EDGE-BUNDLING",
+      "desc": "Kompilierung von Next.js-16-Server-Komponenten und Hono-v4-V8-Isolat-Handlern für den Betrieb auf Cloudflare Workers.",
+      "card1": "App Router + Proxy CSP Nonces",
+      "card2": "Zod-Validierung + Rate-Limiter",
+      "card3": "Drizzle Serverless Pooling"
+    },
+    "step3": {
+      "step": "STUFE_03",
+      "label": "LAUFZEIT_GRENZEN",
+      "title": "EDGE-AUSFÜHRUNGSBEDINGUNGEN",
+      "desc": "Ausgelegt auf reale Serverless-Grenzen: strikte Heap-Limits, nicht-blockierender Webhook-Versand und deterministische Fehlerbehandlung.",
+      "bound1Label": "ISOLAT SPEICHERLIMIT",
+      "bound1Val": "128 MB V8 HARTES LIMIT",
+      "bound2Label": "TRANSPORTSICHERHEIT",
+      "bound2Val": "TLS 1.3 + NONCE CSP",
+      "bound3Label": "DATENPERSISTENZ",
+      "bound3Val": "NEON SERVERLESS HTTP"
     }
   },
   "engineer": {
     "header": {
       "title": "DER INGENIEUR",
-      "subtitle": "[ CORE_ID: JAMES_HENDERSON ] [ SEC_LVL: 01_AUTODIDAKT ]"
+      "subtitle": "[ JAMES_HENDERSON // SOFTWARE_ENGINEERING ]"
     },
     "logs": [
       {
-        "subtitle": "[ LOG_EINTRAG: 05_01_AUTODIDAKTISCHER_VORTEIL ]",
-        "title": "DER SYSTEMARCHITEKT",
-        "text": "James: <bold>Autodidaktischer Full-Stack-Systemingenieur</bold>, spezialisiert auf <bold>hochperformante Anwendungen, verteilte Backend-Systeme</bold> und <bold>pixelgenaue Benutzeroberflächen</bold>.\n\nMein Weg in die Technologie wurde nicht durch akademische Strukturen definiert. Bei frühen Rückschlägen übernahm ich die <bold>volle Verantwortung</bold> für meine Ausbildung und <bold>tauschte das traditionelle Klassenzimmer gegen die Codebasis</bold>. Meine Expertise entstand durch Beharrlichkeit, rigoroses Ausprobieren und <bold>Tausende Stunden disziplinierten, unabhängigen Lernens.</bold>"
+        "subtitle": "[ 01 // ARCHITEKTUR_FOKUS ]",
+        "title": "VERTEILTE BACKENDS & RELATIONALE SYSTEME",
+        "text": "Mein Schwerpunkt liegt auf <bold>Full-Stack TypeScript Software Engineering</bold>, <bold>modularen Monolithen, asynchronen Service-Laufzeiten</bold> und <bold>strikter Datenintegrität</bold>.\n\nIch entwickle Systeme von Grund auf und prüfe, wie Datenbanktransaktionsgrenzen, Speichergrenzen und Netzwerklatenzen reale Stabilität beeinflussen."
       },
       {
-        "subtitle": "[ LOG_EINTRAG: 05_02_URSPRUNG_DES_FUNKENS ]",
-        "title": "VOM NUTZER ZUM ENTWICKLER",
-        "text": "Meine Reise begann in der 6. Klasse mit einem Mini-Laptop. Neugier entwickelte sich vom bloßen Benutzen von Software zum <bold>Zerlegen von Hardware</bold>. In der 8. Klasse öffnete ich Geräte, um <bold>die zugrunde liegende Mechanik zu verstehen.</bold>\n\nEin eigenes Spiel in FPS Creator zu bauen zeigte mir, dass ich <bold>digitale Produkte erschaffen</bold> kann, statt sie nur zu konsumieren. Später bewies der Verkauf von Video-Intros, dass das Internet <bold>Fähigkeit, Ausführung und Initiative belohnt</bold>. Ich erkannte früh, dass ich Wert nach meinen eigenen Regeln schaffen konnte."
+        "subtitle": "[ 02 // GRENZ_DISZIPLIN ]",
+        "title": "TYPSICHERHEIT & FAIL-CLOSED SICHERHEIT",
+        "text": "Jede externe Eingabe gilt als nicht vertrauenswürdig. Systeme erzwingen <bold>gemeinsame Zod-Verträge</bold>, <bold>RFC-9457-Fehlerformate</bold> und <bold>fail-closed kryptografische Prüfungen</bold>.\n\nKeine stillen Fehler, kein unsicheres any und deterministische Qualitätsgates bei jedem Commit."
       },
       {
-        "subtitle": "[ LOG_EINTRAG: 05_03_KOMPETENZ_METRIKEN ]",
-        "title": "WARUM ICH EIN STRATEGISCHER VORTEIL BIN",
-        "text": "Ich bringe einen <bold>autodidaktischen Vorsprung</bold> in jedes Projekt ein. Durch das Überwinden persönlicher Herausforderungen wie der <bold>Disziplinierung meiner Kommunikation</bold> kann ich <bold>komplexe technische Kompromisse für Entwickler und Führungskräfte verständlich aufschlüsseln</bold>.\n\nMein Werdegang ist der Beweis, dass ich <bold>unter Druck lerne, mich anpasse</bold> und <bold>herausragende Engineering- und Design-Ergebnisse</bold> liefere, selbst wenn die Bedingungen anspruchsvoll sind."
+        "subtitle": "[ 03 // UMSETZUNGS_STANDARD ]",
+        "title": "KLARE KOMMUNIKATION & WARTBARER CODE",
+        "text": "Gute Softwarearchitektur verbindet Tiefe mit <bold>pragmatischer Zurückhaltung</bold>. Ich dokumentiere Abwägungen transparent, schreibe modularen Code und priorisiere <bold>Lesbarkeit für Teams und Prüfer</bold> vor unnötiger Komplexität."
       }
     ]
   },
   "deployment": {
     "header": {
-      "title": "DEPLOYMENT_START",
-      "subtitle": "[ PROTOKOLL: SICHERER_HANDSHAKE ] [ STATUS: WARTET_AUF_NUTZLAST ]"
+      "title": "KONTAKT AUFNEHMEN",
+      "subtitle": "[ DIREKTANFRAGE // ANTWORT INNERHALB VON 24 STUNDEN ]"
     },
-    "telemetry": {
-      "header": "[SYSTEM_TELEMETRIE]",
-      "online": "[ ONLINE ]",
-      "commits": "GITHUB_COMMITS_DIESES_JAHR",
-      "latency": "Ø_ANTWORTZEIT",
-      "alignment": "STACK_AUSRICHTUNG",
-      "status": "KNOTEN_STATUS"
-    },
+    "channelTitle": "[ DIREKTE KOMMUNIKATIONSKANÄLE ]",
+    "statusOnline": "ONLINE",
+    "slaLabel": "ANTWORTZEIT",
+    "slaValue": "< 24 STUNDEN",
+    "tzLabel": "ZEITZONE",
+    "errorTitle": "[ SENDEN FEHLGESCHLAGEN ]",
+    "errorFallback": "Ihre Nachricht konnte gerade nicht gesendet werden. Bitte kontaktieren Sie mich direkt über",
+    "successTitle": "[ ANFRAGE ERHALTEN ]",
+    "successDesc": "Vielen Dank. Ihre Anfrage ist eingegangen. Rückmeldung erfolgt innerhalb von 24 Stunden.",
     "form": {
-      "identifier": "KENNUNG [ NAME / ORG ]",
-      "identifierPlaceholder": ">_ RUFZEICHEN_EINGEBEN...",
-      "returnAddress": "RÜCKADRESSE [ E-MAIL ]",
-      "returnAddressPlaceholder": ">_ AGENT@ORGANISATION.DE...",
-      "payload": "VERSCHLÜSSELTE_NUTZLAST [ NACHRICHT ]",
-      "payloadPlaceholder": ">_ EINSATZBRIEFING_EINGEBEN...",
-      "button": "[ HANDSHAKE_AUSFÜHREN ]",
-      "buttonHolding": "NUTZLAST_WIRD_ÜBERTRAGEN...",
-      "buttonSub": "// ZUM AUSFÜHREN HALTEN (1,5S)",
-      "buttonSecured": "[ GESICHERT ] HANDSHAKE_ABGESCHLOSSEN",
-      "buttonSecuredSub": "// VERBINDUNG BEIDSEITIG BESTÄTIGT"
-    },
-    "steps": [
-      {
-        "step": "01 // DRÜCKEN",
-        "title": "DRÜCKEN & HALTEN",
-        "description": "Zum Autorisieren berühren und halten"
-      },
-      {
-        "step": "02 // LADEN",
-        "title": "FORTSCHRITT (1,5S)",
-        "description": "Der kapazitive blaue Balken füllt sich auf 100 %"
-      },
-      {
-        "step": "03 // SENDEN",
-        "title": "ÜBERTRAGUNG",
-        "description": "Nutzlast wird verschlüsselt und übertragen"
-      },
-      {
-        "step": "04 // GESICHERT",
-        "title": "HANDSHAKE GESICHERT",
-        "description": "Verbindung beidseitig bestätigt"
-      }
-    ]
+      "identifier": "IHR NAME ODER ORGANISATION",
+      "identifierPlaceholder": ">_ Name oder Unternehmen eingeben...",
+      "returnAddress": "E-MAIL-ADRESSE",
+      "returnAddressPlaceholder": ">_ ihre.email@firma.de",
+      "payload": "IHRE NACHRICHT",
+      "payloadPlaceholder": ">_ Projektdetails, Position oder Fragen teilen...",
+      "payloadHint": "Mindestens 10 Zeichen",
+      "buttonHint": "Bitte Namen, gültige E-Mail-Adresse und Nachricht (mind. 10 Zeichen) ausfüllen.",
+      "buttonIdle": "ANFRAGE SENDEN",
+      "buttonSubmitting": "ANFRAGE WIRD GESENDET...",
+      "buttonSecured": "ANFRAGE GESENDET"
+    }
   }
 }

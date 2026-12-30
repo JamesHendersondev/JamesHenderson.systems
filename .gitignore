@@ -9,6 +9,7 @@ out/
 dist/
 build/
 .turbo/
+.open-next
 
 # Edge & Serverless Runtimes
 .wrangler/

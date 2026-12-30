@@ -1,3 +1,4 @@
+import { logger } from '@acme/utils';
 import { getTelegramConfig, type TelegramEnv } from '../config/notifications';
 
 export interface ContactNotificationPayload {
@@ -7,6 +8,7 @@ export interface ContactNotificationPayload {
   readonly ipAddressHash: string;
   readonly submissionId: string;
   readonly timestamp: string;
+  readonly correlationId?: string;
 }
 
 const escapeMarkdown = (text: string): string => {
@@ -24,15 +26,15 @@ export const dispatchTelegramNotification = async (
   }
 
   const messageText = [
-    '🛰️ *NEW CONTACT HANDSHAKE SECURED*',
+    '*NEW CONTACT INQUIRY RECEIVED*',
     '',
     `*Identifier:* ${escapeMarkdown(payload.identifier)}`,
     `*Return Address:* ${escapeMarkdown(payload.returnAddress)}`,
     `*Submission ID:* \`${payload.submissionId}\``,
-    `*IP Hash:* \`${payload.ipAddressHash.slice(0, 16)}...\``,
+    `*Subnet Hash:* \`${payload.ipAddressHash.slice(0, 16)}...\``,
     `*Timestamp:* ${payload.timestamp}`,
     '',
-    '*Mission Briefing:*',
+    '*Message:*',
     `\`\`\`\n${payload.encryptedPayload.slice(0, 1000)}\n\`\`\``,
   ].join('\n');
 
@@ -47,8 +49,28 @@ export const dispatchTelegramNotification = async (
       }),
     });
 
-    return response.ok;
-  } catch {
+    if (!response.ok) {
+      logger.error(
+        {
+          correlationId: payload.correlationId,
+          submissionId: payload.submissionId,
+          status: response.status,
+        },
+        '[TELEGRAM_DISPATCH_FAILED] Telegram Bot API returned non-2xx status',
+      );
+      return false;
+    }
+
+    return true;
+  } catch (err) {
+    logger.error(
+      {
+        correlationId: payload.correlationId,
+        submissionId: payload.submissionId,
+        err,
+      },
+      '[TELEGRAM_DISPATCH_ERROR] Network exception sending Telegram notification',
+    );
     return false;
   }
 };

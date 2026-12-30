@@ -4,7 +4,8 @@ import * as m from 'motion/react-m';
 import Image from 'next/image';
 import { useTranslations } from 'next-intl';
 import { MOTION_EASE, Stagger, StaggerItem } from '@/components/providers/motion-primitives';
-import { StatusBeacon } from '@/components/ui';
+import { BreakableHeading, StatusBeacon } from '@/components/ui';
+import { siteConfig } from '@/config/site';
 
 const BlueprintGrid = () => (
   <div
@@ -37,10 +38,18 @@ const FoundationStackCard = () => {
       whileHover={{ y: -4 }}
       className="relative z-20 flex flex-col gap-2 rounded-2xl border border-white/10 bg-black/95 p-4 sm:p-6 font-mono text-xs text-white shadow-2xl backdrop-blur-md lg:absolute lg:bottom-16 lg:left-12 lg:w-72"
     >
-      <span className="border-b border-white/5 pb-2 font-bold text-primary-signal uppercase">
-        [ {t('foundationStack')} ]
-      </span>
-      <div className="flex flex-col gap-1.5 pt-1 text-[11px] text-zinc-300">
+      <div className="flex items-center justify-between border-b border-white/5 pb-2">
+        <span className="font-bold text-primary-signal uppercase">[ {t('foundationStack')} ]</span>
+        <a
+          href={siteConfig.projects.sonderixCore.github}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-xs text-zinc-300 hover:text-white transition-colors"
+        >
+          [ REPO ↗ ]
+        </a>
+      </div>
+      <div className="flex flex-col gap-1.5 pt-1 text-xs text-zinc-300">
         <span>&gt; {t('runtime')}</span>
         <span>&gt; {t('framework')}</span>
         <span>&gt; {t('orm')}</span>
@@ -65,7 +74,7 @@ const SystemIntegrityCard = () => {
         <span className="font-bold text-status-success uppercase">[ {t('systemIntegrity')} ]</span>
         <StatusBeacon variant="success" size="sm" pulse />
       </div>
-      <div className="flex flex-col gap-1.5 pt-1 text-[11px] text-zinc-300">
+      <div className="flex flex-col gap-1.5 pt-1 text-xs text-zinc-300">
         <span>&gt; {t('testRunner')}</span>
         <span>&gt; {t('coverage')}</span>
         <span>&gt; {t('ciCd')}</span>
@@ -86,7 +95,16 @@ export const SonderixHero = () => {
     >
       <BlueprintGrid />
 
-      <div className="absolute right-4 top-4 z-10 font-mono text-[10px] text-zinc-500 sm:right-6 sm:top-6 sm:text-xs">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute left-6 top-16 z-10 hidden font-mono text-xs font-semibold tracking-wider text-zinc-400 uppercase lg:block"
+      >
+        <span className="rotate-180 [writing-mode:vertical-rl]">
+          [ PROJECT_ID: SX-01 ] {'//'} [ CLASS: MODULAR_MONOLITH ] {'//'} [ SPEC: NODE_22_LTS ]
+        </span>
+      </div>
+
+      <div className="absolute right-4 top-4 z-10 font-mono text-xs text-zinc-400 sm:right-6 sm:top-6">
         <span>[ {t('ref')} ]</span>
       </div>
 
@@ -101,10 +119,10 @@ export const SonderixHero = () => {
         trigger="mount"
         className="relative z-10 flex w-full flex-col items-center pt-8 text-center sm:pt-12"
       >
-        <StaggerItem variant="slide">
-          <h1 className="relative inline-block font-clash text-[clamp(2.5rem,11vw,5rem)] font-extrabold uppercase tracking-tight text-white select-none leading-none sm:text-7xl lg:text-[140px] wrap-anywhere">
+        <StaggerItem variant="slide" className="min-w-0 max-w-full">
+          <h1 className="relative inline-block font-clash text-[clamp(2.25rem,10.5vw,5rem)] font-extrabold uppercase tracking-tight text-white select-none leading-none sm:text-7xl lg:text-[140px] wrap-anywhere">
             <span className="relative z-10 drop-shadow-[0_2px_12px_rgba(255,255,255,0.15)]">
-              {t('title')}
+              <BreakableHeading text={t('title')} />
             </span>
             <span
               aria-hidden="true"

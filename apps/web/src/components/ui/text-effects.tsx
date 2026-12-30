@@ -126,7 +126,6 @@ export const CharacterMorph = ({
   const [index, setIndex] = useState(0);
   const reduceMotion = Boolean(useReducedMotion());
   const current = texts[index] ?? '';
-  const maxLength = Math.max(...texts.map((t) => t.length));
 
   const seen: Record<string, number> = {};
   const chars = current.split('').map((char) => {
@@ -156,9 +155,6 @@ export const CharacterMorph = ({
           />
         ))}
       </AnimatePresence>
-      <span className="invisible absolute" aria-hidden="true">
-        {'M'.repeat(maxLength)}
-      </span>
     </span>
   );
 };
@@ -293,7 +289,7 @@ export type HighlightTextProps = {
 export const HighlightText = ({
   children,
   variant = 'underline',
-  color = '#2E5BFF',
+  color = '#4d73ff',
   duration = 0.8,
   delay = 0,
   strokeWidth = 2.5,
@@ -383,7 +379,7 @@ export type ShinyTextProps = {
 
 export const ShinyText = ({
   children,
-  color = '#8a8a8a',
+  color = '#a1a1aa',
   shineColor = '#ffffff',
   speed = 2.5,
   delay = 1,

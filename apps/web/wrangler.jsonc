@@ -1,0 +1,22 @@
+{
+	"name": "web-v1",
+	"main": ".open-next/worker.js",
+	"compatibility_date": "2026-03-01",
+	"compatibility_flags": [
+		"nodejs_compat",
+		"global_fetch_strictly_public"
+	],
+	"assets": {
+		"directory": ".open-next/assets",
+		"binding": "ASSETS"
+	},
+	"services": [
+		{
+			"binding": "WORKER_SELF_REFERENCE",
+			"service": "web-v1"
+		}
+	],
+	"vars": {
+		"NEXT_PUBLIC_SITE_URL": "https://v1.jameshendersondev.com"
+	}
+}

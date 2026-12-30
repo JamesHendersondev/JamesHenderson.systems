@@ -1,14 +1,15 @@
 export const siteConfig = {
   name: 'James Henderson',
-  coordinates: '6.9271° N, 79.8612° E',
-  timezoneLabel: 'CMB_UTC+05:30',
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? 'https://james-systems.pages.dev',
+  location: 'Colombo, Sri Lanka',
+  timezoneLabel: 'UTC+05:30 (CMB)',
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? 'https://v1.jameshendersondev.com',
+  emailDisplay: 'contact@jameshendersondev.com',
   links: {
+    email: 'mailto:contact@jameshendersondev.com',
     github: 'https://github.com/JamesHendersondev',
     linkedin: 'https://www.linkedin.com/in/jameshendersondev',
     resume: '/James_Henderson_Resume.pdf',
     repoSource: 'https://github.com/JamesHendersondev/JamesHenderson.systems',
-    email: 'jameshendersondev@gmail.com',
   },
   projects: {
     axiomAuth: {
@@ -27,7 +28,7 @@ export const siteConfig = {
       id: 'CG-01',
       name: 'AI_COMMIT_GEN',
       github: 'https://github.com/JamesHendersondev/ai-commit-generator',
-      aseStudyHref: '/ai-commit',
+      caseStudyHref: '/ai-commit',
     },
     jamesSystems: {
       id: 'JS-01',
@@ -58,10 +59,8 @@ export const siteConfig = {
   ] as const,
   systemMetadata: {
     sysRef: '1360_800_V1',
-    sysLoad: '0.004%',
-    encryption: 'PASETO_V4',
-    latency: '0.004MS',
+    encryption: 'PASETO_V4_PUBLIC',
     scale: '1.0',
-    ipAddress: '127.0.0.1 (LOCALHOST)',
+    routing: 'CLOUDFLARE_ANYCAST_EDGE',
   },
 } as const;

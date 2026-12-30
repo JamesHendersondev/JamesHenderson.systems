@@ -19,6 +19,7 @@ export default getRequestConfig(async ({ requestLocale }) => {
     admin,
     substrate,
     aiCommit,
+    privacy,
   ] = await Promise.all([
     import(`../../messages/${locale}/site.json`).then((m) => m.default),
     import(`../../messages/${locale}/navbar.json`).then((m) => m.default),
@@ -32,6 +33,7 @@ export default getRequestConfig(async ({ requestLocale }) => {
     import(`../../messages/${locale}/admin.json`).then((m) => m.default),
     import(`../../messages/${locale}/substrate.json`).then((m) => m.default),
     import(`../../messages/${locale}/ai-commit.json`).then((m) => m.default),
+    import(`../../messages/${locale}/privacy.json`).then((m) => m.default),
   ]);
 
   return {
@@ -49,6 +51,7 @@ export default getRequestConfig(async ({ requestLocale }) => {
       admin,
       substrate,
       aiCommit,
+      privacy,
     },
   };
 });

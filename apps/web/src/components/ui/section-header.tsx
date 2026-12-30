@@ -1,15 +1,41 @@
 'use client';
 
-import type * as React from 'react';
+import { Fragment, type ReactNode } from 'react';
 import { StaggerItem } from '@/components/providers/motion-primitives';
 import { cn } from './cn';
+
+export const BreakableHeading = ({ text }: { readonly text: string }) => {
+  if (!text.includes('_')) return text;
+  const segments = text.split('_');
+  const seen: Record<string, number> = {};
+
+  return (
+    <>
+      {segments.map((segment, index) => {
+        seen[segment] = (seen[segment] ?? 0) + 1;
+        const key = `${segment}-${seen[segment]}`;
+        const isLast = index === segments.length - 1;
+        return (
+          <Fragment key={key}>
+            {segment}
+            {!isLast && (
+              <>
+                _<wbr />
+              </>
+            )}
+          </Fragment>
+        );
+      })}
+    </>
+  );
+};
 
 type SectionHeaderAlign = 'left' | 'center' | 'right';
 
 export interface SectionHeaderProps {
-  readonly title: React.ReactNode;
+  readonly title: ReactNode;
   readonly subtitle?: string;
-  readonly status?: React.ReactNode;
+  readonly status?: ReactNode;
   readonly align?: SectionHeaderAlign;
   readonly className?: string;
   readonly titleClassName?: string;
@@ -40,28 +66,32 @@ export const SectionHeader = ({
   statusClassName,
 }: SectionHeaderProps) => (
   <header
-    className={cn('z-10 flex flex-col gap-4 pb-6 sm:gap-6 sm:pb-8', HEADER_ALIGN[align], className)}
+    className={cn(
+      'z-10 flex min-w-0 flex-col gap-4 pb-6 sm:gap-6 sm:pb-8',
+      HEADER_ALIGN[align],
+      className,
+    )}
   >
-    <div className={cn('flex flex-col gap-1.5', TEXT_ALIGN[align])}>
-      <StaggerItem variant="slide">
+    <div className={cn('flex min-w-0 flex-col gap-1.5', TEXT_ALIGN[align])}>
+      <StaggerItem variant="slide" className="min-w-0 max-w-full">
         <h2
           className={cn(
-            'font-clash text-[clamp(1.75rem,7.2vw,2.5rem)] font-extrabold uppercase leading-tight tracking-tight text-text-high sm:text-6xl sm:leading-none xl:text-7xl wrap-anywhere',
+            'font-clash text-[clamp(1.15rem,4.7vw,2.25rem)] font-extrabold uppercase leading-tight tracking-tight text-text-high md:text-[clamp(2rem,4.2vw,3.25rem)] md:leading-none xl:text-[clamp(2.75rem,3.6vw,4.25rem)] wrap-anywhere',
             titleClassName,
           )}
         >
-          {title}
+          {typeof title === 'string' ? <BreakableHeading text={title} /> : title}
         </h2>
       </StaggerItem>
       {subtitle && (
-        <StaggerItem variant="fade">
+        <StaggerItem variant="fade" className="min-w-0 max-w-full">
           <span
             className={cn(
               'font-mono text-xs sm:text-sm font-medium tracking-tight text-primary-signal uppercase wrap-anywhere',
               subtitleClassName,
             )}
           >
-            {subtitle}
+            <BreakableHeading text={subtitle} />
           </span>
         </StaggerItem>
       )}

@@ -1,30 +1,31 @@
 import { contactSubmissions, createDbClient } from '@acme/db';
-import { logger } from '@acme/utils';
 import { desc } from 'drizzle-orm';
 import { cookies } from 'next/headers';
 import { NextResponse } from 'next/server';
+import { COOKIE_NAME, verifySessionToken } from '@/features/admin/utils/session';
 
 export const dynamic = 'force-dynamic';
 
 export const GET = async () => {
-  const cookieStore = await cookies();
-  const sessionCookie = cookieStore.get('james_operator_session')?.value;
-  const expectedToken = process.env.ADMIN_PASSKEY || 'YourCustomSecretKey2026';
-
-  if (!sessionCookie || sessionCookie !== expectedToken) {
-    return NextResponse.json({ error: 'UNAUTHORIZED' }, { status: 401 });
-  }
-
-  const databaseUrl = process.env.DATABASE_URL;
-
-  if (!databaseUrl) {
-    logger.error('DATABASE_URL is missing in environment variables');
-    return NextResponse.json({ error: 'DATABASE_URL not configured in web env' }, { status: 500 });
-  }
-
-  const start = Date.now();
-
   try {
+    const configuredKey = process.env.ADMIN_PASSKEY;
+    if (!configuredKey) {
+      return NextResponse.json({ error: 'UNAUTHORIZED' }, { status: 401 });
+    }
+
+    const cookieStore = await cookies();
+    const sessionCookie = cookieStore.get(COOKIE_NAME)?.value;
+
+    if (!sessionCookie || !(await verifySessionToken(sessionCookie, configuredKey))) {
+      return NextResponse.json({ error: 'UNAUTHORIZED' }, { status: 401 });
+    }
+
+    const databaseUrl = process.env.DATABASE_URL;
+    if (!databaseUrl) {
+      return NextResponse.json({ error: 'DATABASE_UNAVAILABLE' }, { status: 500 });
+    }
+
+    const start = Date.now();
     const db = createDbClient(databaseUrl);
     const leads = await db
       .select()
@@ -33,10 +34,10 @@ export const GET = async () => {
       .limit(50);
 
     const queryLatencyMs = Date.now() - start;
-
     return NextResponse.json({ leads, queryLatencyMs }, { status: 200 });
   } catch (err) {
-    logger.error({ err }, '[LEADS API ERROR]');
-    return NextResponse.json({ error: 'Failed to query Neon database' }, { status: 500 });
+    // biome-ignore lint/suspicious/noConsole: Edge route error logging
+    console.error('[ADMIN LEADS ACCESS ERROR]:', err);
+    return NextResponse.json({ error: 'FAILED_QUERY' }, { status: 500 });
   }
 };

@@ -35,7 +35,7 @@ const nextConfig: NextConfig = {
         source: '/v1/:path*',
         destination:
           process.env.NODE_ENV === 'production'
-            ? 'https://james-systems-api.jameshenderson.workers.dev/v1/:path*'
+            ? 'https://v1.api.jameshendersondev.com/v1/:path*'
             : 'http://127.0.0.1:8787/v1/:path*',
       },
     ];
@@ -50,16 +50,11 @@ const nextConfig: NextConfig = {
           { key: 'X-DNS-Prefetch-Control', value: 'on' },
           {
             key: 'Strict-Transport-Security',
-            value: 'max-age=63072000; includeSubDomains; preload',
+            value: 'max-age=63072000; includeSubDomains',
           },
           {
             key: 'Permissions-Policy',
             value: 'camera=(), microphone=(), geolocation=(), payment=()',
-          },
-          {
-            key: 'Content-Security-Policy',
-            value:
-              "default-src 'self' https://*.pages.dev; script-src 'self' 'unsafe-inline' 'unsafe-eval' https:; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data: https:; font-src 'self' data:; connect-src 'self' https: https://*.pages.dev http://127.0.0.1:8787 http://localhost:8787; object-src 'none'; base-uri 'self'; form-action 'self';",
           },
         ],
       },

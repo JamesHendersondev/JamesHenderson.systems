@@ -42,7 +42,7 @@ const GlobalError = ({ error, reset }: GlobalErrorProps) => {
               state corruption.
             </p>
             {error.digest && (
-              <code className="text-[11px] text-zinc-500">TRACE_ID: {error.digest}</code>
+              <code className="text-xs text-zinc-500">TRACE_ID: {error.digest}</code>
             )}
           </div>
 
